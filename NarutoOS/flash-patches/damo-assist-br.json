@@ -1,0 +1,14 @@
+{
+  "id": "damo-round-br",
+  "nameKey": "ui.assist_damo_round",
+  "region": "br",
+  "version": "PT_NarutoAlpha9.41Build300",
+  "resourceURL": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.41Build300/flash/operatingActivity/OperatingActivityPlugin.swf",
+  "baseSha256": "d7aa49d475e716f950c7f568d78c026bfb26ecd18635222f0b2a6a255607d65a",
+  "outputFile": "damo/br/OperatingActivityPlugin.swf",
+  "patchDirectory": "damo-yuandanji-9.39Build301",
+  "files": [
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/yuanDanJi/pageView/DaMoPage.as",
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/yuanDanJi/pageView/daMo/DaMoGame.as"
+  ]
+}

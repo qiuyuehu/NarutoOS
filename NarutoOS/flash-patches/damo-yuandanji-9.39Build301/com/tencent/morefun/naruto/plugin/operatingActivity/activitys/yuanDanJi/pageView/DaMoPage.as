@@ -19,10 +19,8 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
    import flash.display.Sprite;
    import flash.events.MouseEvent;
    import flash.geom.Point;
-   import flash.text.TextField;
-   import flash.text.TextFormat;
-   import flash.utils.clearTimeout;
-   import flash.utils.setTimeout;
+   import flash.geom.Rectangle;
+   import naruto.component.controls.ButtonNormalBlue;
    import plugin.operatingActivity.yuanDanJi.HelpUI;
    import plugin.operatingActivity.yuanDanJi.Number23;
    import serverProto.activity.ProtoAwardPackageBox;
@@ -44,9 +42,20 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
 
       private var game:DaMoGame;
 
+      private var assistButton:Sprite;
+
+      private var _generation:uint = 0;
+
+      private var _queryGeneration:uint = 0;
+
+      private var _startGeneration:uint = 0;
+
+      private var _awardGeneration:uint = 0;
+
+      private var _destroyed:Boolean = false;
+
       private var _openUIRsp:ProtoDharmaHitRsp;
 
-      private var assistButtons:Array = [];
 
       public function DaMoPage(param1:MovieClip, param2:YuanDanJiView)
       {
@@ -60,12 +69,12 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
       private function initUI() : void
       {
          var _loc2_:ItemIcon = null;
-         this.game = new DaMoGame(this.view,this.applyStart,this.applyAward,this.gameOver);
+         this.game = new DaMoGame(this.view,this.applyStart,this.applyAward,this.gameOver,this.onAssistStatus);
          this._bitmapText = new BitmapText(new Number23(),23,32,0,false,"1234567890",null,true);
          this._bitmapText.mouseChildren = this._bitmapText.mouseEnabled = false;
          this.view.container_artNum.addChild(this._bitmapText);
          this.view.btn_help.addEventListener(MouseEvent.CLICK,this.onClickHelp);
-         this.createAssistControls();
+         this.createAssistButton();
          var _loc1_:int = 0;
          while(_loc1_ < 6)
          {
@@ -75,106 +84,63 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
          }
       }
 
-      private function createAssistControls() : void
+      private function createAssistButton() : void
       {
-         var modes:Array = ["single","round"];
-         var labels:Array = ["完美敲击一次","完成本轮"];
-         var buttonWidth:Number = 120;
+         var native:ButtonNormalBlue = new ButtonNormalBlue();
          var reference:DisplayObject = this.view["btn_help"] as DisplayObject;
-         var rowX:Number = reference.x + (reference.width - buttonWidth) / 2;
-         var rowY:Number = reference.y + reference.height + 16;
-         var button:Sprite = null;
-         var label:TextField = null;
-         var index:int = 0;
-         while(index < modes.length)
+         var anchor:Rectangle = reference.getBounds(this.m_baseView);
+         native.label = "完成本轮";
+         native.width = 136;
+         native.height = 28;
+         native.name = "damoCompleteCurrentRound";
+         // Keep the New Year side tabs clear of the button tip.
+         native.x = anchor.right - native.width - 18;
+         native.y = anchor.bottom + 10;
+         native.buttonMode = true;
+         native.useHandCursor = true;
+         native.mouseChildren = false;
+         native.addEventListener(MouseEvent.CLICK,this.onAssistClick);
+         this.assistButton = native;
+         this.m_baseView.addChild(this.assistButton);
+         this.updateAssistButton();
+      }
+
+      private function updateAssistButton() : void
+      {
+         if(this.assistButton == null)
          {
-            button = new Sprite();
-            button.name = modes[index];
-            button.x = rowX;
-            button.y = rowY + index * 36;
-            button.buttonMode = true;
-            button.mouseChildren = false;
-            label = new TextField();
-            label.defaultTextFormat = new TextFormat("_sans",11,0xFFFFFF,true);
-            label.text = labels[index];
-            label.width = buttonWidth;
-            label.height = 25;
-            label.x = 0;
-            label.y = 5;
-            label.selectable = false;
-            label.mouseEnabled = false;
-            button.addChild(label);
-            button.addEventListener(MouseEvent.CLICK,this.onAssistButtonClick);
-            this.view.addChild(button);
-            this.assistButtons.push({button:button,label:label,mode:modes[index],width:buttonWidth,highlightTimer:uint(0)});
-            index++;
+            return;
          }
-         this.updateAssistControls();
+         var enabled:Boolean = this.view != null && this.view.visible && this.m_baseView != null && this.m_baseView.visible &&
+            this.game != null && this.game.isStart && !this.game.isGameOver && !this.game.isAssistActive;
+         this.assistButton.visible = this.view != null && this.view.visible && this.m_baseView != null && this.m_baseView.visible;
+         // Keep the visible hit area active so repeat clicks cannot fall through to the stage hammer.
+         this.assistButton.mouseEnabled = this.assistButton.visible;
+         this.assistButton.buttonMode = enabled;
+         this.assistButton.alpha = enabled ? 1 : 0.45;
       }
 
-      private function updateAssistControls() : void
+      private function onAssistClick(param1:MouseEvent) : void
       {
-         var item:Object = null;
-         for each(item in this.assistButtons)
-         {
-            this.drawAssistButton(item,false);
-         }
-      }
-
-      private function drawAssistButton(param1:Object, param2:Boolean) : void
-      {
-         param1.button.graphics.clear();
-         param1.button.graphics.lineStyle(1,param2 ? 0xFFF0B5 : 0xC77725,1);
-         param1.button.graphics.beginFill(param2 ? 0xE9A83B : 0x8F4D14,0.96);
-         param1.button.graphics.drawRoundRect(0,0,param1.width,28,6,6);
-         param1.button.graphics.endFill();
-         param1.label.textColor = param2 ? 0xFFFFFF : 0xFFE5C2;
-      }
-
-      private function flashAssistButton(param1:Object) : void
-      {
-         if(param1.highlightTimer != 0)
-         {
-            clearTimeout(param1.highlightTimer);
-         }
-         this.drawAssistButton(param1,true);
-         param1.highlightTimer = setTimeout(this.restoreAssistButton,140,param1);
-      }
-
-      private function restoreAssistButton(param1:Object) : void
-      {
-         param1.highlightTimer = 0;
-         this.drawAssistButton(param1,false);
-      }
-
-      private function onAssistButtonClick(param1:MouseEvent) : void
-      {
-         var item:Object = null;
          param1.stopImmediatePropagation();
-         for each(item in this.assistButtons)
+         if(this.game != null && this.game.assistCompleteRound())
          {
-            if(item.button === param1.currentTarget)
-            {
-               this.flashAssistButton(item);
-               break;
-            }
+            this.updateAssistButton();
          }
-         if(this.game == null)
+      }
+
+      private function onAssistStatus(param1:String, param2:int) : void
+      {
+         this.updateAssistButton();
+      }
+
+      public function cancelAssist() : void
+      {
+         if(this.game != null)
          {
-            return;
+            this.game.cancelAssist();
          }
-         if(!this.game.isStart || this.game.isGameOver)
-         {
-            return;
-         }
-         if(Sprite(param1.currentTarget).name == "single")
-         {
-            this.game.assistOnePerfectHit();
-         }
-         else
-         {
-            this.game.assistCompleteRound();
-         }
+         this.updateAssistButton();
       }
 
       private function onClickHelp(param1:MouseEvent) : void
@@ -187,11 +153,16 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
 
       private function applyQuery() : void
       {
+         this._queryGeneration = this._generation;
          ProtocalUtil.instance.sendMessageAndRsp(ProtocolCmdDef.CMD_ACTIVITY_DHARMA_HIT_QUERY,new EmptyMessage(),ProtoDharmaHitRsp,this.onQueryS2C);
       }
 
       private function onQueryS2C(param1:ProtoDharmaHitRsp) : void
       {
+         if(this._destroyed || !this.view || !this.view.visible || this._queryGeneration != this._generation)
+         {
+            return;
+         }
          if(Boolean(param1) && Boolean(param1.ret) && param1.ret.code == 0)
          {
             this._openUIRsp = param1;
@@ -201,24 +172,24 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
 
       private function applyStart() : void
       {
+         if(this._destroyed || !this.view || !this.view.visible)
+         {
+            return;
+         }
+         var generation:uint = this._generation;
          if(int(this._bitmapText.text) == 0)
          {
             if(this._openUIRsp == null || this._openUIRsp.remainCostCount == 0)
             {
                GameTip.show(I18n.lang("as_operatingActivity_f08becd4b03c782ae1279190e8a45757001"));
-               this.updateAssistControls();
-            }
+               }
             else
             {
                new ShowTextBoxCommand(StrReplacer.replace(I18n.lang("as_operatingActivity_f08becd4b03c782ae1279190e8a45757"),this._openUIRsp.cost),BoxFlagDef.OK | BoxFlagDef.CANCEL,true,null,function(param1:int):void
                {
-                  if(param1 == BoxFlagDef.OK)
+                  if(param1 == BoxFlagDef.OK && !_destroyed && generation == _generation && view && view.visible)
                   {
                      startGame();
-                  }
-                  else
-                  {
-                     updateAssistControls();
                   }
                }).call();
             }
@@ -231,27 +202,35 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
 
       private function startGame() : void
       {
+         this._startGeneration = this._generation;
          ProtocalUtil.instance.sendMessageAndRsp(ProtocolCmdDef.CMD_ACTIVITY_DHARMA_HIT_START,new EmptyMessage(),ProtoDharmaHitRsp,this.onStartS2C);
       }
 
       private function onStartS2C(param1:ProtoDharmaHitRsp) : void
       {
+         if(this._destroyed || !this.view || !this.view.visible || this._startGeneration != this._generation)
+         {
+            return;
+         }
          if(Boolean(param1) && Boolean(param1.ret) && param1.ret.code == 0)
          {
             this._openUIRsp = param1;
             this.updateView();
             if(this._openUIRsp.firstIn == 0)
             {
-               this.game.frist(this.playGame);
+               var generation:uint = this._generation;
+               this.game.frist(function():void
+               {
+                  if(!_destroyed && generation == _generation && view && view.visible)
+                  {
+                     playGame();
+                  }
+               });
             }
             else
             {
                this.playGame();
             }
-         }
-         else
-         {
-            this.updateAssistControls();
          }
       }
 
@@ -259,15 +238,21 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
       {
          this.game.start();
          this.setMouseEnable(false);
+         this.updateAssistButton();
       }
 
       private function applyAward() : void
       {
+         this._awardGeneration = this._generation;
          ProtocalUtil.instance.sendMessageAndRsp(ProtocolCmdDef.CMD_ACTIVITY_DHARMA_HIT_AWARD,new EmptyMessage(),ProtoDharmaHitRsp,this.onAwardS2C,null,false);
       }
 
       private function onAwardS2C(param1:ProtoDharmaHitRsp) : void
       {
+         if(this._destroyed || !this.view || !this.view.visible || this._awardGeneration != this._generation)
+         {
+            return;
+         }
          var _loc2_:Point = null;
          if(Boolean(param1) && Boolean(param1.ret) && param1.ret.code == 0)
          {
@@ -282,7 +267,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
       private function gameOver() : void
       {
          this.setMouseEnable(true);
-         this.updateAssistControls();
+         this.updateAssistButton();
       }
 
       private function updateView() : void
@@ -340,8 +325,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
       {
          if(Boolean(this.view) && Boolean(this.view.parent))
          {
-            this.view.parent.mouseEnabled = param1;
-            this.view.parent.mouseChildren = true;
+            this.view.parent.mouseEnabled = this.view.parent.mouseChildren = param1;
          }
          if(this.m_baseView)
          {
@@ -352,42 +336,38 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
       override public function show() : void
       {
          this.view.visible = true;
+         this.updateAssistButton();
          this.applyQuery();
       }
 
       override public function hide() : void
       {
+         ++this._generation;
          this.view.visible = false;
          if(this.game)
          {
             this.game.stop();
          }
-         this.updateAssistControls();
+         this.setMouseEnable(true);
+         this.updateAssistButton();
       }
 
       override public function destroy() : void
       {
-         var item:Object = null;
-         if(this.game)
-         {
-            this.game.stop();
-         }
-         this.updateAssistControls();
          this.view.btn_help.removeEventListener(MouseEvent.CLICK,this.onClickHelp);
-         for each(item in this.assistButtons)
+         this._destroyed = true;
+         ++this._generation;
+         this.cancelAssist();
+         this.setMouseEnable(true);
+         if(this.assistButton != null)
          {
-            item.button.removeEventListener(MouseEvent.CLICK,this.onAssistButtonClick);
-            if(item.highlightTimer != 0)
+            this.assistButton.removeEventListener(MouseEvent.CLICK,this.onAssistClick);
+            if(this.assistButton.parent)
             {
-               clearTimeout(item.highlightTimer);
-               item.highlightTimer = 0;
+               this.assistButton.parent.removeChild(this.assistButton);
             }
-            if(item.button.parent)
-            {
-               item.button.parent.removeChild(item.button);
-            }
+            this.assistButton = null;
          }
-         this.assistButtons = null;
          this._bitmapText.destroy();
          var _loc1_:int = 0;
          while(_loc1_ < this._iconArr.length)

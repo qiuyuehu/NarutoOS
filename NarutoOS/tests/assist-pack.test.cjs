@@ -99,6 +99,15 @@ test('shipped pack matches its manifest',()=>{
   assert.ok(result.modules.length>=1);
 });
 
+test('Damo targets the weekend plugin in CN and the New Year plugin in BR', () => {
+  const pack = readAssistPack(path.join(root, 'assets', 'assists'));
+  const targets = id => pack.modules.find(module => module.id === id)?.targets.map(target => [target.region, target.url]);
+  assert.deepEqual(targets('damo-round-cn'), [['cn',
+    'https://res.huoying.qq.com/NarutoBeta11.40Build301/flash/operatingActivity/OperatingActivityPlugin.swf']]);
+  assert.deepEqual(targets('damo-round-br'), [['br',
+    'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.41Build300/flash/operatingActivity/OperatingActivityPlugin.swf']]);
+});
+
 test('daily wanted registers separate CN and BR HUD targets only with assists enabled', () => {
   const output = path.join(work, 'manager.cjs');
   buildSync({entryPoints: [path.join(root, 'src/main/assist-manager.ts')], outfile: output,

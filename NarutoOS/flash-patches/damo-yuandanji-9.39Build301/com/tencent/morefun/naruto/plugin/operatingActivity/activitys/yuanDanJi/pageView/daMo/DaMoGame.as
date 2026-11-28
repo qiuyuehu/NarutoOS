@@ -44,11 +44,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
 
       private var _roundMax:int = 1;
 
-      private var _assistRunMode:String = "manual";
-
       private var _assistActive:Boolean = false;
-
-      private var _assistTargetHits:int = 0;
 
       private var _assistStartedAt:int = 0;
 
@@ -73,35 +69,24 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
          this.initUI();
       }
 
-      public function assistOnePerfectHit() : Boolean
-      {
-         return this.beginAssist("single",this._hitCount + 1,"single-started");
-      }
-
       public function assistCompleteRound() : Boolean
       {
-         return this.beginAssist("round",6,"round-started");
-      }
-
-      private function beginAssist(param1:String, param2:int, param3:String) : Boolean
-      {
-         if(!this._isStart || this._isGameOver || this._assistActive)
+         if(!this._isStart || this._isGameOver || this._assistActive || this._hitCount >= 6)
          {
             return false;
          }
-         if(this._hitCount >= param2)
-         {
-            return false;
-         }
-         this._assistRunMode = param1;
-         this._assistTargetHits = param2;
          this._assistStartedAt = getTimer();
          this._assistActive = true;
          if(this.onAssistStatus != null)
          {
-            this.onAssistStatus(param3,param1,this._hitCount);
+            this.onAssistStatus("round-started",this._hitCount);
          }
          return true;
+      }
+
+      public function get isAssistActive() : Boolean
+      {
+         return this._assistActive;
       }
 
       public function get isGameOver() : Boolean
@@ -115,14 +100,16 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
          {
             return;
          }
-         var mode:String = this._assistRunMode;
          this._assistActive = false;
-         this._assistRunMode = "manual";
-         this._assistTargetHits = 0;
          if(this.onAssistStatus != null)
          {
-            this.onAssistStatus(param1,mode,this._hitCount);
+            this.onAssistStatus(param1,this._hitCount);
          }
+      }
+
+      public function cancelAssist() : void
+      {
+         this.finishAssist("cancelled");
       }
 
       private function getAssistPoint() : Point
@@ -172,13 +159,9 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
             this.finishAssist("missed-target");
             return;
          }
-         if(this._hitCount >= this._assistTargetHits)
+         if(this._hitCount >= 6)
          {
-            this.finishAssist(this._assistRunMode == "round" ? "round-complete" : "single-complete");
-         }
-         else if(this.onAssistStatus != null)
-         {
-            this.onAssistStatus("hit",this._assistRunMode,this._hitCount);
+            this.finishAssist("round-complete");
          }
       }
 
@@ -229,9 +212,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
       public function start() : void
       {
          this.reset();
-         this._assistRunMode = "manual";
-         this._assistActive = false;
-         this._assistTargetHits = 0;
+         this.finishAssist("interrupted");
          this._isStart = true;
          this._isGameOver = false;
          this.view["btn_start"].visible = false;
@@ -258,6 +239,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
 
       public function stop() : void
       {
+         this.cancelFrist();
          this.finishAssist("interrupted");
          this._isStart = false;
          this._isGameOver = false;
@@ -636,6 +618,18 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.
          this._fristMC.visible = true;
          this._fristMC.addEventListener(MouseEvent.CLICK,this.onClickFrist);
          this.view["btn_start"].visible = false;
+      }
+
+      public function cancelFrist() : void
+      {
+         if(this._fristCallback == null)
+         {
+            return;
+         }
+         this._fristMC.removeEventListener(MouseEvent.CLICK,this.onClickFrist);
+         this._fristMC.visible = false;
+         this._fristCallback = null;
+         this.view["btn_start"].visible = true;
       }
 
       protected function onClickFrist(param1:MouseEvent) : void

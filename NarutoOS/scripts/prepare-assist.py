@@ -14,8 +14,6 @@ from naruto_swf import decode_game_swf
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / '.test-artifacts/battle-memory-analysis/tools'
-SPECS = [ROOT / 'flash-patches/huntlife-assist.json',
-         ROOT / 'flash-patches/huntlife-assist-br.json']
 MANIFEST_ID = 'naruto-assists-v1'
 
 
@@ -40,14 +38,13 @@ def make_target(region, build, url, file, base_sha256, data):
     }
 
 
-def build_huntlife(base_swfs):
+def build_patches(inputs):
     selected = []
-    for spec_path in SPECS:
-        spec = json.loads(spec_path.read_text(encoding='utf-8'))
-        region = spec['region']
-        base_path = base_swfs.get(region)
+    for spec_file, base_path in inputs:
         if base_path is None:
             continue
+        spec = json.loads((ROOT / 'flash-patches' / spec_file).read_text(encoding='utf-8'))
+        region = spec['region']
         base = decode_game_swf(base_path.expanduser().read_bytes())
         if hashlib.sha256(base).hexdigest() != spec['baseSha256']:
             raise SystemExit(f'基准 SWF 摘要不匹配（{region}）；拒绝对未知版本应用补丁')
@@ -180,15 +177,20 @@ def main():
     parser = argparse.ArgumentParser(description='生成随应用提供的辅助脚本资源包')
     parser.add_argument('--base-swf', type=Path, help='国服原版 HuntLifePlugin.swf，允许游戏包装格式')
     parser.add_argument('--br-base-swf', type=Path, help='巴西服原版 HuntLifePlugin.swf，允许游戏包装格式')
+    parser.add_argument('--cn-damo-base-swf', type=Path, help='国服周末达摩所在的原版活动插件')
+    parser.add_argument('--br-damo-base-swf', type=Path, help='巴服元旦祭达摩所在的原版活动插件（9.41Build300）')
     parser.add_argument('--prebuilt-module', nargs=2, action='append', type=Path, metavar=('SPEC', 'SWF_DIR'),
                         default=[], help='登记完整模块规格 JSON 与预构建 SWF 所在目录，可重复提供')
     parser.add_argument('--update-asset', action='store_true', help='更新项目内置资源；不会打包应用')
     args = parser.parse_args()
-    if not (args.base_swf or args.br_base_swf or args.prebuilt_module):
-        parser.error('需提供 HuntLife 基准 SWF 或预构建模块')
+    inputs = [('huntlife-assist.json', args.base_swf), ('huntlife-assist-br.json', args.br_base_swf),
+              ('damo-assist-cn.json', args.cn_damo_base_swf), ('damo-assist-br.json', args.br_damo_base_swf)]
+    has_patches = any(base for _, base in inputs)
+    if not (has_patches or args.prebuilt_module):
+        parser.error('需提供基准 SWF 或预构建模块')
     prepared = [load_prebuilt_module(spec.expanduser(), source.expanduser()) for spec, source in args.prebuilt_module]
-    if args.base_swf or args.br_base_swf:
-        prepared.extend(build_huntlife({'cn': args.base_swf, 'br': args.br_base_swf}))
+    if has_patches:
+        prepared.extend(build_patches(inputs))
     destinations = [ROOT / '.test-artifacts/assists']
     if args.update_asset:
         destinations.append(ROOT / 'assets/assists')
