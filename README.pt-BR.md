@@ -36,7 +36,7 @@ O app é assinado localmente, mas ainda não passou pela notarização da Apple.
 - **Qualidade gráfica memorizada**: escolha entre baixa, média e alta; o launcher guarda a última opção selecionada.
 - **Versões do Flash**: escolha o Flash 31 ou 34. Reinicie o jogo para aplicar a alteração.
 - **Tradução para o servidor do Brasil**: algumas telas usadas com frequência estão traduzidas para chinês. Ative a opção em Ajustes.
-- **Assistente do Damo**: conclua uma sequência perfeita de golpes com um clique, sem repetir os cliques manuais ao alternar entre contas.
+- **Assistente do Damo**: disponível quando o Damo aparece na rotação de fim de semana do servidor chinês ou no evento de Ano-Novo do servidor brasileiro. Inicie a rodada e clique em **完成本轮** (Concluir rodada) para terminar os golpes restantes. A próxima rodada começa só quando você quiser.
 - **Assistente de Treinamento de Ninjutsu**: compatível com duas variantes da atividade. Cada clique conclui uma sequência de selos manuais; execute separadamente as três sequências diárias.
 
 ## Licença e aviso

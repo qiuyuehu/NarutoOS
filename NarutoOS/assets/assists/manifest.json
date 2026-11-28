@@ -70,6 +70,36 @@
           "contentType": "application/x-shockwave-flash"
         }
       ]
+    },
+    {
+      "id": "damo-round-cn",
+      "nameKey": "ui.assist_damo_round",
+      "targets": [
+        {
+          "region": "cn",
+          "build": "NarutoBeta11.40Build301",
+          "url": "https://res.huoying.qq.com/NarutoBeta11.40Build301/flash/operatingActivity/OperatingActivityPlugin.swf",
+          "file": "damo/cn/OperatingActivityPlugin.swf",
+          "sha256": "d5fcc2f00d06cdb3ea9e8b81094e4f7f9d9676ba0730bd80e544e27bb4ed1641",
+          "baseSha256": "fd01d9cd4f491d3aac90e321d0a10e52167b4a585dfd4e11f00bbb26c63027e4",
+          "contentType": "application/x-shockwave-flash"
+        }
+      ]
+    },
+    {
+      "id": "damo-round-br",
+      "nameKey": "ui.assist_damo_round",
+      "targets": [
+        {
+          "region": "br",
+          "build": "PT_NarutoAlpha9.41Build300",
+          "url": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.41Build300/flash/operatingActivity/OperatingActivityPlugin.swf",
+          "file": "damo/br/OperatingActivityPlugin.swf",
+          "sha256": "7dc43a828798a8ce3f467ef09ad1fb3b4853753c43520a76298b7378dffc14aa",
+          "baseSha256": "d7aa49d475e716f950c7f568d78c026bfb26ecd18635222f0b2a6a255607d65a",
+          "contentType": "application/x-shockwave-flash"
+        }
+      ]
     }
   ]
 }

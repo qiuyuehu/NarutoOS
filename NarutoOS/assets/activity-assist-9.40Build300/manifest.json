@@ -4,7 +4,7 @@
   "resourceURL": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.40Build300/flash/operatingActivity/OperatingActivityPlugin.swf",
   "baseSha256": "2b80bb73e8baf884f52ea029f38a59afd8358aeac14b1f4b26d562e73b23ea85",
   "file": "OperatingActivityPlugin.activity-assist.swf",
-  "patchedSha256": "8bec850657a2cefa34b41dc3ab9d14f6c2ba5d3118195efe73bf76ced82122e1",
+  "patchedSha256": "5613718b30aa229ced2e75eb22804db4002d64946e8c71e84f4eadd0fab2cb83",
   "patches": [
     {
       "id": "damo",
@@ -28,7 +28,7 @@
     }
   ],
   "localizedFile": "OperatingActivityPlugin.activity-assist.zh-CN.swf",
-  "localizedSha256": "dc6b7c7b4a4d34e32f530110637787ee8d93fa9cd9fedb0cadc072e40b9a17d2",
+  "localizedSha256": "25f6d86e16edc1b3feb97c7d9fd1149d160774d1c6ed0ca2bd278a8edde523c3",
   "localizationPatches": [
     {
       "id": "celebration-turntable-zh-CN",

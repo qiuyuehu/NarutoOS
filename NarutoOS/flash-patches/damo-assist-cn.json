@@ -1,0 +1,15 @@
+{
+  "id": "damo-round-cn",
+  "nameKey": "ui.assist_damo_round",
+  "region": "cn",
+  "version": "NarutoBeta11.40Build301",
+  "resourceURL": "https://res.huoying.qq.com/NarutoBeta11.40Build301/flash/operatingActivity/OperatingActivityPlugin.swf",
+  "baseSha256": "fd01d9cd4f491d3aac90e321d0a10e52167b4a585dfd4e11f00bbb26c63027e4",
+  "outputFile": "damo/cn/OperatingActivityPlugin.swf",
+  "patchDirectory": "damo-weekend-cn-11.40Build301",
+  "files": [
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/daMoTiaoZhan/DaMoTiaoZhanView.as",
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/daMoTiaoZhan/pageView/DaMoPage.as",
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/daMoTiaoZhan/pageView/daMo/DaMoGame.as"
+  ]
+}

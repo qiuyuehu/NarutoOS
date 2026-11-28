@@ -36,7 +36,7 @@ The app is locally signed and has not been notarized by Apple. If macOS blocks i
 - **Remembered graphics quality**: Choose low, medium, or high; the launcher remembers your last selection.
 - **Flash versions**: Choose Flash 31 or 34. Restart the game for the change to take effect.
 - **Brazil server localization**: Selected frequently used screens are translated into Chinese. Enable it in Settings.
-- **Damo assist**: Complete one perfect strike sequence with one click, without repeating the manual clicks when rotating between accounts.
+- **Damo assist**: Available when Damo is in the Chinese weekend rotation or the Brazilian New Year event. Start a round yourself, then click **完成本轮** (Finish round) to finish it from your current progress. The next round stays manual.
 - **Ninjutsu Training assist**: Supports two activity variants. Each click completes one hand-seal sequence; run the three daily sequences separately.
 
 ## License and Disclaimer

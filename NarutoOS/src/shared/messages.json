@@ -2134,6 +2134,11 @@
     "en": "Brazil server · Daily Assistant in Chinese, including Infinite Illusion sweeps",
     "pt-BR": "Servidor brasileiro · Assistente diário em chinês, com raid da Ilusão Infinita"
   },
+  "ui.assist_damo_round": {
+    "zh-CN": "达摩挑战 · 完成本轮",
+    "en": "Daruma Challenge · Finish round",
+    "pt-BR": "Desafio do Daruma · Concluir rodada"
+  },
   "ui.assist_chakra_batch": {
     "zh-CN": "查克拉修行批量修炼",
     "en": "Chakra practice batch",
