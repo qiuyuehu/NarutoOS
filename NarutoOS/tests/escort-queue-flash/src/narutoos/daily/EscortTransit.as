@@ -14,7 +14,7 @@ package narutoos.daily
         public static var advances:Array = [];
         public static var canceled:int = 0;
 
-        public function EscortTransit(owner:Sprite) { }
+        public function EscortTransit(owner:Sprite, deliveryLabel:String = null, resumeAllowed:Function = null) { }
 
         public static function reset():void
         {

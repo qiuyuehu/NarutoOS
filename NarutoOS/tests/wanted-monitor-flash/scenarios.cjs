@@ -177,6 +177,20 @@ module.exports = async ({ call, wait, until, pass, assert }) => {
   assert.equal(state.clicks, 0, JSON.stringify(state));
   pass('team membership acquired during navigation is monitored before NPC activation');
 
+  await call('reset', 'brTeamDuringNav');
+  await call('entry');
+  await call('select');
+  await call('execute');
+  await call('openWanted', 'notReady');
+  await call('teamDuringNav');
+  await call('ready');
+  await wait(1300);
+  state = await call('state');
+  assert.equal(state.startRequests, 0, 'a pending BR UI retry must not click after native navigation detects a team');
+  await call('closeWanted');
+  await until(s => s.status.includes('仍在队伍中'));
+  pass('Brazil cancels a delayed NPC retry before monitoring a team refusal');
+
   await call('reset', 'direct');
   await call('left', '0');
   await call('row', '0');

@@ -1,0 +1,25 @@
+module.exports = async ({ call, wait, until, pass, assert }) => {
+  await call('reset', 'stopDelayedBR');
+  await call('left', '1');
+  await call('entry');
+  await call('quiz');
+  await call('select');
+  await call('execute');
+  await call('openWanted', 'ready');
+  await call('closeWanted');
+  await wait(2500);
+  await call('row', '1');
+  await call('left', '0');
+  const progressAt = Date.now();
+  await wait(8200);
+  let state = await call('state');
+  assert.ok(Date.now() - progressAt > 6000);
+  assert.equal(state.stopAICalls, 0, JSON.stringify(state));
+  assert.equal(state.quizNav, 0, 'Brazil’s old no-progress ceiling must not abort an active final attempt');
+  state = await until(s => s.stopAICalls === 1, 3500);
+  assert.equal(state.stoppedAIType, 'wanted', JSON.stringify(state));
+  state = await until(s => s.quizNav === 1, 5500);
+  assert.equal(state.stopAICalls, 1, JSON.stringify(state));
+  pass('Brazil’s no-progress ceiling stays separate from the final-attempt timeout and queued handoff');
+  return {};
+};

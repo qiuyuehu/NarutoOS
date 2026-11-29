@@ -3,7 +3,7 @@ package narutoos.daily
     import flash.display.Sprite;
 
     /** Test task with the production DailyAssistant queue contract. */
-    public final class QuizRun implements IDailyTask
+    public class QuizRun implements IDailyTask
     {
         public static var starts:int;
         private static var completion:Function;

@@ -5,14 +5,13 @@ package narutoos.daily
     import flash.display.InteractiveObject;
     import flash.events.Event;
     import flash.events.IEventDispatcher;
-    import flash.events.MouseEvent;
     import flash.events.TimerEvent;
     import flash.text.TextField;
     import flash.utils.Timer;
     import flash.utils.getDefinitionByName;
     import flash.utils.getQualifiedClassName;
 
-    public final class WantedRun implements IDailyTask
+    public final class CnWantedRun implements IDailyTask
     {
         private static const NPC_BOX:String = "WantedNpcDialog";
         private static const TASK_NPC:String = "com.tencent.morefun.naruto.plugin.npc.views::TaskNpcDialog";
@@ -28,6 +27,8 @@ package narutoos.daily
         private static const PROMPT_SETTLE_MS:int = 1200;
         private static const MONITOR_INTERVAL:int = 1000;
         private static const MONITOR_TIMEOUT:int = 900000;
+        private static const FINAL_ATTEMPT_TIMEOUT:int = 300000;
+        private static const FINAL_STOP_SETTLE_MS:int = 2500;
         private static const TERMINAL_SETTLE_MS:int = 2500;
         private static const AI_ABORT_BOX:String = "WantedAIAbortTextBox";
         private static const AI_TEAM_ABORT_TEXT:String = "由于你的小队人数变成了1，自动通缉任务结束，召集小伙伴再来挑战吧！";
@@ -37,15 +38,13 @@ package narutoos.daily
         private static const TASK_RECEIVE_ABLE:int = 0;
 
         private var origin:DisplayObject;
+        private var logger:DailyTrace;
+        private var traceStage:String;
         private var onFinished:Function;
         private var boxEvents:IEventDispatcher;
         private var commandEvents:IEventDispatcher;
         private var timer:Timer;
         private var monitorTimer:Timer;
-        private var uiRetryTimer:Timer;
-        private var pendingUIBox:Object;
-        private var pendingMenu:Boolean;
-        private var pendingPromptUI:Boolean;
         private var wantedType:String;
         private var promptFlags:uint;
         private var navigation:Object;
@@ -66,24 +65,30 @@ package narutoos.daily
         private var monitoring:Boolean;
         private var terminalSince:int = -1;
         private var lastRemaining:int = -1;
-        private var lastTaskState:int = -1;
-        private var lastEvidenceAt:int;
         private var lastFightState:Boolean;
         private var lastFightStateKnown:Boolean;
         private var lastSceneId:Object;
         private var lastSceneToId:Object;
-        private var lastBRPhase:String;
-        private var lastBRMilestone:String;
-        private var wantedEntryArrived:Boolean;
         private var blockedReason:String;
         private var closingNpcDialog:Object;
         private var ownsAI:Boolean;
+        private const finalIdleDeadline:Timer = new Timer(FINAL_ATTEMPT_TIMEOUT, 1);
+        private var finalAttemptActive:Boolean;
+        private var finalAttemptTimedOut:Boolean;
+        private var finalTimeoutWaitingReason:String;
+        private var alreadyComplete:Boolean;
+        private var finalStopCommand:Object;
+        private var finalStopStarted:Boolean;
+        private var finalStopConfirmed:Boolean;
+        private var finalStopSettleTimer:Timer;
+        private var finalStopSettled:Boolean;
 
-        public function WantedRun(origin:DisplayObject, onFinished:Function, progress:Function = null)
+        public function CnWantedRun(origin:DisplayObject, onFinished:Function, progress:Function = null, logger:DailyTrace = null)
         {
             this.origin = origin;
             this.onFinished = onFinished;
             this.progress = progress;
+            this.logger = logger;
         }
 
         public function get running():Boolean
@@ -98,7 +103,8 @@ package narutoos.daily
                 return;
             }
 
-            timer = new Timer(DailyRegion.networkWait(NAVIGATION_TIMEOUT), 1);
+            traceStep("start", "entry");
+            timer = new Timer(NAVIGATION_TIMEOUT, 1);
             try
             {
                 boxManager = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.box.BoxManager");
@@ -162,8 +168,8 @@ package narutoos.daily
                 {
                     var href:Class = getDefinitionByName("task.commands.HrefEventCommand") as Class;
                     navigation = new href(href.DATA_WANTED_NPC);
-                    listenToCommand(navigation, onNavigationFinished);
-                    reportBRPhase("通缉 寻路中");
+                    WantedNative.listenToCommand(navigation, onNavigationFinished);
+                    traceStep("nav-request", "navigating");
                     navigation.call();
                 }
             }
@@ -180,6 +186,7 @@ package narutoos.daily
         {
             if (running)
             {
+                traceStep("cancel", "stopped");
                 stopOwnedAI();
                 reset();
             }
@@ -232,14 +239,12 @@ package narutoos.daily
             var box:Object = Object(event).box;
             if (box.name == NPC_BOX && !clickedNpc)
             {
-                wantedEntryArrived = true;
-                refreshBRWaitWindow("wanted-panel-arrived", "通缉 等面板");
+                traceStep("panel", "entry");
                 clickNpcButton(box);
             }
             else if (!clickedNpc && !choseMenu && isWantedMenu(box))
             {
-                wantedEntryArrived = true;
-                refreshBRWaitWindow("wanted-menu-arrived", "通缉 等面板");
+                traceStep("menu", "entry");
                 chooseWantedMenu(box);
             }
             else if (box === promptBox)
@@ -310,17 +315,17 @@ package narutoos.daily
                 monitorTimer = null;
             }
             monitoring = true;
+            traceStep("monitor", "running", initialBlock ? "blocked" : "");
             ownsAI = ownsStartedAI || ownsAI;
             blockedReason = initialBlock;
             terminalSince = -1;
-            lastEvidenceAt = 0;
-            lastTaskState = -1;
+            finalIdleDeadline.reset();
+            finalAttemptActive = false;
+            finalAttemptTimedOut = false;
+            finalTimeoutWaitingReason = null;
             lastFightStateKnown = false;
             lastSceneId = null;
             lastSceneToId = null;
-            lastBRPhase = null;
-            lastBRMilestone = null;
-            wantedEntryArrived = false;
             promptBox = null;
             monitorTimer = new Timer(MONITOR_INTERVAL);
             monitorTimer.addEventListener(TimerEvent.TIMER, onMonitorTimer);
@@ -332,52 +337,45 @@ package narutoos.daily
         {
             if (!running || !monitoring) return;
             // The launcher scales getTimer and Date; the polling Timer follows the player scheduler.
-            // Keep the original CN total timeout on the Timer's own game-clock count.
+            // Preserve CN's total ceiling on the unscaled scheduler count.
             var monitoredMs:int = monitorTimer.currentCount * MONITOR_INTERVAL;
-            var monitorLimit:int = DailyRegion.networkWait(MONITOR_TIMEOUT);
-            if (!DailyRegion.isBR && monitoredMs >= MONITOR_TIMEOUT)
-            {
-                finish(DailyQueue.ABORT, blockedReason != null ?
-                    "等待角色恢复可操作超时，通缉状态未能交接。" : "等待通缉整轮结束超时。");
-                return;
-            }
             try
             {
+                // One real-time deadline, independent of the monitor's accumulated
+                // scheduling delay. An observation cannot revive an expired window.
+                if (finalAttemptActive && !finalAttemptTimedOut && finalIdleDeadline.currentCount != 0)
+                {
+                    finalAttemptTimedOut = true;
+                    traceStep("deadline", "stopping", "final-idle");
+                }
                 var state:Object = readWantedState();
                 if (state == null || battleInfo == null)
                 {
                     terminalSince = -1;
-                    finishForNoProgress(monitoredMs, monitorLimit);
+                    if (monitoredMs >= MONITOR_TIMEOUT && !finalAttemptActive)
+                    {
+                        finish(DailyQueue.ABORT, blockedReason != null ?
+                            "等待角色恢复可操作超时，通缉状态未能交接。" : "等待通缉整轮结束超时。");
+                    }
                     return;
                 }
                 var remaining:int = int(state.remaining);
-                var highestState:int = int(state.highestState);
-                if (lastRemaining >= 0 && remaining < lastRemaining)
-                {
-                    lastEvidenceAt = monitoredMs;
-                }
-                if (lastTaskState >= 0 && highestState != lastTaskState)
-                {
-                    lastEvidenceAt = monitoredMs;
-                }
+                var finalProgress:Boolean = lastRemaining >= 0 && remaining != lastRemaining;
                 if (remaining != lastRemaining)
                 {
                     lastRemaining = remaining;
-                    if (progress != null) progress("通缉 剩" + lastRemaining + "次");
+                    traceStep("remaining", traceStage, "", remaining >= 0 ? uint(remaining) : 0);
+                    if (!finalAttemptTimedOut && progress != null) progress("通缉 剩" + lastRemaining + "次");
                 }
-                lastTaskState = highestState;
                 var fighting:Boolean = Boolean(battleInfo.isFighting);
                 var application:Object = getDefinitionByName("base.ApplicationData").singleton;
                 var global:Object = application != null ? application.globelInfo : null;
-                if (lastFightStateKnown && fighting != lastFightState)
-                {
-                    lastEvidenceAt = monitoredMs;
-                }
+                if (lastFightStateKnown && fighting != lastFightState) finalProgress = true;
                 if (global != null && lastSceneId != null && lastSceneToId != null &&
                     global.sceneId != lastSceneId && global.sceneToId != null &&
                     global.sceneId == global.sceneToId)
                 {
-                    lastEvidenceAt = monitoredMs;
+                    finalProgress = true;
                 }
                 lastFightState = fighting;
                 lastFightStateKnown = true;
@@ -386,9 +384,39 @@ package narutoos.daily
                     lastSceneId = global.sceneId;
                     lastSceneToId = global.sceneToId;
                 }
-                if (finishForNoProgress(monitoredMs, monitorLimit)) return;
+                // Only this run's active wanted automation can enter the last-attempt window.
+                // A fresh monitor that happens to observe zero (or a team-blocked run) cannot.
+                if (ownsAI && remaining == 1 && !Boolean(state.terminal))
+                {
+                    if (!finalAttemptActive)
+                    {
+                        finalAttemptActive = true;
+                        restartFinalIdleDeadline();
+                        traceStep("last-attempt", "final");
+                    }
+                }
+                else if (remaining > 1 && !finalAttemptTimedOut)
+                {
+                    finalIdleDeadline.reset();
+                    finalAttemptActive = false;
+                }
+                if (finalAttemptActive && !finalAttemptTimedOut &&
+                    finalProgress && remaining <= 1 && !Boolean(state.terminal))
+                    restartFinalIdleDeadline();
+                if (monitoredMs >= MONITOR_TIMEOUT && !finalAttemptActive)
+                {
+                    finish(DailyQueue.ABORT, blockedReason != null ?
+                        "等待角色恢复可操作超时，通缉状态未能交接。" : "等待通缉整轮结束超时。");
+                    return;
+                }
                 if (fighting)
                 {
+                    if (finalAttemptTimedOut)
+                    {
+                        reportFinalTimeoutWaiting("末次通缉已超时，等待战斗结束。");
+                        terminalSince = -1;
+                        return;
+                    }
                     var fightTypes:Class = getDefinitionByName("serverProto.fight.FightStartType") as Class;
                     if (int(battleInfo.type) != int(fightTypes.FIGHT_START_TYPE_NPC))
                     {
@@ -399,19 +427,33 @@ package narutoos.daily
                 }
                 if (!isOperational())
                 {
+                    if (finalAttemptTimedOut)
+                    {
+                        reportFinalTimeoutWaiting("末次通缉已超时，等待角色恢复可操作。");
+                    }
                     terminalSince = -1;
+                    return;
+                }
+                // Once requested, native StopAI and its asynchronous tail own
+                // the handoff even if task data now says this run finished.
+                if (finalStopStarted && !finalStopSettled &&
+                    (blockedReason != null || Boolean(state.terminal)))
+                {
+                    reportFinalTimeoutWaiting(finalStopConfirmed ?
+                        "末次通缉自动停止后，等待旧回调结束。" :
+                        "末次通缉已超时，等待确认自动通缉已停止。");
                     return;
                 }
                 if (blockedReason != null)
                 {
                     ownsAI = false;
-                    finish(DailyQueue.BLOCKED, blockedReason);
+                    finish(alreadyComplete ? DailyQueue.COMPLETE : DailyQueue.BLOCKED, blockedReason);
                     return;
                 }
                 if (Boolean(state.terminal))
                 {
                     if (terminalSince < 0) terminalSince = monitoredMs;
-                    else if (monitoredMs - terminalSince >= TERMINAL_SETTLE_MS)
+                    if (finalStopSettled || monitoredMs - terminalSince >= TERMINAL_SETTLE_MS)
                     {
                         ownsAI = false;
                         finish(DailyQueue.COMPLETE, "通缉任务已完成。");
@@ -420,6 +462,7 @@ package narutoos.daily
                 else
                 {
                     terminalSince = -1;
+                    if (finalAttemptTimedOut) skipFinalAttempt();
                 }
             }
             catch (error:Error)
@@ -428,53 +471,83 @@ package narutoos.daily
             }
         }
 
-        private function finishForNoProgress(monitoredMs:int, monitorLimit:int):Boolean
+        private function restartFinalIdleDeadline():void
         {
-            if (!DailyRegion.isBR || monitoredMs - lastEvidenceAt < monitorLimit) return false;
-            finish(DailyQueue.ABORT, "通缉连续 15 分钟没有新进展，已停止等待。");
-            return true;
+            finalIdleDeadline.reset();
+            finalIdleDeadline.start();
         }
 
-        private function onUIRetryTimer(event:TimerEvent):void
+        private function reportFinalTimeoutWaiting(message:String):void
         {
-            if (!running || !DailyRegion.isBR || pendingUIBox == null) return;
-            if (pendingPromptUI) acceptSoloPrompt();
-            else if (pendingMenu) chooseWantedMenu(pendingUIBox);
-            else clickNpcButton(pendingUIBox);
+            if (finalTimeoutWaitingReason == message) return;
+            finalTimeoutWaitingReason = message;
+            traceStep("wait", "stopping");
+            if (progress != null) progress(message);
         }
 
-        private function waitForUI(box:Object, menu:Boolean):void
+        private function skipFinalAttempt():void
         {
-            if (!DailyRegion.isBR) return;
-            pendingUIBox = box;
-            pendingMenu = menu;
-            pendingPromptUI = false;
-            if (uiRetryTimer != null) return;
-            uiRetryTimer = new Timer(MONITOR_INTERVAL);
-            uiRetryTimer.addEventListener(TimerEvent.TIMER, onUIRetryTimer);
-            uiRetryTimer.start();
+            if (finalStopConfirmed)
+            {
+                if (finalStopSettled) finish(DailyQueue.BLOCKED, "末次通缉超时，已跳过。");
+                else reportFinalTimeoutWaiting("末次通缉自动停止后，等待旧回调结束。");
+                return;
+            }
+            if (finalStopCommand != null)
+            {
+                reportFinalTimeoutWaiting("末次通缉已超时，等待确认自动通缉已停止。");
+                return;
+            }
+            if (!ownsAI)
+            {
+                reportFinalTimeoutWaiting("末次通缉已超时，无法确认本助手启动的自动通缉已停止。");
+                return;
+            }
+            try
+            {
+                finalStopCommand = WantedNative.stopCommand(wantedType);
+                if (finalStopCommand == null)
+                {
+                    reportFinalTimeoutWaiting("末次通缉已超时，无法确认游戏支持停止自动通缉。");
+                    return;
+                }
+                WantedNative.listenToCommand(finalStopCommand, onFinalStopFinished);
+                finalStopStarted = true;
+                traceStep("stop-request", "stopping");
+                finalStopCommand.call();
+                if (!finalStopConfirmed)
+                    reportFinalTimeoutWaiting("末次通缉已超时，等待确认自动通缉已停止。");
+            }
+            catch (error:Error)
+            {
+                WantedNative.forgetCommand(finalStopCommand, onFinalStopFinished);
+                finalStopCommand = null;
+                reportFinalTimeoutWaiting("末次通缉已超时，无法确认自动通缉已停止。");
+            }
         }
 
-        private function waitForPromptUI():void
+        private function onFinalStopFinished(event:Event):void
         {
-            if (!DailyRegion.isBR || promptBox == null) return;
-            pendingUIBox = promptBox;
-            pendingMenu = false;
-            pendingPromptUI = true;
-            if (uiRetryTimer != null) return;
-            uiRetryTimer = new Timer(MONITOR_INTERVAL);
-            uiRetryTimer.addEventListener(TimerEvent.TIMER, onUIRetryTimer);
-            uiRetryTimer.start();
+            if (!running || event.currentTarget !== finalStopCommand || event.type != "loadingEnd") return;
+            WantedNative.forgetCommand(finalStopCommand, onFinalStopFinished);
+            finalStopCommand = null;
+            finalStopConfirmed = true;
+            traceStep("stop-receipt", "settling");
+            ownsAI = false;
+            finalTimeoutWaitingReason = null;
+            finalStopSettleTimer = new Timer(FINAL_STOP_SETTLE_MS, 1);
+            finalStopSettleTimer.addEventListener(TimerEvent.TIMER_COMPLETE, onFinalStopSettled);
+            finalStopSettleTimer.start();
         }
 
-        private function stopWaitingForUI():void
+        private function onFinalStopSettled(event:TimerEvent):void
         {
-            if (uiRetryTimer == null) return;
-            uiRetryTimer.stop();
-            uiRetryTimer.removeEventListener(TimerEvent.TIMER, onUIRetryTimer);
-            uiRetryTimer = null;
-            pendingUIBox = null;
-            pendingPromptUI = false;
+            if (event.currentTarget !== finalStopSettleTimer) return;
+            finalStopSettleTimer.removeEventListener(TimerEvent.TIMER_COMPLETE, onFinalStopSettled);
+            finalStopSettleTimer = null;
+            finalStopSettled = true;
+            traceStep("stop-tail", "settling");
+            finalTimeoutWaitingReason = null;
         }
 
         private function isOperational():Boolean
@@ -513,8 +586,8 @@ package narutoos.daily
                 }
                 var content:Object = box.content;
                 var closeButton:InteractiveObject = content != null ? content.closeButton as InteractiveObject : null;
-                if (!clickable(closeButton)) return false;
-                click(closeButton);
+                if (!WantedNative.clickable(closeButton)) return false;
+                WantedNative.click(closeButton);
                 closingNpcDialog = box;
                 return true;
             }
@@ -543,7 +616,6 @@ package narutoos.daily
         {
             if (!box.isShow || !box.isShowing || box.stage !== origin.stage)
             {
-                waitForUI(box, true);
                 return;
             }
             // When Kai also has a quest to offer, the game displays his menu first.
@@ -556,7 +628,7 @@ package narutoos.daily
                 for (var j:int = 0; j < list.numChildren; j++)
                 {
                     var row:InteractiveObject = list.getChildAt(j) as InteractiveObject;
-                    if (!clickable(row) || getQualifiedClassName(row) != MENU_ROW) continue;
+                    if (!WantedNative.clickable(row) || getQualifiedClassName(row) != MENU_ROW) continue;
                     var item:Object = Object(row).getData();
                     // The current NPC list id and native action parameter identify this row;
                     // the displayed text is localized by the game and is not stable across regions.
@@ -571,26 +643,22 @@ package narutoos.daily
             }
             if (!match)
             {
-                waitForUI(box, true);
-                if (DailyRegion.isBR) return;
                 finish(DailyQueue.ABORT, "当前 NPC 菜单没有可用的通缉任务。");
                 return;
             }
-            stopWaitingForUI();
             choseMenu = true;
-            refreshBRWaitWindow("wanted-menu-selected", "通缉 等面板");
-            click(match);
+            WantedNative.click(match);
         }
 
         private function clickNpcButton(box:Object):void
         {
             if (!box.isShow || !box.isShowing || box.stage !== origin.stage)
             {
-                waitForUI(box, false);
                 return;
             }
             if (isDailyComplete())
             {
+                alreadyComplete = true;
                 blockedReason = "今天的通缉任务已经做完。";
                 if (!closeDialog(box))
                 {
@@ -601,24 +669,21 @@ package narutoos.daily
                 return;
             }
             var button:InteractiveObject = Object(box.content).autoFinishBtn as InteractiveObject;
-            if (!clickable(button))
+            if (!WantedNative.clickable(button))
             {
-                waitForUI(box, false);
-                if (DailyRegion.isBR) return;
                 finish(DailyQueue.ABORT, "通缉面板的自动完成按钮暂不可用。");
                 return;
             }
 
-            stopWaitingForUI();
             clickedNpc = true;
-            reportBRPhase("通缉 等确认");
+            traceStep("native-start", "starting");
             timer.reset();
-            timer.delay = DailyRegion.networkWait(START_TIMEOUT);
+            timer.delay = START_TIMEOUT;
             timer.start();
             clickingNpc = true;
             try
             {
-                click(button);
+                WantedNative.click(button);
             }
             catch (error:Error)
             {
@@ -655,19 +720,18 @@ package narutoos.daily
             if (clickingNpc && startCommand == null && name == START_COMMAND && command.type == wantedType)
             {
                 // The game owns queued commands. Allow a retry only after this one settles.
-                restartStartTimer(DailyRegion.networkWait(START_TIMEOUT));
+                restartStartTimer(START_TIMEOUT);
                 startCommand = command;
-                listenToCommand(startCommand, onStartFinished);
+                WantedNative.listenToCommand(startCommand, onStartFinished);
             }
-            else if ((DailyRegion.isBR ? startExecuting : (startExecuting || startCommandFinished)) &&
+            else if ((startExecuting || startCommandFinished) &&
                 promptCommand == null && name == TEXT_COMMAND &&
                 isSoloPrompt(command.text) && command.flags == promptFlags && command.modal)
             {
-                reportBRPhase("通缉 等确认");
-                restartStartTimer(DailyRegion.networkWait(START_TIMEOUT));
+                restartStartTimer(START_TIMEOUT);
                 promptCommand = command;
                 ownsAI = false;
-                listenToCommand(promptCommand, onPromptFinished);
+                WantedNative.listenToCommand(promptCommand, onPromptFinished);
             }
         }
 
@@ -690,8 +754,16 @@ package narutoos.daily
 
         private function onCommandStopped(event:Event):void
         {
-            if (!running || monitoring) return;
+            if (!running) return;
             var command:Object = Object(event).command;
+            if (finalStopCommand != null && command === finalStopCommand)
+            {
+                WantedNative.forgetCommand(finalStopCommand, onFinalStopFinished);
+                finalStopCommand = null;
+                reportFinalTimeoutWaiting("末次通缉已超时，游戏尚未确认自动通缉停止。");
+                return;
+            }
+            if (monitoring) return;
             if (command === navigation || command === startCommand || command === promptCommand)
             {
                 finish(DailyQueue.ABORT,
@@ -701,8 +773,11 @@ package narutoos.daily
 
         private function onNavigationFinished(event:Event):void
         {
-            forgetCommand(navigation, onNavigationFinished);
+            if (!running || event.currentTarget !== navigation) return;
+            WantedNative.forgetCommand(navigation, onNavigationFinished);
             navigation = null;
+            if (monitoring) return;
+            traceStep("nav-receipt", traceStage, event.type == "faild" ? "failed" : "loaded");
             var application:Object = getDefinitionByName("base.ApplicationData");
             var models:Object = getDefinitionByName("def.ModelDef");
             if (event.type == "faild")
@@ -711,8 +786,6 @@ package narutoos.daily
             }
             else
             {
-                if (!wantedEntryArrived && !clickedNpc && !choseMenu)
-                    refreshBRWaitWindow("navigation-receipt", "通缉 等面板");
                 var team:Object = application.singleton.getModel(models.TEAM);
                 if (team == null || (team.isJoined && team.members == null))
                 {
@@ -731,6 +804,8 @@ package narutoos.daily
 
         private function onStartFinished(event:Event):void
         {
+            if (!running || event.currentTarget !== startCommand) return;
+            WantedNative.forgetCommand(startCommand, onStartFinished);
             startExecuting = false;
             if (event.type == "faild")
             {
@@ -743,7 +818,7 @@ package narutoos.daily
                 if (promptCommand != null || promptBox != null) ownsAI = false;
                 else ownsAI = true;
                 restartStartTimer(promptCommand == null && promptBox == null ? PROMPT_SETTLE_MS :
-                    DailyRegion.networkWait(START_TIMEOUT));
+                    START_TIMEOUT);
             }
         }
 
@@ -757,7 +832,7 @@ package narutoos.daily
 
         private function onPromptFinished(event:Event):void
         {
-            if (!running || monitoring || acceptedPrompt) return;
+            if (!running || monitoring || acceptedPrompt || event.currentTarget !== promptCommand) return;
             promptExecuting = false;
             if (event.type == "faild" || promptBox == null)
             {
@@ -772,32 +847,26 @@ package narutoos.daily
             if (acceptedPrompt || promptBox == null) return;
             if (!promptBox.isShow || !promptBox.isShowing || promptBox.stage !== origin.stage)
             {
-                waitForPromptUI();
                 return;
             }
 
             var content:DisplayObjectContainer = promptBox.content as DisplayObjectContainer;
             if (content == null)
             {
-                waitForPromptUI();
-                if (DailyRegion.isBR) return;
                 finish(DailyQueue.ABORT, "本次通缉的单人确认暂不可用。");
                 return;
             }
             var yesButton:InteractiveObject = content.getChildByName("yesBtn") as InteractiveObject;
-            if (!clickable(yesButton) || content.getChildByName("noBtn") == null)
+            if (!WantedNative.clickable(yesButton) || content.getChildByName("noBtn") == null)
             {
-                waitForPromptUI();
-                if (DailyRegion.isBR) return;
                 finish(DailyQueue.ABORT, "本次通缉的单人确认暂不可用。");
                 return;
             }
 
-            stopWaitingForUI();
             acceptedPrompt = true;
             try
             {
-                click(yesButton);
+                WantedNative.click(yesButton);
             }
             catch (error:Error)
             {
@@ -808,66 +877,35 @@ package narutoos.daily
             }
         }
 
-        private static function clickable(button:InteractiveObject):Boolean
-        {
-            return button != null && button.visible && button.mouseEnabled &&
-                (!("enabled" in button) || Object(button).enabled);
-        }
-
-        private static function click(button:InteractiveObject):void
-        {
-            button.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
-        }
-
-        private static function listenToCommand(command:Object, listener:Function):void
-        {
-            command.addEventListener("loadingEnd", listener);
-            command.addEventListener("faild", listener);
-        }
-
-        private static function forgetCommand(command:Object, listener:Function):void
-        {
-            if (command != null)
-            {
-                command.removeEventListener("loadingEnd", listener);
-                command.removeEventListener("faild", listener);
-            }
-        }
-
         private function finish(status:String, message:String):void
         {
             if (!running) return;
+            traceStep("finish", "stopped", status);
             if (status == DailyQueue.ABORT) stopOwnedAI();
             reset();
             if (onFinished != null) onFinished(status, message);
         }
 
-        private function stopOwnedAI():void
+        private function stopOwnedAI():Boolean
         {
-            if (!ownsAI) return;
-            ownsAI = false;
+            if (!ownsAI || finalStopCommand != null) return true;
             try
             {
-                var facadeType:Object = getDefinitionByName("com.tencent.morefun.framework.apf.core.facade.Facade");
-                var facade:Object = facadeType.getInstance();
-                var pluginDef:Object = getDefinitionByName("def.PluginDef");
-                var plugin:Object = facade.pluginManager.getPluginInfo(pluginDef.AI);
-                var domain:Object = plugin != null ? plugin.domain : null;
-                var className:String = "com.tencent.morefun.naruto.plugin.ai.commands.StopAICommand";
-                if (domain == null || !domain.hasDefinition(className)) return;
-                var stopType:Class = domain.getDefinition(className) as Class;
-                var stopCommand:Object = new stopType(wantedType);
+                var stopCommand:Object = WantedNative.stopCommand(wantedType);
+                if (stopCommand == null) return false;
                 stopCommand.call();
+                ownsAI = false;
+                return true;
             }
             catch (error:Error)
             {
-                // Cancellation still detaches all local callbacks if native stop is unavailable.
+                return false;
             }
+            return false;
         }
 
         private function reset():void
         {
-            stopWaitingForUI();
             if (timer != null)
             {
                 timer.stop();
@@ -879,6 +917,12 @@ package narutoos.daily
                 monitorTimer.stop();
                 monitorTimer.removeEventListener(TimerEvent.TIMER, onMonitorTimer);
                 monitorTimer = null;
+            }
+            if (finalStopSettleTimer != null)
+            {
+                finalStopSettleTimer.stop();
+                finalStopSettleTimer.removeEventListener(TimerEvent.TIMER_COMPLETE, onFinalStopSettled);
+                finalStopSettleTimer = null;
             }
             origin.removeEventListener(Event.REMOVED_FROM_STAGE, onRemoved);
             if (boxEvents != null)
@@ -896,48 +940,46 @@ package narutoos.daily
                 commandEvents.removeEventListener("commandCancel", onCommandStopped);
                 commandEvents = null;
             }
-            forgetCommand(navigation, onNavigationFinished);
+            WantedNative.forgetCommand(navigation, onNavigationFinished);
             navigation = null;
-            forgetCommand(startCommand, onStartFinished);
-            forgetCommand(promptCommand, onPromptFinished);
+            WantedNative.forgetCommand(startCommand, onStartFinished);
+            WantedNative.forgetCommand(promptCommand, onPromptFinished);
+            WantedNative.forgetCommand(finalStopCommand, onFinalStopFinished);
             startCommand = null;
             promptCommand = null;
+            finalStopCommand = null;
             promptBox = null;
             clickingNpc = false;
             clickedNpc = false;
             choseMenu = false;
             startExecuting = false;
+            startCommandFinished = false;
             promptExecuting = false;
             acceptedPrompt = false;
             monitoring = false;
             ownsAI = false;
             blockedReason = null;
             terminalSince = -1;
+            finalIdleDeadline.reset();
+            finalAttemptActive = false;
+            finalAttemptTimedOut = false;
+            finalTimeoutWaitingReason = null;
+            finalStopConfirmed = false;
+            finalStopStarted = false;
+            finalStopSettled = false;
+            alreadyComplete = false;
             lastRemaining = -1;
-            lastTaskState = -1;
-            lastEvidenceAt = 0;
             lastFightStateKnown = false;
             lastSceneId = null;
             lastSceneToId = null;
-            lastBRPhase = null;
-            lastBRMilestone = null;
-            wantedEntryArrived = false;
             closingNpcDialog = null;
+            traceStage = null;
         }
 
-        private function reportBRPhase(phase:String):void
+        private function traceStep(event:String, next:String, reason:String = "", flags:uint = 0):void
         {
-            if (!DailyRegion.isBR || progress == null || phase == lastBRPhase) return;
-            lastBRPhase = phase;
-            progress(phase);
-        }
-
-        private function refreshBRWaitWindow(milestone:String, phase:String):void
-        {
-            if (!DailyRegion.isBR || milestone == lastBRMilestone) return;
-            lastBRMilestone = milestone;
-            restartStartTimer(DailyRegion.networkWait(NAVIGATION_TIMEOUT));
-            reportBRPhase(phase);
+            if (logger != null) logger.event(event, traceStage, next, reason, flags);
+            traceStage = next;
         }
     }
 }

@@ -2,6 +2,7 @@ package narutoos.daily
 {
     import flash.display.InteractiveObject;
     import flash.display.Sprite;
+    import flash.events.Event;
     import flash.events.MouseEvent;
     import flash.utils.getDefinitionByName;
     import flash.utils.getQualifiedClassName;
@@ -9,14 +10,24 @@ package narutoos.daily
     /** Uses the timed activity's route to the guild merchant and its visible escort menu. */
     public final class EscortEntry
     {
-        private static const MERCHANT:int = 26900601;
         private static const LIST:String = "com.tencent.morefun.naruto.plugin.task.views.escort::EscortTaskPanel";
         private var owner:Sprite;
+        private var merchantId:int;
+        private var menuAction:String;
+        private var onNavigation:Function;
+        private var command:Object;
         private var merchant:Object;
         private var navigating:Boolean;
         private var sawList:Boolean;
 
-        public function EscortEntry(owner:Sprite) { this.owner = owner; }
+        public function EscortEntry(owner:Sprite, merchantId:int = 26900601, menuAction:String = "openui,49",
+                                    onNavigation:Function = null)
+        {
+            this.owner = owner;
+            this.merchantId = merchantId;
+            this.menuAction = menuAction;
+            this.onNavigation = onNavigation;
+        }
 
         private function activityId():int
         {
@@ -48,16 +59,19 @@ package narutoos.daily
         {
             var rows:Array = routes();
             var href:String = String(rows[0].href);
-            // Both CN time slots lead to the same guild merchant. A changed or
+            // The advertised time slots must all lead to the supplied native merchant. A changed or
             // ambiguous route needs verification before we navigate a player's character.
             for each (var row:Object in rows)
-                if (row.href != href || href != "gotoGuild," + MERCHANT)
+                if (row.href != href || href != "gotoGuild," + merchantId)
                     throw new Error("押镖活动的商人入口发生变化。");
             navigating = true;
             sawList = false;
             merchant = null;
-            var command:Class = getDefinitionByName("task.commands.HrefEventCommand") as Class;
-            DailyActivity.call(new command(href), null);
+            var commandType:Class = getDefinitionByName("task.commands.HrefEventCommand") as Class;
+            DailyActivity.removeListener(command, onNavigationFinished);
+            command = new commandType(href);
+            if (onNavigation != null) onNavigation("nav-request", "");
+            DailyActivity.call(command, onNavigationFinished);
         }
 
         public function step(top:Object, opening:Boolean):void
@@ -69,7 +83,7 @@ package narutoos.daily
                 sawList = true;
                 return;
             }
-            if (type != EscortDeliveryNpc.DIALOG || top.taskNpcCfg == null || int(top.taskNpcCfg.listId) != MERCHANT) return;
+            if (type != EscortDeliveryNpc.DIALOG || top.taskNpcCfg == null || int(top.taskNpcCfg.listId) != merchantId) return;
             if (merchant === top && sawList)
             {
                 // The native menu can stay beneath the list. Close only our own
@@ -82,7 +96,7 @@ package narutoos.daily
             var match:InteractiveObject = EscortDeliveryNpc.menuRow(top, function(data:Object):Boolean {
                 // The merchant dialog list id and native action identify the escort row;
                 // its visible label is localized by the game.
-                return data.type == "npcMenu" && data.param == "openui,49";
+                return data.type == "npcMenu" && data.param == menuAction;
             });
             if (match)
             {
@@ -91,8 +105,18 @@ package narutoos.daily
             }
         }
 
+        private function onNavigationFinished(event:Event):void
+        {
+            if (event.currentTarget !== command) return;
+            DailyActivity.removeListener(command, onNavigationFinished);
+            command = null;
+            if (onNavigation != null) onNavigation("nav-receipt", event.type == "faild" ? "failed" : "loaded");
+        }
+
         public function cancel():void
         {
+            DailyActivity.removeListener(command, onNavigationFinished);
+            command = null;
             navigating = false;
             merchant = null;
         }

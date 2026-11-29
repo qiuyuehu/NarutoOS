@@ -12,7 +12,7 @@ package narutoos.daily
     import flash.utils.Timer;
     import flash.events.TimerEvent;
 
-    /** Applies the next eligible battle's native auto-fight and speed controls. */
+    /** Applies the native auto-fight and speed controls to eligible battles. */
     public final class NativeAutoBattle
     {
         private static const BATTLE_DATA:String = "com.tencent.morefun.naruto.plugin.battle.data.BattleData";
@@ -22,23 +22,23 @@ package narutoos.daily
         private static const BASE_BUTTON:String = "com.tencent.morefun.naruto.plugin.ui.base::BaseButton";
         private static const BATTLE_MODEL:String = "battleStart";
         private static const REQUEST_AUTO:String = "com.tencent.morefun.naruto.plugin.battle.command::RequestAutoFightCommand";
-        private static const NOTIFY_AUTO:String = "com.tencent.morefun.naruto.plugin.battle.command::NotifyAutoFightCommand";
         private static const POLL_INTERVAL:int = 120;
 
         private var owner:Sprite;
+        private var brazil:Boolean;
         private var armed:Boolean;
-        private var roundView:DisplayObjectContainer;
-        private var autoClicked:Boolean;
-        private var speedClicked:Boolean;
+        private var continuous:Boolean;
+        private var battleEvents:IEventDispatcher;
+        private var round:Object;
         private var onDone:Function;
         private var pollTimer:Timer;
         private var commandEvents:IEventDispatcher;
-        private var pendingAutoView:DisplayObjectContainer;
-        private var manualAutoView:DisplayObjectContainer;
+        private var unconfirmedEarlierAuto:Boolean;
 
-        public function NativeAutoBattle(owner:Sprite)
+        public function NativeAutoBattle(owner:Sprite, brazil:Boolean = false)
         {
             this.owner = owner;
+            this.brazil = brazil;
         }
 
         public function get running():Boolean
@@ -49,12 +49,24 @@ package narutoos.daily
         /** Waits for idle first so an already active battle is left alone. */
         public function startNext(done:Function = null):void
         {
+            start(false, done);
+        }
+
+        /** Keeps watching native battle boundaries until the daily queue stops. */
+        public function startSession(done:Function = null):void
+        {
+            start(true, done);
+        }
+
+        private function start(continuous:Boolean, done:Function):void
+        {
             if (running || owner == null || owner.stage == null)
             {
                 return;
             }
 
             onDone = done;
+            this.continuous = continuous;
             owner.addEventListener(Event.REMOVED_FROM_STAGE, onOwnerRemoved);
             pollTimer = new Timer(POLL_INTERVAL);
             pollTimer.addEventListener(TimerEvent.TIMER, onPoll);
@@ -73,15 +85,18 @@ package narutoos.daily
             pollTimer = null;
             if (commandEvents != null)
             {
-                commandEvents.removeEventListener("commandExecute", onAutoCommand);
+                commandEvents.removeEventListener("commandExecute", onCommand);
                 commandEvents = null;
             }
-            pendingAutoView = null;
-            manualAutoView = null;
+            if (battleEvents != null)
+            {
+                battleEvents.removeEventListener("update", onBattleUpdate);
+                battleEvents = null;
+            }
             owner.removeEventListener(Event.REMOVED_FROM_STAGE, onOwnerRemoved);
             armed = false;
             onDone = null;
-            setRound(null);
+            closeRound();
         }
 
         private function onOwnerRemoved(event:Event):void
@@ -118,23 +133,21 @@ package narutoos.daily
             {
                 return;
             }
-            if (!state.active)
+            if (battleEvents == null)
             {
-                // Subscribe while idle so even the native opening request is visible.
-                if (DailyRegion.isBR && commandEvents == null)
-                {
-                    var facade:Object = getDefinitionByName("com.tencent.morefun.framework.apf.core.facade.Facade");
-                    commandEvents = facade.getInstance().commandManager as IEventDispatcher;
-                    if (commandEvents == null) return;
-                    commandEvents.addEventListener("commandExecute", onAutoCommand);
-                }
-                armed = true;
-                pendingAutoView = null;
-                manualAutoView = null;
-                setRound(null);
-                return;
+                battleEvents = state.model as IEventDispatcher;
+                if (battleEvents == null) return;
+                battleEvents.addEventListener("update", onBattleUpdate, false, int.MAX_VALUE);
             }
-            if (!armed || !state.ready)
+            if (brazil && commandEvents == null)
+            {
+                var facade:Object = getDefinitionByName("com.tencent.morefun.framework.apf.core.facade.Facade");
+                commandEvents = facade.getInstance().commandManager as IEventDispatcher;
+                if (commandEvents == null) return;
+                commandEvents.addEventListener("commandExecute", onCommand, false, int.MAX_VALUE);
+            }
+            if (!state.active && round == null) armed = true;
+            if (round == null || round.complete || !state.active || !state.ready)
             {
                 return;
             }
@@ -151,11 +164,6 @@ package narutoos.daily
             {
                 return;
             }
-            if (roundView !== battleView)
-            {
-                setRound(battleView);
-            }
-
             var groupType:Object = state.domain.getDefinition(BATTLE_TYPE_GROUP);
             var fightType:int = int(data.fightType);
             var skillPanel:DisplayObjectContainer = findSkillPanel(battleView);
@@ -165,55 +173,83 @@ package narutoos.daily
             var speedUsable:Boolean = isUsableButton(speedButton) && groupType.isEnableSpeedType(fightType);
             var nativeAuto:Boolean = autoUsable && groupType.getAutoStatus(fightType);
             var nativeSpeed:Boolean = speedUsable && groupType.getSpeedStatus(fightType);
-            var pendingAuto:Boolean = pendingAutoView === battleView;
-            var autoReady:Boolean = nativeAuto && autoButton.selected && !pendingAuto;
-            if (!DailyRegion.isBR && data.isAutoChallenge) autoReady = true;
+            var autoReady:Boolean = nativeAuto && autoButton.selected;
+            if (!brazil && data.isAutoChallenge) autoReady = true;
+            if (brazil)
+            {
+                if (autoUsable && !autoButton.selected) round.waitingForAutoChange = false;
+                autoReady = autoReady && !round.waitingForAutoChange;
+                if (autoReady) round.autoObserved = true;
+                if (round.earlierAutoUnconfirmed) autoReady = false;
+            }
             var speedReady:Boolean = nativeSpeed && speedButton.selected;
             if (autoReady && speedReady)
             {
+                round.complete = true;
                 var done:Function = onDone;
-                cancel();
+                if (!continuous) cancel();
                 if (done != null) done();
                 return;
             }
 
-            // BR's status map survives the battle. Its server toggles on each
-            // request, including a second request before the first one returns.
-            var canRequestAuto:Boolean = !data.isAutoChallenge && !nativeAuto;
-            if (DailyRegion.isBR)
-                canRequestAuto = !pendingAuto && (!data.isAutoChallenge || manualAutoView === battleView);
-            if (autoUsable && !autoClicked && canRequestAuto && !autoButton.selected)
+            // BR's status map survives the battle and the server toggles on
+            // each request. An unscoped notification cannot unlock this attempt.
+            var canRequestAuto:Boolean = !data.isAutoChallenge && (brazil || !nativeAuto);
+            if (autoUsable && !round.autoRequested && canRequestAuto && !autoButton.selected)
             {
-                autoClicked = true;
+                round.autoRequested = true;
                 autoButton.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true, false));
                 return;
             }
             // isSpeedUp is set on request. Only the acknowledged model and button
             // confirm the new setting, but a native request already in flight is enough to wait.
-            if (speedUsable && !speedClicked && !data.isSpeedUp && !nativeSpeed && !speedButton.selected)
+            if (speedUsable && !round.speedRequested && !data.isSpeedUp && !nativeSpeed && !speedButton.selected)
             {
-                speedClicked = true;
+                round.speedRequested = true;
                 speedButton.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true, false));
             }
         }
 
-        private function onAutoCommand(event:Event):void
+        private function onCommand(event:Event):void
         {
-            if (!armed || owner.stage == null) return;
+            if (round == null || round.complete) return;
             var command:Object = Object(event).command;
-            var type:String = getQualifiedClassName(command);
-            if (type != REQUEST_AUTO && type != NOTIFY_AUTO) return;
-            var view:DisplayObjectContainer = findBattleView(owner.stage);
-            if (view == null) return;
-            pendingAutoView = type == REQUEST_AUTO ? view : null;
-            manualAutoView = type == NOTIFY_AUTO && command.isAutoFight === false ? view : null;
+            if (command == null || getQualifiedClassName(command) != REQUEST_AUTO) return;
+            round.autoRequested = true;
+            round.autoObserved = false;
+            var battleView:DisplayObjectContainer = findBattleView(owner.stage);
+            var skillPanel:DisplayObjectContainer = battleView == null ? null : findSkillPanel(battleView);
+            var button:Object = findButton(skillPanel, "autoFight");
+            round.waitingForAutoChange = button != null && Boolean(button.selected);
         }
 
-        private function setRound(view:DisplayObjectContainer):void
+        private function onBattleUpdate(event:Event):void
         {
-            roundView = view;
-            autoClicked = false;
-            speedClicked = false;
+            // BattleInfo sends START even when the display tree and singleton are
+            // reused. The object allocated here identifies this one native battle.
+            var key:String = String(Object(event).key);
+            if (key == "start" && armed)
+            {
+                closeRound();
+                round = {complete:false, autoRequested:false, autoObserved:false, waitingForAutoChange:false,
+                    earlierAutoUnconfirmed:unconfirmedEarlierAuto, speedRequested:false};
+                unconfirmedEarlierAuto = false;
+            }
+            else if (key == "end" || key == "fail")
+            {
+                closeRound();
+                armed = true;
+            }
+        }
+
+        private function closeRound():void
+        {
+            // A BR trustee notification can update whichever view is current
+            // and carries neither a battle ID nor its originating command.
+            // Carry the unresolved state into the next battle without retaining listeners.
+            if (brazil && round != null && round.autoRequested && !round.autoObserved)
+                unconfirmedEarlierAuto = true;
+            round = null;
         }
 
         private function readState():Object
@@ -246,7 +282,7 @@ package narutoos.daily
                 var activeBattle:Boolean = Boolean(battleModel.isFighting) ||
                     (data != null && int(data.fightState) != 0);
                 var ready:Boolean = data != null && int(data.fightState) == int(dataType.FIGHT_STATE_FIGHTING);
-                return {data:data, domain:domain, active:activeBattle, ready:ready};
+                return {model:battleModel, data:data, domain:domain, active:activeBattle, ready:ready};
             }
             catch (error:Error)
             {

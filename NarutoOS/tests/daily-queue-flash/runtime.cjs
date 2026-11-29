@@ -5,7 +5,7 @@ const { app, BrowserWindow } = require('electron');
 
 const root = path.resolve(__dirname, '../..');
 const plugin = path.join(root, 'runtime/flash-34/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer');
-app.setPath('userData', path.join(path.dirname(process.env.DAILY_QUEUE_FIXTURE_SWF), 'profile'));
+app.setPath('userData', path.join(path.dirname(process.env.DAILY_STRONG_FIXTURE_SWF), 'profile'));
 app.commandLine.appendSwitch('ppapi-flash-path', plugin);
 app.commandLine.appendSwitch('ppapi-flash-version', '34.0.0.384');
 app.commandLine.appendSwitch('disable-background-networking');
@@ -17,9 +17,12 @@ app.whenReady().then(async () => {
   });
   try {
     const host = 'https://daily-queue-fixture.test/';
-    const html = '<!doctype html><object id="fixture" type="application/x-shockwave-flash" data="/queue.swf" width="500" height="320"><param name="allowScriptAccess" value="sameDomain"></object>' +
-      '<object id="strong" type="application/x-shockwave-flash" data="/strong.swf" width="500" height="320"><param name="allowScriptAccess" value="sameDomain"></object>' +
-      '<object id="teamDungeon" type="application/x-shockwave-flash" data="/team-dungeon.swf" width="500" height="320"><param name="allowScriptAccess" value="sameDomain"></object>';
+    const noReward = process.argv.includes('--no-reward');
+    const strongObject = id => `<object id="${id}" type="application/x-shockwave-flash" data="/strong.swf" width="${noReward ? 240 : 500}" height="320"><param name="allowScriptAccess" value="sameDomain"></object>`;
+    const html = '<!doctype html>' + (noReward ?
+      '<style>body { display: flex; margin: 0; overflow: hidden; }</style>' + strongObject('strong') + strongObject('strongBR') :
+      '<object id="fixture" type="application/x-shockwave-flash" data="/queue.swf" width="500" height="320"><param name="allowScriptAccess" value="sameDomain"></object>' +
+      strongObject('strong') + '<object id="teamDungeon" type="application/x-shockwave-flash" data="/team-dungeon.swf" width="500" height="320"><param name="allowScriptAccess" value="sameDomain"></object>');
     await new Promise((resolve, reject) => {
       win.webContents.session.protocol.interceptBufferProtocol('https', (request, respond) => {
         if (request.url === host) respond({ mimeType: 'text/html', data: Buffer.from(html) });
@@ -32,17 +35,134 @@ app.whenReady().then(async () => {
     await win.loadURL(host);
     const call = async (action, value = '') => win.webContents.executeJavaScript(
       `document.getElementById('fixture').perform(${JSON.stringify(action)},${JSON.stringify(value)})`);
-    const strongCall = async (action, value = '') => win.webContents.executeJavaScript(
-      `document.getElementById('strong').perform(${JSON.stringify(action)},${JSON.stringify(value)})`);
+    const strongCall = async (action, value = '', fixtureId = 'strong') => win.webContents.executeJavaScript(
+      `document.getElementById(${JSON.stringify(fixtureId)}).perform(${JSON.stringify(action)},${JSON.stringify(value)})`);
     const teamDungeonCall = async (action, value = '') => win.webContents.executeJavaScript(
       `document.getElementById('teamDungeon').perform(${JSON.stringify(action)},${JSON.stringify(value)})`);
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const ready = noReward ? () => Promise.all([strongCall('snapshot'), strongCall('snapshot', '', 'strongBR')]) : () => call('snapshot');
     let state;
     for (let i = 0; i < 150; i++) {
-      try { state = await call('snapshot'); break; } catch {}
+      try { state = await ready(); break; } catch {}
       await wait(50);
     }
-    assert.ok(state, 'Flash queue fixture did not load');
+    assert.ok(state, 'Flash fixtures did not load');
+
+    if (noReward) {
+      const verifyNoReward = async (region, fixtureId) => {
+        const strong = (action, value = '') => strongCall(action, value, fixtureId);
+        const until = async (predicate, timeout = 4000) => {
+          const end = Date.now() + timeout;
+          do {
+            const current = await strong('snapshot');
+            if (predicate(current)) return current;
+            await wait(60);
+          } while (Date.now() < end);
+          throw Error(`${region} no-reward state: ${JSON.stringify(await strong('snapshot'))}`);
+        };
+        const begin = async (scenario = 'noReward', entry = 'begin') => {
+          await strong(entry, scenario + region);
+          await until(s => s.fighting && s.startClicks === 1);
+        };
+        const reported = message => until(s => s.progress[s.progress.length - 1]?.includes(message));
+        const observing = () => reported('最多 10 秒');
+        const complete = async () => {
+          const result = await until(s => s.finished.length > 0);
+          assert.deepEqual(result.finished.map(entry => entry.status), ['complete']);
+          return result;
+        };
+
+        await begin('noRewardShort', 'queue');
+        await strong('mapWalkBlocked');
+        await strong('settled');
+        await reported('恢复可操作');
+        await wait(2000);
+        const ready = Date.now();
+        await strong('mapReady');
+        await observing();
+        await wait(4000);
+        await strong('nonModal');
+        await wait(5000);
+        let current = await strong('snapshot');
+        assert.deepEqual(current.queueStarted, ['strong'], 'no handoff before ten real seconds');
+        current = await until(s => s.finished.length > 0, 3300);
+        assert(Date.now() - ready >= 9900, 'late map readiness receives a full ten seconds');
+        assert.deepEqual(current.queueStarted, ['strong', 'after']);
+        assert.equal(current.handoff.safe, true);
+        assert.equal(current.awardClicks, 0);
+        assert.equal(current.startClicks, 1);
+        console.log(`PASS ${region} late operability gets ten real seconds and non-modal tips preserve the window`);
+
+        for (const [block, message, release] of [
+          ['mapLock', '操作锁释放', 'mapReady'],
+          ['blockResult', '处理当前弹窗', 'unblock'],
+        ]) {
+          await begin();
+          await strong('settled');
+          await observing();
+          await wait(4000);
+          await strong(block);
+          await reported(message);
+          const resumed = Date.now();
+          await strong(release);
+          await observing();
+          await wait(8500);
+          assert.equal((await strong('snapshot')).running, true, `${block} restarts the full window`);
+          await complete();
+          assert(Date.now() - resumed >= 9900);
+          console.log(`PASS ${region} ${block} restarts the full observation window`);
+        }
+
+        await begin();
+        await strong('settled');
+        await observing();
+        await wait(8000);
+        await strong('lateAward');
+        await until(s => s.awardClicks === 1, 1500);
+        current = await complete();
+        assert.equal(current.awardClicks, 1);
+        assert.equal(current.scoreClicks, 1);
+        assert(current.eventOrder.includes('score.boxHided'));
+        console.log(`PASS ${region} late reward starts native closure before the observation ends`);
+
+        await begin('noRewardPending');
+        await strong('settled');
+        await observing();
+        await strong('requestAward');
+        await reported('等待奖励页面打开');
+        await wait(10500);
+        assert.equal((await strong('snapshot')).running, true, 'pending award retains ownership after ten seconds');
+        await strong('awardPanel');
+        await reported('等待积分页面打开');
+        await wait(10500);
+        assert.equal((await strong('snapshot')).running, true, 'pending score retains ownership after ten seconds');
+        await strong('scorePanel');
+        current = await complete();
+        assert.equal(current.awardClicks, 1);
+        assert.equal(current.scoreClicks, 1);
+        console.log(`PASS ${region} pending native award and score requests each block handoff beyond ten seconds`);
+
+        await begin();
+        await strong('settled');
+        await observing();
+        await strong('cancel');
+        await strong('lateAward');
+        await wait(10500);
+        current = await strong('snapshot');
+        assert.equal(current.running, false);
+        assert.deepEqual(current.finished, []);
+        assert.equal(current.awardClicks, 0);
+        console.log(`PASS ${region} cancellation prevents late clicks and completion`);
+        if (process.argv.includes('--10x')) {
+          const before = (await strong('snapshot')).clock;
+          await wait(500);
+          assert((await strong('snapshot')).clock - before > 4000, '10x Flash hook active');
+        }
+      };
+      await Promise.all([verifyNoReward('CN', 'strong'), verifyNoReward('BR', 'strongBR')]);
+      app.exit(0);
+      return;
+    }
 
     const choose = (action, server, option = 'strong') => win.webContents.executeJavaScript(
       `document.getElementById('fixture').selection(${JSON.stringify(action)},${server},${JSON.stringify(option)})`);
@@ -64,6 +184,14 @@ app.whenReady().then(async () => {
       teamDungeon: '组队副本', escort: 'SS 级押镖', escortS: 'S 级押镖（1 次）', grocery: '杂货屋兑换',
       autoModeAfterDaily: '完成后进入托管', hidePlayers: '隐藏队友以外的玩家', battleSettings: '下场战斗开启自动＋2倍速',
     })) assert.equal(await choose('label', 2, id), label, `daily choice label for ${id}`);
+    const checkBattleChoiceLabel = async server => {
+      assert.equal(await choose('label', server, 'battleSettings'), '下场战斗开启自动＋2倍速');
+      assert.equal(await choose('toggle', server, 'strong'), checked);
+      assert.equal(await choose('label', server, 'battleSettings'), '本轮战斗开启自动＋2倍速');
+      assert.equal(await choose('toggle', server, 'strong'), unchecked);
+      assert.equal(await choose('label', server, 'battleSettings'), '下场战斗开启自动＋2倍速');
+    };
+    await checkBattleChoiceLabel(2);
     await choose('close', 2);
     assert.equal(await choose('open', 1), checked);
     assert.equal(await choose('toggle', 1), unchecked);
@@ -114,6 +242,7 @@ app.whenReady().then(async () => {
     await choose('close', handoffServer);
     assert.equal(await choose('openBR', handoffServer, 'autoModeAfterDaily'), checked,
       'the BR profile has an independent legacy-compatible default');
+    await checkBattleChoiceLabel(handoffServer);
     const brLayout = JSON.parse(await choose('layout', handoffServer));
     assert.ok(brLayout.statusY > brLayout.choiceY && brLayout.executeY >= brLayout.statusBottom,
       'BR execution controls and result stay separated');
@@ -256,9 +385,9 @@ app.whenReady().then(async () => {
     assert.match(state.finished[0], /任务没有启动/);
     console.log('PASS non-running task aborts cleanly');
 
-    const waitStrong = async predicate => {
+    const waitStrong = async (predicate, timeout = 6000) => {
       let current;
-      const deadline = Date.now() + 6000;
+      const deadline = Date.now() + timeout;
       do {
         current = await strongCall('snapshot');
         if (predicate(current)) return current;
@@ -266,11 +395,105 @@ app.whenReady().then(async () => {
       } while (Date.now() < deadline);
       throw Error('Strong fixture did not reach expected state: ' + JSON.stringify(current));
     };
+
+    await strongCall('sequenceClaimLate');
+    state = await waitStrong(current => current.eventOrder.includes('quiz.closed'));
+    assert.deepEqual(state.queueStarted, ['quiz'], 'Strong waits when claim confirmation is late');
+    await strongCall('quizClaim');
+    state = await waitStrong(current => current.startClicks === 1);
+    assert.deepEqual(state.queueStarted, ['quiz', 'strong']);
+    await strongCall('result', 'win');
+    await waitStrong(current => current.finished.length > 0);
+
+    await strongCall('sequenceCloseLate');
+    state = await waitStrong(current => current.eventOrder.includes('quiz.close.request'));
+    assert.deepEqual(state.queueStarted, ['quiz'], 'Strong waits when quiz window retirement is late');
+    await strongCall('quizClose');
+    state = await waitStrong(current => current.startClicks === 1);
+    assert.deepEqual(state.queueStarted, ['quiz', 'strong']);
+    await strongCall('result', 'win');
+    await waitStrong(current => current.finished.length > 0);
+    console.log('PASS delayed quiz claim and delayed window retirement both block Strong startup');
+
+    await strongCall('sequenceClaimLate');
+    state = await waitStrong(current => current.eventOrder.includes('quiz.closed'));
+    await strongCall('quizClaimFail');
+    state = await waitStrong(current => current.finished.length > 0);
+    assert.deepEqual(state.queueStarted, ['quiz'], 'a failed reward command must not release ownership to Strong');
+    assert.match(state.finished[0].message, /未确认测验奖励已领取/);
+    console.log('PASS quiz reward loading alone is insufficient and a native failure aborts before Strong');
+
+    await strongCall('sequence');
+    state = await waitStrong(current => current.startClicks === 1);
+    assert.deepEqual(state.queueStarted, ['quiz', 'strong']);
+    assert(state.eventOrder.indexOf('quiz.closed') < state.eventOrder.indexOf('challenge.show'));
+    await strongCall('result', 'win');
+    state = await waitStrong(current => current.finished.length > 0);
+    assert.deepEqual(state.queueStarted, ['quiz', 'strong', 'after']);
+    assert.equal(state.handoff.safe, true);
+    assert.equal(state.startClicks, 1);
+    console.log('PASS real QuizRun → DailyQueue → StrongRun → real handoff task releases each owner in order');
+
+    for (const region of ['', 'BR']) {
+      for (const [scenario, recover, message] of [
+        ['mapLock', 'mapReady', '等待回到地图'],
+        ['mapWalk', 'mapReady', '等待回到地图'],
+        ['delayedPanel', 'panelReady', '正在打开强者降临'],
+        ['delayedButton', 'buttonReady', '等待开始按钮就绪'],
+        ['existingBlocked', 'unblock', '请先处理当前弹窗'],
+      ]) {
+        await strongCall('begin', scenario + region);
+        state = await waitStrong(current => !current.running || current.progress.some(value => value.includes(message)));
+        assert.equal(state.running, true, scenario + region + ' keeps waiting');
+        assert.equal(state.startClicks, 0);
+        assert(state.progress.some(value => value.includes(message)), scenario + region + ": " + JSON.stringify(state));
+        if (scenario.startsWith('map') || scenario === 'existingBlocked')
+          assert.equal(state.eventOrder.filter(value => value === 'href.call').length, 0);
+        await strongCall(recover);
+        state = await waitStrong(current => current.fighting);
+        assert.equal(state.startClicks, 1);
+        assert.equal(state.eventOrder.filter(value => value === 'href.call').length, scenario === 'existingBlocked' ? 0 : 1);
+        assert(state.progress.some(value => value.includes('已点开始，等待进入战斗')));
+        await wait(250);
+        state = await strongCall('snapshot');
+        assert.equal(state.startClicks, 1, 'recovery never repeats the start click');
+        await strongCall('result', 'win');
+        state = await waitStrong(current => current.finished.length > 0);
+        assert.equal(state.finished[0].status, 'complete');
+      }
+    }
+    console.log('PASS CN/BR map locks, late panel/button and covered existing panel recover into exactly one battle');
+    await strongCall('resume', 'mapLockJoined');
+    state = await strongCall('snapshot');
+    assert.equal(state.running, true, 'remembered completion waits for the map even when already in a team');
+    assert(!state.progress.includes('强者降临 0/1'));
+    await strongCall('award');
+    await strongCall('mapReady');
+    await wait(350);
+    state = await strongCall('snapshot');
+    assert.equal(state.running, true, 'a late settlement prevents remembered completion from handing off');
+    assert.equal(state.startClicks, 0);
+    assert.equal(state.awardClicks, 0, 'a resumed task does not own the old settlement');
+    await strongCall('closePopup');
+    state = await waitStrong(current => current.finished.length > 0);
+    assert.equal(state.finished[0].status, 'complete');
+    assert.equal(state.startClicks, 0);
+    console.log('PASS remembered completion waits for a late settlement without another fight or team precondition');
+
+    for (const scenario of ['foreignFight', 'joined']) {
+      state = await strongCall('begin', scenario);
+      assert.equal(state.finished[0]?.status, 'abort');
+      assert.equal(state.startClicks, 0);
+      assert.equal(state.eventOrder.filter(value => value === 'href.call').length, 0);
+    }
+    console.log('PASS existing battles and teams still prevent Strong Coming entry');
+
     await strongCall('begin', 'next');
     state = await waitStrong(current => current.startClicks === 1);
     assert.equal(state.running, true);
     assert.equal(state.difficulty, 'hard');
     assert.deepEqual(state.finished, []);
+    assert(state.progress.some(value => value.includes('战斗中')), 'battle start updates the visible phase');
     await strongCall('result', 'win');
     state = await waitStrong(current => current.finished.length > 0);
     assert.equal(state.finished[0].status, 'complete');
@@ -280,6 +503,77 @@ app.whenReady().then(async () => {
     assert.equal(state.scoreClicks, 1);
     assert(state.progress.indexOf('强者降临 1/1') >= 0);
     console.log('PASS Strong Coming native entry, one start, win exit, award and score handoff');
+
+    await strongCall('begin', 'slowResult');
+    await waitStrong(current => current.startClicks === 1);
+    await strongCall('result', 'win');
+    state = await waitStrong(current => current.resultExitClicks === 1);
+    await wait(420);
+    assert.equal((await strongCall('snapshot')).resultExitClicks, 1, 'one result instance receives only one exit click');
+    await strongCall('finishResultExit');
+    await waitStrong(current => current.finished.length > 0);
+
+    await strongCall('begin', 'next');
+    await waitStrong(current => current.startClicks === 1);
+    await strongCall('result', 'win');
+    await strongCall('blockResult');
+    await wait(300);
+    assert.equal((await strongCall('snapshot')).resultExitClicks, 0, 'unknown top modal blocks result exit');
+    await strongCall('unblock');
+    state = await waitStrong(current => current.finished.length > 0);
+    assert.equal(state.resultExitClicks, 1);
+    console.log('PASS generic result exit is instance-locked and never clicks through an unknown modal');
+
+    await strongCall('begin', 'next');
+    await waitStrong(current => current.startClicks === 1);
+    await strongCall('settled');
+    state = await waitStrong(current => current.progress.some(value => value.includes('战斗已结算')));
+    assert.equal(state.running, true, 'showResult without a panel stays owned by Strong Coming');
+    assert.deepEqual(state.finished, []);
+    await wait(240);
+    assert.deepEqual((await strongCall('snapshot')).finished, [], 'an idle poll after END does not hand off');
+    await strongCall('lateAward');
+    state = await waitStrong(current => current.finished.length > 0);
+    assert.equal(state.finished[0].status, 'complete');
+    assert(state.eventOrder.indexOf('score.request') < state.eventOrder.indexOf('award.boxHided'));
+    console.log('PASS showResult advances immediately but waits through END idle time for the late reward and score chain');
+
+    await strongCall('begin', 'delayedScore');
+    await waitStrong(current => current.startClicks === 1);
+    await strongCall('result', 'win');
+    state = await waitStrong(current => current.eventOrder.includes('score.request'));
+    assert(!state.eventOrder.some(value => value.includes('BefallDungeonScorePanel')));
+    state = await strongCall('retry');
+    assert.equal(state.running, true, 'restart keeps ownership while the requested score panel is still late');
+    assert.equal(state.startClicks, 1, 'restart never requests a second battle');
+    await strongCall('scorePanel');
+    state = await waitStrong(current => current.finished.length > 0);
+    assert.equal(state.finished[0].status, 'complete');
+    console.log('PASS restart between score request and score panel keeps the tail owned until its instance retires');
+
+    await strongCall('begin', 'delayedScore');
+    await waitStrong(current => current.startClicks === 1);
+    await strongCall('result', 'win');
+    await waitStrong(current => current.eventOrder.includes('score.request'));
+    await strongCall('coveredScorePanel');
+    await waitStrong(current => current.progress.some(value => value.includes('当前弹窗')));
+    state = await strongCall('retry');
+    assert.equal(state.running, true, 'restart retains an identified score panel hidden under another modal');
+    assert.equal(state.scoreClicks, 0);
+    await strongCall('unblock');
+    state = await waitStrong(current => current.finished.length > 0);
+    assert.equal(state.scoreClicks, 1, 'the retained score panel is confirmed once after its cover leaves');
+    assert.equal(state.finished[0].status, 'complete');
+    console.log('PASS restart retains a covered score panel and resumes it after the cover leaves');
+
+    await strongCall('begin', 'next');
+    await waitStrong(current => current.startClicks === 1);
+    await strongCall('mapLock');
+    await strongCall('settled');
+    state = await waitStrong(current => current.finished.length > 0, 5000);
+    assert.equal(state.finished[0].status, 'abort');
+    assert.match(state.finished[0].message, /未收到本场奖励尾部/);
+    console.log('PASS a map that remains locked through the return deadline prevents no-reward handoff');
 
     await strongCall('begin', 'next');
     state = await waitStrong(current => current.startClicks === 1);
@@ -302,10 +596,14 @@ app.whenReady().then(async () => {
     console.log('PASS locked difficulty closes its panel and skips with native reason');
 
     await strongCall('begin', 'unknown');
-    state = await waitStrong(current => current.finished.length > 0);
+    await wait(350);
+    state = await strongCall('snapshot');
+    assert.equal(state.running, true, 'a disabled start button can become ready within the existing deadline');
+    state = await waitStrong(current => current.finished.length > 0, 48000);
     assert.equal(state.startClicks, 0);
     assert.equal(state.finished[0].status, 'abort');
-    console.log('PASS disabled start with no native reason aborts safely');
+    assert.match(state.finished[0].message, /开始按钮就绪超时/);
+    console.log('PASS disabled start with no native reason waits then aborts at the existing deadline');
 
     await strongCall('begin', 'empty');
     state = await waitStrong(current => current.finished.length > 0);
@@ -346,9 +644,11 @@ app.whenReady().then(async () => {
     await waitStrong(current => current.startClicks === 1);
     await strongCall('award');
     state = await strongCall('retry');
-    assert.equal(state.finished[0]?.status, 'abort', 'an open settlement panel prevents the next task from taking over');
+    assert.equal(state.running, true, 'a restarted Strong task resumes the already observed settlement instead of fighting again');
+    state = await waitStrong(current => current.finished.length > 0);
+    assert.equal(state.finished[0]?.status, 'complete');
     state = await strongCall('resume', 'last');
-    assert.equal(state.finished[0]?.status, 'complete', 'a native settlement registered before the run was stopped');
+    assert.equal(state.finished[0]?.status, 'complete', 'a fully retired settlement remains complete in the same window');
     assert.equal(state.startClicks, 0);
 
     await strongCall('begin', 'next');

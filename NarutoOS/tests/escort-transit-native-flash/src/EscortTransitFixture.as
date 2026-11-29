@@ -11,6 +11,7 @@ package
     import com.tencent.morefun.naruto.plugin.RSModel.modules.popup.system.ItemIconBox;
     import com.tencent.morefun.naruto.plugin.npc.views.TaskNpcDialog;
     import fixture.ModalCover;
+    import fixture.EscortRewardEvidence;
     import fixture.NativeRuntime;
     import base.ApplicationData;
     import task.commands.HrefEventCommand;
@@ -62,7 +63,15 @@ package
                 NativeRuntime.battle.dispatch("end");
                 NativeRuntime.player.selfPlayer.endPoint = {x:NativeRuntime.player.selfPlayer.x, y:NativeRuntime.player.selfPlayer.y};
             NativeRuntime.task.isEscorting = false;
-                setTimeout(function():void { adapter.read(); setTimeout(continueAfterStopped, 1850); }, 50);
+                setTimeout(function():void {
+                    try
+                    {
+                        assert(!adapter.read().stopped && !adapter.advance(41),
+                            "a short real-time pause is not enough to resume the route, even under game speed scaling");
+                        setTimeout(continueAfterStopped, 1450);
+                    }
+                    catch (error:Error) { report("FAIL early resume " + error.message); }
+                }, 500);
             }
             catch (error:Error) { report("FAIL start " + error.message + " " + error.getStackTrace()); }
         }
@@ -145,49 +154,55 @@ package
 
         private function testEscortRewardPopup(owner:Sprite):void
         {
-            var closer:EscortRewardPopup = new EscortRewardPopup(owner);
-            assert(!closer.step(), "does not handle any popup before a completed escort arms it");
-            closer.arm();
+            var cnTitle:String = "恭喜你获得额外物品奖励！";
+            var brTitle:String = "Parabéns por obter prêmios extras!";
+            var closer:EscortRewardPopup = new EscortRewardPopup(owner, cnTitle);
+            closer.watchOrder(91);
+            assert(closer.observe() == EscortRewardPopup.ABSENT, "reports no eligible popup when the order starts");
+            var unrelated:ItemIconBox = new ItemIconBox();
+            unrelated.data = [{id:1, num:1}];
+            owner.addChild(unrelated);
+            BoxManager.showingList = [unrelated];
+            EscortRewardEvidence.show(cnTitle, unrelated.data as Array);
+            assert(closer.observe() == EscortRewardPopup.ABSENT && unrelated.clickCount == 0,
+                "a same-title popup shown during transit without this order's receipt cannot be adopted");
+            EscortRewardEvidence.finishOrder(92, cnTitle, unrelated.data as Array);
+            assert(closer.observe() == EscortRewardPopup.ABSENT && unrelated.clickCount == 0,
+                "a different native task receipt does not confer ownership");
+
             var reward:ItemIconBox = new ItemIconBox();
-            reward.data = [{id:1, num:1}];
-            owner.addChild(reward);
-            BoxManager.showingList = [reward];
-            Object(reward.content.getChildByName("txt")).text = "普通物品提示";
-            assert(!closer.step() && reward.clickCount == 0, "preserves another ItemIconBox title");
-            Object(reward.content.getChildByName("txt")).text = "恭喜你获得额外物品奖励！";
-            reward.data = [];
-            assert(!closer.step() && reward.clickCount == 0, "preserves reward box without the bonus award data");
             reward.data = [{id:1, num:1}];
             var button:Object = reward.content.getChildByName("okBtn");
             button.enabled = false;
-            assert(closer.step() && reward.clickCount == 0, "waits for the reward confirm button to become enabled");
+            EscortRewardEvidence.finishOrder(91, cnTitle, reward.data as Array);
+            assert(closer.observe() == EscortRewardPopup.ABSENT && unrelated.clickCount == 0,
+                "same contents in a different payload object cannot claim the other popup");
+            owner.addChild(reward);
+            BoxManager.showingList = [unrelated, reward];
+            assert(closer.observe() == EscortRewardPopup.OPEN && reward.clickCount == 0,
+                "recognizes the exact native payload and waits for its button");
             button.enabled = true;
             var cover:ModalCover = new ModalCover();
-            cover.name = "UnrelatedModal";
             owner.addChild(cover);
-            BoxManager.showingList = [reward, cover];
-            assert(closer.step() && reward.clickCount == 0, "waits while another modal obscures the reward");
+            BoxManager.showingList = [unrelated, reward, cover];
+            assert(closer.observe() == EscortRewardPopup.COVERED && reward.clickCount == 0, "waits under another modal");
             cover.modal = false;
-            assert(closer.step() && reward.clickCount == 0, "waits while a nonmodal box is above the reward in BoxManager");
-            BoxManager.showingList = [reward];
-            assert(closer.step() && reward.clickCount == 1, "clicks the exact native OK button once it is topmost");
-            assert(!closer.step() && reward.clickCount == 1, "does not repeat a completed popup click");
-            closer.arm();
+            assert(closer.observe() == EscortRewardPopup.COVERED && reward.clickCount == 0, "waits under a nonmodal box");
+            BoxManager.showingList = [unrelated, reward];
+            assert(closer.observe() == EscortRewardPopup.OPEN && reward.clickCount == 1 && unrelated.clickCount == 0,
+                "confirms only the linked instance once it is topmost");
+            assert(closer.observe() == EscortRewardPopup.RETIRED && reward.clickCount == 1, "waits for the exact instance to retire");
+            closer.release();
             var brReward:ItemIconBox = new ItemIconBox();
             brReward.data = [{id:1, num:1}];
-            Object(brReward.content.getChildByName("txt")).text = "Parabéns por obter prêmios extras!";
+            Object(brReward.content.getChildByName("txt")).text = brTitle;
             owner.addChild(brReward);
             BoxManager.showingList = [brReward];
-            assert(closer.step() && brReward.clickCount == 1, "handles the localized Portuguese escort bonus title");
-            closer.arm();
-            BoxManager.showingList = [];
-            assert(!closer.step(), "a delivery without bonus items adds no wait to normal task flow");
-            closer.disarm();
-            var laterReward:ItemIconBox = new ItemIconBox();
-            laterReward.data = [{id:1, num:1}];
-            owner.addChild(laterReward);
-            BoxManager.showingList = [laterReward];
-            assert(!closer.step() && laterReward.clickCount == 0, "does not carry popup eligibility into a later task");
+            closer = new EscortRewardPopup(owner, brTitle);
+            closer.watchOrder(93);
+            EscortRewardEvidence.finishOrder(93, brTitle, brReward.data as Array);
+            assert(closer.observe() == EscortRewardPopup.OPEN && brReward.clickCount == 1, "handles the linked Portuguese escort bonus");
+            closer.release();
             BoxManager.showingList = [];
         }
 

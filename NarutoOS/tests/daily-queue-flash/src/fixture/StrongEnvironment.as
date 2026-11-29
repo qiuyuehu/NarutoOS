@@ -31,6 +31,7 @@ package fixture
         public static var target:Object;
         public static var emptyQuery:Boolean;
         public static var delayStartAck:Boolean;
+        public static var delayScorePanel:Boolean;
         private static var scoreHideTimer:uint;
 
         public static function reset():void
@@ -45,12 +46,14 @@ package fixture
             if (box != null && box.parent != null) box.parent.removeChild(box);
             box = null;
             BoxManager.current = null;
+            BoxManager.underlying = null;
             battle.isFighting = false;
             battle.type = 0;
             ApplicationData.singleton.isFightLock = false;
             ApplicationData.singleton.selfInfo = {state:new StrongTestUserState()};
             emptyQuery = false;
             delayStartAck = false;
+            delayScorePanel = false;
         }
 
         public static function startBattle():void
@@ -83,9 +86,30 @@ package fixture
 
         public static function showResult(kind:String):void
         {
+            battle.dispatchEvent(new StrongEvent("update", null, null, "showResult"));
             var layer:StrongBattleLayer = new StrongBattleLayer(kind);
             target.stage.addChild(layer);
         }
+
+        public static function settleWithoutPanel():void
+        {
+            battle.dispatchEvent(new StrongEvent("update", null, null, "showResult"));
+            battle.isFighting = false;
+        }
+
+        public static function showLateAward():void
+        {
+            requestAward();
+            showAwardPanel();
+        }
+
+        public static function requestAward():void
+        {
+            var openAward:Object = new OpenBefallDungeonAwardCommand();
+            commands.dispatchEvent(new StrongEvent("commandRequest", openAward));
+        }
+
+        public static function showAwardPanel():void { showBox(new BefallDungeonAwardPanel()); }
 
         public static function showClosedTip(brazil:Boolean):void
         {
@@ -97,18 +121,20 @@ package fixture
             var layer:Object = target.stage.getChildByName("fightUI");
             if (layer != null) target.stage.removeChild(layer);
             battle.isFighting = false;
-            var openAward:Object = new OpenBefallDungeonAwardCommand();
-            commands.dispatchEvent(new StrongEvent("commandRequest", openAward));
-            showBox(new BefallDungeonAwardPanel());
+            showLateAward();
         }
 
         public static function closeAwardAndShowScore():void
         {
-            closeBox();
             var openScore:Object = new OpenBefallDungeonScoreCommand();
             commands.dispatchEvent(new StrongEvent("commandRequest", openScore));
-            showBox(new BefallDungeonScorePanel());
+            target.record("score.request");
+            closeBox();
+            target.record("award.boxHided");
+            if (!delayScorePanel) showScorePanel();
         }
+
+        public static function showScorePanel():void { showBox(new BefallDungeonScorePanel()); }
 
         public static function closeScore():void { closeBox(); }
         public static function closeChallenge():void { closeBox(); }

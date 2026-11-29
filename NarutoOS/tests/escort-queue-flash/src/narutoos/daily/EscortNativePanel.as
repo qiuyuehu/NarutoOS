@@ -23,7 +23,9 @@ package narutoos.daily
         public static var requestedGrades:Array = [];
         private var buttons:Object = {};
 
-        public function EscortNativePanel(owner:Sprite, grade:int = 5) { requestedGrades.push(grade); }
+        public function EscortNativePanel(owner:Sprite, grade:int = 5, merchantId:int = 26900601,
+                                          menuAction:String = "openui,49", freeCard:Function = null,
+                                          onNavigation:Function = null) { requestedGrades.push(grade); }
 
         public static function reset():void
         {

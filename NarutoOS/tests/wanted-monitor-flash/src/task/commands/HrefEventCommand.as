@@ -7,8 +7,8 @@ package task.commands {
     private var data:String;
     public function HrefEventCommand(data:String) { this.data = data; }
     public function call():void {
-      onNavigate(data);
-      dispatchEvent(new Event("loadingEnd"));
+      if (onNavigate(data, this) !== true) acknowledge();
     }
+    public function acknowledge():void { dispatchEvent(new Event("loadingEnd")); }
   }
 }

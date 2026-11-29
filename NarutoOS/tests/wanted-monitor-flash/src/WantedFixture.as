@@ -50,10 +50,23 @@ package {
     private var decoyClicks:int;
     private var startRequests:int;
     private var promptRequests:int;
+    private var quizItemBox:NativeBox;
+    private var boundaryReads:int;
+    private var deferredNavigation:HrefEventCommand;
 
     public function WantedFixture() {
       reset("direct");
       ExternalInterface.addCallback("perform", guarded);
+    }
+
+    private function runtimeStopInfo():Object {
+      var runtime:Sprite = stage.getChildByName("narutoosDailyRuntimeControls") as Sprite;
+      var button:Sprite = runtime == null ? null : runtime.getChildByName("stop") as Sprite;
+      var label:TextField = button == null ? null : button.getChildByName("progress") as TextField;
+      var center:Point = button == null ? null : button.localToGlobal(new Point(button.width / 2, button.height / 2));
+      return label == null ? null : {text:label.text, width:label.width, height:label.height,
+        textHeight:label.textHeight, maxScrollH:label.maxScrollH, visible:runtime.visible,
+        x:center.x, y:center.y};
     }
 
     private function guarded(action:String, arg:String):String {
@@ -81,23 +94,33 @@ package {
       if (testMode.indexOf("BR") >= 0 || testMode.indexOf("br") >= 0)
         DailyAssistant.installBR(owner, 70, 4);
       else DailyAssistant.install(owner, 70, 4);
-      HrefEventCommand.onNavigate = function(data:String):void {
-        if (data.indexOf("26000500") >= 0) ++quizNav;
+      HrefEventCommand.onNavigate = function(data:String, command:HrefEventCommand):Boolean {
+        if (data.indexOf("26000500") >= 0) {
+          ++quizNav;
+          openQuizItemBox();
+        }
         if (data == HrefEventCommand.DATA_WANTED_NPC) {
           ++navCount;
           if (ApplicationData.singleton.teamMember) ++nativeTips;
+          if (mode == "brTeamDuringNav") {
+            deferredNavigation = command;
+            return true;
+          }
           if (mode == "teamAfterNav") {
             ApplicationData.singleton.teamIsJoined = true;
             ApplicationData.singleton.teamMembers = [{}, {}];
           }
         }
+        return false;
       };
+      deferredNavigation = null;
       wanted = null;
       blocker = null;
       ai = null;
       prompt = null;
       promptBox = null;
       taskMenu = null;
+      quizItemBox = null;
       menuClicks = decoyClicks = startRequests = promptRequests = 0;
       navCount = quizNav = clicks = yesCount = unrelatedYesCount = nativeStarts = nativeTips = 0;
       ApplicationData.singleton.teamMember = mode == "teamMember";
@@ -108,8 +131,22 @@ package {
       ApplicationData.singleton.teamMembersUnknown = mode == "teamMembersUnknown";
       ApplicationData.singleton.stopAICalls = 0;
       ApplicationData.singleton.stoppedAIType = "";
+      ApplicationData.singleton.lateWantedCallbackRuns = 0;
+      ApplicationData.singleton.lateWantedCallbackClicks = 0;
+      ApplicationData.singleton.stopConfirmMode = testMode == "stopNever" ? "never" :
+        (testMode.indexOf("stopDelayed") == 0 ? "delayed" : "immediate");
+      ApplicationData.singleton.stopConfirmDelay = testMode == "stopDelayedLong" ? 3500 : 1200;
       ApplicationData.singleton.task.wantedRemainderNum = 2;
       ApplicationData.singleton.rows = [{state: 0}];
+      boundaryReads = 0;
+      ApplicationData.singleton.task.getTaskInfosByType = function(type:int):Array {
+        if (mode == "boundaryTick" && nativeStarts > 0 && ++boundaryReads == 7) {
+          // Sixth scheduled observation (after the initial immediate read).
+          ApplicationData.singleton.task.wantedRemainderNum = 0;
+          ApplicationData.singleton.rows = [{state:1}];
+        }
+        return ApplicationData.singleton.rows;
+      };
       ApplicationData.singleton.isFightLock = false;
       ApplicationData.singleton.globelInfo = {sceneId: 1, sceneToId: 1};
       ApplicationData.singleton.battle.isFighting = false;
@@ -180,6 +217,22 @@ package {
       BoxManager.show(taskMenu);
     }
 
+    private function openQuizItemBox():void {
+      var content:Sprite = new Sprite();
+      var button:Sprite = new Sprite();
+      button.name = "okBtn";
+      button.graphics.beginFill(0xB76834);
+      button.graphics.drawRect(0, 0, 30, 20);
+      button.graphics.endFill();
+      button.addEventListener(MouseEvent.CLICK, function(event:MouseEvent):void {
+        ++ApplicationData.singleton.lateWantedCallbackClicks;
+        if (quizItemBox != null && quizItemBox.stage != null) BoxManager.hide(quizItemBox);
+      });
+      content.addChild(button);
+      quizItemBox = new NativeBox("ItemIconBox", content);
+      BoxManager.show(quizItemBox);
+    }
+
     private function addMenuRow(list:Sprite, type:String, param:String, text:String, wanted:Boolean):TaskNpcDialogMenuRenderer {
       var row:TaskNpcDialogMenuRenderer = new TaskNpcDialogMenuRenderer(type, param, text);
       row.addEventListener(MouseEvent.CLICK, function(event:MouseEvent):void {
@@ -237,7 +290,9 @@ package {
       else if (mode == "confirmBR") executePrompt(requestPrompt(WANTED_TEXT_PT_BR), true);
       else if (mode == "unrelated") executePrompt(requestPrompt("这是一个无关确认"), false);
       else if (mode == "wrongFlags") executePrompt(requestPrompt(WANTED_TEXT, 1), false);
-      else if (mode == "direct" || mode == "directBR" || mode == "brDelayed") ++nativeStarts;
+      else if (mode == "direct" || mode == "directBR" || mode == "brDelayed" ||
+        mode == "stopDelayed" || mode == "stopDelayedLong" || mode == "stopNever" ||
+        mode == "stopDelayedBR" || mode == "boundaryTick") ++nativeStarts;
       else if (mode == "promptQueued") prompt = requestPrompt(WANTED_TEXT);
       else if (mode == "promptWait" || mode == "promptWaitBR") executePrompt(
         requestPrompt(mode == "promptWaitBR" ? WANTED_TEXT_PT_BR : WANTED_TEXT), true, false);
@@ -257,6 +312,12 @@ package {
           break;
         case "unblock": BoxManager.hide(blocker); break;
         case "closeWanted": BoxManager.hide(wanted); break;
+        case "teamDuringNav":
+          ApplicationData.singleton.teamIsJoined = true;
+          ApplicationData.singleton.teamMembers = [{}, {}];
+          deferredNavigation.acknowledge();
+          deferredNavigation = null;
+          break;
         case "stop": var runtime:Sprite=stage.getChildByName("narutoosDailyRuntimeControls") as Sprite; click(runtime.getChildByName("stop"));break;
         case "quiz": click(panel().getChildByName("quiz"));break;
         case "left": ApplicationData.singleton.task.wantedRemainderNum=int(arg);break;
@@ -268,6 +329,8 @@ package {
         case "execute": click(panel().getChildByName("execute")); break;
         case "openWanted": openWanted(arg == "ready"); break;
         case "ready": wanted.content["autoFinishBtn"].mouseEnabled = true; break;
+        case "fight": ApplicationData.singleton.battle.isFighting=arg=="1";break;
+        case "lateAIEnd": if (ai != null) ai.dispatchEvent(new Event("loadingEnd"));break;
         case "unowned": executePrompt(requestPrompt(WANTED_TEXT), false); break;
         case "clickPrompt": if (promptBox != null) click(PopupContent(promptBox.content).yesBtn); break;
         case "openTaskMenu": openTaskMenu(arg); break;
@@ -281,6 +344,7 @@ package {
       var current:Sprite = assistant();
       return JSON.stringify({
         gameTime: getTimer(),
+        runtimeStop: runtimeStopInfo(),
         entry: current != null,
         drawn: current != null && controls().visible && controls().parent.visible,
         parentName: current == null || controls().parent == null ? "" : controls().parent.name,
@@ -292,8 +356,11 @@ package {
         quizNav:quizNav, navCount: navCount, clicks: clicks, yesCount: yesCount, unrelatedYesCount: unrelatedYesCount,
         nativeStarts: nativeStarts, nativeTips: nativeTips, menuClicks: menuClicks,
         decoyClicks: decoyClicks, startRequests: startRequests, promptRequests: promptRequests,
+        boundaryReads: boundaryReads,
         stopAICalls: ApplicationData.singleton.stopAICalls,
-        stoppedAIType: ApplicationData.singleton.stoppedAIType
+        stoppedAIType: ApplicationData.singleton.stoppedAIType,
+        lateWantedCallbackRuns: ApplicationData.singleton.lateWantedCallbackRuns,
+        lateWantedCallbackClicks: ApplicationData.singleton.lateWantedCallbackClicks
       });
     }
   }

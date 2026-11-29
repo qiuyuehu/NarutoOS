@@ -19,6 +19,9 @@ package narutoos.daily
         private static const CLAIM_PROMPT:String = "领取奖励后将无法更改演习难度，是否确认领取？";
         private static const TEXT_BOX_CLASS:String = "com.tencent.morefun.naruto.plugin.RSModel.modules.popup.system::TextBox";
         private static const TEXT_COMMAND_CLASS:String = "ui.command::ShowTextBoxCommand";
+        private static const CLAIM_COMMAND:String = "com.tencent.morefun.naruto.plugin.expeditionary.newExpedition.cmd::RequestDataCommand";
+        private static const GIFT_COMMAND:String = "crew.cmd::OpenCommGiftCommand";
+        private static const GIFT_BOX:String = "com.tencent.morefun.naruto.plugin.crew.module.bag.gift::CommGiftView";
 
         private var view:Object;
         private var model:Object;
@@ -32,6 +35,14 @@ package narutoos.daily
         private var clickingAction:Boolean;
         private var promptAccepted:Boolean;
         private var promptCancelledReason:String;
+        private var brazil:Boolean;
+        private var claimReceipt:IEventDispatcher;
+        private var giftCommand:IEventDispatcher;
+        private var executingGift:Boolean;
+        private var ownedGift:Object;
+        private var giftClicked:Boolean;
+        private var rewardFailure:String;
+        private var claimDeclined:Boolean;
 
         public function ExpeditionMap(view:Object)
         {
@@ -40,6 +51,7 @@ package narutoos.daily
                 throw new Error("未找到生存演习地图组件。");
             }
             this.view = view;
+            brazil = DailyRegion.isBR;
             model = resolveModel();
             if (model == null)
             {
@@ -244,11 +256,39 @@ package narutoos.daily
             return box != null && box === ownedPrompt && pendingPrompt != null;
         }
 
+        public function ownsReward(box:Object):Boolean
+        {
+            return box != null && box === ownedGift;
+        }
+
+        /** Hold the map until this claim's native gift has actually left the stage. */
+        public function advanceReward():Boolean
+        {
+            if (rewardFailure != null) throw new Error(rewardFailure);
+            if (ownedGift == null) return claimReceipt != null || giftCommand != null;
+            if (ownedGift.stage == null)
+            {
+                ownedGift = null;
+                releaseGiftCommand();
+                return claimReceipt != null;
+            }
+            if (!giftClicked && ownedGift.stage === view.stage && ownedGift.visible && isTopModal(ownedGift))
+            {
+                var button:InteractiveObject = ownedGift.content.getChildByName("close_btn") as InteractiveObject;
+                if (clickable(button) && button.stage === view.stage && button.hasEventListener(MouseEvent.CLICK))
+                {
+                    giftClicked = true;
+                    click(button);
+                }
+            }
+            return true;
+        }
+
         /**
          * Advances only this run's reset or claim prompt. True means a matching prompt
          * is waiting, being accepted, or closing; false means there is no owned prompt.
          */
-        public function get actionDeclined():Boolean { return promptCancelledReason != null; }
+        public function get actionDeclined():Boolean { return promptCancelledReason != null || claimDeclined; }
 
         public function advancePrompt():Boolean
         {
@@ -284,6 +324,10 @@ package narutoos.daily
         public function cancel():void
         {
             clearPrompt();
+            releaseClaimReceipt();
+            releaseGiftCommand();
+            ownedGift = null;
+            rewardFailure = null;
             if (boxEvents != null)
             {
                 boxEvents.removeEventListener("boxShow", onBoxShow);
@@ -332,11 +376,19 @@ package narutoos.daily
         private function onBoxShow(event:Event):void
         {
             captureOwnedPrompt(Object(event).box);
+            captureOwnedGift(Object(event).box);
         }
 
         private function onBoxShowed(event:Event):void
         {
             captureOwnedPrompt(Object(event).box);
+            captureOwnedGift(Object(event).box);
+        }
+
+        private function captureOwnedGift(box:Object):void
+        {
+            if (executingGift && ownedGift == null && box != null && getQualifiedClassName(box) == GIFT_BOX)
+                ownedGift = box;
         }
 
         private function captureOwnedPrompt(box:Object):void
@@ -359,11 +411,39 @@ package narutoos.daily
 
         private function onCommandRequest(event:Event):void
         {
+            var command:Object = Object(event).command;
+            if (brazil && command != null)
+            {
+                var type:String = getQualifiedClassName(command);
+                if (type == CLAIM_COMMAND && int(command.operType) == 4 &&
+                    (claimReceipt != null || giftCommand != null) && command !== claimReceipt)
+                {
+                    rewardFailure = "检测到其他演习领奖操作，本次执行已停止。";
+                    return;
+                }
+                // TextBox invokes its accepted callback after the close tween,
+                // before boxHided. That request is outside the yes-button click stack.
+                if ((clickingAction || (promptAccepted && ownedPrompt != null && ownedPrompt.stage == null)) &&
+                    pendingPrompt == "claim" && claimReceipt == null &&
+                    type == CLAIM_COMMAND && int(command.operType) == 4 && command.isAkey === true)
+                {
+                    claimReceipt = command as IEventDispatcher;
+                    claimReceipt.addEventListener("finish", claimFinished);
+                    claimReceipt.addEventListener("faild", claimFailed);
+                }
+                // The native model passes this map's Point object to showPopAward
+                // before finishing the claim. Other activities use a different destination.
+                if (claimReceipt != null && giftCommand == null && type == GIFT_COMMAND &&
+                    model.to != null && command.to === model.to)
+                {
+                    giftCommand = command as IEventDispatcher;
+                    giftCommand.addEventListener("loadingEnd", giftExecuted);
+                }
+            }
             if (!clickingAction || pendingPrompt == null)
             {
                 return;
             }
-            var command:Object = Object(event).command;
             if (command != null && getQualifiedClassName(command) == TEXT_COMMAND_CLASS && matchesPrompt(String(command.text)))
             {
                 promptCommand = command;
@@ -373,6 +453,7 @@ package narutoos.daily
         private function onCommandExecute(event:Event):void
         {
             var command:Object = Object(event).command;
+            if (command != null && command === giftCommand) executingGift = true;
             if (command != null && command === promptCommand)
             {
                 executingPrompt = command;
@@ -382,6 +463,9 @@ package narutoos.daily
         private function onCommandStopped(event:Event):void
         {
             var command:Object = Object(event).command;
+            if (command != null && (command === claimReceipt || command === giftCommand))
+                rewardFailure = "演习奖励窗口未能打开，本次执行已停止。";
+            if (command != null && command === claimReceipt) claimDeclined = true;
             if (command != null && command === promptCommand && ownedPrompt == null)
             {
                 var reason:String = pendingPrompt == "reset" ? "重置确认未能打开，生存演习已停止。" :
@@ -389,6 +473,36 @@ package narutoos.daily
                 clearPrompt();
                 promptCancelledReason = reason;
             }
+        }
+
+        private function claimFinished(event:Event):void { releaseClaimReceipt(); }
+
+        private function claimFailed(event:Event):void
+        {
+            claimDeclined = true;
+            rewardFailure = "生存演习领奖失败，本次执行已停止。";
+            releaseClaimReceipt();
+        }
+
+        private function releaseClaimReceipt():void
+        {
+            if (claimReceipt == null) return;
+            claimReceipt.removeEventListener("finish", claimFinished);
+            claimReceipt.removeEventListener("faild", claimFailed);
+            claimReceipt = null;
+        }
+
+        private function giftExecuted(event:Event):void
+        {
+            executingGift = false;
+            if (ownedGift == null) rewardFailure = "未找到本次演习奖励窗口，本次执行已停止。";
+        }
+
+        private function releaseGiftCommand():void
+        {
+            if (giftCommand != null) giftCommand.removeEventListener("loadingEnd", giftExecuted);
+            giftCommand = null;
+            executingGift = false;
         }
 
         private function matchesPrompt(text:String):Boolean

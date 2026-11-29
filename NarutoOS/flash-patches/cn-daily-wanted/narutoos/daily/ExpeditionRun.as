@@ -111,7 +111,7 @@ package narutoos.daily
 
         private function acceptBox(box:Object):Boolean
         {
-            if (box == view || (map && map.ownsPrompt(box)) || (battle && battle.ownsBox(box))) return true;
+            if (box == view || (map && (map.ownsPrompt(box) || map.ownsReward(box))) || (battle && battle.ownsBox(box))) return true;
             if (box.stage === owner.stage && getQualifiedClassName(box) == MAP &&
                 ((!view && phase == "entry") || (leftMap && (phase == "fight" || phase == "return"))))
             {
@@ -160,7 +160,7 @@ package narutoos.daily
                     battle.advance();
                     return;
                 }
-                if (map && map.advancePrompt()) return;
+                if (map && (map.advanceReward() || map.advancePrompt())) return;
                 if (phase == "fight")
                 {
                     var currentBattle:ExpeditionBattle = battle;

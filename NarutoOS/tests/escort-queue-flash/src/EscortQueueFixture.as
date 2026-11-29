@@ -1,13 +1,17 @@
 package
 {
     import flash.display.Sprite;
+    import fixture.EscortRewardEvidence;
     import flash.external.ExternalInterface;
+    import flash.utils.getTimer;
     import base.ApplicationData;
     import narutoos.daily.DailyQueue;
     import narutoos.daily.EscortNativePanel;
-    import narutoos.daily.EscortTask;
+    import narutoos.daily.DailyTaskFactory;
     import narutoos.daily.EscortTransit;
     import narutoos.daily.IDailyTask;
+    import com.tencent.morefun.naruto.plugin.ui.box.BoxManager;
+    import com.tencent.morefun.naruto.plugin.RSModel.modules.popup.system.ItemIconBox;
 
     public final class EscortQueueFixture extends Sprite
     {
@@ -17,11 +21,15 @@ package
         private var started:Array = [];
         private var finished:Array = [];
         private var progress:Array = [];
-        private var task:EscortTask;
+        private var task:IDailyTask;
+        private var factory:DailyTaskFactory;
         private var next:QueueNextTask;
         private var nextDone:Function;
         private var windowProgress:Object;
         private var both:Boolean;
+        private var reward:ItemIconBox;
+        private var cover:Sprite;
+        private var settledOrder:int;
 
         public function EscortQueueFixture()
         {
@@ -32,7 +40,7 @@ package
             reset();
         }
 
-        private function reset():void
+        private function reset(brazil:Boolean = false):void
         {
             if (queue != null) queue.cancel();
             EscortNativePanel.reset();
@@ -44,6 +52,11 @@ package
             next = null;
             nextDone = null;
             windowProgress = {};
+            factory = new DailyTaskFactory(brazil, owner, windowProgress);
+            reward = null;
+            settledOrder = 0;
+            cover = null;
+            BoxManager.showingList = [];
             queue = new DailyQueue(createTask, onProgress, onFinished);
         }
 
@@ -52,7 +65,8 @@ package
             started.push(id);
             if (id == "escort" || id == "escortS")
             {
-                task = new EscortTask(owner, done, report, id == "escortS" ? 4 : 5, windowProgress, both);
+                var grade:int = id == "escortS" ? 4 : 5;
+                task = factory.create(id, done, report, grade, both);
                 return task;
             }
             nextDone = done;
@@ -84,28 +98,73 @@ package
             EscortTransit.hard = fields.length > 3 ? int(fields[3]) : 5;
             EscortTransit.outcome = fields.length > 4 ? String(fields[4]) : "";
             EscortTransit.receivedAt = fields.length > 5 ? int(fields[5]) : EscortTransit.orderId;
+            if (EscortTransit.stateKind == "ended" && EscortTransit.outcome == "completed")
+                settledOrder = EscortTransit.orderId;
         }
 
         private function perform(action:String, value:String = ""):Object
         {
-            if (action == "reset") reset();
+            if (action == "reset") reset(value == "br");
             else if (action == "start")
             {
                 var ids:Array = value ? value.split(",") : ["escort", "next"];
                 both = ids.indexOf("escort") >= 0 && ids.indexOf("escortS") >= 0;
+                factory.beginRound();
                 queue.start(ids);
             }
             else if (action == "panel") setPanel(value);
             else if (action == "transit") setTransit(value);
             else if (action == "cancel") queue.cancel();
             else if (action == "completeNext" && nextDone != null) nextDone(DailyQueue.COMPLETE, "next done");
+            else if (action == "popup") showReward(value);
+            else if (action == "rewardReceipt") prepareReward(value);
+            else if (action == "showPreparedPopup") showPreparedReward(value);
+            else if (action == "uncoverPopup")
+            {
+                if (cover && cover.parent) cover.parent.removeChild(cover);
+                cover = null;
+                BoxManager.showingList = reward ? [reward] : [];
+            }
+            else if (action == "closePopup") BoxManager.showingList = [];
+            else if (action == "finishPopupClose")
+            {
+                if (reward && reward.parent) reward.parent.removeChild(reward);
+            }
             return snapshot();
+        }
+
+        private function showReward(value:String):void
+        {
+            prepareReward(value);
+            showPreparedReward(value);
+        }
+
+        private function prepareReward(value:String):void
+        {
+            var title:String = value == "pt" ? "Parabéns por obter prêmios extras!" : "恭喜你获得额外物品奖励！";
+            reward = new ItemIconBox(title);
+            EscortRewardEvidence.finishOrder(settledOrder, title, reward.data);
+        }
+
+        private function showPreparedReward(value:String):void
+        {
+            if (reward == null) return;
+            owner.addChild(reward);
+            BoxManager.showingList = [reward];
+            if (value == "covered")
+            {
+                cover = new Sprite();
+                owner.addChild(cover);
+                BoxManager.showingList.push(cover);
+            }
         }
 
         private function snapshot():Object
         {
             return {running:queue != null && queue.running, started:started.concat(), finished:finished.concat(),
                 progress:progress.concat(), panel:EscortNativePanel.snapshot(), transit:EscortTransit.snapshot(),
+                rewardClicks:reward ? reward.clickCount : 0,
+                gameClock:getTimer(),
                 taskRunning:task != null && task.running, nextRunning:next != null && next.running};
         }
     }

@@ -4,6 +4,6 @@ runFlashResult({
   name: 'native-auto-battle',
   fixture: process.env.NATIVE_AUTO_BATTLE_SWF,
   resultCallback: 'nativeAutoBattleResult',
-  expectedPasses: 18,
-  timeoutMs: 30000,
+  expectedPasses: 27,
+  timeoutMs: 40000,
 });

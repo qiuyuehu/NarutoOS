@@ -34,6 +34,7 @@ package com.tencent.morefun.naruto.plugin.RSModel.modules.popup.system
         {
             clickCount++;
             BoxManager.showingList = [];
+            if (parent) parent.removeChild(this);
         }
     }
 }

@@ -14,8 +14,9 @@ package narutoos.daily
     import flash.utils.getQualifiedClassName;
     import flash.utils.Timer;
 
-    public final class QuizRun implements IDailyTask
+    public final class BrQuizRun implements IDailyTask
     {
+        private static const IS_BR:Boolean = true;
         private static const QUIZ_ANSWER_COMMAND:String = "com.tencent.morefun.naruto.plugin.quiz.command::RequestAnswerQuizCommand";
         private static const QUIZ_REWARD_COMMAND:String = "com.tencent.morefun.naruto.plugin.quiz.command::RequestQuizRewardCommand";
         private static const TASK_NPC:String = "com.tencent.morefun.naruto.plugin.npc.views::TaskNpcDialog";
@@ -23,8 +24,8 @@ package narutoos.daily
         private static const TASK_NPC_LIST_ID:int = 26000500;
         private static const TEST_NPC_ROUTE:String = "cgoto,2015002,26000500";
         private static const START_MENU_PARAM:String = "openui,53,closeDialog";
-        private const navigationTimeout:int = DailyRegion.networkWait(45000);
-        private const questionTimeout:int = DailyRegion.networkWait(60000);
+        private const navigationTimeout:int = networkWait(45000);
+        private const questionTimeout:int = networkWait(60000);
         private static const POLL_INTERVAL:int = 120;
         private static const SELECT_SETTLE_MS:int = 120;
         private static const TOTAL_QUESTIONS:int = 10;
@@ -43,6 +44,8 @@ package narutoos.daily
         private var timer:Timer;
         private var timerListener:Function;
         private var navigation:Object;
+        private var navigationReplied:Boolean;
+        private var navigationRetries:int;
         private var rewardCommand:Object;
         private var quizPanel:Object;
         private var activeKey:String = "";
@@ -57,12 +60,27 @@ package narutoos.daily
         private var claimConfirmed:Boolean;
         private var closeRequested:Boolean;
         private var hiddenAfterClaim:Boolean;
+        private var logger:DailyTrace;
+        private var traceState:String = "idle";
 
-        public function QuizRun(owner:Sprite, finished:Function, progress:Function = null)
+        public function BrQuizRun(owner:Sprite, finished:Function, progress:Function = null, logger:DailyTrace = null)
         {
             this.owner = owner;
             this.onFinished = finished;
             this.progress = progress;
+            this.logger = logger;
+        }
+
+        private static function networkWait(normalMs:int):int
+        {
+            return IS_BR && normalMs < 900000 ? 900000 : normalMs;
+        }
+
+        private function mark(next:String, trigger:String = "state", reason:String = ""):void
+        {
+            var previous:String = traceState;
+            traceState = next;
+            if (logger != null && (previous != next || trigger != "state")) logger.event(trigger, previous, next, reason);
         }
 
         public function get running():Boolean
@@ -78,6 +96,7 @@ package narutoos.daily
             }
 
             var runId:uint = ++generation;
+            mark("starting", "start");
             try
             {
                 var boxManager:Object = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.box.BoxManager");
@@ -106,10 +125,11 @@ package narutoos.daily
                 timer.start();
 
                 panelWait.restart();
-                var existing:Object = QuizBox.find(boxManager, owner.stage);
+                var existing:Object = QuizBox.find(boxManager, owner.stage, IS_BR);
                 if (existing != null)
                 {
                     quizPanel = existing;
+                    mark("panel", "panel-found");
                     panelWait.restart();
                     if (isVisibleOnOwnerStage(existing))
                     {
@@ -125,10 +145,7 @@ package narutoos.daily
                     return;
                 }
 
-                var href:Class = getDefinitionByName("task.commands.HrefEventCommand") as Class;
-                navigation = new href(TEST_NPC_ROUTE);
-                listenToCommand(navigation, onNavigationFinished);
-                navigation.call();
+                requestNavigation("initial");
             }
             catch (error:Error)
             {
@@ -165,7 +182,7 @@ package narutoos.daily
             if (quizPanel == null)
             {
                 var boxManager:Object = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.box.BoxManager");
-                var candidate:Object = QuizBox.find(boxManager, owner.stage);
+                var candidate:Object = QuizBox.find(boxManager, owner.stage, IS_BR);
                 if (candidate != null)
                 {
                     quizPanel = candidate;
@@ -176,13 +193,20 @@ package narutoos.daily
                     }
                     return;
                 }
-                if (DailyRegion.isBR && !choseMenu && !panelWait.expired(navigationTimeout))
+                if (IS_BR && !choseMenu && !panelWait.expired(navigationTimeout))
                 {
                     var npcMenu:Object = boxManager.getBoxByName("taskNpcDialog");
                     if (isTestNpcMenu(npcMenu) && isTopModal(npcMenu)) chooseStartMenu(npcMenu);
                 }
                 if (panelWait.expired(navigationTimeout))
                 {
+                    if (navigation == null && navigationReplied && !choseMenu && navigationRetries < 1 && canRetryNavigation(boxManager))
+                    {
+                        navigationRetries++;
+                        panelWait.restart();
+                        requestNavigation("retry");
+                        return;
+                    }
                     finish(DailyQueue.ABORT, "等待测验界面打开超时。");
                 }
                 return;
@@ -220,7 +244,7 @@ package narutoos.daily
                 return;
             }
             var box:Object = Object(event).box;
-            if (QuizBox.matches(box) && QuizBox.isOpening(box, owner.stage))
+            if (QuizBox.matches(box, IS_BR) && QuizBox.isOpening(box, owner.stage))
             {
                 quizPanel = box;
                 panelWait.restart();
@@ -235,7 +259,7 @@ package narutoos.daily
                 return;
             }
             var box:Object = Object(event).box;
-            if (QuizBox.matches(box))
+            if (QuizBox.matches(box, IS_BR))
             {
                 attachQuizPanel(box);
             }
@@ -308,13 +332,14 @@ package narutoos.daily
 
             if (!match)
             {
-                if (DailyRegion.isBR && !panelWait.expired(navigationTimeout)) return;
+                if (IS_BR && !panelWait.expired(navigationTimeout)) return;
                 finish(DailyQueue.ABORT, "当前 NPC 菜单没有可用的开始测验选项。");
                 return;
             }
 
             choseMenu = true;
-            if (DailyRegion.isBR) panelWait.restart();
+            mark("opening", "menu-click");
+            if (IS_BR) panelWait.restart();
             try
             {
                 click(match);
@@ -335,6 +360,7 @@ package narutoos.daily
                 return;
             }
             quizPanel = box;
+            mark("panel", "panel-ready");
             panelWait.restart();
             if (isSettled(quizPanel))
             {
@@ -366,7 +392,7 @@ package narutoos.daily
                 if (previous is IEventDispatcher)
                 {
                     rewardCommand = previous;
-                    listenToCommand(rewardCommand, onRewardFinished);
+                    listenToRewardCommand(rewardCommand, onRewardFinished);
                 }
             }
             var view:Object = quizPanel.content;
@@ -380,6 +406,7 @@ package narutoos.daily
             if ("enabled" in button && !Object(button).enabled)
             {
                 claimConfirmed = true;
+            mark("claimed", "claim-reply");
                 closeQuizPanel(view);
                 return;
             }
@@ -400,6 +427,7 @@ package narutoos.daily
                 return;
             }
             claimRequested = true;
+            mark("claiming", "claim-click");
             claimRequestsByPanel[quizPanel] = true;
             questionWait.restart();
             try
@@ -432,6 +460,7 @@ package narutoos.daily
                 return;
             }
             closeRequested = true;
+            mark("closing", "close-click");
             questionWait.restart();
             try
             {
@@ -478,14 +507,14 @@ package narutoos.daily
             var remaining:int = readRemaining(view.leftText as TextField);
             if (remaining < 0)
             {
-                if (DailyRegion.isBR && !panelWait.expired(questionTimeout)) return;
+                if (IS_BR && !panelWait.expired(questionTimeout)) return;
                 finish(DailyQueue.ABORT, "无法读取当前剩余题数。");
                 return;
             }
             var number:int = readQuestionNumber(view);
             if (number < 1 || number > TOTAL_QUESTIONS)
             {
-                if (DailyRegion.isBR && !panelWait.expired(questionTimeout)) return;
+                if (IS_BR && !panelWait.expired(questionTimeout)) return;
                 finish(DailyQueue.ABORT, "当前测验题号无效。");
                 return;
             }
@@ -536,7 +565,7 @@ package narutoos.daily
                 if (tabBar == null || firstAnswer == null || Object(firstAnswer).skin !== question.answer0 ||
                     !clickable(firstAnswer) || !question.answer0.visible)
                 {
-                    if (DailyRegion.isBR && !questionWait.expired(questionTimeout)) return;
+                    if (IS_BR && !questionWait.expired(questionTimeout)) return;
                     finish(DailyQueue.ABORT, "当前题目的第一个选项不可用。");
                     return;
                 }
@@ -568,7 +597,7 @@ package narutoos.daily
             }
             if (tabBar == null)
             {
-                if (DailyRegion.isBR && questionWait.expired(questionTimeout))
+                if (IS_BR && questionWait.expired(questionTimeout))
                     finish(DailyQueue.ABORT, "等待测验选项重新显示超时。");
                 return;
             }
@@ -741,15 +770,68 @@ package narutoos.daily
             questions[String(questionNumber)] = true;
         }
 
+        private function requestNavigation(reason:String):void
+        {
+            var href:Class = getDefinitionByName("task.commands.HrefEventCommand") as Class;
+            navigation = new href(TEST_NPC_ROUTE);
+            listenToCommand(navigation, onNavigationFinished);
+            mark("navigating", "nav-request", reason);
+            navigation.call();
+        }
+
+        private function canRetryNavigation(manager:Object):Boolean
+        {
+            try
+            {
+                var application:Object = getDefinitionByName("base.ApplicationData").singleton;
+                var battle:Object = application.getModel("battleStart");
+                if (application.isFightLock || (battle != null && battle.isFighting)) return false;
+                var stateType:Class = getDefinitionByName("user.def.UserStateDef") as Class;
+                var self:Object = application.selfInfo;
+                if (self == null || self.state == null ||
+                    !Boolean(self.state.getFlagByName(String(stateType.ACTION_CAN_WALK_TO_DEST)))) return false;
+                var world:Object = application.globelInfo;
+                if (world == null || !("sceneId" in world) || !("sceneToId" in world) ||
+                    int(world.sceneId) <= 0 || int(world.sceneId) != int(world.sceneToId)) return false;
+                var playerModel:Object = application.getModel("player.PlayerModel");
+                var player:Object = playerModel != null ? playerModel.selfPlayer : null;
+                if (player == null) return false;
+                var end:Object = player.endPoint;
+                if (end != null)
+                {
+                    var dx:Number = Number(player.x) - Number(end.x);
+                    var dy:Number = Number(player.y) - Number(end.y);
+                    if (Math.sqrt(dx * dx + dy * dy) > 2) return false;
+                }
+                var list:Array = manager.showingList as Array;
+                if (list != null)
+                {
+                    for (var index:int = list.length - 1; index >= 0; index--)
+                    {
+                        var box:Object = list[index];
+                        if (box != null && box.modal && box.isShow && box.stage === owner.stage &&
+                            !isTestNpcMenu(box) && !QuizBox.matches(box, IS_BR)) return false;
+                    }
+                }
+                return true;
+            }
+            catch (error:Error) {}
+            return false;
+        }
+
         private function onNavigationFinished(event:Event):void
         {
+            if (logger != null) logger.event(event.type == "faild" ? "nav-fail" : "nav-reply", traceState, traceState);
+            navigationReplied = event.type != "faild";
             forgetCommand(navigation, onNavigationFinished);
             navigation = null;
+            if (navigationReplied && progress != null)
+                progress("忍者测验：导航已回执，等待到达/界面");
             if (event.type == "faild" && running)
             {
                 finish(DailyQueue.ABORT, "无法导航到考官红豆。");
             }
-            else if (DailyRegion.isBR && running && quizPanel == null && !choseMenu)
+            else if (IS_BR && running && quizPanel == null && !choseMenu)
             {
                 panelWait.restart();
             }
@@ -785,7 +867,7 @@ package narutoos.daily
             {
                 rewardCommand = command;
                 claimRequestsByPanel[quizPanel] = command;
-                listenToCommand(rewardCommand, onRewardFinished);
+                listenToRewardCommand(rewardCommand, onRewardFinished);
                 return;
             }
             if (getQualifiedClassName(command) != QUIZ_ANSWER_COMMAND) return;
@@ -809,7 +891,7 @@ package narutoos.daily
         private function onRewardFinished(event:Event):void
         {
             if (!running || event.currentTarget !== rewardCommand) return;
-            forgetCommand(rewardCommand, onRewardFinished);
+            forgetRewardCommand(rewardCommand, onRewardFinished);
             rewardCommand = null;
             if (event.type == "faild")
             {
@@ -833,6 +915,21 @@ package narutoos.daily
             return separator > 0 ? int(activeKey.substring(0, separator)) : 0;
         }
 
+        private static function listenToRewardCommand(command:Object, listener:Function):void
+        {
+            command.addEventListener("finish", listener);
+            command.addEventListener("faild", listener);
+        }
+
+        private static function forgetRewardCommand(command:Object, listener:Function):void
+        {
+            if (command != null)
+            {
+                command.removeEventListener("finish", listener);
+                command.removeEventListener("faild", listener);
+            }
+        }
+
         private static function listenToCommand(command:Object, listener:Function):void
         {
             command.addEventListener("loadingEnd", listener);
@@ -854,6 +951,7 @@ package narutoos.daily
             {
                 return;
             }
+            if (logger != null) logger.event("finish", traceState, "done", status);
             var callback:Function = onFinished;
             reset();
             if (callback != null)
@@ -893,7 +991,7 @@ package narutoos.daily
             }
             forgetCommand(navigation, onNavigationFinished);
             navigation = null;
-            forgetCommand(rewardCommand, onRewardFinished);
+            forgetRewardCommand(rewardCommand, onRewardFinished);
             rewardCommand = null;
             quizPanel = null;
             activeKey = "";
@@ -904,6 +1002,9 @@ package narutoos.daily
             claimConfirmed = false;
             closeRequested = false;
             hiddenAfterClaim = false;
+            navigationReplied = false;
+            navigationRetries = 0;
+            traceState = "idle";
         }
     }
 }

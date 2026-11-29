@@ -11,7 +11,8 @@ package task.commands
         public function call():void
         {
             navigationTarget.record("href.call");
-            navigationTarget.openNativeChallenge();
+            if (data.indexOf("cgoto,2015002,26000500") == 0) navigationTarget.openQuiz();
+            else navigationTarget.openNativeChallenge();
             navigationTarget.record("href.loadingEnd");
             dispatchEvent(new Event("loadingEnd"));
         }
