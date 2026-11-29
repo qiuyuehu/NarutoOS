@@ -57,11 +57,13 @@ def compile_assistant(work):
     tags = [tag for tag in ET.parse(work / 'assistant.xml').findall('./tags/item[@type="DoABC2Tag"]')
             if tag.get('name', '').startswith('narutoos/daily/')]
     required = {
-        'DailyAssistant', 'DailyEntryPortrait', 'DailyQueue', 'IDailyTask', 'DailyActivity', 'NativeFightResult',
+        'DailyAssistant', 'DailyEntryPortrait', 'DailyQueue', 'IDailyTask', 'DailyActivity', 'DailyTrace', 'DailyTaskFactory', 'NativeFightResult',
         'NativeAutoBattle', 'NativePlayerVisibility', 'NativeAutoMode', 'GrocerySettings', 'GroceryTask', 'GroceryCatalog', 'NativeGrocery',
-        'QuizBox', 'QuizWait', 'WantedRun', 'ExpeditionRun', 'ExpeditionMap', 'ExpeditionResetLabel', 'ExpeditionBattle', 'QuizRun', 'StrongRun',
+        'QuizBox', 'QuizWait', 'CnWantedRun', 'BrWantedRun', 'WantedNative',
+        'ExpeditionRun', 'ExpeditionMap', 'ExpeditionResetLabel', 'ExpeditionBattle',
+        'CnQuizRun', 'BrQuizRun', 'CnStrongRun', 'BrStrongRun',
         'TeamDungeonPanel', 'TeamDungeonProgress', 'TeamDungeonRun',
-        'EscortTask', 'EscortEntry', 'EscortDeliveryNpc', 'EscortNativePanel', 'EscortTransit', 'EscortRewardPopup',
+        'CnEscortTask', 'BrEscortTask', 'EscortEntry', 'EscortDeliveryNpc', 'EscortNativePanel', 'EscortTransit', 'EscortRewardPopup',
         'DailyRegion', 'InfiniteIllusionSweep', 'NativeInfiniteIllusion',
     }
     compiled = {tag.get('name').rsplit('/', 1)[-1] for tag in tags}

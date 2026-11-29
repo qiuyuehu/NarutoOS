@@ -69,6 +69,8 @@ package narutoos.daily
       private var groceryOrders:Array;
       private var standaloneBattle:Boolean;
       private var taskDefinitions:Array;
+      private var brazil:Boolean;
+      private var regionalFactory:DailyTaskFactory;
 
       include "DailyEntryArt.asinc";
 
@@ -86,9 +88,14 @@ package narutoos.daily
       {
          DailyRegion.isBR = brazil;
          var assistant:DailyAssistant = owner.getChildByName(ENTRY_NAME) as DailyAssistant;
+         if(assistant != null && assistant.brazil != brazil)
+         {
+            owner.removeChild(assistant);
+            assistant = null;
+         }
          if(assistant == null)
          {
-            assistant = new DailyAssistant();
+            assistant = new DailyAssistant(brazil);
             assistant.name = ENTRY_NAME;
             owner.addChild(assistant);
          }
@@ -116,8 +123,11 @@ package narutoos.daily
          }
       }
 
-      public function DailyAssistant()
+      public function DailyAssistant(brazil:Boolean = false)
       {
+         this.brazil = brazil;
+         DailyTrace.loaded(brazil ? "br" : "cn");
+         regionalFactory = new DailyTaskFactory(brazil, this, windowProgress);
          mouseEnabled = false;
          controls = new Sprite();
          controls.name = "dailyControls";
@@ -185,20 +195,19 @@ package narutoos.daily
          taskDefinitions = [
             {id:"wanted", label:"通缉任务", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return new WantedRun(assistant, done, progress);
+               return regionalFactory.create("wanted", done, progress);
             }},
             {id:"quiz", label:"忍者测验", battle:false, create:function(done:Function, progress:Function):IDailyTask
             {
-               return new QuizRun(assistant, done, progress);
+               return regionalFactory.create("quiz", done, progress);
             }},
             {id:"expedition", label:"生存演习", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return new ExpeditionRun(assistant, done, progress,
-                  DailyRegion.isBR && selected.battleSettings ? prepareNextBattle : null);
+               return new ExpeditionRun(assistant, done, progress);
             }},
             {id:"strong", label:"强者降临", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return new StrongRun(assistant, done, progress, windowProgress);
+               return regionalFactory.create("strong", done, progress);
             }},
             {id:"teamDungeon", label:"组队副本", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
@@ -206,18 +215,18 @@ package narutoos.daily
             }},
             {id:"escort", label:"SS 级押镖", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return new EscortTask(assistant, done, progress, 5, windowProgress, Boolean(selected.escortS));
+               return regionalFactory.create("escort", done, progress, 5, Boolean(selected.escortS));
             }},
             {id:"escortS", label:"S 级押镖（1 次）", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return new EscortTask(assistant, done, progress, 4, windowProgress);
+               return regionalFactory.create("escortS", done, progress, 4);
             }},
             {id:"grocery", label:"杂货屋兑换", battle:false, create:function(done:Function, progress:Function):IDailyTask
             {
                return new GroceryTask(assistant, done, progress, groceryOrders, windowProgress);
             }}
          ];
-         if(DailyRegion.isBR)
+         if(brazil)
          {
             taskDefinitions.push({id:"infiniteIllusion", label:"无限幻象扫荡", battle:false, create:function(done:Function, progress:Function):IDailyTask
             {
@@ -281,13 +290,15 @@ package narutoos.daily
          {
             drawBackground(stop.graphics, STOP_WIDTH, STOP_HEIGHT, 0x65352D, 0xCEAC64);
          }
-         stopLabel = makeLabel("停止", 0, 3, STOP_WIDTH, 22, 13, TextFormatAlign.CENTER);
+         stopLabel = makeLabel("停止", 6, 3, STOP_WIDTH - 12, 22, 13, TextFormatAlign.CENTER);
+         stopLabel.name = "progress";
+         stopLabel.multiline = true;
          stop.addChild(stopLabel);
          runtimeControls.addChild(stop);
          addChild(runtimeControls);
          runtimeControls.visible = false;
 
-         autoBattle = new NativeAutoBattle(this);
+         autoBattle = new NativeAutoBattle(this, brazil);
          queue = new DailyQueue(createTask, showProgress, runFinished);
          updateControls();
          addEventListener(Event.ADDED_TO_STAGE, addedToStage);
@@ -310,13 +321,13 @@ package narutoos.daily
          boxEvents.addEventListener("boxHide", boxHidden);
          attachToSupportedDialog(boxManager.getBoxByName(WANTED_DIALOG));
          attachToSupportedDialog(boxManager.getBoxByName(EXPEDITION_DIALOG));
-         attachToSupportedDialog(QuizBox.find(boxManager, stage));
+         attachToSupportedDialog(QuizBox.find(boxManager, stage, brazil));
       }
 
       private function boxShowed(event:Event):void
       {
          var box:Object = Object(event).box;
-         if(QuizBox.matches(box) && queue.activeId == "quiz")
+         if(QuizBox.matches(box, brazil) && queue.activeId == "quiz")
          {
             trackQuiz(box as DisplayObjectContainer);
             refreshHost();
@@ -328,12 +339,12 @@ package narutoos.daily
       private function attachToSupportedDialog(candidate:Object):void
       {
          var box:DisplayObjectContainer = candidate as DisplayObjectContainer;
-         if(box == null || (box.name != WANTED_DIALOG && box.name != EXPEDITION_DIALOG && !QuizBox.matches(box)) || box.stage !== stage ||
+         if(box == null || (box.name != WANTED_DIALOG && box.name != EXPEDITION_DIALOG && !QuizBox.matches(box, brazil)) || box.stage !== stage ||
             !candidate.isShow || !candidate.isShowing)
          {
             return;
          }
-         if(QuizBox.matches(box))
+         if(QuizBox.matches(box, brazil))
          {
             trackQuiz(box);
             if(!queue.running && mapDialog == null) attachToHudDialog(box);
@@ -670,12 +681,35 @@ package narutoos.daily
             safeBounds.y += (safeBounds.height - 900) / 2;
             safeBounds.height = 900;
          }
+         // Keep the waiting reason readable; wrap only when the game viewport is narrow.
+         stopLabel.wordWrap = false;
+         var stopWidth:Number = Math.min(PANEL_WIDTH, safeBounds.width - 20,
+            Math.max(STOP_WIDTH, Math.ceil(stopLabel.textWidth) + 16));
+         stopLabel.width = stopWidth - 12;
+         stopLabel.wordWrap = true;
+         stopLabel.height = Math.ceil(stopLabel.textHeight) + 4;
+         var stopHeight:Number = Math.max(STOP_HEIGHT, stopLabel.height + 6);
+         if(safeBounds.height < stopHeight + 20)
+         {
+            runtimeControls.visible = false;
+            return;
+         }
+         if("label" in stop)
+         {
+            stop.width = stopWidth;
+            stop.height = stopHeight;
+         }
+         else
+         {
+            stop.graphics.clear();
+            drawBackground(stop.graphics, stopWidth, stopHeight, 0x65352D, 0xCEAC64);
+         }
          var candidates:Array = [];
          var inset:Number = 10;
          var minX:Number = safeBounds.left + inset;
-         var maxX:Number = safeBounds.right - STOP_WIDTH - inset;
+         var maxX:Number = safeBounds.right - stopWidth - inset;
          var minY:Number = safeBounds.top + inset;
-         var maxY:Number = safeBounds.bottom - STOP_HEIGHT - inset;
+         var maxY:Number = safeBounds.bottom - stopHeight - inset;
          var scan:Number;
          for(scan = minX; scan <= maxX; scan += 18) candidates.push(new Point(scan, maxY));
          for(scan = maxX; scan >= minX; scan -= 18) candidates.push(new Point(scan, minY));
@@ -693,14 +727,14 @@ package narutoos.daily
                if(mapObstacle != null && mapObstacle.visible) blockedBounds.push(mapObstacle.getBounds(stage));
             }
          }
-         else if(QuizBox.matches(runtimeHost))
+         else if(QuizBox.matches(runtimeHost, brazil))
          {
             collectQuizInteractiveBounds(runtimeHost, stage, blockedBounds);
          }
          var blocked:Boolean;
          for each(var stagePoint:Point in candidates)
          {
-            var candidateBounds:Rectangle = new Rectangle(stagePoint.x, stagePoint.y, STOP_WIDTH, STOP_HEIGHT);
+            var candidateBounds:Rectangle = new Rectangle(stagePoint.x, stagePoint.y, stopWidth, stopHeight);
             blocked = false;
             for each(var blockedBoundsItem:Rectangle in blockedBounds)
             {
@@ -756,7 +790,7 @@ package narutoos.daily
          {
             var player:Object = getDefinitionByName("base.ApplicationData").singleton.selfInfo;
             if(player && uint(player.uin) > 0 && int(player.svrId) > 0 && player.role != null)
-               role = (DailyRegion.isBR ? "br_" : "") + uint(player.uin) + "_" + int(player.svrId) + "_" + int(player.role);
+               role = (brazil ? "br_" : "") + uint(player.uin) + "_" + int(player.svrId) + "_" + int(player.role);
          }
          catch(unavailable:Error) {}
          if(role == choiceRole) return;
@@ -805,6 +839,7 @@ package narutoos.daily
       private function startRun():void
       {
          if(queue.running || standaloneBattle) return;
+         regionalFactory.beginRound();
          groceryOrders = selected.grocery ? GrocerySettings.orders(groceryChoices) : [];
          var groceryEmpty:Boolean = Boolean(selected.grocery) && groceryOrders.length == 0;
          visibilityNote = selected.hidePlayers ? NativePlayerVisibility.ensureHidden(this) : "";
@@ -821,14 +856,19 @@ package narutoos.daily
          }
          if(ids.length == 0 && !selected.hidePlayers && !selected.battleSettings && !groceryEmpty) return;
          standaloneBattle = ids.length == 0 && selected.battleSettings;
-         if(standaloneBattle || (DailyRegion.isBR && selected.battleSettings) ||
-            (!windowProgress.battleReady && (battleTask || selected.battleSettings)))
+         if(standaloneBattle)
          {
-            if(standaloneBattle)
-            {
-               closeSelectionWindow();
-               showProgress("等待下场战斗");
-            }
+            closeSelectionWindow();
+            showProgress("等待下场战斗");
+            prepareNextBattle();
+         }
+         else if(ids.length > 0 && (selected.battleSettings || (!brazil && battleTask)))
+         {
+            autoBattle.startSession(battleConfigured);
+         }
+         else if(brazil && !windowProgress.battleReady && battleTask)
+         {
+            // Keep the existing first-battle preparation when BR's option is off.
             prepareNextBattle();
          }
          if(ids.length == 0)
@@ -882,6 +922,12 @@ package narutoos.daily
 
       private function taskLabel(id:String):String
       {
+         if(id == "battleSettings")
+         {
+            for each(var task:Object in taskDefinitions)
+               if(selected[task.id] && (task.id != "grocery" || GrocerySettings.orders(groceryChoices).length > 0))
+                  return "本轮战斗开启自动＋2倍速";
+         }
          var definition:Object = taskDefinition(id);
          return definition != null ? definition.label : LABELS[id];
       }
@@ -969,6 +1015,7 @@ package narutoos.daily
          var canRun:Boolean = false;
          for each(var id:String in optionIds())
          {
+            if(id == "battleSettings") updateChoiceLabel(choices[id], taskLabel(id));
             updateChoice(choices[id], Boolean(selected[id]), busy);
             if(id != "autoModeAfterDaily" && selected[id] && !busy) canRun = true;
          }
@@ -1019,6 +1066,19 @@ package narutoos.daily
          }
       }
 
+      private static function updateChoiceLabel(control:Sprite, label:String):void
+      {
+         control.accessibilityProperties.name = label;
+         var checkbox:Sprite = control.getChildByName("checkbox") as Sprite;
+         if(checkbox != null) Object(checkbox).label = label;
+         var caption:TextField = control.getChildByName("choiceLabel") as TextField;
+         if(caption != null)
+         {
+            caption.text = label;
+            caption.width = Math.max(156, Math.ceil(caption.textWidth) + 4);
+         }
+      }
+
       internal static function makeChoice(name:String, label:String, activate:Function, y:Number):Sprite
       {
          var control:Sprite = newControl(label, activate);
@@ -1049,6 +1109,7 @@ package narutoos.daily
             marker.y = 5;
             control.addChild(marker);
             var choiceLabel:TextField = makeLabel(label, 24, 2, 156, 24, 14);
+            choiceLabel.name = "choiceLabel";
             choiceLabel.width = Math.max(choiceLabel.width, Math.ceil(choiceLabel.textWidth) + 4);
             control.addChild(choiceLabel);
          }

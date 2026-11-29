@@ -9,11 +9,17 @@ package narutoos.daily
     import flash.utils.getDefinitionByName;
 
     /** Owns one acceptance or refresh at a time, through the original escort UI. */
-    public final class EscortTask implements IDailyTask
+    public final class CnEscortTask implements IDailyTask
     {
         private static const S:int = 4;
         private static const SS:int = 5;
+        private static const MERCHANT_ID:int = 26900601;
+        private static const MERCHANT_MENU:String = "openui,49";
+        private static const DELIVERY_BUTTON:String = "完成任务";
+        private static const BONUS_TITLE:String = "恭喜你获得额外物品奖励！";
+        private static const BONUS_APPEARANCE_MS:uint = 3500;
         private var owner:Sprite;
+        private var logger:DailyTrace;
         private var done:Function;
         private var progress:Function;
         private var grade:int;
@@ -23,6 +29,9 @@ package narutoos.daily
         private var panel:EscortNativePanel;
         private var transit:EscortTransit;
         private var rewardPopup:EscortRewardPopup;
+        private const bonusAppearance:Timer = new Timer(BONUS_APPEARANCE_MS, 1);
+        private var waitingBonus:Boolean;
+        private var bonusState:String;
         private var poll:Timer = new Timer(400);
         private var deadline:Timer = new Timer(45000, 1);
         private var phase:String;
@@ -38,10 +47,11 @@ package narutoos.daily
         private var finalStatus:String;
         private var finalMessage:String;
 
-        public function EscortTask(owner:Sprite, done:Function, progress:Function = null,
-                                   grade:int = 5, windowProgress:Object = null, handleActiveS:Boolean = false)
+        public function CnEscortTask(owner:Sprite, done:Function, progress:Function = null,
+                                   grade:int = 5, windowProgress:Object = null, handleActiveS:Boolean = false, logger:DailyTrace = null)
         {
             this.owner = owner;
+            this.logger = logger;
             this.done = done;
             this.progress = progress;
             this.grade = grade;
@@ -59,10 +69,10 @@ package narutoos.daily
             {
                 if (!owner.stage) throw new Error("游戏画面尚未就绪。");
                 application = getDefinitionByName("base.ApplicationData").singleton;
-                panel = new EscortNativePanel(owner, grade);
-                transit = new EscortTransit(owner);
-                rewardPopup = new EscortRewardPopup(owner);
-                receiptWait.delay = DailyRegion.networkWait(45000);
+                panel = new EscortNativePanel(owner, grade, MERCHANT_ID, MERCHANT_MENU, freeCard, navigationStep);
+                transit = new EscortTransit(owner, DELIVERY_BUTTON, resumeAllowed);
+                rewardPopup = new EscortRewardPopup(owner, BONUS_TITLE);
+                receiptWait.delay = 45000;
                 order = 0;
                 departed = fromAccept = false;
                 outcomes = [];
@@ -81,11 +91,7 @@ package narutoos.daily
             if (!running) return;
             try
             {
-                if (phase == "after" && rewardPopup != null)
-                {
-                    if (rewardPopup.step()) return;
-                    rewardPopup.disarm();
-                }
+                if (phase == "after" && waitingBonus && waitForBonus()) return;
                 var state:Object = transit.read(grade, handleActiveS && !windowProgress.escortSDone);
                 if (state.kind == "other")
                 {
@@ -117,6 +123,7 @@ package narutoos.daily
                     order = int(state.id);
                     orderGrade = int(state.hard);
                     if (orderGrade == S && !trackS(state)) return;
+                    rewardPopup.watchOrder(order);
                     // A final delivery can outlive the last free acceptance.
                     arm("transit", 32 * 60 * 1000);
                     report(label(orderGrade) + " · 在途");
@@ -244,12 +251,18 @@ package narutoos.daily
                 var outcome:String = state.message ? String(state.message) : messages[state.outcome];
                 outcomes.push(outcome ? outcome : "本单已结束。");
                 if (orderGrade == S) completeS();
-                if (state.outcome == "completed") rewardPopup.arm();
-                else rewardPopup.disarm();
+                if (state.outcome == "completed")
+                {
+                    if (logger != null) logger.event("delivery", phase, "after", "bonus-window");
+                    waitingBonus = true;
+                    bonusAppearance.reset();
+                    bonusAppearance.start();
+                }
+                else releaseBonus();
                 receiptWait.reset();
                 order = 0;
                 transit.cancel();
-                transit = new EscortTransit(owner);
+                transit = new EscortTransit(owner, DELIVERY_BUTTON, resumeAllowed);
                 arm("after");
                 report(label(grade) + (grade == S ? " · 本单已结束" : " · 核对余量"));
                 return;
@@ -321,11 +334,53 @@ package narutoos.daily
             if (progress != null) progress(message);
         }
 
+        private static function freeCard(grade:int, price:Object):Boolean
+        {
+            // SS uses its own free quota. An S card must itself have a zero price.
+            return grade == SS || price === 0;
+        }
+
+        private static function resumeAllowed(firstDeparture:Boolean, battleEnded:Boolean):Boolean
+        {
+            return firstDeparture || battleEnded;
+        }
+
+        private function waitForBonus():Boolean
+        {
+            var state:String = rewardPopup.observe();
+            if (state != bonusState)
+            {
+                bonusState = state;
+                if (logger != null) logger.event("reward", phase, phase, state);
+                if (state == EscortRewardPopup.COVERED)
+                    report("奖励窗被其他弹窗遮挡，请先处理当前弹窗。");
+            }
+            if (state == EscortRewardPopup.OPEN || state == EscortRewardPopup.COVERED) return true;
+            if (state == EscortRewardPopup.ABSENT &&
+                (bonusAppearance.currentCount == 0 || rewardPopup.hasExpectedReward())) return true;
+            releaseBonus();
+            return false;
+        }
+
+        private function releaseBonus():void
+        {
+            waitingBonus = false;
+            bonusState = null;
+            bonusAppearance.reset();
+            if (rewardPopup != null) rewardPopup.release();
+        }
+
+        private function navigationStep(event:String, reason:String):void
+        {
+            if (logger != null) logger.event(event, phase, phase, reason);
+        }
+
         private function arm(next:String, limit:int = 45000):void
         {
+            if (logger != null) logger.event("phase", phase, next);
             phase = next;
             deadline.reset();
-            deadline.delay = DailyRegion.networkWait(limit);
+            deadline.delay = limit;
             deadline.start();
         }
 
@@ -344,6 +399,12 @@ package narutoos.daily
         private function removed(event:Event):void { finish(DailyQueue.ABORT, "游戏画面已关闭。"); }
 
         public function cancel():void
+        {
+            if (running && logger != null) logger.event("cancel", phase, "stopped");
+            reset();
+        }
+
+        private function reset():void
         {
             var saved:Object = windowProgress.escortS;
             if (running && transit && saved && (grade == S || handleActiveS))
@@ -370,13 +431,15 @@ package narutoos.daily
             owner.removeEventListener(Event.REMOVED_FROM_STAGE, removed);
             if (panel) panel.cancel();
             if (transit) transit.cancel();
+            releaseBonus();
             rewardPopup = null;
         }
 
         private function finish(status:String, message:String):void
         {
             if (!running) return;
-            cancel();
+            if (logger != null) logger.event("finish", phase, "stopped", status);
+            reset();
             if (done != null) done(status, message);
         }
     }

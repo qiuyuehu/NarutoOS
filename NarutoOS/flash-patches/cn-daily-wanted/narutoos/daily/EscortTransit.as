@@ -7,6 +7,7 @@ package narutoos.daily
     import flash.events.MouseEvent;
     import flash.utils.getDefinitionByName;
     import flash.utils.getQualifiedClassName;
+    import flash.utils.Timer;
 
     /** Reads one native escort task and resumes it through its own task route. */
     public final class EscortTransit
@@ -34,7 +35,7 @@ package narutoos.daily
         private var lockedReceiveTime:uint;
         private var lastX:Number = NaN;
         private var lastY:Number = NaN;
-        private var stableSince:Number;
+        private const positionStable:Timer = new Timer(POLL_STABLE_MS, 1);
         private var observedBattle:Boolean;
         private var observedWatch:Boolean;
         private var battleEnded:Boolean;
@@ -46,10 +47,14 @@ package narutoos.daily
         private var lastAdvanceY:Number = NaN;
         private var active:Boolean;
         private var deliveryNpc:Object;
+        private var deliveryLabel:String;
+        private var resumeAllowed:Function;
 
-        public function EscortTransit(owner:Sprite)
+        public function EscortTransit(owner:Sprite, deliveryLabel:String = null, resumeAllowed:Function = null)
         {
             this.owner = owner;
+            this.deliveryLabel = deliveryLabel;
+            this.resumeAllowed = resumeAllowed;
         }
 
         /**
@@ -152,7 +157,8 @@ package narutoos.daily
 
             var movement:Object = movementState();
             if (movement.moving || !movement.stopped || destinationReached(task) || hasBlockingModal()) return false;
-            if (!newlyAccepted && !battleEnded) return false;
+            if (resumeAllowed != null ? !resumeAllowed(newlyAccepted, battleEnded) : (!newlyAccepted && !battleEnded))
+                return false;
             if (isSameAdvancePosition(movement.x, movement.y)) return false;
 
             var href:String = nativeTaskHref(task);
@@ -202,7 +208,7 @@ package narutoos.daily
             try
             {
                 var deliveryType:Class = getDefinitionByName("narutoos.daily.EscortDeliveryNpc") as Class;
-                deliveryNpc = new deliveryType();
+                deliveryNpc = new deliveryType(deliveryLabel);
             }
             catch (missingDeliveryAdapter:Error) { deliveryNpc = null; }
             active = true;
@@ -302,14 +308,14 @@ package narutoos.daily
             var y:Number = Number(player.y);
             var end:Object = player.endPoint;
             var moving:Boolean = end != null && distance(x, y, Number(end.x), Number(end.y)) > MOVE_EPSILON;
-            var now:Number = new Date().time;
             if (isNaN(lastX) || isNaN(lastY) || distance(x, y, lastX, lastY) > MOVE_EPSILON)
             {
                 lastX = x;
                 lastY = y;
-                stableSince = now;
+                positionStable.reset();
+                positionStable.start();
             }
-            return {moving:moving, stopped:!moving && now - stableSince >= POLL_STABLE_MS, x:x, y:y};
+            return {moving:moving, stopped:!moving && positionStable.currentCount != 0, x:x, y:y};
         }
 
         private function distance(x1:Number, y1:Number, x2:Number, y2:Number):Number
@@ -452,7 +458,8 @@ package narutoos.daily
             var player:Object = playerModel ? playerModel.selfPlayer : null;
             lastX = player == null ? NaN : Number(player.x);
             lastY = player == null ? NaN : Number(player.y);
-            stableSince = new Date().time;
+            positionStable.reset();
+            positionStable.start();
         }
 
         private function isFightLocked():Boolean
@@ -475,14 +482,14 @@ package narutoos.daily
             lockedHard = -1;
             lockedReceiveTime = 0;
             lastX = lastY = lastAdvanceX = lastAdvanceY = NaN;
-            stableSince = 0;
+            positionStable.reset();
             observedBattle = battleEnded = removedReceipt = commitSeen = false;
             observedWatch = false;
             settlementOpening = settlementClicked = false;
             conditionStates = null;
             escortBattleTypes = null;
             deliveryNpc = null;
-            stableSince = 0;
+            positionStable.reset();
             active = false;
         }
     }

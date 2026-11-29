@@ -13,8 +13,9 @@ package narutoos.daily
     import flash.utils.Timer;
 
     /** Completes one Strong Coming battle by using the game's own controls. */
-    public final class StrongRun implements IDailyTask
+    public final class CnStrongRun implements IDailyTask
     {
+        private static const IS_BR:Boolean = false;
         private static const ACTIVITY_ID:int = 55096;
         private static const CHALLENGE_WINDOW:String =
             "com.tencent.morefun.naruto.plugin.befallDungeon.view.window::BefallDungeonChallengeWindow";
@@ -34,6 +35,7 @@ package narutoos.daily
         private static const START_TIMEOUT:int = 30000;
         private static const FIGHT_TIMEOUT:int = 600000;
         private static const RETURN_TIMEOUT:int = 60000;
+        private static const NO_REWARD_WAIT:int = 10000;
 
         private var owner:Sprite;
         private var onFinished:Function;
@@ -50,12 +52,15 @@ package narutoos.daily
         private var challengeBox:Object;
         private var awardBox:Object;
         private var scoreBox:Object;
+        private var closingAwardBox:Object;
+        private var closingScoreBox:Object;
         private var startCommand:Object;
         private var queryCommand:Object;
         private var queryFinishedEvent:String;
         private var awardCommand:Object;
         private var scoreCommand:Object;
         private var phase:String;
+        private const noRewardWait:Timer = new Timer(NO_REWARD_WAIT, 1);
         private const deadline:Timer = new Timer(NAVIGATION_TIMEOUT, 1);
         private var clickedStart:Boolean;
         private var startExecuted:Boolean;
@@ -64,16 +69,34 @@ package narutoos.daily
         private var fightResultDeadlineRefreshed:Boolean;
         private var clickedAward:Boolean;
         private var clickedScore:Boolean;
+        private var resultInstance:Object;
+        private var clickedResultExit:Boolean;
         private var pendingAward:Boolean;
         private var pendingScore:Boolean;
+        private var awardObserved:Boolean;
+        private var scoreExpected:Boolean;
+        private var scoreObserved:Boolean;
+        private var tailComplete:Boolean;
         private var blockedReason:String;
+        private var lastReport:String;
+        private var lastBlockReason:String;
+        private var returnTimeout:int;
+        private var logger:DailyTrace;
 
-        public function StrongRun(owner:Sprite, finished:Function, progress:Function, windowProgress:Object = null)
+        public function CnStrongRun(owner:Sprite, finished:Function, progress:Function,
+                                  windowProgress:Object = null, settlementTimeout:int = RETURN_TIMEOUT, logger:DailyTrace = null)
         {
             this.owner = owner;
             this.onFinished = finished;
             this.onProgress = progress;
             this.windowProgress = windowProgress || {};
+            this.returnTimeout = settlementTimeout;
+            this.logger = logger;
+        }
+
+        private static function networkWait(normalMs:int):int
+        {
+            return IS_BR && normalMs < 900000 ? 900000 : normalMs;
         }
 
         public function get running():Boolean
@@ -88,9 +111,9 @@ package narutoos.daily
                 return;
             }
 
-            phase = "entry";
+            changePhase("waitingMap");
             timer = new Timer(POLL_INTERVAL);
-            armDeadline(DailyRegion.networkWait(NAVIGATION_TIMEOUT));
+            armDeadline(networkWait(NAVIGATION_TIMEOUT));
             timer.addEventListener(TimerEvent.TIMER, onTimer);
             try
             {
@@ -112,17 +135,7 @@ package narutoos.daily
                     finish(DailyQueue.ABORT, "当前已有战斗，请回到可操作的游戏画面后再执行。");
                     return;
                 }
-                if (application.isFightLock)
-                {
-                    finish(DailyQueue.ABORT, "当前角色战斗状态尚未解除，强者降临本轮已中止。");
-                    return;
-                }
-                if (!canWalkToDestination())
-                {
-                    finish(DailyQueue.ABORT, "当前角色尚未恢复可操作，强者降临本轮已中止。");
-                    return;
-                }
-                if (windowProgress.strongDone)
+                if (windowProgress.strongDone && windowProgress.strongTailDone)
                 {
                     if (NativeFightResult.current(owner.stage) != null || topModalBox() != null ||
                         hasOpenStrongPanel() || onOwnerStage(windowProgress.strongClosingPanel))
@@ -130,18 +143,21 @@ package narutoos.daily
                         finish(DailyQueue.ABORT, "请结束强者降临结算并关闭当前游戏弹窗后再执行。");
                         return;
                     }
-                    windowProgress.strongClosingPanel = null;
-                    finish(DailyQueue.COMPLETE, "强者降临本窗口已完成 1/1。");
-                    return;
+                    if (!application.isFightLock && canWalkToDestination())
+                    {
+                        windowProgress.strongClosingPanel = null;
+                        finish(DailyQueue.COMPLETE, "强者降临本窗口已完成 1/1。");
+                        return;
+                    }
                 }
-                report("强者降临 0/1");
+                report(windowProgress.strongDone ? "强者降临 1/1" : "强者降临 0/1");
                 var modelDefs:Class = getDefinitionByName("def.ModelDef") as Class;
                 var team:Object = facade.getInstance().model.retrieveModel(modelDefs.TEAM);
-                if (team == null)
+                if (team == null && !windowProgress.strongDone)
                 {
                     throw new Error("当前游戏页无法读取队伍状态。");
                 }
-                if (team.isJoined)
+                if (!windowProgress.strongDone && team.isJoined)
                 {
                     finish(DailyQueue.ABORT, "当前角色已加入队伍，请离队后再执行强者降临。");
                     return;
@@ -158,19 +174,8 @@ package narutoos.daily
                 owner.addEventListener(Event.REMOVED_FROM_STAGE, onOwnerRemoved);
                 timer.start();
 
-                var manager:Object = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.box.BoxManager");
-                var existing:Object = findVisibleChallenge(manager);
-                if (isVisibleOnOwnerStage(existing))
-                {
-                    challengeBox = existing;
-                    phase = "challenge";
-                    armDeadline(DailyRegion.networkWait(NAVIGATION_TIMEOUT));
-                }
-                else
-                {
-                    navigation = DailyActivity.route(ACTIVITY_ID);
-                    DailyActivity.call(navigation, onNavigationFinished);
-                }
+                if (windowProgress.strongDone) resumeSettlement();
+                else prepareEntry();
             }
             catch (error:Error)
             {
@@ -179,6 +184,110 @@ package narutoos.daily
                     finish(DailyQueue.ABORT, "无法打开强者降临原生入口。" + error.message);
                 }
             }
+        }
+
+        private function prepareEntry():void
+        {
+            if (battleInfo.isFighting)
+            {
+                finish(DailyQueue.ABORT, "当前已有战斗，请回到可操作的游戏画面后再执行。");
+                return;
+            }
+            if (application.isFightLock || !canWalkToDestination())
+            {
+                report("强者降临：等待回到地图");
+                return;
+            }
+            if (hasUnknownTopModal())
+            {
+                report("强者降临：请先处理当前弹窗");
+                return;
+            }
+            var manager:Object = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.box.BoxManager");
+            var existing:Object = findVisibleChallenge(manager);
+            report("正在打开强者降临");
+            if (isVisibleOnOwnerStage(existing))
+            {
+                challengeBox = existing;
+                changePhase("challenge");
+            }
+            else
+            {
+                changePhase("entry");
+                navigation = DailyActivity.route(ACTIVITY_ID);
+                DailyActivity.call(navigation, onNavigationFinished);
+            }
+        }
+
+        private function resumeSettlement():void
+        {
+            battleStarted = true;
+            resultSeen = true;
+            awardObserved = Boolean(windowProgress.strongAwardPanelSeen);
+            scoreExpected = Boolean(windowProgress.strongScoreExpected);
+            scoreObserved = Boolean(windowProgress.strongScorePanelSeen);
+            tailComplete = Boolean(windowProgress.strongTailDone);
+            changePhase("returning", "resume");
+            armDeadline(networkWait(returnTimeout));
+            report("强者降临：战斗已结算，等待退出/回图");
+
+            var retained:Object = windowProgress.strongOpenPanel;
+            if (onOwnerStage(retained))
+            {
+                var retainedClass:String = getQualifiedClassName(retained);
+                if (retainedClass == AWARD_PANEL)
+                {
+                    awardBox = retained;
+                    awardObserved = true;
+                    pendingAward = false;
+                }
+                else if (retainedClass == SCORE_PANEL)
+                {
+                    scoreBox = retained;
+                    scoreObserved = true;
+                    scoreExpected = true;
+                    pendingScore = false;
+                }
+            }
+            else windowProgress.strongOpenPanel = null;
+
+            var top:Object = topModalBox();
+            var className:String = top != null && top !== UNREADABLE_MODAL ? getQualifiedClassName(top) : "";
+            if (className == AWARD_PANEL)
+            {
+                pendingAward = true;
+                acceptStrongBox(top);
+                return;
+            }
+            if (className == SCORE_PANEL)
+            {
+                pendingScore = true;
+                scoreExpected = true;
+                acceptStrongBox(top);
+                return;
+            }
+            if (NativeFightResult.current(owner.stage) != null) return;
+            if (windowProgress.strongScoreRequested && !windowProgress.strongScorePanelSeen)
+            {
+                pendingScore = true;
+                return;
+            }
+            if (windowProgress.strongAwardRequested && !windowProgress.strongAwardPanelSeen)
+            {
+                pendingAward = true;
+                return;
+            }
+            var observedTailComplete:Boolean = Boolean(windowProgress.strongAwardPanelSeen) &&
+                (!scoreExpected || Boolean(windowProgress.strongScorePanelSeen));
+            if (observedTailComplete && top == null && !hasOpenStrongPanel() &&
+                !onOwnerStage(windowProgress.strongClosingPanel) && !application.isFightLock && canWalkToDestination())
+            {
+                tailComplete = true;
+                windowProgress.strongTailDone = true;
+                finish(DailyQueue.COMPLETE, "强者降临结算已由玩家处理，角色已恢复可操作。");
+                return;
+            }
+            blocked("tail", "强者降临：等待本场奖励尾部");
         }
 
         public function cancel():void
@@ -198,6 +307,7 @@ package narutoos.daily
 
         private function onNavigationFinished(event:Event):void
         {
+            if (logger != null) logger.event(event.type == "faild" ? "nav-fail" : "nav-reply");
             DailyActivity.removeListener(navigation, onNavigationFinished);
             navigation = null;
             if (!running)
@@ -211,8 +321,8 @@ package narutoos.daily
             }
             if (phase == "entry")
             {
-                phase = "challenge";
-                armDeadline(DailyRegion.networkWait(NAVIGATION_TIMEOUT));
+                changePhase("challenge");
+                armDeadline(networkWait(NAVIGATION_TIMEOUT));
             }
             var manager:Object = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.box.BoxManager");
             acceptChallengeBox(findVisibleChallenge(manager));
@@ -225,6 +335,7 @@ package narutoos.daily
                 return;
             }
             var box:Object = Object(event).box;
+            if (isStrongBox(box) || (box != null && box.modal && onOwnerStage(box))) noRewardWait.reset();
             if (isStrongBox(box))
             {
                 acceptStrongBox(box);
@@ -249,10 +360,14 @@ package narutoos.daily
             }
             else if (box === awardBox)
             {
+                closingAwardBox = awardBox;
+                if (windowProgress.strongOpenPanel === awardBox) windowProgress.strongOpenPanel = null;
                 awardBox = null;
             }
             else if (box === scoreBox)
             {
+                closingScoreBox = scoreBox;
+                if (windowProgress.strongOpenPanel === scoreBox) windowProgress.strongOpenPanel = null;
                 scoreBox = null;
             }
         }
@@ -268,18 +383,24 @@ package narutoos.daily
             {
                 acceptChallengeBox(box);
             }
-            else if (battleStarted && className == AWARD_PANEL)
+            else if (battleStarted && pendingAward && className == AWARD_PANEL)
             {
                 awardBox = box;
                 pendingAward = false;
                 awardCommand = null;
+                awardObserved = true;
+                windowProgress.strongTailPanelSeen = true;
+                windowProgress.strongAwardPanelSeen = true;
                 countBattle();
             }
-            else if (battleStarted && className == SCORE_PANEL)
+            else if (battleStarted && pendingScore && className == SCORE_PANEL)
             {
                 scoreBox = box;
                 pendingScore = false;
                 scoreCommand = null;
+                scoreObserved = true;
+                windowProgress.strongTailPanelSeen = true;
+                windowProgress.strongScorePanelSeen = true;
                 countBattle();
             }
         }
@@ -293,8 +414,8 @@ package narutoos.daily
             challengeBox = box;
             if (phase == "entry")
             {
-                phase = "challenge";
-                armDeadline(DailyRegion.networkWait(NAVIGATION_TIMEOUT));
+                changePhase("challenge");
+                armDeadline(networkWait(NAVIGATION_TIMEOUT));
             }
         }
 
@@ -336,15 +457,26 @@ package narutoos.daily
             }
             if ((className == AWARD_OPEN_COMMAND || className == SCORE_OPEN_COMMAND) && battleStarted)
             {
+                noRewardWait.reset();
                 if (className == AWARD_OPEN_COMMAND)
                 {
                     awardCommand = command;
                     pendingAward = true;
+                    windowProgress.strongAwardRequested = true;
+                    awardObserved = true;
+                    var data:Object = "data" in command ? command.data : null;
+                    var score:Object = data != null && "scoreInfo" in data ? data.scoreInfo : null;
+                    scoreExpected = score != null && Boolean(score.hasTotalScore) && Number(score.totalScore) > 0;
+                    windowProgress.strongScoreExpected = scoreExpected;
                 }
                 else
                 {
                     scoreCommand = command;
                     pendingScore = true;
+                    scoreExpected = true;
+                    scoreObserved = true;
+                    windowProgress.strongScoreExpected = true;
+                    windowProgress.strongScoreRequested = true;
                 }
                 return;
             }
@@ -364,8 +496,8 @@ package narutoos.daily
                 return;
             }
             startCommand = command;
-            phase = "starting";
-            armDeadline(DailyRegion.networkWait(START_TIMEOUT));
+            changePhase("starting");
+            armDeadline(networkWait(START_TIMEOUT));
         }
 
         private function onBefallQueryFinished(event:Event):void
@@ -385,11 +517,11 @@ package narutoos.daily
             }
             // Query completion is a real response boundary. Give the following
             // panel/navigation step its own deadline in slow BR sessions.
-            if (DailyRegion.isBR) armDeadline(DailyRegion.networkWait(NAVIGATION_TIMEOUT));
+            if (IS_BR) armDeadline(networkWait(NAVIGATION_TIMEOUT));
             if (query.dungeons.length == 0)
             {
-                phase = "unavailable";
-                armDeadline(DailyRegion.networkWait(NAVIGATION_TIMEOUT));
+                changePhase("unavailable");
+                armDeadline(networkWait(NAVIGATION_TIMEOUT));
             }
         }
 
@@ -403,7 +535,7 @@ package narutoos.daily
             if (command === startCommand)
             {
                 startExecuted = true;
-                armDeadline(DailyRegion.networkWait(START_TIMEOUT));
+                armDeadline(networkWait(START_TIMEOUT));
             }
         }
 
@@ -451,6 +583,7 @@ package narutoos.daily
             var fightType:Class = getDefinitionByName("serverProto.fight.FightStartType") as Class;
             if (key == "start")
             {
+                if (logger != null) logger.event("battle-start");
                 if (startCommand == null || !startExecuted ||
                     int(battleInfo.type) != int(fightType.FIGHT_START_TYPE_BEFALL_DUNGEON))
                 {
@@ -459,24 +592,35 @@ package narutoos.daily
                 }
                 battleStarted = true;
                 resultSeen = false;
+                windowProgress.strongTailDone = false;
                 fightResultDeadlineRefreshed = false;
-                phase = "fighting";
-                armDeadline(DailyRegion.networkWait(FIGHT_TIMEOUT));
+                changePhase("fighting");
+                armDeadline(networkWait(FIGHT_TIMEOUT));
+                report("强者降临：战斗中");
             }
             else if (key == "showResult" && battleStarted)
             {
+                if (logger != null) logger.event("battle-result");
                 if (int(battleInfo.type) != int(fightType.FIGHT_START_TYPE_BEFALL_DUNGEON))
                     finish(DailyQueue.ABORT, "战斗结果与强者降临不匹配。");
                 else
                 {
-                    windowProgress.strongDone = true;
-                    if (DailyRegion.isBR && !fightResultDeadlineRefreshed)
+                    if (!resultSeen)
                     {
-                        fightResultDeadlineRefreshed = true;
-                        armDeadline(DailyRegion.networkWait(FIGHT_TIMEOUT));
+                        countBattle();
+                        changePhase("returning");
+                        armDeadline(networkWait(returnTimeout));
+                        report("强者降临：战斗已结算，等待退出/回图");
                     }
                 }
             }
+        }
+
+        private function changePhase(next:String, trigger:String = "state", reason:String = ""):void
+        {
+            var previous:String = phase;
+            phase = next;
+            if (logger != null && previous != next) logger.event(trigger, previous, next, reason);
         }
 
         private function armDeadline(limit:int):void
@@ -517,7 +661,11 @@ package narutoos.daily
 
         private function advance():void
         {
-            if (phase == "challenge")
+            if (phase == "waitingMap")
+            {
+                prepareEntry();
+            }
+            else if (phase == "challenge")
             {
                 startNativeChallenge();
             }
@@ -534,7 +682,7 @@ package narutoos.daily
             }
             else if (phase == "returning")
             {
-                closeRewardPanels();
+                settleResultAndRewards();
                 if (running) confirmReturnedToGame();
             }
             else if (phase == "unavailable")
@@ -549,12 +697,28 @@ package narutoos.daily
 
         private function startNativeChallenge():void
         {
+            if (battleInfo.isFighting)
+            {
+                finish(DailyQueue.ABORT, "当前已有战斗，强者降临本轮已中止。");
+                return;
+            }
+            if (application.isFightLock)
+            {
+                report("强者降临：等待回到地图");
+                return;
+            }
+            if (hasUnknownTopModal())
+            {
+                report("强者降临：请先处理当前弹窗");
+                return;
+            }
             if (!isVisibleOnOwnerStage(challengeBox))
             {
                 var manager:Object = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.box.BoxManager");
                 acceptChallengeBox(findVisibleChallenge(manager));
                 if (!isVisibleOnOwnerStage(challengeBox))
                 {
+                    report("正在打开强者降临：等待挑战面板");
                     return;
                 }
             }
@@ -567,7 +731,7 @@ package narutoos.daily
             if (!isEnabledVisible(button))
             {
                 if (closeForLockedDifficulty(challengeBox, content, button)) return;
-                finish(DailyQueue.ABORT, "强者降临原生开始按钮不可用，无法确认游戏给出的原因。");
+                report("强者降临：等待开始按钮就绪");
                 return;
             }
             var facade:Object = getDefinitionByName("com.tencent.morefun.framework.apf.core.facade.Facade");
@@ -581,11 +745,13 @@ package narutoos.daily
             var topModal:Object = topModalBox();
             if (hasUnknownTopModal() || (topModal != null && topModal !== challengeBox))
             {
+                report("强者降临：请先处理当前弹窗");
                 return;
             }
             clickedStart = true;
-            phase = "starting";
-            armDeadline(DailyRegion.networkWait(START_TIMEOUT));
+            report("强者降临：已点开始，等待进入战斗");
+            changePhase("starting");
+            armDeadline(networkWait(START_TIMEOUT));
             // A previously opened challenge can expire before its start button is clicked.
             // Only accept the game's own closure tip produced synchronously by this click.
             var layerType:Class = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.layer.LayerManager") as Class;
@@ -598,7 +764,7 @@ package narutoos.daily
                 var body:Sprite = tip.getChildAt(0) as Sprite;
                 var label:TextField = body && body.numChildren ? body.getChildAt(0) as TextField : null;
                 if (label && (label.text == "降临副本已关闭" ||
-                    (DailyRegion.isBR && label.text == "A Fase de Chegada encerrou-se"))) closedTip = true;
+                    (IS_BR && label.text == "A Fase de Chegada encerrou-se"))) closedTip = true;
             };
             if (tipsLayer) tipsLayer.addEventListener(Event.ADDED, observeTip);
             try
@@ -625,8 +791,26 @@ package narutoos.daily
             if (!battleStarted)
             {
                 battleStarted = true;
-                phase = "fighting";
-                armDeadline(DailyRegion.networkWait(FIGHT_TIMEOUT));
+                windowProgress.strongTailDone = false;
+                changePhase("fighting");
+                armDeadline(networkWait(FIGHT_TIMEOUT));
+                report("强者降临：战斗中");
+            }
+        }
+
+        private function settleResultAndRewards():void
+        {
+            closeGenericResult();
+            if (!battleInfo.isFighting && awardBox == null && scoreBox == null)
+                acceptStrongBox(topModalBox());
+            closeRewardPanels();
+            if (closingAwardBox != null && !onOwnerStage(closingAwardBox)) closingAwardBox = null;
+            if (closingScoreBox != null && !onOwnerStage(closingScoreBox)) closingScoreBox = null;
+            if (awardObserved && !pendingAward && awardBox == null && closingAwardBox == null &&
+                (!scoreExpected || (scoreObserved && !pendingScore && scoreBox == null && closingScoreBox == null)))
+            {
+                tailComplete = true;
+                windowProgress.strongTailDone = true;
             }
         }
 
@@ -649,12 +833,30 @@ package narutoos.daily
                 return;
             }
             countBattle();
-            var exitButton:InteractiveObject = NativeFightResult.exitButton(result);
-            if (exitButton != null)
+            waitForReturn();
+            closeGenericResult();
+        }
+
+        private function closeGenericResult():void
+        {
+            var result:Object = NativeFightResult.current(owner.stage);
+            if (result == null)
             {
-                waitForReturn();
-                exitButton.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true, false));
+                resultInstance = null;
+                clickedResultExit = false;
+                return;
             }
+            var stableInstance:Object = "ui" in result && result.ui != null ? result.ui : result;
+            if (stableInstance !== resultInstance)
+            {
+                resultInstance = stableInstance;
+                clickedResultExit = false;
+            }
+            if (clickedResultExit || hasUnknownTopModal()) return;
+            var exitButton:InteractiveObject = NativeFightResult.exitButton(result);
+            if (exitButton == null) return;
+            clickedResultExit = true;
+            exitButton.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true, false));
         }
 
         private function countBattle():void
@@ -667,8 +869,9 @@ package narutoos.daily
 
         private function waitForReturn():void
         {
-            phase = "returning";
-            armDeadline(DailyRegion.networkWait(RETURN_TIMEOUT));
+            changePhase("returning");
+            armDeadline(networkWait(returnTimeout));
+            report("强者降临：战斗已结算，等待退出/回图");
         }
 
         private function closeRewardPanels():void
@@ -709,17 +912,54 @@ package narutoos.daily
 
         private function confirmReturnedToGame():void
         {
-            if (!resultSeen || battleInfo.isFighting || NativeFightResult.current(owner.stage) != null ||
-                application.isFightLock ||
-                pendingAward || pendingScore || hasUnknownTopModal() || hasOpenStrongPanel())
+            if (!resultSeen) { blocked("result", "强者降临：等待本场结算证据"); return; }
+            if (battleInfo.isFighting) { blocked("battle", "强者降临：战斗已结算，等待战斗退出"); return; }
+            if (NativeFightResult.current(owner.stage) != null) { blocked("result-ui", "强者降临：等待战果界面退场"); return; }
+            if (application.isFightLock) { blocked("fight-lock", "强者降临：等待操作锁释放"); return; }
+            if (pendingAward) { blocked("award-request", "强者降临：等待奖励页面打开"); return; }
+            if (pendingScore) { blocked("score-request", "强者降临：等待积分页面打开"); return; }
+            if (hasUnknownTopModal()) { blocked("unknown-modal", "强者降临：请先处理当前弹窗"); return; }
+            if (hasOpenStrongPanel()) { blocked("strong-panel", "强者降临：等待奖励/积分界面退场"); return; }
+            if (!canWalkToDestination()) { blocked("walk", "强者降临：等待角色恢复可操作"); return; }
+            if (!tailComplete)
             {
+                // CN permits a no-reward battle after ten continuously operable real seconds.
+                // Once any reward command/panel is known, only its native tail can complete it.
+                if (awardObserved || scoreObserved || scoreExpected ||
+                    windowProgress.strongAwardRequested || windowProgress.strongScoreRequested)
+                {
+                    blocked("tail", "强者降临：等待本场奖励尾部");
+                    return;
+                }
+                if (!noRewardWait.running && noRewardWait.currentCount == 0)
+                {
+                    noRewardWait.start();
+                    // A late return to the map still gets a full observation window.
+                    armDeadline(Math.max(returnTimeout, NO_REWARD_WAIT + POLL_INTERVAL * 2));
+                }
+                if (noRewardWait.currentCount == 0)
+                {
+                    blocked("no-reward", "强者降临：等待奖励页面（最多 10 秒）");
+                    return;
+                }
+                windowProgress.strongTailDone = true;
+                if (logger != null) logger.event("no-reward", phase, "done");
+                finish(DailyQueue.COMPLETE, "强者降临本次挑战已完成，10 秒内未出现奖励页面。");
                 return;
             }
-            if (!canWalkToDestination())
-            {
-                return;
-            }
+            lastBlockReason = null;
             finish(DailyQueue.COMPLETE, "强者降临本次挑战已完成，角色已恢复可操作。");
+        }
+
+        private function blocked(reason:String, message:String):void
+        {
+            if (reason != "no-reward") noRewardWait.reset();
+            if (reason != lastBlockReason)
+            {
+                lastBlockReason = reason;
+                if (logger != null) logger.event("blocked", phase, phase, reason);
+            }
+            report(message);
         }
 
         private function canWalkToDestination():Boolean
@@ -733,8 +973,14 @@ package narutoos.daily
 
         private function timeoutMessage():String
         {
-            if (phase == "entry" || phase == "challenge")
+            if (phase == "waitingMap" || phase == "entry" || phase == "challenge")
             {
+                if (lastReport != null && lastReport.indexOf("当前弹窗") >= 0)
+                    return "强者降临被当前弹窗遮挡，等待处理超时，已中止本轮。";
+                if (phase == "waitingMap" || application.isFightLock || !canWalkToDestination())
+                    return "强者降临等待回到可操作地图超时，已中止本轮。";
+                if (isVisibleOnOwnerStage(challengeBox))
+                    return "强者降临等待原生开始按钮就绪超时，已中止本轮。";
                 return "等待强者降临原生入口或挑战面板超时，已中止本轮。";
             }
             if (phase == "starting")
@@ -749,11 +995,15 @@ package narutoos.daily
             {
                 return "等待游戏确认角色可操作状态超时，无法安全交接。";
             }
+            if (resultSeen && !awardObserved)
+                return "强者降临已结算，但未收到本场奖励尾部，已停止等待；请处理结算后再继续。";
             return "等待强者降临结算关闭及角色恢复可操作超时，已中止本轮。";
         }
 
         private function report(message:String):void
         {
+            if (message == lastReport) return;
+            lastReport = message;
             if (onProgress != null)
             {
                 onProgress(message);
@@ -778,9 +1028,20 @@ package narutoos.daily
         {
             if (windowProgress.strongDone)
             {
-                if (onOwnerStage(scoreBox)) windowProgress.strongClosingPanel = scoreBox;
-                else if (onOwnerStage(awardBox)) windowProgress.strongClosingPanel = awardBox;
+                if (onOwnerStage(closingScoreBox)) windowProgress.strongClosingPanel = closingScoreBox;
+                else if (onOwnerStage(closingAwardBox)) windowProgress.strongClosingPanel = closingAwardBox;
+                else if (onOwnerStage(scoreBox))
+                {
+                    if (clickedScore) windowProgress.strongClosingPanel = scoreBox;
+                    else windowProgress.strongOpenPanel = scoreBox;
+                }
+                else if (onOwnerStage(awardBox))
+                {
+                    if (clickedAward) windowProgress.strongClosingPanel = awardBox;
+                    else windowProgress.strongOpenPanel = awardBox;
+                }
             }
+            noRewardWait.reset();
             deadline.stop();
             if (timer != null)
             {
@@ -811,7 +1072,7 @@ package narutoos.daily
             {
                 battleEvents.removeEventListener(battleUpdateEvent, onBattleUpdate);
             }
-            phase = null;
+            changePhase(null, "finish");
             boxEvents = null;
             commandEvents = null;
             battleEvents = null;
@@ -822,6 +1083,10 @@ package narutoos.daily
             challengeBox = null;
             awardBox = null;
             scoreBox = null;
+            resultInstance = null;
+            clickedResultExit = false;
+            closingAwardBox = null;
+            closingScoreBox = null;
             startCommand = null;
             awardCommand = null;
             scoreCommand = null;
@@ -875,7 +1140,12 @@ package narutoos.daily
         {
             // BoxManager removes a closing panel from showingList before its exit tween ends.
             // Keep waiting on the observed instance until it leaves the stage or reports boxHided.
-            if (onOwnerStage(challengeBox) || onOwnerStage(awardBox) || onOwnerStage(scoreBox)) return true;
+            if (onOwnerStage(challengeBox) || onOwnerStage(awardBox) || onOwnerStage(scoreBox) ||
+                onOwnerStage(closingAwardBox) || onOwnerStage(closingScoreBox) ||
+                onOwnerStage(windowProgress.strongClosingPanel) ||
+                onOwnerStage(windowProgress.strongOpenPanel)) return true;
+            if (windowProgress.strongClosingPanel != null) windowProgress.strongClosingPanel = null;
+            if (windowProgress.strongOpenPanel != null) windowProgress.strongOpenPanel = null;
             var manager:Object = getDefinitionByName("com.tencent.morefun.naruto.plugin.ui.box.BoxManager");
             if (manager == null || !(manager.showingList is Array)) return true;
             for each (var box:Object in manager.showingList)
@@ -912,8 +1182,8 @@ package narutoos.daily
             }
             blockedReason = reason;
             challengeBox = box;
-            phase = "unavailable";
-            armDeadline(DailyRegion.networkWait(NAVIGATION_TIMEOUT));
+            changePhase("unavailable");
+            armDeadline(networkWait(NAVIGATION_TIMEOUT));
             closeButton.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true, false));
             return true;
         }

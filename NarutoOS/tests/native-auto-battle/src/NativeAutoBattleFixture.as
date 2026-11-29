@@ -68,7 +68,16 @@ package
                 "quiz hands off to auto mode and cancels battle preparation",
                 "BR auto challenge waits for its delayed native acknowledgment",
                 "Daily Assistant battle settings re-arm on a later execution in the same window",
-                "BR in-flight native auto request waits for matching success receipt"];
+                "BR in-flight native auto request waits for matching success receipt",
+                "CN session handles four fights on one view and respects manual changes",
+                "BR session handles four fights with preserved or reset settings",
+                "Daily Assistant CN continuously covers battle tasks and stops with the queue",
+                "Daily Assistant BR with the option off leaves the second fight to the player",
+                "Daily Assistant BR with the option on covers multiple fights before handoff",
+                "BR late notifications do not unlock pending requests on a reused view",
+                "BR cancel and restart retain the new fight's independent request protection",
+                "BR controller preserves its region when another HUD changes the active region",
+                "BR waits even if the native opening request starts with a selected button"];
             passes = [];
             failures = [];
             runScenario();
@@ -237,6 +246,72 @@ package
                             autoStatus(true);
                             speedStatus(true);
                         }), wait(300), expect(0, 0, 1)];
+                case 18:
+                    return [step(startSession), step(enterFight), wait(520), expect(1, 1, 1),
+                        step(function():void { autoStatus(false); speedStatus(false); }),
+                        wait(270), expect(1, 1, 1),
+                        step(function():void { reuseBattle(true, false); }), wait(290), expect(1, 2, 2),
+                        step(function():void { reuseBattle(true, true); }), wait(290), expect(1, 2, 3),
+                        step(function():void { reuseBattle(false, false); }), wait(520), expect(2, 3, 4),
+                        step(cancelHelper), step(function():void { reuseBattle(false, false); }),
+                        wait(280), expect(2, 3, 4)];
+                case 19:
+                    return [step(function():void { DailyRegionFixture.setBR(true); }), step(startSession),
+                        step(enterFight), wait(520), expect(1, 1, 1),
+                        step(function():void { reuseBattle(true, false); }), wait(290), expect(1, 2, 2),
+                        step(function():void { reuseBattle(true, true); }), wait(290), expect(1, 2, 3),
+                        step(function():void { reuseBattle(false, false); }), wait(520), expect(2, 3, 4)];
+                case 20:
+                    return [step(function():void { startDaily("wanted", false); }), wait(250),
+                        step(enterFight), wait(360), step(function():void { expectDaily(1, 1, false); }),
+                        step(function():void { reuseBattle(true, false); }), wait(280),
+                        step(function():void { expectDaily(1, 2, false); }),
+                        step(stopDaily), step(function():void { reuseBattle(false, false); }), wait(280),
+                        step(function():void { expectDaily(1, 2, false); })];
+                case 21:
+                    return [step(function():void { startDaily("wanted", false, true, true); }), wait(250),
+                        step(enterFight), wait(520), step(function():void { expectDaily(1, 1, false); }),
+                        step(function():void { reuseBattle(false, false); }), wait(290),
+                        step(function():void { expectDaily(1, 1, false); })];
+                case 22:
+                    return [step(function():void { startDaily("quiz", true, false, true); }), wait(250),
+                        step(enterFight), wait(360), step(function():void { expectDaily(1, 1, false); }),
+                        step(function():void { reuseBattle(true, false); }), wait(280),
+                        step(function():void { expectDaily(1, 2, false); }),
+                        step(setIdle), step(function():void { QuizRun.complete(); }), wait(180),
+                        step(function():void { autoStatus(false); speedStatus(false); enterFight(); }),
+                        wait(290), step(function():void { expectDaily(1, 2, true); })];
+                case 23:
+                    return [step(startSession), step(enterFight), step(requestNativeAuto),
+                        wait(300), expect(0, 1, 0),
+                        step(function():void { reuseBattle(false, false); }), step(requestNativeAuto),
+                        step(function():void { notifyNativeAuto(true); }),
+                        wait(290), expect(0, 2, 0),
+                        step(function():void { notifyNativeAuto(false); }),
+                        wait(290), expect(0, 2, 0),
+                        step(function():void { reuseBattle(false, false); }), wait(520), expect(1, 3, 1)];
+                case 24:
+                    return [step(startSession), step(enterFight), step(requestNativeAuto), wait(290), expect(0, 1, 0),
+                        step(cancelHelper), step(setIdle), step(function():void { speedStatus(false); }),
+                        step(startSession), step(enterFight), step(requestNativeAuto),
+                        step(function():void { notifyNativeAuto(false); }), wait(310), expect(0, 2, 0),
+                        step(function():void { notifyNativeAuto(true); }), wait(270), expect(0, 2, 0),
+                        step(cancelHelper), step(function():void { notifyNativeAuto(true); }),
+                        wait(290), expect(0, 2, 0)];
+                case 25:
+                    return [step(function():void { DailyRegionFixture.setBR(true); }), step(startSession),
+                        step(function():void { DailyRegionFixture.setBR(false); }), step(enterFight),
+                        step(function():void { BattleData.singleton.isAutoChallenge = true; }),
+                        wait(290), expect(0, 1, 0), step(function():void { notifyNativeAuto(true); }),
+                        wait(290), expect(0, 1, 1)];
+                case 26:
+                    return [step(startSession), step(enterFight), step(function():void {
+                            autoStatus(true);
+                            speedStatus(true);
+                            requestNativeAuto();
+                        }), wait(290), expect(0, 0, 0),
+                        step(function():void { notifyNativeAuto(false); }), wait(280), expect(0, 0, 0),
+                        step(function():void { notifyNativeAuto(true); }), wait(280), expect(0, 0, 1)];
                 default:
                     return [step(start), step(enterFight), step(function():void {
                             AutoBattleProbe.deferAutoAck = true;
@@ -264,7 +339,7 @@ package
 
         private function start():void
         {
-            if (helper == null) helper = new NativeAutoBattle(owner);
+            if (helper == null) helper = new NativeAutoBattle(owner, scenarioIndex == 15 || scenarioIndex == 17);
             helper.startNext(function():void
             {
                 if (helper.running) throw new Error("helper was still listening at completion");
@@ -272,17 +347,27 @@ package
             });
         }
 
+        private function startSession():void
+        {
+            if (helper == null) helper = new NativeAutoBattle(owner, scenarioIndex == 19 || scenarioIndex >= 23);
+            helper.startSession(function():void
+            {
+                if (!helper.running) throw new Error("session stopped after one fight");
+                completions++;
+            });
+        }
+
         private function autoStatus(enabled:Boolean):void
         {
             BattleTypeGroup.autoEnabled = enabled;
-            AutoBattleProbe.autoButton.selected = enabled;
+            if (AutoBattleProbe.autoButton != null) AutoBattleProbe.autoButton.selected = enabled;
         }
 
         private function speedStatus(enabled:Boolean):void
         {
             BattleData.singleton.isSpeedUp = enabled;
             BattleTypeGroup.speedEnabled = enabled;
-            AutoBattleProbe.speedButton.selected = enabled;
+            if (AutoBattleProbe.speedButton != null) AutoBattleProbe.speedButton.selected = enabled;
         }
 
         private function cancelHelper():void { if (helper != null) helper.cancel(); }
@@ -300,6 +385,22 @@ package
         }
         private function setIdle():void { setActive(false, 0); }
         private function enterFight():void { setActive(true, FightStartType.FIGHT_START_TYPE_BEFALL_DUNGEON); }
+
+        private function reuseBattle(autoEnabled:Boolean, speedEnabled:Boolean):void
+        {
+            if (battleView == null || layer == null) throw new Error("cannot reuse a missing battle view");
+            ApplicationData.singleton.battle.update("end");
+            autoStatus(autoEnabled);
+            speedStatus(speedEnabled);
+            ApplicationData.singleton.battle.update("start");
+        }
+
+        private function stopDaily():void
+        {
+            var controls:Sprite = owner.stage.getChildByName("narutoosDailyRuntimeControls") as Sprite;
+            if (controls == null || !controls.visible) throw new Error("daily stop control is unavailable");
+            controls.getChildByName("stop").dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
+        }
 
         private function startDaily(taskId:String, battleSettings:Boolean, disableAutoModeAfterDaily:Boolean = false,
                                     brazil:Boolean = false):void
@@ -358,6 +459,17 @@ package
                 new AutoBattleCommandEvent("commandExecute", command));
         }
 
+        private function requestNativeAuto():void
+        {
+            dispatchAutoCommand(new RequestAutoFightCommand());
+        }
+
+        private function notifyNativeAuto(enabled:Boolean):void
+        {
+            dispatchAutoCommand(new NotifyAutoFightCommand(enabled));
+            autoStatus(enabled);
+        }
+
         private function expectDaily(autoClicks:int, speedClicks:int, reachedAutoMode:Boolean):void
         {
             var actual:String = [AutoBattleProbe.autoClicks, AutoBattleProbe.speedClicks].join(", ");
@@ -375,7 +487,6 @@ package
 
         private function setActive(value:Boolean, fightType:int):void
         {
-            ApplicationData.singleton.battle.isFighting = value;
             if (BattleData.singleton != null)
             {
                 BattleData.singleton.fightState = value ? BattleData.FIGHT_STATE_FIGHTING : 0;
@@ -398,11 +509,13 @@ package
                 battleView = null;
                 if (BattleData.singleton != null) BattleData.singleton.isSpeedUp = false;
             }
+            ApplicationData.singleton.battle.update(value ? "start" : "end");
         }
 
         private function reset():void
         {
             cancelHelper();
+            helper = null;
             if (dailyAssistant != null && dailyAssistant.parent != null) dailyAssistant.parent.removeChild(dailyAssistant);
             dailyAssistant = null;
             var oldModal:DisplayObject = owner.stage != null ? owner.stage.getChildByName("dailyAssistantModal") : null;

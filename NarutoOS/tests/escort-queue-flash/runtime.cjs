@@ -263,6 +263,104 @@ app.whenReady().then(async () => {
       assert.deepEqual(state.started, [task]);
     }
     console.log('PASS each single-grade run leaves the other grade in transit untouched');
+
+    if (process.argv.includes('--10x')) {
+      const wallStart = Date.now();
+      const gameStart = (await call('snapshot')).gameClock;
+      await wait(700);
+      const gameDelta = (await call('snapshot')).gameClock - gameStart;
+      const wallDelta = Date.now() - wallStart;
+      assert(gameDelta > wallDelta * 8, `10x injection missing: game=${gameDelta}ms wall=${wallDelta}ms`);
+      console.log('PASS escort fixture confirms accelerated Flash clock');
+    }
+
+    await call('reset');
+    await call('panel', 'list|complete|0|0|0|今日押镖已完成');
+    await call('transit', 'active|111|');
+    await call('start', 'escort,next');
+    await until(current => current.progress.includes('SS 押镖 · 在途'), 'reward case did not begin in transit');
+    await call('transit', 'ended|111||5|completed');
+    await until(current => current.progress.includes('SS 押镖 · 核对余量'), 'completed delivery receipt was not observed');
+    await call('transit', 'none|0|');
+    await wait(700); // The first reward polls have already found no popup.
+    state = await call('snapshot');
+    assert.deepEqual(state.started, ['escort'], 'queue must stay on the completed escort during the reward appearance window');
+    await call('popup', 'covered');
+    state = await until(current => current.progress.includes('奖励窗被其他弹窗遮挡，请先处理当前弹窗。'), 'covered reward should warn instead of clicking through');
+    assert.equal(state.rewardClicks, 0);
+    await wait(3700); // The reward is known, so the appearance deadline must no longer release ownership.
+    state = await call('snapshot');
+    assert.deepEqual(state.started, ['escort'], 'an obscured identified reward must retain ownership past the appearance deadline');
+    assert.equal(state.rewardClicks, 0, 'does not click the reward through its cover');
+    await call('uncoverPopup');
+    state = await until(current => current.rewardClicks === 1, 'uncovered reward was not confirmed');
+    assert.deepEqual(state.started, ['escort'], 'wait for the native reward popup to close after one click');
+    await wait(500);
+    assert.equal((await call('snapshot')).rewardClicks, 1, 'does not click the owned reward twice while it remains open');
+    await call('closePopup');
+    await wait(500);
+    assert.deepEqual((await call('snapshot')).started, ['escort'], 'removal from showingList starts a close animation, not a completed close');
+    await call('finishPopupClose');
+    state = await until(current => current.started.length === 2, 'queue did not hand off after the owned reward closed');
+    await call('completeNext');
+    state = await call('snapshot');
+    assert.deepEqual(state.started, ['escort', 'next']);
+    assert.equal(state.rewardClicks, 1);
+    console.log('PASS late escort reward stays owned, blocked popup warns without click-through, and handoff waits for close');
+
+    await call('reset');
+    await call('panel', 'list|complete|0|0|0|今日押镖已完成');
+    await call('transit', 'active|112|');
+    await call('start', 'escort,next');
+    await until(current => current.progress.includes('SS 押镖 · 在途'), 'no-reward case did not begin in transit');
+    await call('transit', 'ended|112||5|completed');
+    await until(current => current.progress.includes('SS 押镖 · 核对余量'), 'no-reward delivery receipt was not observed');
+    await call('transit', 'none|0|');
+    await wait(700);
+    assert.deepEqual((await call('snapshot')).started, ['escort'], 'do not skip the appearance window after the first empty poll');
+    state = await until(current => current.started.length === 2, 'no-popup escort did not hand off after the finite appearance wait', 4500);
+    assert.equal(state.rewardClicks, 0);
+    await call('completeNext');
+    state = await call('snapshot');
+    assert.deepEqual(state.started, ['escort', 'next']);
+    console.log('PASS no bonus popup hands off after one bounded appearance wait');
+
+    await call('reset');
+    await call('panel', 'list|complete|0|0|0|今日押镖已完成');
+    await call('transit', 'active|114|');
+    await call('start', 'escort,next');
+    await until(current => current.progress.includes('SS 押镖 · 在途'), 'delayed native reward case did not begin in transit');
+    await call('transit', 'ended|114||5|completed');
+    await until(current => current.progress.includes('SS 押镖 · 核对余量'), 'delayed native reward receipt was not observed');
+    await call('transit', 'none|0|');
+    await call('rewardReceipt');
+    await wait(3700);
+    state = await call('snapshot');
+    assert.deepEqual(state.started, ['escort'], 'identified native reward must retain ownership while its panel is loading');
+    await call('showPreparedPopup');
+    state = await until(current => current.rewardClicks === 1, 'delayed identified reward was not confirmed');
+    await call('closePopup');
+    await call('finishPopupClose');
+    state = await until(current => current.started.length === 2, 'delayed identified reward did not hand off after close');
+    assert.equal(state.rewardClicks, 1);
+    console.log('PASS identified escort reward remains owned when its native panel appears after the appearance window');
+
+    await call('reset', 'br');
+    await call('panel', 'list|complete|0|0|0|今日押镖已完成');
+    await call('transit', 'active|113|');
+    await call('start', 'escort,next');
+    await until(current => current.progress.includes('SS 押镖 · 在途'), 'BR reward case did not begin in transit');
+    await call('transit', 'ended|113||5|completed');
+    await until(current => current.progress.includes('SS 押镖 · 核对余量'), 'BR delivery receipt was not observed');
+    await call('transit', 'none|0|');
+    await call('popup', 'pt');
+    state = await until(current => current.rewardClicks === 1, 'BR task did not confirm its Portuguese reward');
+    assert.deepEqual(state.started, ['escort']);
+    await call('closePopup');
+    await call('finishPopupClose');
+    state = await until(current => current.started.length === 2, 'BR task did not hand off after reward window left the stage');
+    assert.equal(state.rewardClicks, 1);
+    console.log('PASS BR escort independently handles the Portuguese reward and hands off once after it closes');
     app.exit(0);
   } catch (error) {
     console.error(error);

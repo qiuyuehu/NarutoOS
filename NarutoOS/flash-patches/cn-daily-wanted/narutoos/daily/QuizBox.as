@@ -8,16 +8,16 @@ package narutoos.daily
         private static const NAME:String = "QuizPanel";
         private static const NATIVE_CLASS:String = "com.tencent.morefun.naruto.plugin.quiz.view::QuizPanel";
 
-        public static function matches(box:Object):Boolean
+        public static function matches(box:Object, brazil:Boolean):Boolean
         {
             if (box == null) return false;
             // BR omits the BaseBox name argument, so its panel is named baseBox<N>.
-            return (!DailyRegion.isBR && box.name == NAME) || getQualifiedClassName(box) == NATIVE_CLASS;
+            return (!brazil && box.name == NAME) || getQualifiedClassName(box) == NATIVE_CLASS;
         }
 
-        public static function find(manager:Object, stage:Stage):Object
+        public static function find(manager:Object, stage:Stage, brazil:Boolean):Object
         {
-            if (!DailyRegion.isBR)
+            if (!brazil)
             {
                 var named:Object = manager.getBoxByName(NAME);
                 return isOpening(named, stage) ? named : null;
@@ -25,7 +25,7 @@ package narutoos.daily
 
             for each (var candidate:Object in manager.showingList)
             {
-                if (matches(candidate) && isOpening(candidate, stage)) return candidate;
+                if (matches(candidate, brazil) && isOpening(candidate, stage)) return candidate;
             }
             return null;
         }

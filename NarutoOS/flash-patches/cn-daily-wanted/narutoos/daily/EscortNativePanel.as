@@ -31,6 +31,7 @@ package narutoos.daily
         private var owner:Sprite;
         private var grade:int;
         private var gradeLabel:String;
+        private var freeCard:Function;
         private var model:Object;
         private var listResponseAtOpen:int = -1;
         private var countRevisionAtOpen:int = -1;
@@ -44,14 +45,17 @@ package narutoos.daily
         private var entry:EscortEntry;
         private var closingPanel:DisplayObject;
 
-        public function EscortNativePanel(owner:Sprite, grade:int = SS_HARD)
+        public function EscortNativePanel(owner:Sprite, grade:int = SS_HARD, merchantId:int = 26900601,
+                                          menuAction:String = "openui,49", freeCard:Function = null,
+                                          onNavigation:Function = null)
         {
             if (grade != S_HARD && grade != SS_HARD) throw new ArgumentError("无法识别押镖等级。");
             this.owner = owner;
             this.grade = grade;
             gradeLabel = grade == S_HARD ? "S 级" : "SS 级";
             model = taskModel();
-            entry = new EscortEntry(owner);
+            this.freeCard = freeCard;
+            entry = new EscortEntry(owner, merchantId, menuAction, onNavigation);
             if (model != null && "addEventListener" in model)
                 model.addEventListener("update", modelUpdated);
         }
@@ -306,7 +310,8 @@ package narutoos.daily
         {
             // S must have a zero configured price. SS uses its own free-accept quota.
             return hasGrade(info, grade) && int(info.id) > 0 && int(info.state) == receiveAble() &&
-                (grade == SS_HARD || info.cfg.receiveDeductYuanbao === 0);
+                (freeCard != null ? freeCard(grade, info.cfg.receiveDeductYuanbao) :
+                    (grade == SS_HARD || info.cfg.receiveDeductYuanbao === 0));
         }
 
         private function hasGrade(info:Object, hard:int):Boolean

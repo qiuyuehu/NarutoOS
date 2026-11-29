@@ -10,8 +10,9 @@ package
     import flash.external.ExternalInterface;
     import flash.text.TextField;
     import flash.utils.setTimeout;
-    import narutoos.daily.DailyRegionFixture;
-    import narutoos.daily.QuizRun;
+    import narutoos.daily.BrQuizRun;
+    import narutoos.daily.CnQuizRun;
+    import narutoos.daily.IDailyTask;
     import task.commands.HrefEventCommand;
 
     public final class QuizWindowFixture extends Sprite
@@ -48,14 +49,14 @@ package
             }
 
             var test:Object = cases.shift();
-            DailyRegionFixture.setBR(test.br);
             var clicks:Array = [];
             var routes:int = 0;
             HrefEventCommand.onNavigate = function():void { routes++; };
-            var runner:QuizRun = new QuizRun(this, function(status:String, message:String):void
+            var finished:Function = function(status:String, message:String):void
             {
                 failures.push(test.label + " finished unexpectedly: " + message);
-            });
+            };
+            var runner:IDailyTask = test.br ? new BrQuizRun(this, finished) : new CnQuizRun(this, finished);
 
             var unrelated:Boolean = test.opening == "unrelated";
             var content:Sprite = questionView(test.br, clicks);

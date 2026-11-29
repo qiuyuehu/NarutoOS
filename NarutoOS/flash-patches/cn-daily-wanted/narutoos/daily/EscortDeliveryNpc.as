@@ -12,10 +12,11 @@ package narutoos.daily
         private static const ROW:String = "com.tencent.morefun.naruto.plugin.npc.views::TaskNpcDialogMenuRenderer";
         private static const COMPLETE_LABEL_CN:String = "完成任务";
         private static const COMPLETE_LABEL_BR:String = "Completar missão";
+        private var label:String;
         private var selectedIn:Object;
         private var submitted:Boolean;
 
-        public function EscortDeliveryNpc() {}
+        public function EscortDeliveryNpc(label:String = null) { this.label = label; }
 
         public function get hasSubmitted():Boolean { return submitted; }
 
@@ -30,7 +31,7 @@ package narutoos.daily
 
             var button:InteractiveObject = top.content.yesBtn as InteractiveObject;
             if (button && button.visible && button.mouseEnabled &&
-                (Object(button).label == COMPLETE_LABEL_CN || Object(button).label == COMPLETE_LABEL_BR))
+                matchesLabel(String(Object(button).label)))
             {
                 var tasks:Array = model.getTaskInfosByNpc(scene, npc);
                 if (selectedIn !== top && (!tasks || tasks.length != 1 || !sameOrder(tasks[0], task))) return true;
@@ -49,6 +50,11 @@ package narutoos.daily
                 row.dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
             }
             return true;
+        }
+
+        private function matchesLabel(value:String):Boolean
+        {
+            return label != null ? value == label : (value == COMPLETE_LABEL_CN || value == COMPLETE_LABEL_BR);
         }
 
         private function sameOrder(candidate:Object, task:Object):Boolean

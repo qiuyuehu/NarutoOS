@@ -8,6 +8,10 @@ package base {
     public var teamMembersUnknown:Boolean;
     public var stopAICalls:int=0;
     public var stoppedAIType:String;
+    public var stopConfirmMode:String="immediate";
+    public var stopConfirmDelay:int=1200;
+    public var lateWantedCallbackRuns:int;
+    public var lateWantedCallbackClicks:int;
     public var isFightLock:Boolean=false;
     public var globelInfo:Object={sceneId:1,sceneToId:1};
     public var selfInfo:Object={state:{getFlagByName:function(name:String):Boolean{return true;}}};

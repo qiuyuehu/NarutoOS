@@ -3,15 +3,23 @@ package
     import flash.display.Sprite;
     import flash.external.ExternalInterface;
     import fixture.StrongEvent;
+    import fixture.StrongBlocker;
+    import com.tencent.morefun.framework.apf.core.facade.Facade;
     import fixture.StrongEnvironment;
+    import fixture.StrongFixtureButton;
     import com.tencent.morefun.naruto.plugin.befallDungeon.view.window.BefallDungeonChallengeWindow;
     import com.tencent.morefun.naruto.plugin.ui.box.BoxManager;
     import com.tencent.morefun.naruto.plugin.ui.layer.LayerManager;
     import hud.data.ActivityHubConfig;
     import narutoos.daily.DailyQueue;
-    import narutoos.daily.DailyAssistant;
     import narutoos.daily.IDailyTask;
-    import narutoos.daily.StrongRun;
+    import narutoos.daily.BrStrongRun;
+    import narutoos.daily.CnStrongRun;
+    import narutoos.daily.CnQuizRun;
+    import com.tencent.morefun.naruto.plugin.quiz.view.QuizPanel;
+    import com.tencent.morefun.naruto.plugin.quiz.command.RequestQuizRewardCommand;
+    import flash.display.MovieClip;
+    import flash.events.Event;
     import fixture.QueueHandoffTask;
     import flash.utils.getQualifiedClassName;
     import flash.utils.getTimer;
@@ -26,7 +34,7 @@ package
     {
         public static var current:StrongFixture;
         private var owner:Sprite;
-        private var run:StrongRun;
+        private var run:IDailyTask;
         private var windowProgress:Object;
         private var phase:String = "";
         private var startClicks:int;
@@ -41,6 +49,14 @@ package
         private var handoff:Object;
         private var eventOrder:Array = [];
         private var observedDifficulty:String;
+        private var blocker:StrongBlocker;
+        private var delayPanel:Boolean;
+        private var brazil:Boolean;
+        private var quizBox:QuizPanel;
+        private var quizSignalMode:String;
+        private var quizRewardCommand:RequestQuizRewardCommand;
+        private var quizCloseRequested:Boolean;
+        private var delayResultExit:Boolean;
 
         public function StrongFixture()
         {
@@ -61,6 +77,7 @@ package
         {
             if (action == "begin" || action == "resume")
             {
+                unblock();
                 if (run != null) run.cancel();
                 if (action == "begin") windowProgress = {};
                 StrongEnvironment.reset();
@@ -73,24 +90,32 @@ package
                 resultKind = "";
                 observedDifficulty = null;
                 eventOrder = [];
-                if (value == "expiredBR") DailyAssistant.installBR(new Sprite(), 0, 0);
-                else if (phase == "expiredBR") DailyAssistant.install(new Sprite(), 0, 0);
+                brazil = value.indexOf("BR") >= 0;
                 phase = value;
                 StrongEnvironment.delayStartAck = value == "delayedStart";
+                StrongEnvironment.delayScorePanel = value == "delayedScore" || value.indexOf("noRewardPending") == 0;
                 StrongEnvironment.emptyQuery = value == "empty";
                 ActivityHubConfig.instance.enabled = value != "blocked" && value != "unknown";
                 ActivityHubConfig.instance.disabledTip = value == "unknown" ? "" : "该难度65级后开启";
-                run = new StrongRun(owner, onFinished, onProgress, windowProgress);
+                delayPanel = value.indexOf("delayedPanel") == 0;
+                delayResultExit = value == "slowResult";
+                ApplicationData.singleton.isFightLock = value.indexOf("mapLock") == 0;
+                ApplicationData.singleton.selfInfo.state.canWalk = value.indexOf("mapWalk") != 0;
+                StrongEnvironment.battle.isFighting = value == "foreignFight";
+                Facade.getInstance().model.retrieveModel(ModelDef.TEAM).isJoined = value == "joined" || value.indexOf("Joined") >= 0;
+                if (value.indexOf("existingBlocked") == 0) openNativeChallenge();
+                run = newStrong(onFinished, onProgress, windowProgress);
                 run.start();
             }
             else if (action == "retry")
             {
                 if (run != null) run.cancel();
-                run = new StrongRun(owner, onFinished, onProgress, windowProgress);
+                run = newStrong(onFinished, onProgress, windowProgress);
                 run.start();
             }
             else if (action == "queue")
             {
+                unblock();
                 if (run != null) run.cancel();
                 StrongEnvironment.reset();
                 finished = [];
@@ -101,14 +126,75 @@ package
                 observedDifficulty = null;
                 eventOrder = [];
                 run = null;
+                brazil = value.indexOf("BR") >= 0;
+                phase = value;
                 ActivityHubConfig.instance.enabled = true;
                 queue = new DailyQueue(createQueueTask, onProgress, onQueueFinished);
                 queue.start(["strong", "after"]);
             }
+            else if (action == "sequence" || action == "sequenceClaimLate" || action == "sequenceCloseLate")
+            {
+                if (run != null) run.cancel();
+                StrongEnvironment.reset();
+                finished = [];
+                progress = [];
+                startClicks = resultExitClicks = awardClicks = scoreClicks = 0;
+                queueStarted = [];
+                handoff = null;
+                eventOrder = [];
+                run = null;
+                brazil = false;
+                quizSignalMode = action == "sequenceClaimLate" ? "claimLate" :
+                    (action == "sequenceCloseLate" ? "closeLate" : "normal");
+                quizRewardCommand = null;
+                quizCloseRequested = false;
+                queue = new DailyQueue(createSequenceTask, onProgress, onQueueFinished);
+                queue.start(["quiz", "strong", "after"]);
+            }
+            else if (action == "quizClaim" && quizRewardCommand != null)
+                quizRewardCommand.dispatchEvent(new Event("finish"));
+            else if (action == "quizClaimFail" && quizRewardCommand != null)
+                quizRewardCommand.dispatchEvent(new Event("faild"));
+            else if (action == "quizClose") closeQuiz();
             else if (action == "cancel" && run != null) run.cancel();
             else if (action == "result") { resultKind = value; StrongEnvironment.showResult(value); }
+            else if (action == "settled") StrongEnvironment.settleWithoutPanel();
+            else if (action == "lateAward") StrongEnvironment.showLateAward();
+            else if (action == "requestAward") StrongEnvironment.requestAward();
+            else if (action == "awardPanel") StrongEnvironment.showAwardPanel();
+            else if (action == "scorePanel") StrongEnvironment.showScorePanel();
+            else if (action == "coveredScorePanel")
+            {
+                StrongEnvironment.showScorePanel();
+                blocker = new StrongBlocker();
+                addChild(blocker);
+                BoxManager.underlying = StrongEnvironment.box;
+                BoxManager.current = blocker;
+            }
+            else if (action == "finishResultExit") StrongEnvironment.closeResultAndShowAwards();
+            else if (action == "blockResult" || action == "nonModal")
+            {
+                blocker = new StrongBlocker();
+                blocker.modal = action != "nonModal";
+                addChild(blocker);
+                BoxManager.underlying = BoxManager.current;
+                BoxManager.current = blocker;
+                StrongEnvironment.boxEvents.dispatchEvent(new StrongEvent("boxShow", null, blocker));
+                StrongEnvironment.boxEvents.dispatchEvent(new StrongEvent("boxShowed", null, blocker));
+            }
             else if (action == "ackStart") StrongEnvironment.acknowledgeBattleStart();
             else if (action == "award") StrongEnvironment.closeResultAndShowAwards();
+            else if (action == "mapLock") ApplicationData.singleton.isFightLock = true;
+            else if (action == "mapWalkBlocked") ApplicationData.singleton.selfInfo.state.canWalk = false;
+            else if (action == "mapReady")
+            {
+                ApplicationData.singleton.isFightLock = false;
+                ApplicationData.singleton.selfInfo.state.canWalk = true;
+            }
+            else if (action == "panelReady") { delayPanel = false; openNativeChallenge(); }
+            else if (action == "buttonReady") StrongEnvironment.box.content.startBtn.enabled = true;
+            else if (action == "unblock") unblock();
+            else if (action == "closePopup") StrongEnvironment.closeScore();
             else if (action == "snapshot") {}
             return snapshot();
         }
@@ -126,7 +212,7 @@ package
         {
             resultExitClicks++;
             record("result.exit");
-            StrongEnvironment.closeResultAndShowAwards();
+            if (!delayResultExit) StrongEnvironment.closeResultAndShowAwards();
         }
 
         public function onAwardButton():void
@@ -145,7 +231,9 @@ package
 
         public function openNativeChallenge():void
         {
+            if (delayPanel) return;
             var box:BefallDungeonChallengeWindow = new BefallDungeonChallengeWindow(ActivityHubConfig.instance.enabled);
+            if (phase.indexOf("delayedButton") == 0) { box.content.startBtn.enabled = false; box.content.startBtn.tip = ""; }
             observedDifficulty = box.content.selectedDifficulty;
             addChild(box);
             StrongEnvironment.box = box;
@@ -154,6 +242,68 @@ package
             StrongEnvironment.boxEvents.dispatchEvent(new StrongEvent("boxShowed", null, box));
             record("challenge.show");
             StrongEnvironment.queryChallenge();
+            if (phase.indexOf("existingBlocked") == 0)
+            {
+                blocker = new StrongBlocker();
+                addChild(blocker);
+                BoxManager.underlying = box;
+                BoxManager.current = blocker;
+            }
+        }
+
+        public function openQuiz():void
+        {
+            var content:MovieClip = new MovieClip();
+            var reward:MovieClip = new MovieClip();
+            reward.visible = true;
+            var rewardButton:StrongFixtureButton = new StrongFixtureButton();
+            rewardButton.enabled = true;
+            reward.rewardButton = rewardButton;
+            reward.addChild(rewardButton);
+            content.rewardArea = reward;
+            content.addChild(reward);
+            var closeButton:StrongFixtureButton = new StrongFixtureButton();
+            content.closeButton = closeButton;
+            content.addChild(closeButton);
+            quizBox = new QuizPanel("QuizPanel", content);
+            addChild(quizBox);
+            BoxManager.current = quizBox;
+            rewardButton.addEventListener("click", function(event:Event):void
+            {
+                quizRewardCommand = new RequestQuizRewardCommand();
+                Facade.getInstance().commandManager.dispatchEvent(new StrongEvent("commandRequest", quizRewardCommand));
+                record("quiz.claim.request");
+                quizRewardCommand.dispatchEvent(new Event("loadingEnd"));
+                if (quizSignalMode == "claimLate") closeQuiz();
+                else quizRewardCommand.dispatchEvent(new Event("finish"));
+            });
+            closeButton.addEventListener("click", function(event:Event):void
+            {
+                quizCloseRequested = true;
+                record("quiz.close.request");
+                if (quizSignalMode != "closeLate") closeQuiz();
+            });
+            StrongEnvironment.boxEvents.dispatchEvent(new StrongEvent("boxShow", null, quizBox));
+            StrongEnvironment.boxEvents.dispatchEvent(new StrongEvent("boxShowed", null, quizBox));
+            record("quiz.show");
+        }
+
+        private function closeQuiz():void
+        {
+            if (quizBox == null || quizBox.parent == null) return;
+            StrongEnvironment.boxEvents.dispatchEvent(new StrongEvent("boxHided", null, quizBox));
+            quizBox.parent.removeChild(quizBox);
+            BoxManager.current = null;
+            record("quiz.closed");
+        }
+
+        private function unblock():void
+        {
+            if (blocker == null) return;
+            if (blocker.parent) blocker.parent.removeChild(blocker);
+            BoxManager.current = BoxManager.underlying;
+            BoxManager.underlying = null;
+            blocker = null;
         }
 
         public function record(value:String):void { eventOrder.push(value); }
@@ -167,13 +317,31 @@ package
             queueStarted.push(id);
             if (id == "strong")
             {
-                run = new StrongRun(owner, done, report);
+                run = newStrong(done, report);
+                return run;
+            }
+            return new QueueHandoffTask(owner, done, recordHandoff, scoreHideFinished);
+        }
+
+        private function createSequenceTask(id:String, done:Function, report:Function, next:Boolean):IDailyTask
+        {
+            queueStarted.push(id);
+            if (id == "quiz") return new CnQuizRun(owner, done, report);
+            if (id == "strong")
+            {
+                run = newStrong(done, report);
                 return run;
             }
             return new QueueHandoffTask(owner, done, recordHandoff, scoreHideFinished);
         }
 
         private function recordHandoff(value:Object):void { handoff = value; }
+        private function newStrong(done:Function, report:Function, state:Object = null):IDailyTask
+        {
+            var timeout:int = phase.indexOf("noReward") == 0 && phase.indexOf("noRewardShort") != 0 ? 60000 : 3000;
+            return brazil ? new BrStrongRun(owner, done, report, state, timeout) :
+                new CnStrongRun(owner, done, report, state, timeout);
+        }
         public function scoreHideFinished():Boolean { return eventOrder.indexOf("score.boxHided") >= 0; }
 
         private function snapshot():Object

@@ -1,16 +1,22 @@
 const assert = require('assert').strict;
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { app, BrowserWindow } = require('electron');
 
 const project = path.resolve(__dirname, '../..');
 const speedTest = process.argv.includes('--10x');
-const artifacts = path.join(project, '.test-artifacts', speedTest ? 'wanted-monitor-flash-10x' : 'wanted-monitor-flash');
+const speedSwitchSmokeTest = process.argv.includes('--speed-switch-smoke');
+const finalTimeoutTest = process.argv.includes('--final-timeout');
+const finalTimeoutBRTest = process.argv.includes('--final-timeout-br');
+const finalTimeoutRealTest = process.argv.includes('--final-timeout-real');
+const artifacts = path.join(project, '.test-artifacts', speedSwitchSmokeTest ? 'wanted-speed-switch-smoke' : finalTimeoutRealTest ? 'wanted-final-timeout-real-flash' : finalTimeoutBRTest ? 'wanted-final-timeout-br-flash' : finalTimeoutTest ? 'wanted-final-timeout-flash' : speedTest ? 'wanted-monitor-flash-10x' : 'wanted-monitor-flash');
 const fixtureSwf = path.join(artifacts, 'WantedFixture.swf');
-const plugin = path.join(project, 'runtime', speedTest ? 'flash-34' : 'flash-31', 'PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer');
+const useFlash34 = speedTest || speedSwitchSmokeTest || finalTimeoutRealTest;
+const plugin = path.join(project, 'runtime', useFlash34 ? 'flash-34' : 'flash-31', 'PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer');
 app.setPath('userData', path.join(artifacts, 'profile'));
 app.commandLine.appendSwitch('ppapi-flash-path', plugin);
-app.commandLine.appendSwitch('ppapi-flash-version', speedTest ? '34.0.0.384' : '31.0.0.148');
+app.commandLine.appendSwitch('ppapi-flash-version', useFlash34 ? '34.0.0.384' : '31.0.0.148');
 app.commandLine.appendSwitch('disable-background-networking');
 
 app.whenReady().then(async () => {
@@ -49,10 +55,41 @@ app.whenReady().then(async () => {
     };
     const checks = [];
     const pass = name => { checks.push(name); console.log('PASS', name); };
+    const setFlashSpeed = rate => {
+      const rows = execFileSync('ps', ['-axo', 'pid=,ppid=,command='], { encoding: 'utf8' }).split('\n').map(line => {
+        const match = line.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/);
+        return match ? { pid: Number(match[1]), ppid: Number(match[2]), command: match[3] } : null;
+      }).filter(Boolean);
+      const descendants = new Set([process.pid]);
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (const row of rows) if (descendants.has(row.ppid) && !descendants.has(row.pid)) {
+          descendants.add(row.pid);
+          changed = true;
+        }
+      }
+      const metrics = app.getAppMetrics();
+      const flashMetric = metrics.find(metric => metric.type === 'Pepper Plugin' &&
+        metric.name === 'Shockwave Flash' && descendants.has(metric.pid));
+      const plugin = flashMetric ? { pid: flashMetric.pid } :
+        rows.find(row => descendants.has(row.pid) && /--type=ppapi(?:\s|$)/.test(row.command));
+      if (!plugin) {
+        const processRows = rows.filter(row => descendants.has(row.pid)).map(row => `${row.pid}<-${row.ppid} ${row.command}`);
+        throw new Error(`Could not identify this fixture’s PepperFlash child process; Electron PID ${process.pid}; descendants=${JSON.stringify(processRows)}; appMetrics=${JSON.stringify(metrics)}`);
+      }
+      const signal = rate === 10 ? 'SIGXCPU' : rate === 2 ? 'SIGUSR1' : 'SIGUSR2';
+      process.kill(plugin.pid, signal);
+      console.log(`Flash clock signal ${signal} sent to fixture PPAPI process ${plugin.pid}`);
+    };
     await until(state => state.entry, 12000);
     pass('Flash AVM2 loaded assistant and mounted activity-bar entry');
-    const scenarios = speedTest ? require('./speed-scenario.cjs') : require('./scenarios.cjs');
-    const results = await scenarios({ call, wait, until, win, pass, assert });
+    const scenarios = finalTimeoutRealTest ? require('./final-timeout-real-scenario.cjs') : finalTimeoutBRTest ? require('./final-timeout-br-scenario.cjs') : finalTimeoutTest ? require('./final-timeout-scenario.cjs') : speedSwitchSmokeTest ? require('./speed-switch-smoke-scenario.cjs') : speedTest ? require('./speed-scenario.cjs') : require('./scenarios.cjs');
+    const capture = async name => {
+      const image = await win.capturePage();
+      fs.writeFileSync(path.join(artifacts, name), image.toPNG());
+    };
+    const results = await scenarios({ call, wait, until, win, pass, assert, setFlashSpeed, capture });
     fs.writeFileSync(path.join(artifacts, 'results.json'), JSON.stringify({ checks, ...results }, null, 2));
     app.exit(0);
   } catch (error) {

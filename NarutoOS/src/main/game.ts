@@ -50,12 +50,16 @@ export class GameSessions {
     view.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1c1c1c' : '#f5f5f5');
     view.webContents.setAudioMuted(true);
     const contents = view.webContents;
+    const contentsId = contents.id;
     contents.on('console-message', (_event, _level, message) => {
       // Assist scripts report their own progress/stop reasons here so a failed
       // batch can be diagnosed without asking the player to read the panel.
-      if (message.startsWith('[ASSIST-TRACE] ') && message.length <= 240) {
+      const assistPrefix = '[ASSIST-TRACE] ';
+      if (message.startsWith(assistPrefix)) {
+        if (message.length > 240 || /[\r\n\u2028\u2029]/.test(message)) return;
+        const source = `win=${this.window.id} tab=${contentsId} gen=${tab.generation}`;
         try { fs.appendFile(path.join(app.getPath('userData'), 'assist-trace.log'),
-          `${new Date().toISOString()} ${message}\n`, { mode: 0o600 }, () => {}); } catch { /* diagnostics only */ }
+          `${new Date().toISOString()} ${assistPrefix}${source} ${message.slice(assistPrefix.length)}\n`, { mode: 0o600 }, () => {}); } catch { /* diagnostics only */ }
         return;
       }
       const prefix = '[ACTIVITY-ASSIST-DIAG] ';
@@ -73,7 +77,6 @@ export class GameSessions {
     session.setPermissionCheckHandler((_wc, permission) => permission === 'fullscreen');
     const blockDownload = (event: Electron.Event) => { event.preventDefault(); this.report(msg('ui.file_downloads_are_not_supported_yet')); };
     session.on('will-download', blockDownload);
-    const contentsId = view.webContents.id;
     let listeners = this.sessionListeners.get(session);
     if (!listeners) {
       listeners = new Map();
