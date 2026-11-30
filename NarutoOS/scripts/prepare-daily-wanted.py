@@ -59,7 +59,7 @@ def compile_assistant(work):
     required = {
         'DailyAssistant', 'DailyEntryPortrait', 'DailyQueue', 'IDailyTask', 'DailyActivity', 'DailyTrace', 'DailyTaskFactory', 'NativeFightResult',
         'NativeAutoBattle', 'NativePlayerVisibility', 'NativeAutoMode', 'GrocerySettings', 'GroceryTask', 'GroceryCatalog', 'NativeGrocery',
-        'QuizBox', 'QuizWait', 'CnWantedRun', 'BrWantedRun', 'WantedNative',
+        'QuizBox', 'QuizWait', 'NativeReturnHome', 'CnWantedRun', 'BrWantedRun', 'WantedNative',
         'ExpeditionRun', 'ExpeditionMap', 'ExpeditionResetLabel', 'ExpeditionBattle',
         'CnQuizRun', 'BrQuizRun', 'CnStrongRun', 'BrStrongRun',
         'TeamDungeonPanel', 'TeamDungeonProgress', 'TeamDungeonRun',

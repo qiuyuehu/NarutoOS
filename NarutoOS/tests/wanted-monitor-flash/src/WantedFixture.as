@@ -324,6 +324,7 @@ package {
         case "row": ApplicationData.singleton.rows=[{state:int(arg)}];break;
         case "lock": ApplicationData.singleton.isFightLock=arg=="1";break;
         case "sceneUnknown": ApplicationData.singleton.globelInfo={sceneId:1};break;
+        case "sceneHome": ApplicationData.singleton.globelInfo={sceneId:2015002,sceneToId:2015002};break;
         case "sceneReady": ApplicationData.singleton.globelInfo={sceneId:1,sceneToId:1};break;
         case "select": click(panel().getChildByName("wanted")); break;
         case "execute": click(panel().getChildByName("execute")); break;

@@ -99,6 +99,7 @@ module.exports = async ({ call, wait, until, pass, assert }) => {
   await wait(3500);
   state = await call('state');
   assert.equal(state.quizNav, 0, JSON.stringify(state));
+  await call('sceneHome'); // This existing handoff case is already in Konoha; off-map return is covered separately.
   await call('lock', '0');
   state = await until(s => s.quizNav === 1, 8000);
   assert.equal(state.quizNav, 1, JSON.stringify(state));

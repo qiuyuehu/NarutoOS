@@ -1694,6 +1694,11 @@
     "en": "Retry save and quit",
     "pt-BR": "Salvar e sair novamente"
   },
+  "ui.open_udon_wiki": {
+    "zh-CN": "打开乌冬图鉴",
+    "en": "Open Udon Wiki",
+    "pt-BR": "Abrir a Wiki do Udon"
+  },
   "ui.refresh_recover_current_game": {
     "zh-CN": "刷新／恢复当前游戏",
     "en": "Refresh / recover current game",

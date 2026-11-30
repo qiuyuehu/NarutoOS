@@ -20,6 +20,7 @@ function appearance() {
 }
 systemTheme.addEventListener('change', appearance);
 $('refresh').innerHTML = svg('refresh');
+$('open-udon-wiki').innerHTML = svg('openBook');
 $('settings').innerHTML = svg('settings');
 $('new-tab').innerHTML = svg('plus');
 $('new-tab').onclick = () => api.command('center');
@@ -28,7 +29,7 @@ $('speed').onclick = () => api.command('speed');
 $('placeholder-recover').onclick=()=>api.command('refresh');
 api.onFullscreen?.((value: boolean) => {document.documentElement.classList.toggle('fullscreen', value);const exit=document.getElementById('exit-fullscreen') as HTMLButtonElement|null;if(exit)exit.hidden=!value;});
 (document.getElementById('exit-fullscreen') as HTMLButtonElement).onclick=()=>api.command('fullscreen-exit');
-for (const type of ['center','settings','refresh','mute','save','dismiss','retry-exit']) $(type).onclick = () => api.command(type);
+for (const type of ['center','settings','refresh','open-udon-wiki','mute','save','dismiss','retry-exit']) $(type).onclick = () => api.command(type);
 for(const type of ['complete','cancel-recovery']) $(type).onclick=()=>{if(latest?.recovery)void api.command(type,latest.recovery.candidateId);};
 api.onState((state: any) => {
   latest = state; setLanguage(state.preferences?.language); applyLanguage(); appearance();

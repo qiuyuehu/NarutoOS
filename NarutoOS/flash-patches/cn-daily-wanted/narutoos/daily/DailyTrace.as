@@ -5,7 +5,7 @@ package narutoos.daily
     public final class DailyTrace
     {
         private static const PREFIX:String = "[ASSIST-TRACE] ";
-        private static const REVISION:String = "daily-reward-20261129";
+        private static const REVISION:String = "daily-home-20261129";
         private static const TOKEN:RegExp = /^[A-Za-z][A-Za-z0-9_.-]{0,23}$/;
         private static var loadedRegions:Object = {};
         private static var roundCounter:uint = 0;

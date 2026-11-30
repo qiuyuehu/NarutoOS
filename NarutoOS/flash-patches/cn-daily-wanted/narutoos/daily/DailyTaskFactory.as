@@ -9,6 +9,8 @@ package narutoos.daily
         private var owner:Sprite;
         private var windowProgress:Object;
         private var round:uint;
+        private var previousComplete:String;
+        private var generation:uint;
 
         public function DailyTaskFactory(brazil:Boolean, owner:Sprite, windowProgress:Object)
         {
@@ -20,15 +22,26 @@ package narutoos.daily
         public function beginRound():void
         {
             round = DailyTrace.nextRound();
+            previousComplete = null;
+            generation++;
         }
 
         public function create(id:String, done:Function, progress:Function,
                                grade:int = 0, handleActiveS:Boolean = false):IDailyTask
         {
+            var returnHome:Boolean = id == "quiz" && previousComplete == "wanted";
+            previousComplete = null;
+            var token:uint = ++generation;
+            var callback:Function = done;
+            done = function(status:String, message:String):void
+            {
+                if (token == generation) previousComplete = status == DailyQueue.COMPLETE ? id : null;
+                callback(status, message);
+            };
             var trace:DailyTrace = new DailyTrace(brazil ? "br" : "cn", id, round);
             if (id == "quiz")
-                return brazil ? new BrQuizRun(owner, done, progress, trace) :
-                    new CnQuizRun(owner, done, progress, trace);
+                return brazil ? new BrQuizRun(owner, done, progress, trace, returnHome) :
+                    new CnQuizRun(owner, done, progress, trace, returnHome);
             if (id == "strong")
                 return brazil ? new BrStrongRun(owner, done, progress, windowProgress, 60000, trace) :
                     new CnStrongRun(owner, done, progress, windowProgress, 60000, trace);
