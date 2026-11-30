@@ -44,6 +44,8 @@ package narutoos.daily
         private var timer:Timer;
         private var timerListener:Function;
         private var navigation:Object;
+        private var returnHome:Boolean;
+        private var home:NativeReturnHome;
         private var navigationReplied:Boolean;
         private var navigationRetries:int;
         private var rewardCommand:Object;
@@ -63,12 +65,13 @@ package narutoos.daily
         private var logger:DailyTrace;
         private var traceState:String = "idle";
 
-        public function CnQuizRun(owner:Sprite, finished:Function, progress:Function = null, logger:DailyTrace = null)
+        public function CnQuizRun(owner:Sprite, finished:Function, progress:Function = null, logger:DailyTrace = null, returnHome:Boolean = false)
         {
             this.owner = owner;
             this.onFinished = finished;
             this.progress = progress;
             this.logger = logger;
+            this.returnHome = returnHome;
         }
 
         private static function networkWait(normalMs:int):int
@@ -85,13 +88,32 @@ package narutoos.daily
 
         public function get running():Boolean
         {
-            return timer != null;
+            return timer != null || (home != null && home.running);
         }
 
         public function start():void
         {
             if (running || owner == null || !owner.stage)
             {
+                return;
+            }
+
+            if (returnHome)
+            {
+                returnHome = false;
+                mark("return-home", "home-start");
+                home = new NativeReturnHome(owner, function(success:Boolean, message:String):void
+                {
+                    home = null;
+                    if (success) start();
+                    else
+                    {
+                        mark("done", "finish", DailyQueue.ABORT);
+                        reset();
+                        if (onFinished != null) onFinished(DailyQueue.ABORT, message);
+                    }
+                }, progress, logger, navigationTimeout);
+                home.start();
                 return;
             }
 
@@ -962,6 +984,7 @@ package narutoos.daily
 
         private function reset():void
         {
+            if (home != null) { home.cancel(); home = null; }
             panelWait.stop();
             questionWait.stop();
             if (timer != null)

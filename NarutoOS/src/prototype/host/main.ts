@@ -1,5 +1,5 @@
 import { msg, resolveText, messageCode, setLanguage } from '../../shared/i18n';
-import { app, BrowserWindow, ipcMain, Menu, dialog, screen, session } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, dialog, screen, session, shell } from 'electron';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -464,7 +464,7 @@ async function start() {
     }
   }
   ipcMain.handle('prototype:command', async (event, input) => {
-    if (event.sender !== win.webContents || !['center','settings','focus','cancel','refresh','mute','speed','complete','cancel-recovery','retry','save','dismiss','retry-exit','notice-details','fullscreen-exit'].includes(input?.type)) return;
+    if (event.sender !== win.webContents || !['center','settings','focus','cancel','refresh','open-udon-wiki','mute','speed','complete','cancel-recovery','retry','save','dismiss','retry-exit','notice-details','fullscreen-exit'].includes(input?.type)) return;
     const ownPage = loginPages.get(input.id);
     if(ownPage && !hostShutdown.stopping && (input.type==='focus'||input.type==='cancel')){
       if(input.type==='focus'){navigation.selectLogin(input.id);ownPage.focus();paint();}
@@ -501,6 +501,11 @@ async function start() {
       paint();return;
     }
     if (input.type === 'center' || input.type === 'settings') { await openCenter(input.type === 'settings'); return; }
+    if (input.type === 'open-udon-wiki') {
+      try { await shell.openExternal('https://udonwiki.net'); }
+      catch { report(msg('ui.operation_incomplete')); }
+      return;
+    }
     if (input.type === 'mute') { games.muted = !games.muted; games.syncAudio(); report(games.muted?msg('ui.muted'):msg('ui.unmuted'),'info'); return; }
     if (input.type === 'speed') {
       openSpeedMenu();
