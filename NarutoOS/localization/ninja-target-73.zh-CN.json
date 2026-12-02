@@ -1,0 +1,319 @@
+{
+  "id": "naruto-ninja-target-73-zh-CN-v1",
+  "rootId": "11002401",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11002401": {
+        "name": {
+          "source": "Hiruzen Sarutobi",
+          "translation": "猿飞日斩"
+        },
+        "title": {
+          "source": "[Terceiro Hokage]",
+          "translation": "[三代火影]"
+        }
+      },
+      "11002403": {
+        "name": {
+          "source": "Hiruzen Sarutobi",
+          "translation": "猿飞日斩"
+        },
+        "title": {
+          "source": "[Terceiro Hokage]",
+          "translation": "[三代火影]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21002401": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com chance de se lançar um Combo de 3 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，一定概率发动3连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21002402": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com chance de se lançar um Combo de 3 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，一定概率发动3连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21002403": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com chance de se lançar um Combo de 3 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，一定概率发动3连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21002404": {
+        "name": {
+          "source": "Estilo Terra: Projétil do Dragão de Terra",
+          "translation": "土遁·土龙弹"
+        },
+        "desc": {
+          "source": "Causa dano de Terra a todo o grupo inimigo e causa <font color=\"#4dc831\">Queda</font> ao inimigo selecionado.",
+          "translation": "对敌方全小队造成土属性伤害，并对选定敌人造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21002405": {
+        "name": {
+          "source": "Técnica de Invocação: Enma",
+          "translation": "通灵术·猿魔"
+        },
+        "desc": {
+          "source": "Invoca 1 Enma no início do combate. O Enma possui Proteção de Jutsu de Substituição, podendo também realizar Ataques Taijutsu.",
+          "translation": "战斗开始时使用，召唤1只通灵兽·猿魔。猿魔具有守护、替身术，并可以进行体术攻击。"
+        }
+      },
+      "21002406": {
+        "name": {
+          "source": "Guardião da Folha",
+          "translation": "木叶的守护者"
+        },
+        "desc": {
+          "source": "No início do combate aumenta em 40% a Resistência de seu grupo por 5 rodadas.",
+          "translation": "战斗开始时，增加己方全阵营忍者40%的抗性，持续5回合。"
+        }
+      },
+      "21002407": {
+        "name": {
+          "source": "Jutsu de Selamento: Sinal Ceifeiro da Morte",
+          "translation": "封印术·尸鬼封尽"
+        },
+        "desc": {
+          "source": "Ao morrer é ressuscitado imediatamente e sua técnica Esotérica é transformada no Sinal Ceifeiro da Morte, abandonando as demais habilidades. O Sinal Ceifeiro da Morte causa dano mortal ao alvo e a si mesmo, o ninja morto não pode ser ressuscitado.",
+          "translation": "死亡时立即复活，奥义变为尸鬼封尽并失去其他技能，尸鬼封尽将对选定目标及自身造成致命的忍术伤害，被尸鬼封尽杀死的忍者将无法复活。"
+        }
+      },
+      "21002409": {
+        "name": {
+          "source": "Jutsu de Selamento: Sinal Ceifeiro da Morte",
+          "translation": "封印术·尸鬼封尽"
+        },
+        "desc": {
+          "source": "Causa dano equivalente ao máximo de sua Vida ao alvo e a si mesmo, o ninja morto não pode ser ressuscitado.",
+          "translation": "对选定目标及自身造成等同于自身最大生命值的伤害，被尸鬼封尽杀死的忍者无法复活。"
+        }
+      },
+      "21002413": {
+        "name": {
+          "source": "Estilo Terra: Projétil do Dragão de Terra",
+          "translation": "土遁·土龙弹"
+        },
+        "desc": {
+          "source": "Causa dano de Terra a todo o grupo inimigo e causa <font color=\"#4dc831\">Queda</font> ao inimigo selecionado.",
+          "translation": "对敌方全小队造成土属性伤害，并对选定敌人造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21002414": {
+        "name": {
+          "source": "Jutsu de Selamento: Sinal Ceifeiro da Morte",
+          "translation": "封印术·尸鬼封尽"
+        },
+        "desc": {
+          "source": "Causa dano equivalente ao máximo de sua Vida ao alvo e a si mesmo, o ninja morto não pode ser ressuscitado.",
+          "translation": "对选定目标及自身造成等同于自身最大生命值的伤害，被尸鬼封尽杀死的忍者无法复活。"
+        }
+      },
+      "21022401": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, há chance de lançar um Combo de 8 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，一定概率发动8连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21022402": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, há chance de lançar um Combo de 8 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，一定概率发动8连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21022403": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, há chance de lançar um Combo de 8 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，一定概率发动8连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21022405": {
+        "name": {
+          "source": "Técnica de Invocação: Enma",
+          "translation": "通灵术·猿魔"
+        },
+        "desc": {
+          "source": "Invoca o Enma no início do combate, com 100% de sua Vida. O Enma possui Proteção de Jutsu de Substituição, podendo também realizar Ataques Taijutsu.",
+          "translation": "战斗开始时使用，召唤基于自身100%生命的通灵兽·猿魔。猿魔具有守护、替身术，并可以进行体术攻击。"
+        }
+      },
+      "21022406": {
+        "name": {
+          "source": "Guardião da Folha",
+          "translation": "木叶的守护者"
+        },
+        "desc": {
+          "source": "No início do combate aumenta permanentemente em 40% a Resistência dos ninjas no grupo.",
+          "translation": "战斗开始时，永久增加己方全阵营忍者40%的抗性。"
+        }
+      },
+      "21022407": {
+        "name": {
+          "source": "Jutsu de Selamento: Sinal Ceifeiro da Morte",
+          "translation": "封印术·尸鬼封尽"
+        },
+        "desc": {
+          "source": "Ao morrer é ressuscitado imediatamente e sua técnica Esotérica é transformada no Sinal Ceifeiro da Morte, abandonando as demais habilidades. O Sinal Ceifeiro da Morte causa dano Taijutsu mortal ao alvo e a si mesmo, o ninja morto não pode ser ressuscitado.",
+          "translation": "死亡时立即复活，奥义变为尸鬼封尽并失去其他技能，尸鬼封尽将对选定目标及自身造成致命的体术伤害，被尸鬼封尽杀死的忍者将无法复活。"
+        }
+      },
+      "21022413": {
+        "name": {
+          "source": "Estilo Terra: Projétil do Dragão de Terra",
+          "translation": "土遁·土龙弹"
+        },
+        "desc": {
+          "source": "Causa dano de Terra aumentado em 30% a todo o grupo inimigo e causa <font color=\"#4dc831\">Queda</font> ao inimigo selecionado.",
+          "translation": "对敌方全小队造成提升30%的土属性伤害，并对选定敌人造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21032401": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com grande chance de se lançar um Combo de 8 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，大概率发动8连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21032402": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com grande chance de se lançar um Combo de 8 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，大概率发动8连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21032403": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com grande chance de se lançar um Combo de 8 e causar <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，大概率发动8连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21032405": {
+        "name": {
+          "source": "Técnica de Invocação: Enma",
+          "translation": "通灵术·猿魔"
+        },
+        "desc": {
+          "source": "Invoca o Enma no início do combate, com 100% de sua Vida. O Enma possui Proteção, Jutsu de Substituição e imunidade a <font color=\"#4dc831\">Status negativos</font> e <font color=\"#4dc831\">Perseguição</font>, realizando ataque Taijutsu.",
+          "translation": "战斗开始时使用，召唤基于自身100%生命的通灵兽·猿魔。猿魔具有守护、替身术且免疫<font color=\"#4dc831\">不良状态</font>和<font color=\"#4dc831\">追打状态</font>，并可以进行体术攻击。"
+        }
+      },
+      "21032413": {
+        "name": {
+          "source": "Estilo Terra: Projétil do Dragão de Terra",
+          "translation": "土遁·土龙弹"
+        },
+        "desc": {
+          "source": "Causa dano de Terra aumentado em 30% e <font color=\"#4dc831\">Interrupção</font> a todo o grupo inimigo e causa <font color=\"#4dc831\">Queda</font> ao inimigo selecionado.",
+          "translation": "对敌方全小队造成提升30%的土属性伤害和<font color=\"#4dc831\">打断</font>，并对选定敌人造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21042405": {
+        "name": {
+          "source": "Técnica de Invocação: Enma",
+          "translation": "通灵术·猿魔"
+        },
+        "desc": {
+          "source": "Invoca Enma no início de cada rodada com 25% da sua Vida. O Enma possui Proteção de Jutsu de Substituição, podendo também realizar Ataques Taijutsu.",
+          "translation": "每回合开始时召唤基于自身25%生命的通灵兽·猿魔。猿魔具有守护、替身术，并可以进行体术攻击。"
+        }
+      },
+      "21042413": {
+        "name": {
+          "source": "Estilo Terra: Projétil do Dragão de Terra",
+          "translation": "土遁·土龙弹"
+        },
+        "desc": {
+          "source": "Causa dano de Terra a todo o grupo inimigo e causa <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Lentidão</font> ao inimigo selecionado.",
+          "translation": "对敌方全小队造成土属性伤害，并对选定敌人造成<font color=\"#4dc831\">倒地</font>和<font color=\"#4dc831\">减速</font>。"
+        }
+      },
+      "21052405": {
+        "name": {
+          "source": "Técnica de Invocação: Enma",
+          "translation": "通灵术·猿魔"
+        },
+        "desc": {
+          "source": "Invoca Enma no início de cada rodada com 40% da sua Vida. O Enma possui Proteção de Jutsu de Substituição, podendo também realizar Ataques Taijutsu.",
+          "translation": "每回合开始时召唤基于自身40%生命的通灵兽·猿魔。猿魔具有守护、替身术，并可以进行体术攻击。"
+        }
+      },
+      "21052413": {
+        "name": {
+          "source": "Estilo Terra: Projétil do Dragão de Terra",
+          "translation": "土遁·土龙弹"
+        },
+        "desc": {
+          "source": "Causa dano de Terra e <font color=\"#4dc831\">Lentidão</font> a todo o grupo inimigo e causa <font color=\"#4dc831\">Queda</font> ao inimigo selecionado.",
+          "translation": "对敌方全小队造成土属性伤害和<font color=\"#4dc831\">减速</font>，并对选定敌人造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "43": {
+        "keys": {
+          "source": "Lentidão",
+          "translation": "减速"
+        },
+        "desc": {
+          "source": "Status negativo, o ninja só consegue realizar uma ação ao fim da rodada.",
+          "translation": "不良状态，此状态下忍者只能在回合结束时行动。"
+        }
+      },
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      }
+    }
+  }
+}

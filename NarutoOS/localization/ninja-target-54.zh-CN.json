@@ -1,0 +1,125 @@
+{
+  "id": "naruto-ninja-target-54-zh-CN-v1",
+  "rootId": "11009801",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009801": {
+        "name": {
+          "source": "Samui",
+          "translation": "萨姆依"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009801": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, há chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009802": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, há chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009803": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, há chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009804": {
+        "name": {
+          "source": "Espada curta: Dragão Nascente",
+          "translation": "短刀·升龙"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Marca</font>.Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">标记</font>。每回合最多触发2次。"
+        }
+      },
+      "21009805": {
+        "name": {
+          "source": "Combate de Longa Duração",
+          "translation": "奔袭技巧"
+        },
+        "desc": {
+          "source": "De cada vez que um ninja da nuvem na equipe realiza um ataque comum recupera 15 pontos de chakra.",
+          "translation": "当己方小队内的云隐忍者每次进行普攻时，恢复15点查克拉。"
+        }
+      },
+      "21009806": {
+        "name": {
+          "source": "Equipe de Elite da Nuvem",
+          "translation": "云隐精英小队"
+        },
+        "desc": {
+          "source": "No início do combate dá a todos os ninjas da Aldeia da Nuvem na equipe um escudo de 50% de sua Resistência e aumenta o Ninjutsu e Ataque em 30% por 3 rodadas.",
+          "translation": "战斗开始时，为己方全小队的云隐忍者增加一个基于自身50%基础抗性的<font color=\"#4dc831\">护盾</font>，并增加30%忍术和攻击，持续3回合。"
+        }
+      },
+      "21009807": {
+        "name": {
+          "source": "Equipe de Elite da Nuvem",
+          "translation": "云隐精英小队"
+        },
+        "desc": {
+          "source": "No início do combate dá a todos os ninjas da Aldeia da Nuvem na equipe um escudo de 50% de sua Resistência e aumenta o Ninjutsu e Ataque em 30% por 3 rodadas.",
+          "translation": "战斗开始时，为己方全小队的云隐忍者增加一个基于自身50%基础抗性的<font color=\"#4dc831\">护盾</font>，并增加30%忍术和攻击，持续3回合。"
+        }
+      },
+      "21009808": {
+        "name": {
+          "source": "Estilo Nuvem: Lâmina Voadora",
+          "translation": "云流·飞刃"
+        },
+        "desc": {
+          "source": "Causa dano Taijutsu ao inimigo escolhido, <font color=\"#4dc831\">Marca</font> e <font color=\"#4dc831\">Interrupção</font>.",
+          "translation": "对选定的敌人造成体术伤害，并附带<font color=\"#4dc831\">标记</font>和<font color=\"#4dc831\">打断</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "29": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      },
+      "31": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      }
+    }
+  }
+}

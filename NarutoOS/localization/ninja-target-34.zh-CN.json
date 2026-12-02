@@ -1,0 +1,289 @@
+{
+  "id": "naruto-ninja-target-34-zh-CN-v1",
+  "rootId": "11016511",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11016511": {
+        "name": {
+          "source": "Homem Mascarado Misterioso",
+          "translation": "神秘面具男"
+        },
+        "title": {
+          "source": "[Road to Ninja]",
+          "translation": "[忍者之路]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21016511": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Tennyo, Genbu, Byakko",
+          "translation": "九面兽·玉·玄·白"
+        },
+        "desc": {
+          "source": "Ataca uma coluna aleatória de inimigos, causando dano, removendo <font color=\"#4dc831\">20</font> pontos de Chakra, e infligindo <font color=\"#4dc831\">Queda</font> a 1 alvo aleatório.",
+          "translation": "攻击敌小队随机一竖排的敌人造成伤害并消除<font color=\"#4dc831\">20</font>点查克拉，随机1体造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21016512": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Tennyo, Genbu, Byakko",
+          "translation": "九面兽·玉·玄·白"
+        },
+        "desc": {
+          "source": "Ataca uma linha aleatória de inimigos, causando dano, dissipando todos os <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font>, e infligindo <font color=\"#4dc831\">Repelimento</font> a 1 alvo aleatório.",
+          "translation": "攻击敌小队随机一横行的敌人造成伤害并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>，随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21016513": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Tennyo, Genbu, Byakko",
+          "translation": "九面兽·玉·玄·白"
+        },
+        "desc": {
+          "source": "Usa aleatoriamente <font color=\"#4dc831\">Nove Bestas Mascaradas: Tennyo</font>, <font color=\"#4dc831\">Nove Bestas Mascaradas: Genbu</font> ou <font color=\"#4dc831\">Nove Bestas Mascaradas: Byakko</font> para atacar.",
+          "translation": "随机使用<font color=\"#4dc831\">九面兽·玉</font>、<font color=\"#4dc831\">九面兽·玄</font>及<font color=\"#4dc831\">九面兽·白</font>进行攻击。"
+        }
+      },
+      "21016514": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Kinja, Suzaku, Seiryuu",
+          "translation": "九面兽·空·朱·青"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, <font color=\"#4dc831\">Repelimento</font> ou <font color=\"#4dc831\">Flutuação</font>, causando dano que <font color=\"#4dc831\">sempre acerta</font>, <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>, <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font>.",
+          "translation": "追打<font color=\"#4dc831\">倒地</font>、<font color=\"#4dc831\">击退</font>或<font color=\"#4dc831\">小浮空</font>的敌人造成<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">压制不良状态免疫</font>，造成<font color=\"#4dc831\">倒地</font>及<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21016515": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami",
+          "translation": "九面兽·南·北·三"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Ativada sempre que sofrer dano de habilidade de tipo <font color=\"#4dc831\">gatilho</font> <font color=\"#4dc831\">2</font> vezes durante a rodada, ataca a equipe do <font color=\"#4dc831\">Ninja</font> com a menor vida e absorve até <font color=\"#4dc831\">15</font> pontos de Chakra de cada alvo, causando <font color=\"#4dc831\">Interrupção</font> e <font color=\"#4dc831\">Selamento</font> no <font color=\"#4dc831\">Ninja</font> com a menor vida que não pode ser imunizado nem dispersado. Ao lançar, recebe <font color=\"#4dc831\">10%</font> de aumento no próprio dano de <font color=\"#4dc831\">Esotérica</font>. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>. (Aumenta em até <font color=\"#4dc831\">50%</font> no máximo, podendo acumular com outro tipo de gatilho)",
+          "translation": "<font color=\"#4dc831\">附加技</font>---回合内每受到<font color=\"#4dc831\">2</font>次<font color=\"#4dc831\">触发</font>类技能伤害触发，攻击血量最低<font color=\"#4dc831\">忍者</font>所在小队并吸取每个目标至多<font color=\"#4dc831\">15</font>点查克拉，同时造成<font color=\"#4dc831\">打断</font>，血量最低<font color=\"#4dc831\">忍者</font>造成不可免疫及驱散的<font color=\"#4dc831\">封穴</font>。触发时提升自身<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">奥义</font>伤害。此技能<font color=\"#4dc831\">必中</font>。（至多提升<font color=\"#4dc831\">50%</font>，可与另一触发类型叠加）"
+        }
+      },
+      "21016516": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami",
+          "translation": "九面兽·南·北·三"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Ativada pelo Homem Mascarado após a equipe aliada lançar habilidade de <font color=\"#4dc831\">Ataque Comum</font>, ataca a equipe do <font color=\"#4dc831\">Ninja</font> com a menor vida e absorve até <font color=\"#4dc831\">15</font> pontos de Chakra de cada alvo, causando <font color=\"#4dc831\">Interrupção</font> e aumentando o <font color=\"#4dc831\">Resfriamento da Esotérica</font> do <font color=\"#4dc831\">Ninja</font> com a menor vida em <font color=\"#4dc831\">1</font> rodada. Ao lançar, recebe <font color=\"#4dc831\">10%</font> de aumento no próprio dano de <font color=\"#4dc831\">Esotérica</font>. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>. (Aumenta em até <font color=\"#4dc831\">50%</font> no máximo, podendo acumular com outro tipo de gatilho)",
+          "translation": "<font color=\"#4dc831\">附加技</font>---己方小队使用<font color=\"#4dc831\">普攻</font>类技能后面具男触发，攻击血量最低<font color=\"#4dc831\">忍者</font>所在小队并吸取每个目标至多<font color=\"#4dc831\">15</font>点查克拉，同时造成<font color=\"#4dc831\">打断</font>，血量最低<font color=\"#4dc831\">忍者</font>增加<font color=\"#4dc831\">1</font>回合<font color=\"#4dc831\">奥义冷却</font>。触发时提升自身<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">奥义</font>伤害。此技能<font color=\"#4dc831\">必中</font>。（至多提升<font color=\"#4dc831\">50%</font>，可与另一触发类型叠加）"
+        }
+      },
+      "21016517": {
+        "name": {
+          "source": "O Procurado Misterioso de Rank S",
+          "translation": "神秘的S级通缉犯"
+        },
+        "desc": {
+          "source": "O Homem Mascarado Misterioso remove os <font color=\"#4dc831\">2</font> primeiros <font color=\"#4dc831\">Status negativos</font> que recebe em cada rodada. Ao mesmo tempo, toda habilidade dele <font color=\"#4dc831\">sempre acerta</font>. Além disso, a cada uso de habilidade, O Homem Mascarado recebe <font color=\"#4dc831\">15%</font> de aumento em dano de todas as habilidades (até <font color=\"#4dc831\">150%</font>). Ao derrotar um inimigo com habilidade de tipo <font color=\"#4dc831\">gatilho</font> ou <font color=\"#4dc831\">Esotérica</font>, ganha adicionalmente <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Ninjutsu</font>.",
+          "translation": "神秘面具男每回合前<font color=\"#4dc831\">2次</font>受到<font color=\"#4dc831\">不良状态</font>将取消，同时使自身全技能<font color=\"#4dc831\">必中</font>，此外，面具男每次使用技能将提升自身<font color=\"#4dc831\">15%</font>的全技能伤害（至多<font color=\"#4dc831\">150%</font>），<font color=\"#4dc831\">奥义</font>及<font color=\"#4dc831\">触发</font>类技能击败敌人时，额外成长自身<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21016518": {
+        "name": {
+          "source": "Grande Rasenringu",
+          "translation": "大螺旋轮虞"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">9</font> inimigos, causa dano que <font color=\"#4dc831\">sempre acerta</font> e inflige adicionalmente <font color=\"#4dc831\">Interrupção</font> ao alvo selecionado. Ao derrotar o inimigo com esta habilidade, será ativada <font color=\"#4dc831\">Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami</font>. Substitui por um <font color=\"#4dc831\">Novo Efeito</font> após o primeiro uso.",
+          "translation": "攻击敌阵营<font color=\"#4dc831\">9</font>体敌人造成<font color=\"#4dc831\">必中</font>伤害，选定目标额外造成<font color=\"#4dc831\">打断</font>。此技能击败敌人将额外触发<font color=\"#4dc831\">九面兽·南·北·三</font>。首次使用后，替换为<font color=\"#4dc831\">新效果</font>。"
+        }
+      },
+      "21016519": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami",
+          "translation": "九面兽·南·北·三"
+        },
+        "desc": {
+          "source": "Após a equipe aliada usar habilidade de <font color=\"#4dc831\">Ataque Comum</font>, Homem Mascarado ativa <font color=\"#4dc831\">Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami</font>, até <font color=\"#4dc831\">3</font> vezes por rodada. Ademais, nas <font color=\"#4dc831\">3</font> primeiras vezes que a equipe aliada sofrer dano de habilidade de tipo <font color=\"#4dc831\">gatilho</font> durante a rodada, o dano é reduzido em <font color=\"#4dc831\">50%</font>.",
+          "translation": "己方小队使用<font color=\"#4dc831\">普攻</font>类技能后面具男触发<font color=\"#4dc831\">九面兽·南·北·三</font>，每回合至多触发<font color=\"#4dc831\">3</font>次。此外，己方小队受到每回合前<font color=\"#4dc831\">3</font>次受到<font color=\"#4dc831\">触发</font>类技能伤害将减免<font color=\"#4dc831\">50%</font>。"
+        }
+      },
+      "21216515": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami",
+          "translation": "九面兽·南·北·三"
+        },
+        "desc": {
+          "source": "Sempre que sofrer dano de habilidade de tipo <font color=\"#4dc831\">gatilho</font> <font color=\"#4dc831\">2</font> vezes durante a rodada, <font color=\"#4dc831\">Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami</font> é ativada; sempre que a equipe aliada usar <font color=\"#4dc831\">Ataque Comum</font>, o Homem Mascarado ativará diferentes efeitos de <font color=\"#4dc831\">Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami</font>, cada tipo podendo ser ativado até <font color=\"#4dc831\">3</font> vezes por rodada. Ademais, nas <font color=\"#4dc831\">3</font> primeiras vezes que a equipe aliada sofrer dano de habilidade de tipo <font color=\"#4dc831\">gatilho</font> durante a rodada, o dano é reduzido em <font color=\"#4dc831\">50%</font>, enquanto o Homem Mascarado receberá <font color=\"#4dc831\">20%</font> a menos de dano.",
+          "translation": "回合内每受到<font color=\"#4dc831\">2</font>次<font color=\"#4dc831\">触发</font>技能伤害，将触发<font color=\"#4dc831\">九面兽·南·北·三</font>；己方小队每使用<font color=\"#4dc831\">普攻</font>，面具男触发效果不同的<font color=\"#4dc831\">九面兽·南·北·三</font>，每种类型每回合至多<font color=\"#4dc831\">3</font>次。此外，己方小队回合前<font color=\"#4dc831\">3</font>次受到<font color=\"#4dc831\">触发</font>技能伤害减免<font color=\"#4dc831\">50%</font>，面具男额外减免<font color=\"#4dc831\">20%</font>。"
+        }
+      },
+      "21216516": {
+        "name": {
+          "source": "Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami",
+          "translation": "九面兽·南·北·三"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Ativada após derrotar um inimigo com <font color=\"#4dc831\">Grande Rasenringu</font>, ataca a equipe do <font color=\"#4dc831\">Ninja</font> com a menor vida e absorve até <font color=\"#4dc831\">15</font> pontos de Chakra de cada alvo, causando <font color=\"#4dc831\">Interrupção</font> e aumentando o <font color=\"#4dc831\">Resfriamento da Esotérica</font> do <font color=\"#4dc831\">Ninja</font> com a menor vida em <font color=\"#4dc831\">1</font> rodada. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "<font color=\"#4dc831\">附加技</font>---<font color=\"#4dc831\">大螺旋轮虞</font>击败敌人后触发，攻击血量最低<font color=\"#4dc831\">忍者</font>所在小队并吸取每个目标至多<font color=\"#4dc831\">15</font>点查克拉，同时造成<font color=\"#4dc831\">打断</font>，血量最低<font color=\"#4dc831\">忍者</font>增加<font color=\"#4dc831\">1</font>回合<font color=\"#4dc831\">奥义冷却</font>。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21216518": {
+        "name": {
+          "source": "Grande Rasenringu",
+          "translation": "大螺旋轮虞"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">9</font> inimigos, causando dano que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Interrupção</font>, além de infligir adicionalmente <font color=\"#4dc831\">Queda</font> ao alvo selecionado. A cada uso desta habilidade, o consumo de Chakra aumenta em <font color=\"#4dc831\">20</font>. Inimigos derrotados não podem ressuscitar e o Homem Mascarado ativa <font color=\"#4dc831\">Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami</font>.",
+          "translation": "攻击敌阵营<font color=\"#4dc831\">9</font>体敌人造成<font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">打断</font>，选定敌人额外造成<font color=\"#4dc831\">倒地</font>。此技能每次使用提升<font color=\"#4dc831\">20</font>点查克拉消耗，击败敌人将无法复活，且面具男额外触发<font color=\"#4dc831\">九面兽·南·北·三</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "14": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status por 3 rodadas.",
+          "translation": "不良状态，此状态下无法释放奥义，持续3回合。"
+        }
+      },
+      "15": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status até o fim da rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法释放奥义，持续至回合结束。此状态无法被免疫及驱散。"
+        }
+      },
+      "34": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status por 3 rodadas.",
+          "translation": "不良状态，此状态下无法释放奥义，持续3回合。"
+        }
+      },
+      "45": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] é desativada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力。"
+        }
+      },
+      "47": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续1回合。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "623": {
+        "keys": {
+          "source": "Novo Efeito",
+          "translation": "新效果"
+        },
+        "desc": {
+          "source": "Novo efeito de [Grande Rasenringu] (Resfriamento Inicial [0 rodada] / Resfriamento da Esotérica [1 rodada] / Chakra [20]): Ataca [9] inimigos, causando dano que [sempre acerta] e [Interrupção], além de infligir adicionalmente [Queda] ao alvo selecionado. A cada uso desta habilidade, o consumo de Chakra aumenta em [20]. Inimigos derrotados não podem ressuscitar e o Homem Mascarado ativa [Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami]: Ataca a equipe do [Ninja] com a menor vida e absorve até [15] pontos de Chakra de cada alvo, causando [Interrupção] e aumentando o [Resfriamento da Esotérica] do [Ninja] com a menor vida em [1] rodada.",
+          "translation": "[大螺旋轮虞]新效果（进场冷却[0回合]/奥义冷却[1回合]/[20]查克拉）攻击敌阵营[9]体敌人造成[必中]伤害及[打断]，选定敌人额外造成[倒地]。此技能每次使用提升[20]点查克拉消耗，击败敌人将无法复活，且面具男额外触发[九面兽·南·北·三]：击败敌人后触发，攻击血量最低[忍者]所在小队并吸取每个目标至多[15]点查克拉造成[打断]，攻击血量最低[忍者]增加[1]回合[奥义冷却]。"
+        }
+      },
+      "624": {
+        "keys": {
+          "source": "Nove Bestas Mascaradas: Tennyo",
+          "translation": "九面兽·玉"
+        },
+        "desc": {
+          "source": "Ataca uma coluna aleatória de inimigos, causando dano, removendo [20] pontos de Chakra, e infligindo [Queda] a 1 alvo aleatório.",
+          "translation": "攻击敌小队随机一竖排的敌人造成伤害并消除[20]点查克拉，随机1体造成[倒地]。"
+        }
+      },
+      "625": {
+        "keys": {
+          "source": "Nove Bestas Mascaradas: Genbu",
+          "translation": "九面兽·玄"
+        },
+        "desc": {
+          "source": "Ataca uma linha aleatória de inimigos, causando dano, dissipando todos os [Escudo] e [status positivos], e infligindo [Repelimento] a 1 alvo aleatório.",
+          "translation": "攻击敌小队随机一横行的敌人造成伤害并驱散全部[护盾]及[时效增益]，随机1体造成[击退]。"
+        }
+      },
+      "626": {
+        "keys": {
+          "source": "Nove Bestas Mascaradas: Byakko",
+          "translation": "九面兽·白"
+        },
+        "desc": {
+          "source": "Ataca a inimiga aleatória, causando dano, deduzindo 1 chance de ataque comum e infligindo [Flutuação] a 1 alvo aleatório.",
+          "translation": "攻击随机敌人造成伤害并减少1次普攻次数，随机1体造成[小浮空]。"
+        }
+      },
+      "627": {
+        "keys": {
+          "source": "Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami",
+          "translation": "九面兽·南·北·三"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Ativada sempre que sofrer dano de habilidade de tipo [gatilho] [2] vezes durante a rodada, ataca a equipe do [Ninja] com a menor vida e absorve até [15] pontos de Chakra de cada alvo, causando [Interrupção] e [Selamento] no [Ninja] com a menor vida que não pode ser imunizado nem dispersado. Ao lançar, recebe [10%] de aumento no próprio dano de [Esotérica]. Esta habilidade [sempre acerta]. (Aumenta em até [50%] no máximo, podendo acumular com outro tipo de gatilho)",
+          "translation": "[附加技]---回合内每受到[2]次[触发]类技能伤害触发，攻击血量最低[忍者]所在小队并吸取每个目标至多[15]点查克拉，同时造成[打断]，血量最低[忍者]造成不可免疫及驱散的[封穴]。触发时提升自身[10%]的[奥义]伤害。此技能[必中]。（至多提升[50%]，可与另一触发类型叠加）"
+        }
+      },
+      "628": {
+        "keys": {
+          "source": "Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami",
+          "translation": "九面兽·南·北·三"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Ativada pelo Homem Mascarado após a equipe aliada lançar habilidade de [Ataque Comum], ataca a equipe do [Ninja] com a menor vida e absorve até [15] pontos de Chakra de cada alvo, causando [Interrupção] e aumentando o [Resfriamento da Esotérica] do [Ninja] com a menor vida em [1] rodada. Ao lançar, recebe [10%] de aumento no próprio dano de [Esotérica]. Esta habilidade [sempre acerta]. (Aumenta em até [50%] no máximo, podendo acumular com outro tipo de gatilho)",
+          "translation": "[附加技]---己方小队使用[普攻]类技能后面具男触发，攻击血量最低[忍者]所在小队并吸取每个目标至多[15]点查克拉，同时造成[打断]，血量最低[忍者]增加[1]回合[奥义冷却]。触发时提升自身[10%]的[奥义]伤害。此技能[必中]。（至多提升[50%]，可与另一触发类型叠加）"
+        }
+      },
+      "629": {
+        "keys": {
+          "source": "Nove Bestas Mascaradas: Nanto Sennin, Hokuto Sennin, Shinigami",
+          "translation": "九面兽·南·北·三"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Ativada após derrotar um inimigo com [Grande Rasenringu], ataca a equipe do [Ninja] com a menor vida e absorve até [15] pontos de Chakra de cada alvo, causando [Interrupção] e aumentando o [Resfriamento da Esotérica] do [Ninja] com a menor vida em [1] rodada. Esta habilidade [sempre acerta].",
+          "translation": "[附加技]---[大螺旋轮虞]击败敌人后触发，攻击血量最低[忍者]所在小队并吸取每个目标至多[15]点查克拉，同时造成[打断]，血量最低[忍者]增加[1]回合[奥义冷却]。此技能[必中]。"
+        }
+      }
+    }
+  }
+}

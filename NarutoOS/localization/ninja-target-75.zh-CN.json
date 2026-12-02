@@ -1,0 +1,489 @@
+{
+  "id": "naruto-ninja-target-75-zh-CN-v1",
+  "rootId": "11002621",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11002621": {
+        "name": {
+          "source": "Kimimaro",
+          "translation": "君麻吕"
+        },
+        "title": {
+          "source": "[Halloween]",
+          "translation": "[恶灵之影]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21002621": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca 2 a 4 alvos, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队2-4个目标，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21002622": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca 2 a 4 alvos, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队2-4个目标，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21002623": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca 2 a 4 alvos, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队2-4个目标，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21002624": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança do Salgueiro",
+          "translation": "尸骨脉·柳之舞"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Voo</font> e causa <font color=\"#4dc831\">Repelimento</font>, podendo ser lançado 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>的敌人，造成<font color=\"#4dc831\">击退</font>，每回合至多触发2次。"
+        }
+      },
+      "21002625": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança da Conífera",
+          "translation": "尸骨脉·唐松之舞"
+        },
+        "desc": {
+          "source": "Tem grande chance de se Esquivar dos 2 primeiros <font color=\"#4dc831\">Ataques Comuns</font> recebidos em cada rodada, e cada vez que recebe um ataque, a <font color=\"#4dc831\">Defesa</font> e a <font color=\"#4dc831\">Resistência</font> de Kimimaro aumentam em <font color=\"#4dc831\">7%</font>.",
+          "translation": "极大概率闪避每回合前2次受到的<font color=\"#4dc831\">普攻</font>类技能，且每次受到攻击提升君麻吕<font color=\"#4dc831\">7%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21002626": {
+        "name": {
+          "source": "Festa dos Mortos-Vivos",
+          "translation": "亡灵派对"
+        },
+        "desc": {
+          "source": "Para cada <font color=\"#4dc831\">1%</font> de Vida perdida, Kimimaro aumenta <font color=\"#4dc831\">1%</font> de <font color=\"#4dc831\">Ataque</font> para si mesmo e para os ninjas <font color=\"#4dc831\">Reanimação</font> de sua Equipe.",
+          "translation": "君麻吕每存在<font color=\"#4dc831\">1%</font>的损失血量，将为自身和己方小队<font color=\"#4dc831\">秽土转生</font>的忍者则提升<font color=\"#4dc831\">1%</font>的<font color=\"#4dc831\">攻击</font>。"
+        }
+      },
+      "21002627": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween",
+          "translation": "尸骨林·万圣夜狂欢"
+        },
+        "desc": {
+          "source": "Ataca até 9 inimigos, adiciona <font color=\"#4dc831\">Interrupção</font> no alvo escolhido além de aumentar o <font color=\"#4dc831\">Resfriamento</font> em 2. Também lança o Plano <font color=\"#4dc831\">Noite de Halloween</font> que dura 2 turnos.",
+          "translation": "攻击敌阵营至多9体，选定目标附带<font color=\"#4dc831\">打断</font>且<font color=\"#4dc831\">奥义冷却</font>增加2，并开启持续2回合的结界<font color=\"#4dc831\">万圣狂欢夜</font>。"
+        }
+      },
+      "21002628": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança da Conífera (Aumenta Res-Def)",
+          "translation": "尸骨脉·唐松之舞（提升防抗）"
+        },
+        "desc": {
+          "source": "Cada vez que é atacado a Defesa e a Resistência aumentam 7%.",
+          "translation": "受到伤害时，增加自身7%的防御与抗性。"
+        }
+      },
+      "21002629": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween",
+          "translation": "尸骨林·万圣夜狂欢"
+        },
+        "desc": {
+          "source": "Causa dano a 9 alvos inimigos e aumenta o Resfriamento do alvo escolhido em 2.",
+          "translation": "对敌方阵营9体造成伤害，选定目标奥义冷却增加2。"
+        }
+      },
+      "21002630": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween - Variação de Dano",
+          "translation": "尸骨林·万圣夜狂欢·伤害变化"
+        },
+        "desc": {
+          "source": "Quando um Plano está presente, o dano do Ataque Comum e da Perseguição de todos os ninjas reduz em 30%, e o dano da Esotérica aumenta em 60%.",
+          "translation": "结界存在时全场所有忍者普攻、追打伤害降低30%，奥义伤害增加60%。"
+        }
+      },
+      "21202621": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">4 a 6</font> alvos, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4-6个目标，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21202622": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">4 a 6</font> alvos, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4-6个目标，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21202623": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">4 a 6</font> alvos, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4-6个目标，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21202624": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança do Salgueiro",
+          "translation": "尸骨脉·柳之舞"
+        },
+        "desc": {
+          "source": "Persegue inimigo com <font color=\"#4dc831\">Voo</font> e causa dano aumentado em <font color=\"#4dc831\">30%</font> e <font color=\"#4dc831\">Repelimento</font>, podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>的敌人造成提升<font color=\"#4dc831\">30%</font>的伤害并<font color=\"#4dc831\">击退</font>，每回合至多触发2次。"
+        }
+      },
+      "21202625": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança da Conífera",
+          "translation": "尸骨脉·唐松之舞"
+        },
+        "desc": {
+          "source": "Tem grande chance de se Esquivar dos 2 primeiros <font color=\"#4dc831\">Ataques Comuns</font> recebidos em cada rodada, e cada vez que recebe um ataque, a <font color=\"#4dc831\">Defesa</font> e a <font color=\"#4dc831\">Resistência</font> de Kimimaro aumentam em <font color=\"#4dc831\">9%</font>.",
+          "translation": "极大概率闪避每回合前2次受到的<font color=\"#4dc831\">普攻</font>类技能，且每次受到攻击提升君麻吕<font color=\"#4dc831\">9%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21202626": {
+        "name": {
+          "source": "Festa dos Mortos-Vivos",
+          "translation": "亡灵派对"
+        },
+        "desc": {
+          "source": "Para cada <font color=\"#4dc831\">1%</font> de Vida perdida, Kimimaro aumenta <font color=\"#4dc831\">1%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Defesa</font> para si mesmo e para os ninjas <font color=\"#4dc831\">Reanimação</font> de sua Equipe.",
+          "translation": "君麻吕每存在<font color=\"#4dc831\">1%</font>的损失血量，将为自身和己方小队<font color=\"#4dc831\">秽土转生</font>的忍者则提升<font color=\"#4dc831\">1%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21202627": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween",
+          "translation": "尸骨林·万圣夜狂欢"
+        },
+        "desc": {
+          "source": "Ataca até 9 inimigos, adiciona <font color=\"#4dc831\">Interrupção</font> no alvo escolhido além de aumentar o <font color=\"#4dc831\">Resfriamento</font> em 2. Também lança o Plano <font color=\"#4dc831\">Noite de Halloween Nv.1</font> que dura 2 turnos.",
+          "translation": "攻击敌阵营至多9体，选定目标附带<font color=\"#4dc831\">打断</font>且<font color=\"#4dc831\">奥义冷却</font>增加2，并开启持续2回合的结界<font color=\"#4dc831\">1级万圣狂欢夜</font>。"
+        }
+      },
+      "21202628": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança da Conífera (Aumenta Res-Def)",
+          "translation": "尸骨脉·唐松之舞（提升防抗）"
+        },
+        "desc": {
+          "source": "Cada vez que é atacado a Defesa e a Resistência aumentam 9%.",
+          "translation": "受到伤害时，增加自身9%的防御与抗性。"
+        }
+      },
+      "21202629": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween",
+          "translation": "尸骨林·万圣夜狂欢"
+        },
+        "desc": {
+          "source": "Causa dano a 9 alvos inimigos e aumenta o Resfriamento do alvo escolhido em 2.",
+          "translation": "对敌方阵营9体造成伤害，选定目标奥义冷却增加2。"
+        }
+      },
+      "21202630": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween - Variação de Dano",
+          "translation": "尸骨林·万圣夜狂欢·伤害变化"
+        },
+        "desc": {
+          "source": "Quando um Plano está presente, o dano do Ataque Comum e da Perseguição de todos os ninjas reduz em 40%, e o dano da Esotérica aumenta em 60%.",
+          "translation": "结界存在时全场所有忍者普攻、追打伤害降低40%，奥义伤害增加60%。"
+        }
+      },
+      "21302621": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">4 a 6</font> alvos, com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4-6个目标，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21302622": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">4 a 6</font> alvos, com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4-6个目标，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21302623": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">4 a 6</font> alvos, com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4-6个目标，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21302624": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança do Salgueiro",
+          "translation": "尸骨脉·柳之舞"
+        },
+        "desc": {
+          "source": "Persegue inimigo com <font color=\"#4dc831\">Voo</font> e causa dano aumentado em <font color=\"#4dc831\">30%</font> e <font color=\"#4dc831\">Repelimento</font>, podendo ser lançado até 3 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>的敌人造成提升<font color=\"#4dc831\">30%</font>的伤害并<font color=\"#4dc831\">击退</font>，每回合至多触发3次。"
+        }
+      },
+      "21302625": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança da Conífera",
+          "translation": "尸骨脉·唐松之舞"
+        },
+        "desc": {
+          "source": "Tem grande chance de se Esquivar de <font color=\"#4dc831\">Ataques Comuns</font>, e cada vez que recebe um ataque, a <font color=\"#4dc831\">Defesa</font> e a <font color=\"#4dc831\">Resistência</font> de Kimimaro aumentam em <font color=\"#4dc831\">10%</font>.",
+          "translation": "极大概率闪避<font color=\"#4dc831\">普攻</font>类技能，且每次受到攻击提升君麻吕<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21302626": {
+        "name": {
+          "source": "Festa dos Mortos-Vivos",
+          "translation": "亡灵派对"
+        },
+        "desc": {
+          "source": "Para cada <font color=\"#4dc831\">1%</font> de Vida perdida, Kimimaro aumenta <font color=\"#4dc831\">1%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Defesa</font> para os ninjas <font color=\"#4dc831\">Reanimação</font> e os com <font color=\"#4dc831\">Marca da Maldição</font> de sua Equipe.",
+          "translation": "君麻吕每存在<font color=\"#4dc831\">1%</font>的损失血量，将为己方小队<font color=\"#4dc831\">秽土转生</font>及<font color=\"#4dc831\">咒印</font>的忍者则提升<font color=\"#4dc831\">1%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21302627": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween",
+          "translation": "尸骨林·万圣夜狂欢"
+        },
+        "desc": {
+          "source": "Ataca até 12 inimigos, adiciona <font color=\"#4dc831\">Interrupção</font> no alvo escolhido além de aumentar o <font color=\"#4dc831\">Resfriamento</font> em 2. Também lança o Plano <font color=\"#4dc831\">Noite de Halloween Nv.2</font> que dura 2 turnos.",
+          "translation": "攻击敌阵营至多12体，选定目标附带<font color=\"#4dc831\">打断</font>且<font color=\"#4dc831\">奥义冷却</font>增加2，并开启持续2回合的结界<font color=\"#4dc831\">2级万圣狂欢夜</font>。"
+        }
+      },
+      "21302628": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança da Conífera (Aumenta Res-Def)",
+          "translation": "尸骨脉·唐松之舞（提升防抗）"
+        },
+        "desc": {
+          "source": "Cada vez que é atacado a Defesa e a Resistência aumentam 10%.",
+          "translation": "受到伤害时，增加自身10%的防御与抗性。"
+        }
+      },
+      "21302629": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween",
+          "translation": "尸骨林·万圣夜狂欢"
+        },
+        "desc": {
+          "source": "Causa dano a 12 alvos inimigos e aumenta o Resfriamento do alvo escolhido em 2.",
+          "translation": "对敌方阵营12体造成伤害，选定目标奥义冷却增加2。"
+        }
+      },
+      "21302630": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween - Variação de Dano",
+          "translation": "尸骨林·万圣夜狂欢·伤害变化"
+        },
+        "desc": {
+          "source": "Quando um Plano está presente, o dano do Ataque Comum e da Perseguição de todos os ninjas reduz em 60%, e o dano da Esotérica aumenta em 60%.",
+          "translation": "结界存在时全场所有忍者普攻、追打伤害降低60%，奥义伤害增加60%。"
+        }
+      },
+      "21402621": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca 4 alvos inimigos e reduz a <font color=\"#4dc831\">Defesa</font> em <font color=\"#4dc831\">7%</font>, com uma certa chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4个目标并降低<font color=\"#4dc831\">7%</font>的<font color=\"#4dc831\">防御</font>，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21402622": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca 4 alvos inimigos e reduz a <font color=\"#4dc831\">Defesa</font> em <font color=\"#4dc831\">7%</font>, com uma certa chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4个目标并降低<font color=\"#4dc831\">7%</font>的<font color=\"#4dc831\">防御</font>，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21402623": {
+        "name": {
+          "source": "Ataque de Esqueleto",
+          "translation": "骷髅攻击"
+        },
+        "desc": {
+          "source": "Ataca 4 alvos inimigos e reduz a <font color=\"#4dc831\">Defesa</font> em <font color=\"#4dc831\">7%</font>, com uma certa chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌方小队4个目标并降低<font color=\"#4dc831\">7%</font>的<font color=\"#4dc831\">防御</font>，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21402624": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança do Salgueiro",
+          "translation": "尸骨脉·柳之舞"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Voo</font> e causa <font color=\"#4dc831\">Repelimento</font>, podendo ser lançado 2 vezes por rodada. Também adiciona um Escudo igual a <font color=\"#4dc831\">10%</font> de sua própria Resistência para a equipe aliada.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>的敌人，造成<font color=\"#4dc831\">击退</font>，每回合至多触发2次。同时为己方小队施加一个基于自身基础抗性<font color=\"#4dc831\">10%</font>的护盾。"
+        }
+      },
+      "21402625": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança da Conífera",
+          "translation": "尸骨脉·唐松之舞"
+        },
+        "desc": {
+          "source": "Extremamente provável de esquivar de <font color=\"#4dc831\">ataques esotéricos</font>, <font color=\"#4dc831\">comuns</font> ou <font color=\"#4dc831\">perseguições</font>, pode ser lançado até <font color=\"#4dc831\">1</font> vez por rodada. Além disso, quando Kimimaro faz um Crítico, causa <font color=\"#4dc831\">Laceração</font> extra e ganha <font color=\"#4dc831\">Imunidade a Perseguição</font> até o final da rodada.",
+          "translation": "极大概率闪避<font color=\"#4dc831\">奥义</font>、<font color=\"#4dc831\">普攻</font>及<font color=\"#4dc831\">追打</font>类技能，每回合至多触发<font color=\"#4dc831\">1</font>次。且君麻吕暴击时额外造成<font color=\"#4dc831\">裂伤</font>并使自身<font color=\"#4dc831\">免疫追打状态</font>持续至回合结束。"
+        }
+      },
+      "21402626": {
+        "name": {
+          "source": "Festa dos Mortos-Vivos",
+          "translation": "亡灵派对"
+        },
+        "desc": {
+          "source": "Enquanto Kimimaro está vivo, cada vez que os ninjas <font color=\"#4dc831\">Reanimação</font> e com <font color=\"#4dc831\">Marca da Maldição</font> forem atacados, recuperam <font color=\"#4dc831\">1%</font> do Limite de Vida em Vida, e para cada ninja <font color=\"#4dc831\">Reanimação</font> ou com <font color=\"#4dc831\">Marca da Maldição</font> na equipe, aumenta o <font color=\"#4dc831\">Crítico</font> dos ninjas <font color=\"#4dc831\">Reanimação</font> e com <font color=\"#4dc831\">Marca da Maldição</font> da equipe em 2%.",
+          "translation": "君麻吕存活时，己方小队<font color=\"#4dc831\">秽土转生</font>及<font color=\"#4dc831\">咒印</font>忍者每次受到攻击时将回复最大生命上限<font color=\"#4dc831\">1%</font>的血量，且当己方阵营每存在1名<font color=\"#4dc831\">秽土转生</font>或<font color=\"#4dc831\">咒印</font>忍者，将为己方小队<font color=\"#4dc831\">秽土转生</font>及<font color=\"#4dc831\">咒印</font>忍者提升2%的<font color=\"#4dc831\">暴击</font>。"
+        }
+      },
+      "21402627": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween",
+          "translation": "尸骨林·万圣夜狂欢"
+        },
+        "desc": {
+          "source": "Ataca até 9 inimigos, adiciona <font color=\"#4dc831\">Interrupção</font> no alvo escolhido além de aumentar o <font color=\"#4dc831\">Resfriamento</font> em 2. Também lança o Plano <font color=\"#4dc831\">Noite de Halloween Y</font> que dura 2 turnos. (Esta habilidade Acerta na certa e tem uma taxa de Absorção de Vida de 30%)",
+          "translation": "攻击敌阵营至多9体，选定目标附带<font color=\"#4dc831\">打断</font>且奥义冷却增加2，并开启持续2回合的结界<font color=\"#4dc831\">万圣狂欢夜Y</font>。（此技能必中且拥有30%的吸血率）"
+        }
+      },
+      "21402628": {
+        "name": {
+          "source": "Cadeia Óssea do Cadáver: Dança da Conífera (Aumenta Res-Def)",
+          "translation": "尸骨脉·唐松之舞（提升防抗）"
+        },
+        "desc": {
+          "source": "Quando Kimimaro faz um Crítico, causa <font color=\"#4dc831\">Laceração</font> extra e ganha <font color=\"#4dc831\">Imunidade a Perseguição</font> até o final da rodada.",
+          "translation": "君麻吕暴击时额外造成<font color=\"#4dc831\">裂伤</font>并使自身<font color=\"#4dc831\">免疫追打状态</font>持续至回合结束。"
+        }
+      },
+      "21402629": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween",
+          "translation": "尸骨林·万圣夜狂欢"
+        },
+        "desc": {
+          "source": "Causa dano a 9 alvos inimigos e aumenta o Resfriamento do alvo escolhido em 2. (Esta habilidade Acerta na certa e tem uma taxa de Absorção de Vida de 30%)",
+          "translation": "对敌方阵营9体造成伤害，选定目标奥义冷却增加2。（此技能必中且拥有30%的吸血率）"
+        }
+      },
+      "21402630": {
+        "name": {
+          "source": "Bosque dos Ossos: Farra de Halloween - Variação de Dano",
+          "translation": "尸骨林·万圣夜狂欢·伤害变化"
+        },
+        "desc": {
+          "source": "Quando um Plano está presente, o dano do Ataque Comum e da Perseguição de todos os ninjas reduz em 60%, e o dano da Esotérica aumenta em 60%.",
+          "translation": "结界存在时全场所有忍者普攻、追打伤害降低60%，奥义伤害增加60%。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "138": {
+        "keys": {
+          "source": "Laceração",
+          "translation": "裂伤"
+        },
+        "desc": {
+          "source": "Status negativo. Ninjas sob este status terão sua cura recebida reduzida em 50%. Este status não pode ser imunizado e dispersado e dura até o fim da próxima rodada.",
+          "translation": "不良状态，此状态下忍者受到治疗时将降低[50%]的治疗量。此状态无法被免疫及驱散，持续至下回合结束。"
+        }
+      },
+      "223": {
+        "keys": {
+          "source": "Noite de Halloween",
+          "translation": "万圣狂欢夜"
+        },
+        "desc": {
+          "source": "Quando um Plano está presente, o dano de habilidade de [Esotérica] de todos os ninjas aumenta em [60%], e o dano de habilidade de [ataque comum] e [Perseguição] diminui em [30%].",
+          "translation": "结界存在时全场忍者[奥义]类技能伤害提升[60%]，[普攻]、[追打]类技能伤害降低[30%]。"
+        }
+      },
+      "224": {
+        "keys": {
+          "source": "Noite de Halloween Nv.1",
+          "translation": "1级万圣狂欢夜"
+        },
+        "desc": {
+          "source": "Quando um Plano está presente, o dano de habilidade de [Esotérica] de todos os ninjas aumenta em [60%], e o dano de habilidade de [ataque comum] e [Perseguição] diminui em [40%].",
+          "translation": "结界存在时全场忍者[奥义]类技能伤害提升[60%]，[普攻]、[追打]类技能伤害降低[40%]。"
+        }
+      },
+      "225": {
+        "keys": {
+          "source": "Noite de Halloween Nv.2",
+          "translation": "2级万圣狂欢夜"
+        },
+        "desc": {
+          "source": "Quando um Plano está presente, o dano de habilidade de [Esotérica] de todos os ninjas aumenta em [60%], e o dano de habilidade de [ataque comum] e [Perseguição] diminui em [60%].",
+          "translation": "结界存在时全场忍者[奥义]类技能伤害提升[60%]，[普攻]、[追打]类技能伤害降低[60%]。"
+        }
+      },
+      "226": {
+        "keys": {
+          "source": "Noite de Halloween Y",
+          "translation": "万圣狂欢夜Y"
+        },
+        "desc": {
+          "source": "Quando um Plano está presente, o dano de habilidade de [Esotérica] de todos os ninjas aumenta em [60%], e o dano de habilidade de [ataque comum] e [Perseguição] diminui em [60%].",
+          "translation": "结界存在时全场忍者[奥义]类技能伤害提升[60%]，[普攻]、[追打]类技能伤害降低[60%]。"
+        }
+      }
+    }
+  }
+}

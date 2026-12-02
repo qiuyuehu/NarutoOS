@@ -1,0 +1,159 @@
+{
+  "id": "naruto-ninja-target-57-zh-CN-v1",
+  "rootId": "11010121",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11010121": {
+        "name": {
+          "source": "Kinkaku",
+          "translation": "金角"
+        },
+        "title": {
+          "source": "[Status Bijuu]",
+          "translation": "[尾兽状态]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21010121": {
+        "name": {
+          "source": "Colisão Selvagem",
+          "translation": "野蛮冲撞"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Flutuação</font>. Caso você tenha mais de <font color=\"#4dc831\">60%</font> de Vida, o alvo muda para 6 inimigos e você ganha 1 Ataque Comum extra. Pode-se obter até 5 ataques extras e, para cada alvo atingido, Kinkaku gasta <font color=\"#4dc831\">4%</font> de Vida",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">小浮空</font>。使用时若自身血量高于<font color=\"#4dc831\">60%</font>，则攻击范围调整为敌小队随机6体并获得1次额外普攻次数（每回合至多获得5次且攻击每命中1体目标，金角消耗最大生命<font color=\"#4dc831\">4%</font>血量）。"
+        }
+      },
+      "21010122": {
+        "name": {
+          "source": "Colisão Selvagem",
+          "translation": "野蛮冲撞"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Flutuação</font>. Caso você tenha mais de <font color=\"#4dc831\">60%</font> de Vida, o alvo muda para 6 inimigos e você ganha 1 Ataque Comum extra. Pode-se obter até 5 ataques extras e, para cada alvo atingido, Kinkaku gasta <font color=\"#4dc831\">4%</font> de Vida",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">小浮空</font>。使用时若自身血量高于<font color=\"#4dc831\">60%</font>，则攻击范围调整为敌小队随机6体并获得1次额外普攻次数（每回合至多获得5次且攻击每命中1体目标，金角消耗最大生命<font color=\"#4dc831\">4%</font>血量）。"
+        }
+      },
+      "21010123": {
+        "name": {
+          "source": "Colisão Selvagem",
+          "translation": "野蛮冲撞"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Flutuação</font>. Caso você tenha mais de <font color=\"#4dc831\">60%</font> de Vida, o alvo muda para 6 inimigos e você ganha 1 Ataque Comum extra. Pode-se obter até 5 ataques extras e, para cada alvo atingido, Kinkaku gasta <font color=\"#4dc831\">4%</font> de Vida",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">小浮空</font>。使用时若自身血量高于<font color=\"#4dc831\">60%</font>，则攻击范围调整为敌小队随机6体并获得1次额外普攻次数（每回合至多获得5次且攻击每命中1体目标，金角消耗最大生命<font color=\"#4dc831\">4%</font>血量）。"
+        }
+      },
+      "21010124": {
+        "name": {
+          "source": "Varredura",
+          "translation": "横扫"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Repelimento</font>, além de dano e <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas ao alvo e uma coluna de inimigos <font color=\"#4dc831\">na certa</font>. Caso o alvo já esteja sob <font color=\"#4dc831\">Chamas</font>, a habilidade ignora parte da <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font> e tem bônus de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">击退</font>，同时对目标及目标所在小队一竖排所有敌人造成伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>，此技能<font color=\"#4dc831\">必中</font>。若目标已经存在<font color=\"#4dc831\">点燃</font>，此技能无视一定<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>，并拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21010125": {
+        "name": {
+          "source": "Exaltação",
+          "translation": "狂暴化"
+        },
+        "desc": {
+          "source": "No início de cada turno, causa dano a você e seus companheiros <font color=\"#4dc831\">Jinchuuriki</font> e aumenta sua <font color=\"#4dc831\">Velocidade</font> em <font color=\"#4dc831\">2,5%</font> (até 2 vezes). Para cada alvo atingido, gasta <font color=\"#4dc831\">5%</font> de Vida e entra no status de <font color=\"#4dc831\">Violência</font>. Além disso, para cada <font color=\"#4dc831\">1%</font> de Vida que Kinkaku tiver perdido, seus companheiros <font color=\"#4dc831\">Jinchuuriki</font> ganham <font color=\"#4dc831\">1%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> (válido mesmo após sua morte).",
+          "translation": "每回合开始时对自身及小队内<font color=\"#4dc831\">人柱力</font>造成伤害并提升<font color=\"#4dc831\">2.5%</font>的<font color=\"#4dc831\">速度</font>（至多叠加2层），每命中1体消耗自身最大生命<font color=\"#4dc831\">5%</font>血量，自身获得<font color=\"#4dc831\">暴走</font>。此外，金角每存在<font color=\"#4dc831\">1%</font>损失血量提升小队内<font color=\"#4dc831\">人柱力</font>忍者<font color=\"#4dc831\">1%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>（战败时仍生效）。"
+        }
+      },
+      "21010126": {
+        "name": {
+          "source": "Força da Terra Impura",
+          "translation": "秽土之力"
+        },
+        "desc": {
+          "source": "Kinkaku tem <font color=\"#4dc831\">Imunidade a Status negativos</font> e, para cada <font color=\"#4dc831\">1%</font> de Vida que tiver perdido, ganha <font color=\"#4dc831\">4%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font>. Ao conseguir um <font color=\"#4dc831\">Crítico</font>, o alvo ganha <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada seguinte. Além disso, Kinkaku renasce na rodada seguinte à sua própria derrota com <font color=\"#4dc831\">30%</font> de Vida.",
+          "translation": "金角<font color=\"#4dc831\">免疫不良状态</font>，每存在<font color=\"#4dc831\">1%</font>损失血量，提升自身<font color=\"#4dc831\">4%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>，造成<font color=\"#4dc831\">暴击</font>时受击者将被<font color=\"#4dc831\">压制追打状态免疫</font>持续至下回合结束。此外，金角从战败回合起，下个回合开始时将复活，拥有<font color=\"#4dc831\">30%</font>的血量。"
+        }
+      },
+      "21010127": {
+        "name": {
+          "source": "Ataque das Caudas Furiosas",
+          "translation": "狂暴尾袭"
+        },
+        "desc": {
+          "source": "Ataca toda a equipe inimiga, causa <font color=\"#4dc831\">Combo de 7</font>, dispersa todos os seus <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causa <font color=\"#4dc831\">25%</font> de dano de choque aos inimigos até 1 espaço ao seu redor. Caso sua própria Vida esteja abaixo de <font color=\"#4dc831\">50%</font>, a habilidade passa a atingir <font color=\"#4dc831\">12</font> inimigos e o dano de choque é reduzido para <font color=\"#4dc831\">15%</font>.",
+          "translation": "攻击敌小队全体敌人造成<font color=\"#4dc831\">7连击</font>并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>，同时对周围1格范围敌人造成<font color=\"#4dc831\">25%</font>的震伤，使用时自身血量低于<font color=\"#4dc831\">50%</font>，则技能范围将变为敌阵营<font color=\"#4dc831\">12</font>体，震伤比例调整为<font color=\"#4dc831\">15%</font>。"
+        }
+      },
+      "21010128": {
+        "name": {
+          "source": "Exaltação",
+          "translation": "狂暴化"
+        },
+        "desc": {
+          "source": "Quando Kinkaku está em combate, seus companheiros <font color=\"#4dc831\">Jinchuuriki</font> ganham <font color=\"#4dc831\">1%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> (válido mesmo após sua morte).",
+          "translation": "金角在场时，提升己方小队<font color=\"#4dc831\">人柱力</font>忍者<font color=\"#4dc831\">1%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>（战败时仍生效）。"
+        }
+      },
+      "21010129": {
+        "name": {
+          "source": "Força da Terra Impura",
+          "translation": "秽土之力"
+        },
+        "desc": {
+          "source": "Para cada <font color=\"#4dc831\">1%</font> de Vida que tiver perdido, ganha <font color=\"#4dc831\">4%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font>.",
+          "translation": "金角每损失<font color=\"#4dc831\">1%</font>的血量，将提升自身<font color=\"#4dc831\">4%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "21": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "53": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da próxima rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至下回合结束。"
+        }
+      },
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "354": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "[Status Bijuu] exclusivo de Kinkaku. Sob este status, sempre que ele derrota um inimigo, ganha 1 ataque comum extra até o fim da rodada.",
+          "translation": "金角[尾兽状态]专属。此状态下，金角每次击败敌人时获得1次额外普攻次数，持续至回合结束。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "id": "naruto-ninja-target-63-zh-CN-v1",
+  "rootId": "11006081",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006081": {
+        "name": {
+          "source": "Obito Uchiha",
+          "translation": "宇智波带土"
+        },
+        "title": {
+          "source": "[Nunoboko]",
+          "translation": "[沼之矛]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006081": {
+        "name": {
+          "source": "Extinção de Tudo",
+          "translation": "万象必灭"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Repelimento</font>, além de reduzir seu próprio consumo de Chakra em <font color=\"#4dc831\">20</font> até o fim da rodada. Tem grande chance de que o alvo se torne 1 coluna de inimigos de uma equipe inimiga",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打状态免疫</font>造成<font color=\"#4dc831\">击退</font>，并降低自身<font color=\"#4dc831\">20</font>点查克拉消耗（持续至回合结束），大概率改为攻击敌小队随机一竖排敌人。"
+        }
+      },
+      "21006082": {
+        "name": {
+          "source": "Extinção de Tudo",
+          "translation": "万象必灭"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Repelimento</font>, além de reduzir seu próprio consumo de Chakra em <font color=\"#4dc831\">20</font> até o fim da rodada. Tem grande chance de que o alvo se torne 1 coluna de inimigos de uma equipe inimiga",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打状态免疫</font>造成<font color=\"#4dc831\">击退</font>，并降低自身<font color=\"#4dc831\">20</font>点查克拉消耗（持续至回合结束），大概率改为攻击敌小队随机一竖排敌人。"
+        }
+      },
+      "21006083": {
+        "name": {
+          "source": "Extinção de Tudo",
+          "translation": "万象必灭"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Repelimento</font>, além de reduzir seu próprio consumo de Chakra em <font color=\"#4dc831\">20</font> até o fim da rodada. Tem grande chance de que o alvo se torne 1 coluna de inimigos de uma equipe inimiga",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打状态免疫</font>造成<font color=\"#4dc831\">击退</font>，并降低自身<font color=\"#4dc831\">20</font>点查克拉消耗（持续至回合结束），大概率改为攻击敌小队随机一竖排敌人。"
+        }
+      },
+      "21006084": {
+        "name": {
+          "source": "Fogo da Busca da Verdade",
+          "translation": "求道焦土"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Flutuação</font>, causando <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Imobilidade</font>, além de dano e <font color=\"#4dc831\">Quebra de Armadura</font>. Esta habilidade ignora parte da <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>. Caso o Chakra do alvo esteja acima de <font color=\"#4dc831\">40</font>, a habilidade <font color=\"#4dc831\">sempre acerta</font> e elimina todo o Chakra do alvo.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>或<font color=\"#4dc831\">小浮空</font>的敌人，造成<font color=\"#4dc831\">击退</font>及<font color=\"#4dc831\">定身</font>，并对目标所在一横行敌人造成伤害及<font color=\"#4dc831\">破甲</font>，此技能无视一定<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。若目标查克拉高于<font color=\"#4dc831\">40</font>，此技能<font color=\"#4dc831\">必中</font>并额外消除目标全部查克拉。"
+        }
+      },
+      "21006085": {
+        "name": {
+          "source": "Barreira dos Seis Sóis Escarlate",
+          "translation": "六赤阳阵"
+        },
+        "desc": {
+          "source": "Lança o plano <font color=\"#4dc831\">Barreira dos Seis Sóis Escarlate</font> no início do combate e entra no status de <font color=\"#4dc831\">Violência</font>.",
+          "translation": "战斗开始时发动结界<font color=\"#4dc831\">六赤阳阵</font>，并使得自身获得<font color=\"#4dc831\">暴走</font>状态。"
+        }
+      },
+      "21006086": {
+        "name": {
+          "source": "Foice Dupla do Caminho",
+          "translation": "求道双刀镰"
+        },
+        "desc": {
+          "source": "Ativado em rodadas ímpares. Ataca o <font color=\"#4dc831\">ninja</font> com menos Vida por e remove 2 rodadas. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e tem bônus de <font color=\"#4dc831\">Crítico</font>. Após lançada, seu próprio <font color=\"#4dc831\">Resfriamento</font> é reduzido em 1 rodada. Além disso, Obito tem a habilidade <font color=\"#4dc831\">Jinchuuriki da Dez Caudas</font>.",
+          "translation": "奇数回合结束时触发，攻击血量最低的<font color=\"#4dc831\">忍者</font>并移除2回合，此技能<font color=\"#4dc831\">必中</font>并拥有额外<font color=\"#4dc831\">暴击</font>加成，施放后降低自身1回合<font color=\"#4dc831\">奥义冷却</font>。此外，带土拥有技能<font color=\"#4dc831\">十尾人柱力</font>。"
+        }
+      },
+      "21006087": {
+        "name": {
+          "source": "Jinchuuriki da Dez Caudas",
+          "translation": "十尾人柱力"
+        },
+        "desc": {
+          "source": "Este ninja tem <font color=\"#4dc831\">Imunidade a Status negativos</font> e, ao lançar um Crítico, seu <font color=\"#4dc831\">Ninjutsu</font> aumenta <font color=\"#4dc831\">10%</font> (até 8 vezes por rodada). Ao lançar a habilidade, qualquer <font color=\"#4dc831\">Decadência</font> ou <font color=\"#4dc831\">Terror</font> que você tenha é removido. Você renasce na 2ª rodada após sua morte, com <font color=\"#4dc831\">50%</font> da Vida, e lança a <font color=\"#4dc831\">Barreira dos Seis Sóis Escarlate</font> novamente.",
+          "translation": "此忍者<font color=\"#4dc831\">免疫不良状态</font>，造成暴击时将成长<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">忍术</font>（每回合至多成长8次），使用技能时将取消自身<font color=\"#4dc831\">颓废</font>及<font color=\"#4dc831\">恐惧</font>状态，从战败的回合起，第二个回合开始时将复活，拥有<font color=\"#4dc831\">50%</font>的血量并重新触发<font color=\"#4dc831\">六赤阳阵</font>。"
+        }
+      },
+      "21006088": {
+        "name": {
+          "source": "Punho do Caminho: Esfera",
+          "translation": "求道刚腕·玉"
+        },
+        "desc": {
+          "source": "Ataca 9 inimigos, causando <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> e <font color=\"#4dc831\">Selamento de Ninjutsu</font>, além de <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font> ao alvo selecionado. Esta habilidade sempre acerta. Caso reste apenas 1 alvo, o dano da habilidade aumenta em <font color=\"#4dc831\">50%</font>.",
+          "translation": "攻击敌阵营9体目标并<font color=\"#4dc831\">压制不良状态免疫</font>造成<font color=\"#4dc831\">忍术封印</font>，选定目标额外造成<font color=\"#4dc831\">倒地</font>及必定成功的<font color=\"#4dc831\">定身</font>，此技能<font color=\"#4dc831\">必中</font>，若敌阵营只存在1体目标时，此技能增加<font color=\"#4dc831\">50%</font>的伤害。"
+        }
+      },
+      "21006089": {
+        "name": {
+          "source": "Fogo da Busca da Verdade: Gigante",
+          "translation": "求道焦土·巨"
+        },
+        "desc": {
+          "source": "Ataca 9 inimigos, causando <font color=\"#4dc831\">Selamento de Ninjutsu</font> e reduzindo seu <font color=\"#4dc831\">Crítico</font> em <font color=\"#4dc831\">15%</font> (pode acumular), além de <font color=\"#4dc831\">Interrupção</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> ao alvo selecionado. Caso o alvo selecionado tenha menos de <font color=\"#4dc831\">60%</font> de Vida, a habilidade lançada passa a ser o <font color=\"#4dc831\">Punho do Caminho: Esfera</font>.",
+          "translation": "攻击敌阵营9体目标造成<font color=\"#4dc831\">忍术封印</font>并降低<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">暴击</font>（可叠加），选定目标额外造成打断并<font color=\"#4dc831\">压制不良状态免疫</font>。若选定目标血量低于<font color=\"#4dc831\">60%</font>，则改为使用<font color=\"#4dc831\">求道刚腕·玉</font>。"
+        }
+      },
+      "21206084": {
+        "name": {
+          "source": "Fogo da Busca da Verdade",
+          "translation": "求道焦土"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Flutuação</font>, causando <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Imobilidade</font>, além de dano e <font color=\"#4dc831\">Quebra de Armadura</font>. Esta habilidade ignora parte da <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>. Caso o Chakra do alvo esteja acima de <font color=\"#4dc831\">40</font>, a habilidade <font color=\"#4dc831\">sempre acerta</font> e elimina todo o Chakra do alvo.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>或<font color=\"#4dc831\">小浮空</font>的敌人，造成<font color=\"#4dc831\">击退</font>及<font color=\"#4dc831\">定身</font>，并对目标所在一横行敌人造成伤害及<font color=\"#4dc831\">破甲</font>，此技能无视一定<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。若目标查克拉高于<font color=\"#4dc831\">40</font>，此技能<font color=\"#4dc831\">必中</font>并额外消除目标全部查克拉。"
+        }
+      },
+      "21206085": {
+        "name": {
+          "source": "Barreira dos Seis Sóis Escarlate",
+          "translation": "六赤阳阵"
+        },
+        "desc": {
+          "source": "Lançada com o plano. Ganha o status <font color=\"#4dc831\">Violência</font>: Ao realizar um Crítico, recupera <font color=\"#4dc831\">5%</font> de Vida (até 40% por rodada). Sua facção ganha <font color=\"#4dc831\">12%</font> de resistência a <font color=\"#4dc831\">Relâmpago</font>, <font color=\"#4dc831\">Terra</font> e <font color=\"#4dc831\">Água</font> e Obito ganha <font color=\"#4dc831\">12%</font> extra.",
+          "translation": "结界触发技，自身获得<font color=\"#4dc831\">暴走</font>状态：造成暴击时回复自身<font color=\"#4dc831\">5%</font>生命（每回合至多恢复40%）。己方阵营提升<font color=\"#4dc831\">12%</font>的<font color=\"#4dc831\">雷抗</font>、<font color=\"#4dc831\">土抗</font>及<font color=\"#4dc831\">水抗</font>、带土额外提升<font color=\"#4dc831\">12%</font>。"
+        }
+      },
+      "21306085": {
+        "name": {
+          "source": "Barreira dos Seis Sóis Escarlate",
+          "translation": "六赤阳阵"
+        },
+        "desc": {
+          "source": "Enquanto a <font color=\"#4dc831\">Barreira dos Seis Sóis Escarlate</font> está ativa, você ganha <font color=\"#4dc831\">Vontade Firme</font> quando sua facção lança <font color=\"#4dc831\">Esotéricas</font>.",
+          "translation": "<font color=\"#4dc831\">六赤阳阵</font>存在时，己方阵营忍者使用<font color=\"#4dc831\">奥义</font>类技能时将为自身施加<font color=\"#4dc831\">意志坚定</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "3": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status até o fim da próxima rodada.",
+          "translation": "不良状态，此状态下无法行动，持续至下一回合结束。"
+        }
+      },
+      "47": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续1回合。"
+        }
+      },
+      "52": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续1回合。"
+        }
+      },
+      "131": {
+        "keys": {
+          "source": "Selamento de Ninjutsu",
+          "translation": "忍术封印"
+        },
+        "desc": {
+          "source": "Status negativo. O Ninjutsu do ninja é reduzido a 50% do valor original até o fim da rodada. Não pode ser evitado ou dispersado.",
+          "translation": "不良状态，忍者的忍术属性将被压制到只有面板数值的50%持续至回合末。此状态无法被免疫及驱散。"
+        }
+      },
+      "437": {
+        "keys": {
+          "source": "Barreira dos Seis Sóis Escarlate",
+          "translation": "六赤阳阵"
+        },
+        "desc": {
+          "source": "Enquanto [Barreira dos Seis Sóis Escarlate] está ativa, os ninjas na formação aliada recebem um aumento de [12%] na [Resistência a Relâmpago], [Resistência a Terra] e [Resistência a Fogo]. Ao usar habilidade [Esotérica], pode ganhar [Vontade Firme] (reduz o dano recebido pelo ninja em [35%], o efeito não pode ser acumulado nem dispersado e dura até o final da rodada). O plano dura 2 rodadas.",
+          "translation": "[六赤阳阵]存在时，己方阵营忍者提升[12%]的[雷抗]、[土抗]及[火抗]，使用[奥义]类技能时自身将获得[意志坚定]（使忍者受到的伤害降低[35%]，不可叠加及驱散，持续至回合结束）。结界持续2回合。"
+        }
+      },
+      "438": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "Exclusivo para Obito Uchiha [Lança do Pântano]: neste status, ao causar um [Crítico], pode recuperar [5%] de sua vida (limitado a 40% de recuperação por rodada). Dentro do plano [Barreira dos Seis Sóis Escarlate], ele recebe um aumento adicional de [12%] na [Resistência a Relâmpago], [Resistência a Terra] e [Resistência a Fogo]. O efeito dura 2 rodadas.",
+          "translation": "宇智波带土[沼之矛]专属，此状态下造成[暴击]时将回复自身[5%]生命（每回合至多恢复40%），在结界[六赤阳阵]中将额外提升[12%]的[雷抗]、[土抗]及[火抗]，持续2回合。"
+        }
+      },
+      "439": {
+        "keys": {
+          "source": "Quebra de Armadura",
+          "translation": "破甲"
+        },
+        "desc": {
+          "source": "Status negativos: neste status, sempre que o ninja usa uma habilidade de [Perseguição], sua [Defesa], [Resistência] e o dano de habilidades de [Perseguição] são reduzidos em [8%] (o efeito dura até o final da rodada). Este status não pode ser imunizado nem dispersado e o efeito dura até o final da rodada.",
+          "translation": "不良状态，此状态下忍者每次使用[追打]类技能都将降低自身[8%]的[防御]、[抗性]及[追打]类技能伤害（持续至回合结束），此状态无法被免疫及驱散，持续至回合结束。"
+        }
+      },
+      "440": {
+        "keys": {
+          "source": "Punho do Caminho: Esfera",
+          "translation": "求道刚腕·玉"
+        },
+        "desc": {
+          "source": "(Resfriamento Inicial [0 rodada] / Resfriamento da Esotérica [2 rodadas] / Chakra: [40]) Ataca 9 inimigos na formação inimiga, aplicando [Supressão de Imunidade a Status negativos] e causando [Selamento de Ninjutsu]. O alvo selecionado sofre um efeito adicional de [Queda] e [Imobilidade] garantida. Esta habilidade [sempre acerta]. Se houver apenas 1 inimigo no campo inimigo, o dano desta habilidade aumenta em [50%].",
+          "translation": "（进场冷却[0回合]/奥义冷却[2回合]/[40]查克拉）攻击敌阵营9体目标并[压制不良状态免疫]造成[忍术封印]，选定目标额外造成[倒地]及必定成功的[定身]，此技能[必中]，若敌阵营只存在1体目标时，此技能增加[50%]的伤害。"
+        }
+      },
+      "441": {
+        "keys": {
+          "source": "Jinchuuriki da Dez Caudas",
+          "translation": "十尾人柱力"
+        },
+        "desc": {
+          "source": "Este ninja tem [Imunidade a Status negativos] e, ao lançar um Crítico, seu [Ninjutsu] aumenta [10%] (até 8 vezes por rodada). Ao lançar a habilidade, qualquer [Decadência] ou [Terror] que você tenha é removido. Você renasce na 2ª rodada após sua morte, com [50%] da Vida, e lança a [Barreira dos Seis Sóis Escarlate] novamente.",
+          "translation": "此忍者[免疫不良状态]，造成暴击时将成长[10%]的[忍术]（每回合至多成长8次），使用技能时将取消自身[颓废]及[恐惧]状态，从战败的回合起，第二个回合开始时将复活，拥有[50%]的血量并重新触发[六赤阳阵]。"
+        }
+      }
+    }
+  }
+}

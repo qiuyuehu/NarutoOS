@@ -1,0 +1,419 @@
+{
+  "id": "naruto-ninja-target-41-zh-CN-v1",
+  "rootId": "11011811",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11011811": {
+        "name": {
+          "source": "Shisui Uchiha",
+          "translation": "宇智波止水"
+        },
+        "title": {
+          "source": "[Kimono]",
+          "translation": "[和服]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21011811": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causa <font color=\"#4dc831\">Chamas</font> e tem grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21011812": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causa <font color=\"#4dc831\">Chamas</font> e tem grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21011813": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causa <font color=\"#4dc831\">Chamas</font> e tem grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21011814": {
+        "name": {
+          "source": "Estilo Uchiha: Espada do Vendaval",
+          "translation": "宇智波流·狂风剑"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font>, causando <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Chamas</font> e diminuindo seu próprio resfriamento em 1. Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">点燃</font>，并降低自身奥义冷却1回合。每回合至多触发2次。"
+        }
+      },
+      "21011815": {
+        "name": {
+          "source": "Estilo Fogo: Jutsu da Flor de Fênix",
+          "translation": "火遁·凤仙花爪红"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano e <font color=\"#4dc831\">Chamas</font> a 4 inimigos.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌随机4体造成伤害和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21011816": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Este ninja tem grande chance de se esquivar de Perseguição, e a cada vez que lança uma Perseguição, sua própria Velocidade aumenta em 0.5% (até 50 vezes) e o Ninjutsu em 12%.",
+          "translation": "此忍者大概率闪避追打类技能，且自身每次触发追打时将提升止水0.5%的速度（至多提升50次）和12%的忍术。"
+        }
+      },
+      "21011817": {
+        "name": {
+          "source": "Raio Duplo",
+          "translation": "二重闪光"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Interrupção</font> a até 6 inimigos e <font color=\"#4dc831\">Repelimento</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多6体造成伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21211811": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causa dano na certa, causa <font color=\"#4dc831\">Chamas</font>, e tem grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21211812": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causa dano na certa, causa <font color=\"#4dc831\">Chamas</font>, e tem grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21211813": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causa dano na certa, causa <font color=\"#4dc831\">Chamas</font>, e tem grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21211814": {
+        "name": {
+          "source": "Estilo Uchiha: Espada do Vendaval",
+          "translation": "宇智波流·狂风剑"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font>, causando <font color=\"#4dc831\">Chamas</font> que não podem ser dissipadas, <font color=\"#4dc831\">Flutuação</font> e diminuindo seu próprio resfriamento em 1. Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">小浮空</font>和不可驱散的<font color=\"#4dc831\">点燃</font>，并降低自身奥义冷却1回合。每回合至多触发2次。"
+        }
+      },
+      "21211815": {
+        "name": {
+          "source": "Estilo Fogo: Jutsu da Flor de Fênix",
+          "translation": "火遁·凤仙花爪红"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano e <font color=\"#4dc831\">Chamas</font> a 4 inimigos.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌随机4体造成伤害和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21211816": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Este ninja tem grande chance de se esquivar de Perseguição, e ganha 20% de chance de esquiva contra ataques comuns e Esotéricos. Além disso, a cada vez que lança uma Perseguição, sua própria Velocidade aumenta em 0.5% (até 50 vezes) e Ninjutsu em 12%.",
+          "translation": "此忍者大概率闪避追打类技能，且对普攻以及奥义类技能闪避率提升20%，同时自身每次触发追打时将提升止水0.5%的速度（至多提升50次）和12%的忍术。"
+        }
+      },
+      "21211817": {
+        "name": {
+          "source": "Raio Duplo",
+          "translation": "二重闪光"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Interrupção</font> a até 6 inimigos e <font color=\"#4dc831\">Repelimento</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多6体造成伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21311811": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causando dano na certa e <font color=\"#4dc831\">Chamas</font> e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> a 1 alvo até o fim da próxima rodada. Tem ainda grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害和<font color=\"#4dc831\">点燃</font>并对1个目标<font color=\"#4dc831\">压制追打状态免疫</font>至下一回合结束，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21311812": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causando dano na certa e <font color=\"#4dc831\">Chamas</font> e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> a 1 alvo até o fim da próxima rodada. Tem ainda grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害和<font color=\"#4dc831\">点燃</font>并对1个目标<font color=\"#4dc831\">压制追打状态免疫</font>至下一回合结束，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21311813": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos da coluna frontal, causando dano na certa e <font color=\"#4dc831\">Chamas</font> e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> a 1 alvo até o fim da próxima rodada. Tem ainda grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击最前排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害和<font color=\"#4dc831\">点燃</font>并对1个目标<font color=\"#4dc831\">压制追打状态免疫</font>至下一回合结束，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21311814": {
+        "name": {
+          "source": "Estilo Uchiha: Espada do Vendaval",
+          "translation": "宇智波流·狂风剑"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font>, causando <font color=\"#4dc831\">Chamas</font> que não podem ser dissipadas, <font color=\"#4dc831\">Flutuação</font> e diminuindo seu próprio resfriamento em 1. Pode ser lançado até 3 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">小浮空</font>和不可驱散的<font color=\"#4dc831\">点燃</font>，并降低自身奥义冷却1回合。每回合至多触发3次。"
+        }
+      },
+      "21311815": {
+        "name": {
+          "source": "Estilo Fogo: Jutsu da Flor de Fênix",
+          "translation": "火遁·凤仙花爪红"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 10</font>, causa dano e <font color=\"#4dc831\">Chamas</font> a 4 inimigos.",
+          "translation": "<font color=\"#4dc831\">至少10连击时触发</font>，对敌随机4体造成伤害和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21311816": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Este ninja tem grande chance de se esquivar de Perseguição, assim como do primeiro ataque de cada rodada, e ganha 20% de chance de esquiva contra ataques comuns e Esotéricos. Além disso, a cada vez que lança uma Perseguição, sua própria Velocidade aumenta em 0.5% (até 50 vezes) e Ninjutsu em 12%.",
+          "translation": "此忍者大概率闪避追打类技能以及每回合受到的首次攻击，且对普攻以及奥义类技能闪避率提升20%，同时自身每次触发追打时将提升止水0.5%的速度（至多提升50次）和12%的忍术。"
+        }
+      },
+      "21311817": {
+        "name": {
+          "source": "Raio Duplo",
+          "translation": "二重闪光"
+        },
+        "desc": {
+          "source": "Causa dano na certa, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Interrupção</font> a até 6 inimigos e <font color=\"#4dc831\">Repelimento</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多6体造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21411811": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos em uma coluna aleatória, causa <font color=\"#4dc831\">Chamas</font> e tem grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌方随机一竖排所有敌人并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21411812": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos em uma coluna aleatória, causa <font color=\"#4dc831\">Chamas</font> e tem grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌方随机一竖排所有敌人并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21411813": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos em uma coluna aleatória, causa <font color=\"#4dc831\">Chamas</font> e tem grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌方随机一竖排所有敌人并造成<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21411814": {
+        "name": {
+          "source": "Estilo Uchiha: Espada do Vendaval",
+          "translation": "宇智波流·狂风剑"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font>, causando <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Chamas</font> e diminuindo seu próprio resfriamento em 2.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">点燃</font>，并降低自身奥义冷却2回合。"
+        }
+      },
+      "21411815": {
+        "name": {
+          "source": "Estilo Fogo: Jutsu da Flor de Fênix",
+          "translation": "火遁·凤仙花爪红"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano e <font color=\"#4dc831\">Chamas</font> a 4 inimigos, ignorando parte da Defesa e Resistência do alvo",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌随机4体造成伤害和<font color=\"#4dc831\">点燃</font>，此技能无视少量抗性与防御。"
+        }
+      },
+      "21411816": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Este ninja tem grande chance de se esquivar do primeiro ataque de cada rodada e, a cada vez que lança uma Perseguição, sua própria Velocidade aumenta em 0.5% (até 50 vezes) e Ninjutsu em 12%. Shisui também reflete 2 <font color=\"#4dc831\">status negativos</font> que o tenham como alvo, a cada rodada.",
+          "translation": "此忍者大概率闪避每回合首次受到的攻击，且自身每次触发追打时将提升止水0.5%的速度（至多提升50次）和12%的忍术。同时止水每回合可反射2次以其为目标的<font color=\"#4dc831\">不良状态</font>。"
+        }
+      },
+      "21411817": {
+        "name": {
+          "source": "Raio Duplo",
+          "translation": "二重闪光"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Lentidão</font> a até 4 inimigos e <font color=\"#4dc831\">Repelimento</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多4体造成伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">减速</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21511811": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos em uma coluna aleatória e causa dano na certa e <font color=\"#4dc831\">Chamas</font>, tendo ainda grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌方随机一竖排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害和<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21511812": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos em uma coluna aleatória e causa dano na certa e <font color=\"#4dc831\">Chamas</font>, tendo ainda grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌方随机一竖排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害和<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21511813": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Ataca todos os inimigos em uma coluna aleatória e causa dano na certa e <font color=\"#4dc831\">Chamas</font>, tendo ainda grande chance de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌方随机一竖排所有敌人造成<font color=\"#4dc831\">必中</font>的伤害和<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21511816": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Este ninja tem grande chance de se esquivar do primeiro ataque de cada rodada e, a cada vez que lança uma Perseguição, sua própria Velocidade aumenta em 0.5% (até 50 vezes) e Ninjutsu em 12%. Shisui também reflete todos os <font color=\"#4dc831\">status negativos</font> que o tenham como alvo.",
+          "translation": "此忍者大概率闪避每回合首次受到的攻击，且自身每次触发追打时将提升止水0.5%的速度（至多提升50次）和12%的忍术。同时止水可反射所有以其为目标的<font color=\"#4dc831\">不良状态</font>。"
+        }
+      },
+      "21511817": {
+        "name": {
+          "source": "Raio Duplo",
+          "translation": "二重闪光"
+        },
+        "desc": {
+          "source": "Causa dano na certa, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Lentidão</font> a até 6 inimigos e <font color=\"#4dc831\">Repelimento</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多6体造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">减速</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "2": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法行动，持续2回合。"
+        }
+      },
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      },
+      "21": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "43": {
+        "keys": {
+          "source": "Lentidão",
+          "translation": "减速"
+        },
+        "desc": {
+          "source": "Status negativo, o ninja só consegue realizar uma ação ao fim da rodada.",
+          "translation": "不良状态，此状态下忍者只能在回合结束时行动。"
+        }
+      },
+      "50": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "53": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da próxima rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至下回合结束。"
+        }
+      }
+    }
+  }
+}

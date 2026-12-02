@@ -1,15 +1,22 @@
 import fs from 'fs';
 import path from 'path';
 import { createHash } from 'crypto';
+import type { WeeklyLocalizationResponses } from './weekly-localization-response';
 import { decodeGameSwf } from './game-swf';
 import { prefetchCfgx, registerCfgxWebRequestOverrides, resourceKey, type CfgxResource } from './localization-cfgx-webrequest';
+import { ResourceBridgeDiagnostics, type ResourceBridgeDiagnosticOptions, type ResourceDiagnosticOutcome,
+  type ResourceDiagnosticTarget, type ResourceOverrideSource } from './resource-bridge-diagnostics';
+import { resourceDiagnosticTarget } from './resource-local-diagnostic';
+
+export type { ResourceBridgeDiagnosticEvent, ResourceBridgeDiagnosticOptions, ResourceDiagnosticTarget, ResourceOverrideSource } from './resource-bridge-diagnostics';
 
 export const BATTLE_PATCH_ID = 'naruto-load-manager-gc-v2';
 type BridgeState = { contents: Electron.WebContents; attached: boolean; overrides: number; contexts: Set<number>; busy: boolean; eligible: boolean;
   trackedStatus: ResourceOverrideStatus };
-export type ResourceOverride = { url: string; bytes: Buffer; contentType: string; baseSha256?: string };
+export type ResourceOverride = { url: string; bytes: Buffer; contentType: string; baseSha256?: string; source?: ResourceOverrideSource };
 export type ResourceOverrideStatus = 'pending' | 'verified' | 'mismatch';
-type ResourceBridgeOptions = { patchId?: string; observeOnly?: boolean; observeTiming?: boolean; observeNinjaRequests?: boolean; entryBaseSha256?: string; resourceOverrides?: ResourceOverride[]; cfgxOverrides?: CfgxResource[] };
+type ResourceBridgeOptions = { weekly?: WeeklyLocalizationResponses; patchId?: string; observeOnly?: boolean; observeTiming?: boolean; observeNinjaRequests?: boolean;
+  entryBaseSha256?: string; entrySource?: ResourceOverrideSource; resourceOverrides?: ResourceOverride[]; cfgxOverrides?: CfgxResource[] };
 
 // Replaces selected game-resource responses while Chromium handles every other
 // request normally and the original resource URL remains unchanged.
@@ -18,14 +25,21 @@ export class BattleMemoryBridge {
   private sequence = 0;
   private readonly digest: string;
   private readonly resources: ResourceOverride[];
+  private readonly diagnosticResources = new Map<string, ResourceDiagnosticTarget>();
   get observeOnly() { return this.options.observeOnly === true; }
   constructor(entryURL: string, swf: Buffer, private output: string,
     private changed: () => void = () => {}, private options: ResourceBridgeOptions = {}) {
     this.digest = createHash('sha256').update(swf).digest('hex');
     // The entry resource is the first module of an assist pack; it must go through
     // the same original-artifact check as the remaining overrides.
-    this.resources = [{ url: entryURL, bytes: swf, contentType: 'application/x-shockwave-flash', baseSha256: options.entryBaseSha256 },
+    this.resources = [{ url: entryURL, bytes: swf, contentType: 'application/x-shockwave-flash', baseSha256: options.entryBaseSha256, source: options.entrySource },
       ...(options.resourceOverrides ?? [])];
+    for (const resource of this.resources) {
+      if (!resource.source) continue;
+      const target = resourceDiagnosticTarget(resource.url);
+      // The first matching override owns the response, even if it has no assist source.
+      if (target && this.resource(target) === resource) this.diagnosticResources.set(target, { target, source: resource.source });
+    }
     fs.mkdirSync(output, { recursive: true, mode: 0o700 });
   }
   private resource(value: string): ResourceOverride | undefined {
@@ -38,26 +52,32 @@ export class BattleMemoryBridge {
       });
     } catch { return undefined; }
   }
+  diagnosticTargets(): ResourceDiagnosticTarget[] { return Array.from(this.diagnosticResources.values()); }
+  private diagnosticTarget(value: string) {
+    const target = resourceDiagnosticTarget(value);
+    return target ? this.diagnosticResources.get(target) : undefined;
+  }
   // Compares the live server reply (decoded) with the digest recorded for the target.
   // A mismatch keeps the original response: never substitute a patch onto a build it
   // was not produced from.
-  private async verifyOriginal(debug: Electron.Debugger, requestId: string, resource: ResourceOverride, contentsId: number) {
+  private async verifyOriginal(debug: Electron.Debugger, requestId: string, resource: ResourceOverride, contentsId: number):
+  Promise<'verified' | 'original-mismatch' | 'original-unreadable'> {
     try {
       const response = await debug.sendCommand('Fetch.getResponseBody', { requestId });
       const raw = Buffer.from(response.body, response.base64Encoded ? 'base64' : 'latin1');
       const digest = createHash('sha256').update(decodeGameSwf(raw)).digest('hex');
-      if (digest === resource.baseSha256) return true;
+      if (digest === resource.baseSha256) return 'verified';
       this.save('original-mismatch', { webContentsId: contentsId,
         resourceURL: new URL(resource.url).origin + new URL(resource.url).pathname,
         expected: resource.baseSha256, actual: digest });
       await debug.sendCommand('Fetch.continueRequest', { requestId }).catch(() => {});
-      return false;
+      return 'original-mismatch';
     } catch {
       // An unreadable reply cannot prove the original, so the substitution is skipped.
       this.save('original-unreadable', { webContentsId: contentsId,
         resourceURL: new URL(resource.url).origin + new URL(resource.url).pathname });
       await debug.sendCommand('Fetch.continueRequest', { requestId }).catch(() => {});
-      return false;
+      return 'original-unreadable';
     }
   }
   private matches(value: string) {
@@ -67,7 +87,7 @@ export class BattleMemoryBridge {
     const event = { time: new Date().toISOString(), kind, patchId: this.options.patchId || BATTLE_PATCH_ID, swfSha256: this.digest, ...data };
     fs.writeFileSync(path.join(this.output, `${Date.now()}-${++this.sequence}-${kind}.json`), JSON.stringify(event, null, 2), { mode: 0o600 });
   }
-  async attach(contents: Electron.WebContents, trackedOverride?: ResourceOverride) {
+  async attach(contents: Electron.WebContents, trackedOverride?: ResourceOverride, diagnosticOptions?: ResourceBridgeDiagnosticOptions) {
     if (this.states.has(contents.id)) return;
     // Electron 11 has no renderer for a fresh BrowserView yet. Runtime.enable
     // can otherwise wait forever while the game navigation waits for this hook.
@@ -78,6 +98,8 @@ export class BattleMemoryBridge {
       && candidate.bytes.equals(trackedOverride.bytes) ? candidate : undefined;
     const trackedURL = tracked && resourceKey(tracked.url);
     const trackedRequests = new Set<string>();
+    const diagnostics = diagnosticOptions && this.diagnosticResources.size && !this.options.observeOnly
+      ? new ResourceBridgeDiagnostics(contents.id, diagnosticOptions) : undefined;
     let generation = 0;
     let documentCommitted = false;
     const debug = contents.debugger;
@@ -85,6 +107,15 @@ export class BattleMemoryBridge {
     this.states.set(contents.id, state);
     const timing = new Map<string, { started: number; cached: boolean }>();
     const message = (_event: Electron.Event, method: string, params: any) => {
+      if (diagnostics) {
+        if (method === 'Page.frameNavigated') diagnostics.frameNavigated(params.frame);
+        if (method === 'Page.frameDetached') diagnostics.frameDetached(params.frameId);
+        if (method === 'Network.requestWillBeSent') diagnostics.requestStarted(params.requestId, params.frameId, params.loaderId, params.type === 'Document',
+          params.request.method === 'GET' ? this.diagnosticTarget(params.request.url) : undefined);
+        if (method === 'Network.loadingFinished' || method === 'Network.loadingFailed') {
+          diagnostics.requestFinished(params.requestId, method === 'Network.loadingFailed');
+        }
+      }
       if (trackedURL) {
         if (method === 'Page.frameNavigated' && !params.frame.parentId) documentCommitted = true;
         if (method === 'Network.requestWillBeSent') {
@@ -122,12 +153,24 @@ export class BattleMemoryBridge {
       void (async () => {
         const { requestId, request, networkId } = params;
         const started = process.hrtime.bigint();
+        const weekly = this.options.weekly;
+        const weeklyTarget = weekly?.match(request.url);
+        if (weekly && weeklyTarget) {
+          const summary = await weekly.respond(debug, params, weeklyTarget);
+          if (summary.outcome === 'applied') { state.overrides++; this.changed(); }
+          try { this.save('weekly-localization', { webContentsId: contents.id, ...summary }); }
+          catch (error) { console.warn('周更汉化回执写入失败', error); }
+          return;
+        }
         const resource = this.resource(request.url);
         const requestGeneration = generation;
         // Use the request's start as well as its completion. An old response
         // can arrive after a reload has already started.
         const track = tracked && resource === tracked && trackedRequests.delete(networkId);
         let outcome: ResourceOverrideStatus = 'pending';
+        const target = diagnostics && resource && request.method === 'GET' ? this.diagnosticTarget(request.url) : undefined;
+        const attribution = target && diagnostics?.pause(target, networkId);
+        let diagnosedOutcome: ResourceDiagnosticOutcome = 'replacement-failed';
         try {
           if (request.method !== 'GET' || !resource) {
             await debug.sendCommand('Fetch.continueRequest', { requestId }); return;
@@ -136,10 +179,11 @@ export class BattleMemoryBridge {
             // A verified resource is only fulfilled from a real response; a request-stage
             // pause means the pattern is misconfigured, so leave it to the network.
             if (params.responseStatusCode === undefined) {
+              if (params.responseErrorReason) diagnosedOutcome = 'network-error';
               await debug.sendCommand('Fetch.continueRequest', { requestId }).catch(() => {}); return;
             }
-            const verified = await this.verifyOriginal(debug, requestId, resource, contents.id);
-            if (!verified) { outcome = 'mismatch'; return; }
+            const original = await this.verifyOriginal(debug, requestId, resource, contents.id);
+            if (original !== 'verified') { outcome = 'mismatch'; diagnosedOutcome = original; return; }
           }
           await debug.sendCommand('Fetch.fulfillRequest', { requestId, responseCode: 200,
             responseHeaders: [
@@ -148,6 +192,7 @@ export class BattleMemoryBridge {
               { name: 'Cache-Control', value: 'no-store' }
             ], body: resource.bytes.toString('base64') });
           outcome = 'verified';
+          diagnosedOutcome = 'applied';
           state.overrides++;
           this.save('override', { webContentsId: contents.id, overrides: state.overrides,
             resourceURL: new URL(resource.url).origin + new URL(resource.url).pathname,
@@ -158,6 +203,7 @@ export class BattleMemoryBridge {
           // A failed override must not leave the original request paused.
           await debug.sendCommand('Fetch.continueRequest', { requestId }).catch(() => {});
         } finally {
+          if (target && attribution) diagnostics?.result(target, attribution, diagnosedOutcome);
           if (track && state.attached && generation === requestGeneration && state.trackedStatus !== 'mismatch') {
             state.trackedStatus = outcome;
             this.changed();
@@ -170,6 +216,7 @@ export class BattleMemoryBridge {
     debug.on('message', message);
     debug.on('detach', () => {
       state.attached = false; state.eligible = false;
+      diagnostics?.close('debugger-detached');
       this.save('detached', { webContentsId: contents.id }); this.changed();
     });
     contents.on('did-start-navigation', (_event, _url, inPlace, mainFrame) => {
@@ -180,23 +227,30 @@ export class BattleMemoryBridge {
       state.trackedStatus = 'pending';
       state.eligible = false;
       state.overrides = 0;
+      diagnostics?.navigate(generation, _url);
       this.changed();
     });
     contents.once('destroyed', () => {
+      diagnostics?.close('page-destroyed');
       debug.removeListener('message', message); this.states.delete(contents.id); this.changed();
     });
     try {
       await debug.sendCommand('Runtime.enable');
+      let observationFailure: 'page-enable-failed' | 'network-enable-failed' | undefined;
       if (tracked) await debug.sendCommand('Page.enable');
+      else if (diagnostics) await debug.sendCommand('Page.enable').catch(() => { observationFailure = 'page-enable-failed'; });
       if (tracked || this.options.observeTiming) {
         await debug.sendCommand('Network.enable');
         if (this.options.observeNinjaRequests) await debug.sendCommand('Network.setCacheDisabled', { cacheDisabled: true });
       }
-      if (!this.options.observeOnly) await debug.sendCommand('Fetch.enable', { patterns: this.resources.map(resource => ({
+      else if (diagnostics && !observationFailure) {
+        await debug.sendCommand('Network.enable').catch(() => { observationFailure = 'network-enable-failed'; });
+      }
+      if (!this.options.observeOnly) await debug.sendCommand('Fetch.enable', { patterns: [...this.resources.map(resource => ({
         // A recorded original digest means the real server reply must be verified
         // before substitution, so pause at the response stage instead of the request.
         urlPattern: resource.url + '*', requestStage: resource.baseSha256 ? 'Response' : 'Request'
-      })) });
+      })), ...(this.options.weekly?.patterns() ?? [])] });
       const cfgx = this.options.cfgxOverrides ?? [];
       if (!this.options.observeOnly && cfgx.length) {
         registerCfgxWebRequestOverrides(contents.session, cfgx, resourceURL => {
@@ -212,6 +266,7 @@ export class BattleMemoryBridge {
       }
       state.attached = true;
       this.save('attached', { webContentsId: contents.id });
+      diagnostics?.observe(observationFailure);
     } catch (error) {
       debug.detach(); this.states.delete(contents.id); throw error;
     }

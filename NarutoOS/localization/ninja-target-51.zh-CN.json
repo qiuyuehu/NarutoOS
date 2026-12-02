@@ -1,0 +1,108 @@
+{
+  "id": "naruto-ninja-target-51-zh-CN-v1",
+  "rootId": "11009611",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009611": {
+        "name": {
+          "source": "Nagato",
+          "translation": "长门"
+        },
+        "title": {
+          "source": "[Jovem]",
+          "translation": "[青年]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009611": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com chance de lançar um <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009612": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com chance de lançar um <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009613": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com chance de lançar um <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009614": {
+        "name": {
+          "source": "Ataque de Kunai",
+          "translation": "苦无攻击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font> e causa <font color=\"#4dc831\">Queda</font>, podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">倒地</font>，每回合至多触发2次。"
+        }
+      },
+      "21009615": {
+        "name": {
+          "source": "Ricochete de Terror",
+          "translation": "恐惧反弹"
+        },
+        "desc": {
+          "source": "Grande chance de esquivar de <font color=\"#4dc831\">Perseguição</font> e realizar um Contra-ataque que causa 5% de sua Vida de dano. O ninja também fica imune a ataques puramente Ninjutsu.",
+          "translation": "较大概率闪避敌人的<font color=\"#4dc831\">追打攻击</font>并对攻击方发动反击，闪避攻击时对攻击方造成相当于自身剩余生命5%的伤害。且本角色对纯忍术伤害免疫。"
+        }
+      },
+      "21009616": {
+        "name": {
+          "source": "Ricochete de Terror",
+          "translation": "恐惧反弹"
+        },
+        "desc": {
+          "source": "Grande chance de esquivar de Perseguição e realizar um contra-ataque. (Imunidade)",
+          "translation": "较大概率闪避追打攻击并且反弹部分伤害。（上面的是忍免疫）"
+        }
+      },
+      "21009617": {
+        "name": {
+          "source": "Terro da Guerra",
+          "translation": "战争恐惧"
+        },
+        "desc": {
+          "source": "A cada ninja morto no campo de batalha, seu Ninjutsu e Ataque aumentam em 5%.",
+          "translation": "场上每存在一个阵亡忍者，提升此忍者5%的忍术与攻击。"
+        }
+      },
+      "21009618": {
+        "name": {
+          "source": "Estilo vento: Palmas da Ventania",
+          "translation": "风遁·烈风掌"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 5</font> a até 9 inimigos e causa <font color=\"#4dc831\">Repelimento</font> e dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status Positivos</font> do alvo.",
+          "translation": "对敌阵营至多9体造成伤害和<font color=\"#4dc831\">5连击</font>，驱散选定敌人身上全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">击退</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {}
+  }
+}

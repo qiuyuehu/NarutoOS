@@ -1,48 +1,15 @@
 const { app } = require('electron');
-const fs = require('fs'), path = require('path'), assert = require('assert'), { createHash } = require('crypto');
+const fs = require('fs'), path = require('path'), assert = require('assert');
 const { createLocalizationExperiment, createGameLocalization } = require('../.test-artifacts/localization-test/factory.cjs');
 const root = fs.mkdtempSync(path.join(path.resolve(__dirname, '../.test-artifacts'), 'localization-check-'));
 app.setPath('userData', path.join(root, '.test-artifacts/profile'));
 const pack = path.join(root, '.test-artifacts/localization-2026-11-03/pack');
 fs.mkdirSync(pack, { recursive: true });
-const bytes = Buffer.from('CWS-test-only');
-const cfgBytes = Buffer.from([0x78, 0x9c, 0x00]);
-const crewBytes = Buffer.from('CWS-crew-test');
-const infoBytes = Buffer.from('CWS-info-test');
-const roleProfileBytes = Buffer.from('CWS-role-profile-test');
-const taskTrackBytes = Buffer.from('CWS-task-track-test');
-const taskDetailBytes = Buffer.from('CWS-task-detail-test');
-const dailyTrainingBytes = Buffer.from('CWS-daily-training-test');
-const aiManageBytes = Buffer.from('CWS-ai-manage-test');
-const equipmentBytes = Buffer.from('CWS-equipment-test');
-const resourceOverrides = [
-  { id: 'naruto-translated-key-cfg-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.33Build300/config/i18n/TranslatedKeyCFG.cfg', file: 'TranslatedKeyCFG.zh-CN.cfg', contentType: 'application/octet-stream', patchedSha256: createHash('sha256').update(cfgBytes).digest('hex') },
-  { id: 'naruto-crew-ui-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.18Build300/flash/crew/CrewUI.swf', file: 'CrewUI.zh-CN.swf', contentType: 'application/x-shockwave-flash', patchedSha256: createHash('sha256').update(crewBytes).digest('hex') },
-  { id: 'naruto-info-ui-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha8.13Build300/flash/crew/infoUI.swf', file: 'infoUI.zh-CN.swf', contentType: 'application/x-shockwave-flash', patchedSha256: createHash('sha256').update(infoBytes).digest('hex') },
-  { id: 'naruto-role-profile-ui-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha8.43Build300/flash/crew/roleProfileUI.swf', file: 'roleProfileUI.zh-CN.swf', contentType: 'application/x-shockwave-flash', patchedSha256: createHash('sha256').update(roleProfileBytes).digest('hex') },
-  { id: 'naruto-task-track-ui-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha6.93Build300/flash/task/ui.task.TrackPanel.swf', file: 'TrackPanel.zh-CN.swf', contentType: 'application/x-shockwave-flash', patchedSha256: createHash('sha256').update(taskTrackBytes).digest('hex') },
-  { id: 'naruto-task-detail-ui-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha6.93Build300/flash/task/ui.task.swf', file: 'ui.task.zh-CN.swf', contentType: 'application/x-shockwave-flash', patchedSha256: createHash('sha256').update(taskDetailBytes).digest('hex') },
-  { id: 'naruto-daily-training-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha6.93Build300/flash/hud/activityDashboard.swf', file: 'activityDashboard.zh-CN.swf', contentType: 'application/x-shockwave-flash', patchedSha256: createHash('sha256').update(dailyTrainingBytes).digest('hex') },
-  { id: 'naruto-ai-manage-ui-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.39Build301/flash/ai/AIManageUI.swf', file: 'AIManageUI.zh-CN.swf', contentType: 'application/x-shockwave-flash', patchedSha256: createHash('sha256').update(aiManageBytes).digest('hex') },
-  { id: 'naruto-equipment-ui-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha8.10Build300/flash/equipment/EquipmentUI.swf', file: 'EquipmentUI.zh-CN.swf', contentType: 'application/x-shockwave-flash', patchedSha256: createHash('sha256').update(equipmentBytes).digest('hex') },
-  { id: 'naruto-ninja-madara-final-valley-zh-CN-v1-archive', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.40Build300/config/archives/item1.pkg', file: 'item1.madara-zh-CN.pkg', contentType: 'application/octet-stream', patchedSha256: createHash('sha256').update(cfgBytes).digest('hex') },
-  { id: 'naruto-ninja-madara-final-valley-zh-CN-v1-skill-details', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.37Build301/config/skill/SkillKeyDescCFG.cfg', file: 'SkillKeyDescCFG.madara-zh-CN.cfg', contentType: 'application/octet-stream', patchedSha256: createHash('sha256').update(cfgBytes).digest('hex') }
-];
-const manifest = { id: 'naruto-hud-zh-CN-v1', resourceURL: 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.19Build301/flash/hud/mainUI.swf', patchedSha256: createHash('sha256').update(bytes).digest('hex'), resourceOverrides };
+const source = path.resolve(__dirname, '../assets/localization/pack');
+const manifest = JSON.parse(fs.readFileSync(path.join(source, 'manifest.json'), 'utf8'));
 const writePack = value => {
+  for (const file of fs.readdirSync(source)) fs.copyFileSync(path.join(source, file), path.join(pack, file));
   fs.writeFileSync(path.join(pack, 'manifest.json'), JSON.stringify(value));
-  fs.writeFileSync(path.join(pack, 'mainUI.zh-CN.swf'), bytes);
-  fs.writeFileSync(path.join(pack, 'TranslatedKeyCFG.zh-CN.cfg'), cfgBytes);
-  fs.writeFileSync(path.join(pack, 'CrewUI.zh-CN.swf'), crewBytes);
-  fs.writeFileSync(path.join(pack, 'infoUI.zh-CN.swf'), infoBytes);
-  fs.writeFileSync(path.join(pack, 'roleProfileUI.zh-CN.swf'), roleProfileBytes);
-  fs.writeFileSync(path.join(pack, 'TrackPanel.zh-CN.swf'), taskTrackBytes);
-  fs.writeFileSync(path.join(pack, 'ui.task.zh-CN.swf'), taskDetailBytes);
-  fs.writeFileSync(path.join(pack, 'activityDashboard.zh-CN.swf'), dailyTrainingBytes);
-  fs.writeFileSync(path.join(pack, 'AIManageUI.zh-CN.swf'), aiManageBytes);
-  fs.writeFileSync(path.join(pack, 'EquipmentUI.zh-CN.swf'), equipmentBytes);
-  fs.writeFileSync(path.join(pack, 'SkillKeyDescCFG.madara-zh-CN.cfg'), cfgBytes);
-  fs.writeFileSync(path.join(pack, 'item1.madara-zh-CN.pkg'), cfgBytes);
 };
 const results = [];
 const check = (name, value) => { assert(value, name); results.push(name); console.log('PASS', name); };
@@ -82,7 +49,13 @@ app.whenReady().then(() => {
     app.setPath('userData', path.join(root, 'regular-profile'));
     check('disabled production localization reads no pack', createGameLocalization(root, false, () => {}) === undefined);
     check('production localization loads with ordinary user data', !createGameLocalization(root, true, () => {}).observeOnly);
-    fs.appendFileSync(path.join(productionPack, 'item1.madara-zh-CN.pkg'), 'corrupt');
+    fs.appendFileSync(path.join(productionPack, 'ninja-archive.zh-CN.json'), '!');
+    const diagnostics = [];
+    const partial = createGameLocalization(root, true, () => {}, [], item => diagnostics.push(item));
+    check('corrupt archive rules leave static localization and the detail handler available',
+      partial.options.weekly.patterns().length === 1 && partial.options.weekly.patterns()[0].urlPattern.endsWith('SkillKeyDescCFG.cfg*') &&
+      diagnostics.some(item => item.moduleId === 'weekly-ninja-archive' && item.state === 'unavailable'));
+    fs.appendFileSync(path.join(productionPack, 'CrewUI.zh-CN.swf'), 'corrupt');
     check('corrupt production pack falls back without preventing startup', createGameLocalization(root, true, () => {}) === undefined);
     app.setPath('userData', path.join(root, '.test-artifacts/profile'));
     process.env.NARUTO_LOCALIZATION_ORIGINAL = '1';

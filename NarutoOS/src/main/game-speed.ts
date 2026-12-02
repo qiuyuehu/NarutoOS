@@ -3,6 +3,7 @@ import path from 'path';
 import { createHash } from 'crypto';
 import type { ResourceOverrideStatus } from './battle-memory-experiment';
 import type { AssistExtraResourceLoadResult } from './assist-manager';
+import { localResourceError } from './resource-local-diagnostic';
 
 // 游戏变速（国服/巴西服 Flash 34 双调用点墙钟挂钩 + naruto.core 移动补丁）的内置资源装载。
 // 挂钩注入由原生核心在生成游戏宿主时完成；这里只负责校验并装载两区的移动补丁资源，
@@ -28,7 +29,8 @@ export function speedPatchPath(project: string, region: SpeedRegion) {
 export function loadSpeedPatches(project: string): AssistExtraResourceLoadResult[] {
   const results: AssistExtraResourceLoadResult[] = [];
   for (const definition of SPEED_PATCH_DEFINITIONS) {
-    const base = { moduleId: SPEED_PATCH_ID, region: definition.region, target: definition.url };
+    const base = { moduleId: SPEED_PATCH_ID, region: definition.region, build: new URL(definition.url).pathname.split('/')[1],
+      target: definition.url };
     try {
       const bytes = fs.readFileSync(speedPatchPath(project, definition.region));
       const digest = createHash('sha256').update(bytes).digest('hex');
@@ -36,7 +38,7 @@ export function loadSpeedPatches(project: string): AssistExtraResourceLoadResult
       if (digest !== definition.patchSha256) throw new Error('补丁 SHA-256 与内置值不匹配');
       results.push({ ...base, resource: { url: definition.url, bytes, contentType: 'application/x-shockwave-flash', baseSha256: definition.baseSha256 } });
     } catch (error) {
-      results.push({ ...base, failure: error instanceof Error ? error.message : String(error) });
+      results.push({ ...base, failure: error instanceof Error ? error.message : String(error), diagnosticReason: localResourceError(error) });
     }
   }
   return results;

@@ -2,8 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import { createHash } from 'crypto';
 
-export const ACTIVITY_ASSIST_DIRECTORY = 'activity-assist-9.40Build300';
-export const ACTIVITY_ASSIST_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.40Build300/flash/operatingActivity/OperatingActivityPlugin.swf';
+const ACTIVITY_ASSIST_VERSION = '9.40Build300';
+export const ACTIVITY_ASSIST_BUILD = `PT_NarutoAlpha${ACTIVITY_ASSIST_VERSION}`;
+export const ACTIVITY_ASSIST_DIRECTORY = `activity-assist-${ACTIVITY_ASSIST_VERSION}`;
+export const ACTIVITY_ASSIST_URL = `https://cdnnaruto-pt.oasgames.com/${ACTIVITY_ASSIST_BUILD}/flash/operatingActivity/OperatingActivityPlugin.swf`;
 const FILE = 'OperatingActivityPlugin.activity-assist.swf';
 const LOCALIZED_FILE = 'OperatingActivityPlugin.activity-assist.zh-CN.swf';
 const LOCALIZATION_ONLY_FILE = 'OperatingActivityPlugin.activity-assist.zh-CN-only.swf';
@@ -23,7 +25,7 @@ export function activityVariant(localization: boolean, assists: boolean): Activi
 
 export function readActivityAssistPack(directory: string, variant: ActivityVariant = 'assist') {
   const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8'));
-  if (manifest.id !== 'naruto-activity-assist-v1' || manifest.version !== '9.40Build300' ||
+  if (manifest.id !== 'naruto-activity-assist-v1' || manifest.version !== ACTIVITY_ASSIST_VERSION ||
       manifest.resourceURL !== ACTIVITY_ASSIST_URL || manifest.file !== FILE ||
       manifest.baseSha256 !== '2b80bb73e8baf884f52ea029f38a59afd8358aeac14b1f4b26d562e73b23ea85') {
     throw new Error('活动辅助资源版本不匹配');

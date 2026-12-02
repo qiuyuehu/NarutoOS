@@ -1,0 +1,309 @@
+{
+  "id": "naruto-ninja-target-48-zh-CN-v1",
+  "rootId": "11009421",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009421": {
+        "name": {
+          "source": "Utakata",
+          "translation": "羽高"
+        },
+        "title": {
+          "source": "[Status Bijuu]",
+          "translation": "[尾兽状态]"
+        }
+      },
+      "11009431": {
+        "name": {
+          "source": "Utakata",
+          "translation": "羽高"
+        },
+        "title": {
+          "source": "[Status Bijuu]",
+          "translation": "[尾兽状态]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009421": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca e causa dano a <font color=\"#4dc831\">6</font> inimigos aleatórios, com chance de causar <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Ruptura</font> a <font color=\"#4dc831\">1</font> alvo aleatório.",
+          "translation": "攻击敌小队随机<font color=\"#4dc831\">6</font>体敌人造成伤害，一定概率对随机<font color=\"#4dc831\">1</font>体造成<font color=\"#4dc831\">大浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21009422": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca e causa dano a <font color=\"#4dc831\">6</font> inimigos aleatórios, com chance de causar <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Ruptura</font> a <font color=\"#4dc831\">1</font> alvo aleatório.",
+          "translation": "攻击敌小队随机<font color=\"#4dc831\">6</font>体敌人造成伤害，一定概率对随机<font color=\"#4dc831\">1</font>体造成<font color=\"#4dc831\">大浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21009423": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca e causa dano a <font color=\"#4dc831\">6</font> inimigos aleatórios, com chance de causar <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Ruptura</font> a <font color=\"#4dc831\">1</font> alvo aleatório.",
+          "translation": "攻击敌小队随机<font color=\"#4dc831\">6</font>体敌人造成伤害，一定概率对随机<font color=\"#4dc831\">1</font>体造成<font color=\"#4dc831\">大浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21009424": {
+        "name": {
+          "source": "Jato Alcalino",
+          "translation": "碱液喷射"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 15</font>, ataca uma linha aleatória de inimigos, causando dano de <font color=\"#4dc831\">Água</font> e <font color=\"#4dc831\">Dissolução</font>. Se já existir <font color=\"#4dc831\">Dissolução</font>, esta habilidade ignora certa <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "<font color=\"#4dc831\">至少15连击时触发</font>，攻击随机一横行敌人造成<font color=\"#4dc831\">水</font>属性伤害及<font color=\"#4dc831\">溶解</font>，若已存在<font color=\"#4dc831\">溶解</font>，则此技能无视一定<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21009425": {
+        "name": {
+          "source": "Liquefação Alcalina",
+          "translation": "碱液体化"
+        },
+        "desc": {
+          "source": "Utakata tem <font color=\"#4dc831\">Imunidade a Status negativos</font> e alta chance de se esquivar de habilidades de <font color=\"#4dc831\">Perseguição</font>. Ao realizar uma <font color=\"#4dc831\">Esquiva</font>, ganha <font color=\"#4dc831\">15%</font> de <font color=\"#4dc831\">Ninjutsu</font> (até 8 vezes por rodada). Além disso, habilidades de <font color=\"#4dc831\">Ataque Comum</font> de ninjas <font color=\"#4dc831\">Jinchuuriki</font> e <font color=\"#4dc831\">Rinnegan</font> na equipe aliada <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "羽高<font color=\"#4dc831\">免疫不良状态</font>且大概率闪避<font color=\"#4dc831\">追打</font>技能，<font color=\"#4dc831\">闪避</font>时成长自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">忍术</font>（每回合至多8次）。此外，己方小队<font color=\"#4dc831\">人柱力</font>及<font color=\"#4dc831\">轮回眼</font>忍者使用<font color=\"#4dc831\">普攻</font>技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21009426": {
+        "name": {
+          "source": "Hiruma",
+          "translation": "蛭间"
+        },
+        "desc": {
+          "source": "Ativado quando recebe danos do tipo <font color=\"#4dc831\">Esotérico</font> 2 vezs em cada rodada, Utakata entra no estado <font color=\"#4dc831\">Alcalinização</font>.",
+          "translation": "每回合受到<font color=\"#4dc831\">奥义</font>类伤害达到2次时触发，羽高进入<font color=\"#4dc831\">碱化</font>状态。"
+        }
+      },
+      "21009427": {
+        "name": {
+          "source": "Hiruma",
+          "translation": "蛭间"
+        },
+        "desc": {
+          "source": "Utakata possui a habilidade <font color=\"#4dc831\">Reanimação</font>. Ao sofrer um ataque taijutsu, tem <font color=\"#4dc831\">55%</font> de chance de causar ao atacante <font color=\"#4dc831\">Chamas</font> que não podem ser imunizadas ou dispersadas. Após receber dano de <font color=\"#4dc831\">Esotérica</font> 2 vezes em cada rodada, lança <font color=\"#4dc831\">Hiruma</font>.",
+          "translation": "羽高拥有技能<font color=\"#4dc831\">秽土转生</font>，受到体术攻击时<font color=\"#4dc831\">55%</font>几率对攻击方造成不可免疫及驱散的<font color=\"#4dc831\">点燃</font>，每回合受到<font color=\"#4dc831\">奥义</font>类伤害达到2次将触发<font color=\"#4dc831\">蛭间</font>。"
+        }
+      },
+      "21009428": {
+        "name": {
+          "source": "Jato Corrosivo",
+          "translation": "知狼朽"
+        },
+        "desc": {
+          "source": "Dispersa todos os <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font> de <font color=\"#4dc831\">9</font> inimigos. Causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> e <font color=\"#4dc831\">Dissolução</font>.",
+          "translation": "驱散敌阵营<font color=\"#4dc831\">9</font>体全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>，<font color=\"#4dc831\">压制不良状态免疫</font>并造成<font color=\"#4dc831\">溶解</font>。"
+        }
+      },
+      "21009431": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">6</font> inimigos aleatórios, causando dano e <font color=\"#4dc831\">Dissolução</font>, e inflige <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Ruptura</font> a <font color=\"#4dc831\">1</font> alvo aleatório.",
+          "translation": "攻击敌小队随机<font color=\"#4dc831\">6</font>体敌人造成伤害及<font color=\"#4dc831\">溶解</font>，并对随机<font color=\"#4dc831\">1</font>体造成<font color=\"#4dc831\">大浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21009432": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">6</font> inimigos aleatórios, causando dano e <font color=\"#4dc831\">Dissolução</font>, e inflige <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Ruptura</font> a <font color=\"#4dc831\">1</font> alvo aleatório.",
+          "translation": "攻击敌小队随机<font color=\"#4dc831\">6</font>体敌人造成伤害及<font color=\"#4dc831\">溶解</font>，并对随机<font color=\"#4dc831\">1</font>体造成<font color=\"#4dc831\">大浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21009433": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">6</font> inimigos aleatórios, causando dano e <font color=\"#4dc831\">Dissolução</font>, e inflige <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Ruptura</font> a <font color=\"#4dc831\">1</font> alvo aleatório.",
+          "translation": "攻击敌小队随机<font color=\"#4dc831\">6</font>体敌人造成伤害及<font color=\"#4dc831\">溶解</font>，并对随机<font color=\"#4dc831\">1</font>体造成<font color=\"#4dc831\">大浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21009434": {
+        "name": {
+          "source": "Jato Alcalino",
+          "translation": "碱液喷射"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 15</font>, ataca uma linha aleatória de inimigos, causando dano de <font color=\"#4dc831\">Água</font> e <font color=\"#4dc831\">Dissolução</font>. Se já existir <font color=\"#4dc831\">Dissolução</font>, esta habilidade ignora certa <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "<font color=\"#4dc831\">至少15连击时触发</font>，攻击随机一横行敌人造成<font color=\"#4dc831\">水</font>属性伤害及<font color=\"#4dc831\">溶解</font>，若已存在<font color=\"#4dc831\">溶解</font>，则此技能无视一定<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21009435": {
+        "name": {
+          "source": "Liquefação Alcalina",
+          "translation": "碱液体化"
+        },
+        "desc": {
+          "source": "Utakata tem <font color=\"#4dc831\">Imunidade a Status negativos</font> e alta chance de se esquivar de habilidades de <font color=\"#4dc831\">Ataque Comum</font> e <font color=\"#4dc831\">Perseguição</font>. Ao liberar o primeiro <font color=\"#4dc831\">Crítico</font> em cada rodada, ganha <font color=\"#4dc831\">50%</font> de <font color=\"#4dc831\">Ninjutsu</font>. Após usar <font color=\"#4dc831\">Jato Corrosivo</font>, lança <font color=\"#4dc831\">Saiken de Seis Caudas: Bomba de Bijuu</font>. Habilidades de <font color=\"#4dc831\">Ataque Comum</font> de ninjas <font color=\"#4dc831\">Jinchuuriki</font> e <font color=\"#4dc831\">Rinnegan</font> na equipe aliada <font color=\"#4dc831\">sempre acerta</font>. Remove o status de <font color=\"#4dc831\">Dissolução</font> da equipe aliada.",
+          "translation": "羽高<font color=\"#4dc831\">免疫不良状态</font>且大概率闪避<font color=\"#4dc831\">普攻</font>及<font color=\"#4dc831\">追打</font>技能，每回合首次<font color=\"#4dc831\">暴击</font>成长<font color=\"#4dc831\">50%</font>的<font color=\"#4dc831\">忍术</font>，使用<font color=\"#4dc831\">知狼朽</font>后将触发<font color=\"#4dc831\">六尾犀犬·尾兽玉</font>。己方小队<font color=\"#4dc831\">人柱力</font>及<font color=\"#4dc831\">轮回眼</font>忍者使用<font color=\"#4dc831\">普攻</font>技能<font color=\"#4dc831\">必中</font>并取消己方小队<font color=\"#4dc831\">溶解</font>状态。"
+        }
+      },
+      "21009436": {
+        "name": {
+          "source": "Hiruma",
+          "translation": "蛭间"
+        },
+        "desc": {
+          "source": "Lançada após receber dano <font color=\"#4dc831\">6</font> vezes em cada rodada, Utakata remove o status de <font color=\"#4dc831\">Hiruma</font> e recupera <font color=\"#4dc831\">20%</font> de vida e <font color=\"#4dc831\">40</font> de Chakra.",
+          "translation": "每回合受到伤害达到<font color=\"#4dc831\">6</font>次时触发，羽高解除<font color=\"#4dc831\">蛭间</font>状态并恢复自身<font color=\"#4dc831\">20%</font>的血量及<font color=\"#4dc831\">40</font>点查克拉。"
+        }
+      },
+      "21009437": {
+        "name": {
+          "source": "Hiruma",
+          "translation": "蛭间"
+        },
+        "desc": {
+          "source": "Utakata possui a habilidade <font color=\"#4dc831\">Reanimação</font>. Ao sofrer um ataque taijutsu, tem <font color=\"#4dc831\">55%</font> de chance de causar ao atacante <font color=\"#4dc831\">Dissolução</font> e <font color=\"#4dc831\">Corrosão</font> que não podem ser imunizadas ou dispersadas. Lançada após receber dano <font color=\"#4dc831\">6</font> vezes em cada rodada, Utakata recupera <font color=\"#4dc831\">20%</font> de vida e <font color=\"#4dc831\">40</font> de Chakra, e remove o status de <font color=\"#4dc831\">Alcalinização</font>.",
+          "translation": "羽高拥有技能<font color=\"#4dc831\">秽土转生</font>，受到体术攻击时<font color=\"#4dc831\">55%</font>几率对攻击方造成不可免疫及驱散的<font color=\"#4dc831\">溶解</font>、<font color=\"#4dc831\">腐蚀</font>，每回合受到伤害达到<font color=\"#4dc831\">6</font>次时触发，羽高恢复自身<font color=\"#4dc831\">20%</font>的血量及<font color=\"#4dc831\">40</font>点查克拉，解除<font color=\"#4dc831\">碱化</font>状态。"
+        }
+      },
+      "21009439": {
+        "name": {
+          "source": "Jato Corrosivo",
+          "translation": "知狼朽"
+        },
+        "desc": {
+          "source": "Dispersa todos os <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font> de <font color=\"#4dc831\">9</font> inimigos. Causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> e <font color=\"#4dc831\">Dissolução</font>. <font color=\"#4dc831\">Saiken de Seis Caudas: Bomba de Bijuu</font>: <font color=\"#4dc831\">Habilidade adicional</font>: Ataca <font color=\"#4dc831\">9</font> inimigos, causando dano que <font color=\"#4dc831\">sempre acerta</font> e reduzindo seu <font color=\"#4dc831\">Crítico</font> em <font color=\"#4dc831\">50%</font> (até o final da rodada). Esta habilidade tem bônus extra de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "驱散敌阵营<font color=\"#4dc831\">9</font>体全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>，<font color=\"#4dc831\">压制不良状态免疫</font>并造成<font color=\"#4dc831\">溶解</font>。<font color=\"#4dc831\">六尾犀犬·尾兽玉</font>：<font color=\"#4dc831\">附加技</font>--攻击敌阵营<font color=\"#4dc831\">9</font>体造成<font color=\"#4dc831\">必中</font>伤害并降低<font color=\"#4dc831\">50%</font>的<font color=\"#4dc831\">暴击</font>（持续至回合结束）。此技能拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21209424": {
+        "name": {
+          "source": "Jato Alcalino",
+          "translation": "碱液喷射"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 15</font>, ataca uma linha aleatória de inimigos, causando dano de <font color=\"#4dc831\">Água</font> e <font color=\"#4dc831\">Dissolução</font>. Esta habilidade ignora certa <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "<font color=\"#4dc831\">至少15连击时触发</font>，攻击随机一横行敌人造成<font color=\"#4dc831\">水</font>属性伤害及<font color=\"#4dc831\">溶解</font>。此技能无视一定<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21209425": {
+        "name": {
+          "source": "Liquefação Alcalina",
+          "translation": "碱液体化"
+        },
+        "desc": {
+          "source": "Habilidades de <font color=\"#4dc831\">Ataque Comum</font> de ninjas <font color=\"#4dc831\">Jinchuuriki</font> e <font color=\"#4dc831\">Rinnegan</font> na equipe aliada <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "己方小队<font color=\"#4dc831\">人柱力</font>及<font color=\"#4dc831\">轮回眼</font>忍者使用<font color=\"#4dc831\">普攻</font>类技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21209435": {
+        "name": {
+          "source": "Liquefação Alcalina",
+          "translation": "碱液体化"
+        },
+        "desc": {
+          "source": "Habilidades de <font color=\"#4dc831\">Ataque Comum</font> de ninjas <font color=\"#4dc831\">Jinchuuriki</font> e <font color=\"#4dc831\">Rinnegan</font> na equipe aliada <font color=\"#4dc831\">sempre acerta</font>. Remove o status de <font color=\"#4dc831\">Dissolução</font> da equipe aliada.",
+          "translation": "己方小队<font color=\"#4dc831\">人柱力</font>及<font color=\"#4dc831\">轮回眼</font>使用<font color=\"#4dc831\">普攻</font>类技能<font color=\"#4dc831\">必中</font>并取消己方小队<font color=\"#4dc831\">溶解</font>状态。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "47": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续1回合。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "166": {
+        "keys": {
+          "source": "Corrosão",
+          "translation": "腐蚀"
+        },
+        "desc": {
+          "source": "Status negativos: a cada ataque que causar dano, sua própria [Defesa] e [Resistência] serão reduzidas em 3% por 1 rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，每次进行攻击造成伤害时，将减少自身3%的[防御]及[抗性]，持续1回合。此状态无法被免疫及驱散。"
+        }
+      },
+      "406": {
+        "keys": {
+          "source": "Dissolução",
+          "translation": "溶解"
+        },
+        "desc": {
+          "source": "Status negativos: neste status, o efeito [Obstinação] é removido e o ninja não pode recuperar Chakra adicional além do inicial. Ao ser atacado, aumenta em [30%] o [Crítico] do atacante (o efeito não acumula e dura até o final da rodada). Este status não pode ser dispersado nem imunizado e o efeito dura até o final da próxima rodada.",
+          "translation": "不良状态，此状态下取消[坚韧]状态，且忍者除初始查克拉外无法恢复额外的查克拉，受到攻击时提升攻击方[30%]的[暴击]（不可叠加，持续至回合结束），状态无法被驱散及免疫，持续至下回合结束。"
+        }
+      },
+      "554": {
+        "keys": {
+          "source": "Hiruma",
+          "translation": "蛭间"
+        },
+        "desc": {
+          "source": "Ativado quando recebe danos do tipo [Esotérico] 2 vezs em cada rodada, Utakata entra no estado [Alcalinização].",
+          "translation": "羽高每回合受到[奥义]类伤害达到2次时，将进入[碱化]状态。"
+        }
+      },
+      "555": {
+        "keys": {
+          "source": "Reanimação",
+          "translation": "秽土转生"
+        },
+        "desc": {
+          "source": "No início da rodada seguinte após ser derrotado, será ressuscitado com [25%] da vida.",
+          "translation": "从战败的回合起，下回合开始时将复活并拥有[25%]的血量。"
+        }
+      },
+      "559": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "560": {
+        "keys": {
+          "source": "Saiken de Seis Caudas: Bomba de Bijuu",
+          "translation": "六尾犀犬·尾兽玉"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Ataca [9] inimigos, causando dano que [sempre acerta] e reduzindo seu [Crítico] em [50%] (até o final da rodada). Esta habilidade tem bônus extra de [Crítico].",
+          "translation": "[附加技]--攻击敌阵营[9]体造成[必中]伤害并降低[50%]的[暴击]（持续至回合结束）。此技能拥有额外[暴击]加成。"
+        }
+      }
+    }
+  }
+}

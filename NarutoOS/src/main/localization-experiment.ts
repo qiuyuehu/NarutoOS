@@ -1,12 +1,17 @@
 import { app } from 'electron';
 import fs from 'fs';
 import path from 'path';
-import { BattleMemoryBridge } from './battle-memory-experiment';
-import { LOCALIZATION_RESOURCE_URL, bridgeResources, cfgxResources, readLocalizationPack } from './localization-pack';
+import { BattleMemoryBridge, type ResourceOverride } from './battle-memory-experiment';
+import { LOCALIZATION_RESOURCE_URL, bridgeResources, cfgxResources, readLocalizationPack, readNinjaLocalizationRules, type NinjaLocalizationRules } from './localization-pack';
+import { WeeklyLocalizationCache } from './weekly-localization-cache';
+import { WeeklyLocalizationResponses } from './weekly-localization-response';
+import { localResourceError, type ResourceLocalDiagnostic } from './resource-local-diagnostic';
+
+const LOCALIZATION_PATCH_ID = 'naruto-hud-zh-CN-v1';
 
 export function createGameLocalization(root: string, enabled: boolean, changed: () => void,
-  additionalOverrides: { url: string; bytes: Buffer; contentType: string }[] = []) {
-  return enabled ? loadLocalization(root, changed, true, additionalOverrides) : undefined;
+  additionalOverrides: ResourceOverride[] = [], recordLocal?: (record: ResourceLocalDiagnostic) => void) {
+  return enabled ? loadLocalization(root, changed, true, additionalOverrides, recordLocal) : undefined;
 }
 
 export function createLocalizationExperiment(root: string, changed: () => void) {
@@ -18,13 +23,13 @@ function recordUnavailable(receipts: string, reason: string) {
   try {
     fs.mkdirSync(receipts, { recursive: true, mode: 0o700 });
     fs.writeFileSync(path.join(receipts, `${Date.now()}-unavailable.json`),
-      JSON.stringify({ time: new Date().toISOString(), kind: 'unavailable', patchId: 'naruto-hud-zh-CN-v1', reason }, null, 2),
+      JSON.stringify({ time: new Date().toISOString(), kind: 'unavailable', patchId: LOCALIZATION_PATCH_ID, reason }, null, 2),
       { mode: 0o600 });
   } catch {}
 }
 
 function loadLocalization(root: string, changed: () => void, production: boolean,
-  additionalOverrides: { url: string; bytes: Buffer; contentType: string }[] = []) {
+  additionalOverrides: ResourceOverride[] = [], recordLocal?: (record: ResourceLocalDiagnostic) => void) {
   if (!production && process.env.NARUTO_BATTLE_MEMORY_EXPERIMENT === '1') throw new Error('请单独启动汉化小样');
   const bundled = app.isPackaged && process.env.NARUTO_LOCALIZATION_BUNDLED_EXPERIMENT === '1';
   const userData = path.resolve(app.getPath('userData'));
@@ -50,6 +55,7 @@ function loadLocalization(root: string, changed: () => void, production: boolean
       if (production) {
         console.warn(`汉化资源不可用，使用原文：${reason}`);
         recordUnavailable(path.join(receiptBase, 'receipts-unavailable'), reason);
+        recordLocal?.({ moduleId: LOCALIZATION_PATCH_ID, state: 'unavailable', reason: localResourceError(error) });
         return undefined;
       }
       if (bundled) throw new Error(`汉化实验包资源缺失或校验失败：${reason}`);
@@ -59,8 +65,26 @@ function loadLocalization(root: string, changed: () => void, production: boolean
   }
   const receipts = path.join(receiptBase, original ? 'receipts-original' : 'receipts-localized');
   fs.mkdirSync(receipts, { recursive: true, mode: 0o700 });
-  return new BattleMemoryBridge(LOCALIZATION_RESOURCE_URL, bytes, receipts, changed,
-    { patchId: 'naruto-hud-zh-CN-v1', observeOnly: original, observeTiming: !production,
+  let weekly: WeeklyLocalizationResponses | undefined;
+  if (!original) {
+    const rules: NinjaLocalizationRules[] = [];
+    for (const kind of ['archive', 'detail'] as const) {
+      try { rules.push(readNinjaLocalizationRules(directory, kind)); }
+      catch (error) {
+        const reason = localResourceError(error);
+        recordUnavailable(path.join(receiptBase, `receipts-unavailable-${kind}`), reason);
+        recordLocal?.({ moduleId: `weekly-ninja-${kind}`, state: 'unavailable', reason });
+      }
+    }
+    const cache = new WeeklyLocalizationCache(path.join(receiptBase, 'weekly-cache'),
+      path.join(root, 'dist/prototype/weekly-localization-worker.js'));
+    // Cold archive pauses measured up to 1.12 s on the target Electron host.
+    weekly = new WeeklyLocalizationResponses(rules, cache, 5000);
+  }
+  const bridge = new BattleMemoryBridge(LOCALIZATION_RESOURCE_URL, bytes, receipts, changed,
+    { patchId: LOCALIZATION_PATCH_ID, weekly, observeOnly: original, observeTiming: !production,
       observeNinjaRequests: !production && process.env.NARUTO_LOCALIZATION_TRACE_NINJA_REQUESTS === '1',
       resourceOverrides: [...resourceOverrides, ...additionalOverrides], cfgxOverrides });
+  recordLocal?.({ moduleId: LOCALIZATION_PATCH_ID, state: 'accepted' });
+  return bridge;
 }

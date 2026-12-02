@@ -1,0 +1,125 @@
+{
+  "id": "naruto-ninja-target-71-zh-CN-v1",
+  "rootId": "11004411",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11004411": {
+        "name": {
+          "source": "Minato Namikaze",
+          "translation": "波风水门"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21004421": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com chance de causar <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Combo de 6 Golpes</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">倒地</font>和<font color=\"#4dc831\">6连击</font>。"
+        }
+      },
+      "21004422": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com chance de causar <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Combo de 6 Golpes</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">倒地</font>和<font color=\"#4dc831\">6连击</font>。"
+        }
+      },
+      "21004423": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com chance de causar <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Combo de 6 Golpes</font>.",
+          "translation": "攻击正面敌人，一定概率造成<font color=\"#4dc831\">倒地</font>和<font color=\"#4dc831\">6连击</font>。"
+        }
+      },
+      "21004425": {
+        "name": {
+          "source": "Rasengan",
+          "translation": "螺旋丸"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Repelimento</font>, podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">击退</font>，每回合至多触发2次。"
+        }
+      },
+      "21004426": {
+        "name": {
+          "source": "Jutsu Raijin Voador",
+          "translation": "飞雷神之术"
+        },
+        "desc": {
+          "source": "Extremamente provável se esquivar de ataques esotéricos, comuns ou perseguições, pode ser lançado até 1 vez por rodada.",
+          "translation": "极大概率闪避奥义、普攻或追打，每回合至多触发1次。"
+        }
+      },
+      "21004427": {
+        "name": {
+          "source": "Relâmpago Amarelo de Konoha",
+          "translation": "金色闪光"
+        },
+        "desc": {
+          "source": "De cada vez que realiza uma perseguição a chance de combo aumenta em 12% e o taijutsu em 9%.",
+          "translation": "每次触发追打时提升自身12%连击率和9%体术。"
+        }
+      },
+      "21004428": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Interrupção</font> a até 2 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌小队至多2体造成伤害和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21004429": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Interrupção</font> e <font color=\"#4dc831\">Marca</font> a até 2 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.Sempre que este ninja lança um <font color=\"#4dc831\">Combo de 6</font>, o resfriamento de sua Esotérica diminui em 1.",
+          "translation": "对敌小队至多2体造成伤害、<font color=\"#4dc831\">打断</font>和<font color=\"#4dc831\">标记</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。此忍者每次触发<font color=\"#4dc831\">6连击</font>时，奥义冷却减少1回合。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "29": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      },
+      "31": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      }
+    }
+  }
+}

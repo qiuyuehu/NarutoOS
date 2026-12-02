@@ -1,0 +1,389 @@
+{
+  "id": "naruto-ninja-target-66-zh-CN-v1",
+  "rootId": "11006111",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006111": {
+        "name": {
+          "source": "Konan",
+          "translation": "小南"
+        },
+        "title": {
+          "source": "[Anjo de Deus]",
+          "translation": "[神之天使]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006111": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, com chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带<font color=\"#4dc831\">标记</font>，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21006112": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, com chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带<font color=\"#4dc831\">标记</font>，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21006113": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, com chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带<font color=\"#4dc831\">标记</font>，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21006114": {
+        "name": {
+          "source": "Nevasca de Papel: Arma",
+          "translation": "纸吹雪·枪"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Repelimento</font>, <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Combo de 10</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">击退</font>、<font color=\"#4dc831\">定身</font>和<font color=\"#4dc831\">10连击</font>。"
+        }
+      },
+      "21006115": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "Enquanto presente, os Ninjas da <font color=\"#4dc831\">Akatsuki</font> da equipe ganham <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Ninjutsu</font> e <font color=\"#4dc831\">Ataque</font>.",
+          "translation": "此忍者存活时，己方小队所有<font color=\"#4dc831\">晓组织</font>忍者提升<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">忍术</font>和<font color=\"#4dc831\">攻击</font>。"
+        }
+      },
+      "21006116": {
+        "name": {
+          "source": "Dança Shikigami: Abrigo",
+          "translation": "式纸之舞·庇护"
+        },
+        "desc": {
+          "source": "Konan tem <font color=\"#4dc831\">Imunidade a Perseguição</font>, e para cada ponto de Chakra possuído aumenta <font color=\"#4dc831\">1%</font> de <font color=\"#4dc831\">Ninjutsu</font> e de <font color=\"#4dc831\">Chance de Combo</font>.",
+          "translation": "小南<font color=\"#4dc831\">免疫追打状态</font>，且每拥有1点查克拉，提升自身<font color=\"#4dc831\">1%</font>的<font color=\"#4dc831\">忍术</font>和<font color=\"#4dc831\">连击率</font>。"
+        }
+      },
+      "21006117": {
+        "name": {
+          "source": "Dança Shikigami",
+          "translation": "式纸之舞"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">na certa</font>, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Marca</font> a até 9 inimigos e <font color=\"#4dc831\">Voo</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多9体造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">标记</font>，选定敌人附带<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21206111": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, que não pode ser imune ou dissipada até o fim da próxima rodada, tem chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带不可免疫及驱散的<font color=\"#4dc831\">标记</font>持续至下回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21206112": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, que não pode ser imune ou dissipada até o fim da próxima rodada, tem chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带不可免疫及驱散的<font color=\"#4dc831\">标记</font>持续至下回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21206113": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, que não pode ser imune ou dissipada até o fim da próxima rodada, tem chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带不可免疫及驱散的<font color=\"#4dc831\">标记</font>持续至下回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21206114": {
+        "name": {
+          "source": "Nevasca de Papel: Arma",
+          "translation": "纸吹雪·枪"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Combo de 10</font> <font color=\"#4dc831\">na certa</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Imobilidade</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人造成<font color=\"#4dc831\">10连击</font>的<font color=\"#4dc831\">必中</font>伤害，且<font color=\"#4dc831\">击退</font>及<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21206115": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "Enquanto presente, os Ninjas da <font color=\"#4dc831\">Akatsuki</font> da equipe ganham <font color=\"#4dc831\">25%</font> de <font color=\"#4dc831\">Ninjutsu</font> e <font color=\"#4dc831\">Ataque</font>. O Chakra para lançar a Esotérica reduz em 20. (só vale para Esotéricas que consumam ≥40 de Chakra)",
+          "translation": "此忍者存活时，己方小队所有<font color=\"#4dc831\">晓组织</font>忍者提升<font color=\"#4dc831\">25%</font>的<font color=\"#4dc831\">忍术</font>和<font color=\"#4dc831\">攻击</font>，且释放奥义查克拉降低20点。（仅对面板消耗≥40的忍者生效）"
+        }
+      },
+      "21206116": {
+        "name": {
+          "source": "Dança Shikigami: Abrigo",
+          "translation": "式纸之舞·庇护"
+        },
+        "desc": {
+          "source": "Konan tem <font color=\"#4dc831\">Imunidade a Perseguição</font>, e para cada ponto de Chakra possuído aumenta <font color=\"#4dc831\">1%</font> de <font color=\"#4dc831\">Ninjutsu</font> e <font color=\"#4dc831\">2%</font> de <font color=\"#4dc831\">Chance de Combo</font>.",
+          "translation": "小南<font color=\"#4dc831\">免疫追打状态</font>，且每拥有1点查克拉，提升自身<font color=\"#4dc831\">1%</font>的<font color=\"#4dc831\">忍术</font>和<font color=\"#4dc831\">2%</font>的<font color=\"#4dc831\">连击率</font>。"
+        }
+      },
+      "21206117": {
+        "name": {
+          "source": "Dança Shikigami",
+          "translation": "式纸之舞"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">na certa</font> a até 12 inimigos, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Marca</font>, além de <font color=\"#4dc831\">Voo</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多12体造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">标记</font>，选定敌人附带<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21306111": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, que não pode ser imune ou dissipada até o fim da próxima rodada, tem grande chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带不可免疫及驱散的<font color=\"#4dc831\">标记</font>持续至下回合结束，大概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21306112": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, que não pode ser imune ou dissipada até o fim da próxima rodada, tem grande chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带不可免疫及驱散的<font color=\"#4dc831\">标记</font>持续至下回合结束，大概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21306113": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e <font color=\"#4dc831\">Marca</font>, que não pode ser imune ou dissipada até o fim da próxima rodada, tem grande chance de causar <font color=\"#4dc831\">Queda</font>, e Reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击正面敌人附带不可免疫及驱散的<font color=\"#4dc831\">标记</font>持续至下回合结束，大概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21306114": {
+        "name": {
+          "source": "Nevasca de Papel: Arma",
+          "translation": "纸吹雪·枪"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Combo de 10</font> <font color=\"#4dc831\">na certa</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Imobilidade</font>. Também ganha 1 ataque comum extra, podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人造成<font color=\"#4dc831\">10连击</font>的<font color=\"#4dc831\">必中</font>伤害，且<font color=\"#4dc831\">击退</font>及<font color=\"#4dc831\">定身</font>，并使自身获得1次额外的普攻次数。每回合至多触发2次。"
+        }
+      },
+      "21306115": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "Enquanto presente, os Ninjas da <font color=\"#4dc831\">Akatsuki</font> da equipe ganham <font color=\"#4dc831\">30%</font> de <font color=\"#4dc831\">Ninjutsu</font> e <font color=\"#4dc831\">Ataque</font>. O Chakra para Lançar a Esotérica reduz em 20.",
+          "translation": "此忍者存活时，己方小队所有<font color=\"#4dc831\">晓组织</font>忍者提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">忍术</font>和<font color=\"#4dc831\">攻击</font>，且释放奥义查克拉降低20点。"
+        }
+      },
+      "21306116": {
+        "name": {
+          "source": "Dança Shikigami: Abrigo",
+          "translation": "式纸之舞·庇护"
+        },
+        "desc": {
+          "source": "Konan tem <font color=\"#4dc831\">Imunidade a Perseguição</font>, e para cada ponto de Chakra possuído aumenta <font color=\"#4dc831\">2%</font> de <font color=\"#4dc831\">Ninjutsu</font> e de <font color=\"#4dc831\">Chance de Combo</font>.",
+          "translation": "小南<font color=\"#4dc831\">免疫追打状态</font>，且每拥有1点查克拉，提升自身<font color=\"#4dc831\">2%</font>的<font color=\"#4dc831\">忍术</font>和<font color=\"#4dc831\">连击率</font>。"
+        }
+      },
+      "21306117": {
+        "name": {
+          "source": "Dança Shikigami",
+          "translation": "式纸之舞"
+        },
+        "desc": {
+          "source": "Causa dano aumentado em <font color=\"#4dc831\">30%</font> <font color=\"#4dc831\">na certa</font> a até 12 inimigos, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Marca</font>, além de <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Voo</font> ao inimigo escolhido (até o fim da rodada), além de uma <font color=\"#4dc831\">Marca</font> extra que não pode ser imune nem dispersa (até o final da próxima rodada).",
+          "translation": "对敌阵营至多12体造成提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">标记</font>，选定敌人附带<font color=\"#4dc831\">大浮空</font>并<font color=\"#4dc831\">压制追打状态免疫</font>（持续至回合结束），且额外造成不可免疫及驱散的<font color=\"#4dc831\">标记</font>（持续至下回合结束）。"
+        }
+      },
+      "21406111": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório, <font color=\"#4dc831\">Marca</font> e obtém <font color=\"#4dc831\">Imunidade a Perseguição Nv.2</font> até o fim da rodada, com a chance de causar <font color=\"#4dc831\">Queda</font> e reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击随机敌人附带<font color=\"#4dc831\">标记</font>并使自身获得<font color=\"#4dc831\">2级免疫追打状态</font>持续至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21406112": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório, <font color=\"#4dc831\">Marca</font> e obtém <font color=\"#4dc831\">Imunidade a Perseguição Nv.2</font> até o fim da rodada, com a chance de causar <font color=\"#4dc831\">Queda</font> e reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击随机敌人附带<font color=\"#4dc831\">标记</font>并使自身获得<font color=\"#4dc831\">2级免疫追打状态</font>持续至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21406113": {
+        "name": {
+          "source": "Nevasca de Papel: Maré",
+          "translation": "纸吹雪·潮"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório, <font color=\"#4dc831\">Marca</font> e obtém <font color=\"#4dc831\">Imunidade a Perseguição Nv.2</font> até o fim da rodada, com a chance de causar <font color=\"#4dc831\">Queda</font> e reduz o <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击随机敌人附带<font color=\"#4dc831\">标记</font>并使自身获得<font color=\"#4dc831\">2级免疫追打状态</font>持续至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>并使<font color=\"#4dc831\">奥义冷却</font>立即减少1回合。"
+        }
+      },
+      "21406114": {
+        "name": {
+          "source": "Nevasca de Papel: Arma",
+          "translation": "纸吹雪·枪"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> ou <font color=\"#4dc831\">Voo</font>, causando <font color=\"#4dc831\">combo de 10</font> na certa com <font color=\"#4dc831\">Repelimento</font>, e reduz o número de ataques comuns do alvo.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>或<font color=\"#4dc831\">大浮空</font>的敌人造成<font color=\"#4dc831\">10连击</font>的<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">击退</font>，且夺取目标普攻次数。"
+        }
+      },
+      "21406115": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "Aumenta o dano do <font color=\"#4dc831\">Ataque Comum</font> e o dano da <font color=\"#4dc831\">Perseguição</font> de todos os ninjas <font color=\"#4dc831\">Akatsuki</font> da Equipe em <font color=\"#4dc831\">25%</font>. Continua em vigor após a morte de Konan.",
+          "translation": "提升己方小队所有<font color=\"#4dc831\">晓组织</font>忍者<font color=\"#4dc831\">25%</font>的<font color=\"#4dc831\">普攻</font>伤害和<font color=\"#4dc831\">追打</font>伤害，小南战败后仍生效。"
+        }
+      },
+      "21406116": {
+        "name": {
+          "source": "Dança Shikigami: Abrigo",
+          "translation": "式纸之舞·庇护"
+        },
+        "desc": {
+          "source": "Konan tem <font color=\"#4dc831\">Imunidade a Perseguição</font>, e para cada ponto de Chakra possuído aumenta <font color=\"#4dc831\">1%</font> de <font color=\"#4dc831\">Ninjutsu</font> e <font color=\"#4dc831\">2%</font> de <font color=\"#4dc831\">Chance de Combo</font>. O dano aumenta em <font color=\"#4dc831\">30%</font> em alvos com <font color=\"#4dc831\">Marca</font>.",
+          "translation": "小南<font color=\"#4dc831\">免疫追打状态</font>，且每拥有1点查克拉，提升自身<font color=\"#4dc831\">1%</font>的<font color=\"#4dc831\">忍术</font>和<font color=\"#4dc831\">2%</font>的<font color=\"#4dc831\">连击率</font>，对<font color=\"#4dc831\">标记</font>目标提升<font color=\"#4dc831\">30%</font>的伤害。"
+        }
+      },
+      "21406117": {
+        "name": {
+          "source": "Dança Shikigami",
+          "translation": "式纸之舞"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">na certa</font> a até 9 inimigos, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Marca</font>, além de <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Voo</font> ao inimigo escolhido até o fim da próxima rodada. Ao mesmo tempo, aumenta o Crítico da equipe em <font color=\"#4dc831\">25%</font>, e ao causar danos cura a si mesmo a uma taxa de <font color=\"#4dc831\">25%</font>. (dura 1 rodada).",
+          "translation": "对敌阵营至多9体造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">标记</font>，选定敌人附带<font color=\"#4dc831\">大浮空</font>并<font color=\"#4dc831\">压制追打状态免疫</font>持续至下回合结束。同时提升己方小队<font color=\"#4dc831\">25%</font>的暴击，造成伤害时以<font color=\"#4dc831\">25%</font>的比率医疗自身（持续1回合）。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "29": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      },
+      "31": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      },
+      "33": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% até o fim da próxima rodada.",
+          "translation": "不良状态，降低30%的抗性与防御，持续至下回合结束。"
+        }
+      },
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      },
+      "53": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da próxima rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至下回合结束。"
+        }
+      },
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "55": {
+        "keys": {
+          "source": "Imunidade a Perseguição Nv.2",
+          "translation": "2级免疫追打状态"
+        },
+        "desc": {
+          "source": "Neste status, não poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. Além disso, não pode sofrer [Supressão de Imunidade a Perseguição] (exceto versões de nível mais alto de [Supressão de Imunidade a Perseguição]), durando até o final da rodada.",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。且不会被[压制追打状态免疫]（更高等级的[压制追打状态免疫]除外），持续至回合末。"
+        }
+      }
+    }
+  }
+}

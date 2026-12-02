@@ -133,6 +133,10 @@ test('daily wanted registers separate CN and BR HUD targets only with assists en
       'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.39Build301/flash/hud/HudPlugin.swf');
     assert.equal(brHud?.baseSha256, '7b35a42bfde4a9323752afda7890ac425b11dc2eaf09732354f3abeeb0e112af');
     assert.notEqual(hud?.url, brHud?.url, 'each region keeps its own HUD resource target');
+    assert.deepEqual(manager.localResources.filter(item => item.moduleId === 'br-daily-wanted').map(item =>
+      [item.region, item.build, item.state]), [
+      ['br', 'PT_NarutoAlpha9.39Build301', 'accepted'], ['br', 'PT_NarutoAlpha9.41Build300', 'accepted'],
+    ]);
   }
 });
 
@@ -173,6 +177,32 @@ test('manager records extra resource acceptance, failure and conflict by source'
   assert.ok(manager.resources.includes(extra[0].resource),'accepted resources retain identity for speed override filtering');
   assert.ok(!manager.resources.includes(extra[1].resource),'a conflicting resource is never registered');
   assert.ok(manager.resources.includes(extra[4].resource));
+  assert.ok(manager.localResources.some(item => item.state === 'conflict' && item.target === bundledURL &&
+    item.occupiedBy === 'cn-daily-wanted' && item.moduleId === 'speed-assist'));
+  assert.ok(manager.localResources.some(item => item.state === 'unavailable' && item.moduleId === 'speed-assist' &&
+    item.variant === 'NarutoAlpha9.40Build300' && item.reason === '补丁摘要不匹配'));
+});
+
+test('ordinary conflicts retain the registered target and an occupant without exposing untrusted input', () => {
+  const output = path.join(work, 'manager-conflict.cjs');
+  buildSync({entryPoints:[path.join(root,'src/main/assist-manager.ts')],outfile:output,
+    bundle:true,platform:'node',format:'cjs',external:['electron']});
+  const {createAssistManager} = require(output);
+  const checkout = fs.mkdtempSync(path.join(work,'checkout-conflict-'));
+  fs.mkdirSync(path.join(checkout, 'assets'));
+  const first = assistModule([target({url: target().url + '?secret=value'})]);
+  const second = {id: 'other-owner', nameKey: first.nameKey, targets: [target()]};
+  const bad = {id: 'https://login.invalid/me?secret=value', nameKey: first.nameKey,
+    targets: [target({url: 'https://user:pass@login.invalid/path.swf'})]};
+  fs.symlinkSync(pack([first, second, bad]), path.join(checkout, 'assets/assists'));
+  const manager = createAssistManager(checkout,true,true,work,()=>{});
+  assert.deepEqual(manager.localResources.slice(0, 1),
+    [{moduleId: '(unknown)', state: 'unavailable', reason: '资源 URL 无效'}]);
+  assert.deepEqual(manager.localResources.filter(item => item.state === 'conflict').map(item =>
+    [item.moduleId, item.target, item.occupiedBy]), [
+    ['huntlife-batch', target().url, 'other-owner'], ['other-owner', target().url, 'huntlife-batch'],
+  ]);
+  assert.equal(manager.bridge, undefined);
 });
 
 test('extras remain diagnosable and register when the master assist switch is off', () => {

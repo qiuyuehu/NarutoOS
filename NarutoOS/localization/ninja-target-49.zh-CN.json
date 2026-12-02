@@ -1,0 +1,449 @@
+{
+  "id": "naruto-ninja-target-49-zh-CN-v1",
+  "rootId": "11009511",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009511": {
+        "name": {
+          "source": "Fuu",
+          "translation": "芙"
+        },
+        "title": {
+          "source": "[Reanimação]",
+          "translation": "[秽土转生]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009511": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Faz com que 1 dos seus companheiros ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "使己方随机1体<font color=\"#4dc831\">忍者</font>获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21009512": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Faz com que 1 dos seus companheiros ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "使己方随机1体<font color=\"#4dc831\">忍者</font>获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21009513": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Faz com que 1 dos seus companheiros ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "使己方随机1体<font color=\"#4dc831\">忍者</font>获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21009514": {
+        "name": {
+          "source": "Redemoinho da Cachoeira",
+          "translation": "泷隐旋风"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Queda</font>. Também causa <font color=\"#4dc831\">50%</font> de <font color=\"#4dc831\">Choque</font> aos inimigos ao redor do alvo.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>，同时对周围1格目标造成<font color=\"#4dc831\">50%</font>的震伤。"
+        }
+      },
+      "21009515": {
+        "name": {
+          "source": "Arte Ninja: Plano de seda",
+          "translation": "忍法·绢丝结界"
+        },
+        "desc": {
+          "source": "No início do combate lança o plano <font color=\"#4dc831\">Odor de Insetos</font>, e aplica <font color=\"#4dc831\">Ocultação</font> aos alvos <font color=\"#4dc831\">Jinchuuriki</font> da equipe, durando até o final da rodada. Fuu também obtém <font color=\"#4dc831\">Imunidade a <font color=\"#4dc831\">Status negativos</font> por 2 rodadas.",
+          "translation": "战斗开始时发动结界<font color=\"#4dc831\">虫薰</font>，为己方阵营<font color=\"#4dc831\">人柱力</font>目标施加<font color=\"#4dc831\">隐匿</font>持续至回合末，芙额外获得<font color=\"#4dc831\">免疫不良状态</font>，持续2回合。"
+        }
+      },
+      "21009517": {
+        "name": {
+          "source": "Voo Veloz",
+          "translation": "极速飞翔"
+        },
+        "desc": {
+          "source": "Alta chance de esquivar de 1 ataque <font color=\"#4dc831\">Esotérico</font>, podendo ser lançada até 1 vez por rodada.",
+          "translation": "大概率闪避1次<font color=\"#4dc831\">奥义</font>类技能，每回合至多触发1次。"
+        }
+      },
+      "21009518": {
+        "name": {
+          "source": "Técnica secreta: Ataque do Pó de Escamas",
+          "translation": "秘传·鳞粉散击之术"
+        },
+        "desc": {
+          "source": "Causa dano Ninjutsu e <font color=\"#4dc831\">Paralisia</font> a até 7 inimigos.",
+          "translation": "对敌阵营至多7体造成忍术伤害和<font color=\"#4dc831\">麻痹</font>。"
+        }
+      },
+      "21019519": {
+        "name": {
+          "source": "Odor de Insetos: Halo de Jinchuuriki",
+          "translation": "虫薰·人柱力光环"
+        },
+        "desc": {
+          "source": "Com o plano ativo, nenhum lado consegue recuperar chakra acima da quantia inicial.",
+          "translation": "结界存在时，双方除初始查克拉外无法恢复额外的查克拉。"
+        }
+      },
+      "21209511": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Dispersa 1 <font color=\"#4dc831\">Status negativos</font> de 1 aliado e faz com que ele ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "驱散己方随机1体<font color=\"#4dc831\">忍者</font>身上1个<font color=\"#4dc831\">不良状态</font>并使其获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21209512": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Dispersa 1 <font color=\"#4dc831\">Status negativos</font> de 1 aliado e faz com que ele ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "驱散己方随机1体<font color=\"#4dc831\">忍者</font>身上1个<font color=\"#4dc831\">不良状态</font>并使其获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21209513": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Dispersa 1 <font color=\"#4dc831\">Status negativos</font> de 1 aliado e faz com que ele ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "驱散己方随机1体<font color=\"#4dc831\">忍者</font>身上1个<font color=\"#4dc831\">不良状态</font>并使其获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21209514": {
+        "name": {
+          "source": "Redemoinho da Cachoeira",
+          "translation": "泷隐旋风"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa dano aumentado em <font color=\"#4dc831\">50%</font> e <font color=\"#4dc831\">Queda</font>. Também causa <font color=\"#4dc831\">50%</font> de <font color=\"#4dc831\">Choque</font> aos inimigos ao redor do alvo.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成提升<font color=\"#4dc831\">50%</font>的伤害及<font color=\"#4dc831\">倒地</font>，同时对周围1格目标造成<font color=\"#4dc831\">50%</font>的震伤。"
+        }
+      },
+      "21209515": {
+        "name": {
+          "source": "Arte Ninja: Plano de seda",
+          "translation": "忍法·绢丝结界"
+        },
+        "desc": {
+          "source": "No início das rodadas 1, 5 e 9 lança o plano <font color=\"#4dc831\">Odor de Insetos +1</font>, e aplica <font color=\"#4dc831\">Ocultação</font> aos alvos <font color=\"#4dc831\">Jinchuuriki</font> da equipe, durando até o final da rodada. Fuu também obtém <font color=\"#4dc831\">Imunidade a <font color=\"#4dc831\">Status negativos</font> por 2 rodadas.",
+          "translation": "1、5、9回合开始时发动结界<font color=\"#4dc831\">虫薰+1</font>，为己方阵营<font color=\"#4dc831\">人柱力</font>目标施加<font color=\"#4dc831\">隐匿</font>持续至回合末，芙额外获得<font color=\"#4dc831\">免疫不良状态</font>，持续2回合。"
+        }
+      },
+      "21209517": {
+        "name": {
+          "source": "Voo Veloz",
+          "translation": "极速飞翔"
+        },
+        "desc": {
+          "source": "Alta chance de se Esquivar de 1 ataque <font color=\"#4dc831\">Esotérico</font>, podendo ser lançada até 1 vez por rodada. Também restaura <font color=\"#4dc831\">12%</font> da própria Vida em cada Esquiva.",
+          "translation": "大概率闪避1次<font color=\"#4dc831\">奥义</font>类技能，每回合至多触发1次。每次闪避时将恢复自身<font color=\"#4dc831\">12%</font>的血量。"
+        }
+      },
+      "21209518": {
+        "name": {
+          "source": "Técnica secreta: Ataque do Pó de Escamas",
+          "translation": "秘传·鳞粉散击之术"
+        },
+        "desc": {
+          "source": "Causa dano Ninjutsu e <font color=\"#4dc831\">Paralisia</font> a até 9 inimigos.",
+          "translation": "对敌阵营至多9体造成忍术伤害和<font color=\"#4dc831\">麻痹</font>。"
+        }
+      },
+      "21219519": {
+        "name": {
+          "source": "Odor de Insetos: Halo de Jinchuuriki",
+          "translation": "虫薰·人柱力光环"
+        },
+        "desc": {
+          "source": "Com o plano ativo nenhum lado consegue recuperar chakra acima da quantia inicial. Além disso, quando os aliados <font color=\"#4dc831\">Jinchuuriki</font> causam danos de <font color=\"#4dc831\">Fogo</font> no inimigo, reduz a Velocidade do alvo em <font color=\"#4dc831\">0,5%</font>. Ao causar danos de <font color=\"#4dc831\">Água</font>, o alvo recebe <font color=\"#4dc831\">Veneno</font> que não pode ser evitada ou dispersada.",
+          "translation": "结界存在时，双方除初始查克拉外无法恢复额外的查克拉，己方小队<font color=\"#4dc831\">人柱力</font>造成<font color=\"#4dc831\">火</font>属性伤害将额外降低目标<font color=\"#4dc831\">0.5%</font>的速度，造成<font color=\"#4dc831\">水</font>属性伤害将额外造成不可免疫及驱散的<font color=\"#4dc831\">中毒</font>。"
+        }
+      },
+      "21309511": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Dispersa 1 <font color=\"#4dc831\">Status negativos</font> de 1 aliado e ao mesmo tempo eleva o <font color=\"#4dc831\">Combo</font> em <font color=\"#4dc831\">70%</font> até o final da rodada. Também faz com que ele ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "驱散己方随机1体<font color=\"#4dc831\">忍者</font>身上1个<font color=\"#4dc831\">不良状态</font>，同时提升<font color=\"#4dc831\">70%</font>的<font color=\"#4dc831\">连击</font>持续至回合末，并使其获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21309512": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Dispersa 1 <font color=\"#4dc831\">Status negativos</font> de 1 aliado e ao mesmo tempo eleva o <font color=\"#4dc831\">Combo</font> em <font color=\"#4dc831\">70%</font> até o final da rodada. Também faz com que ele ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "驱散己方随机1体<font color=\"#4dc831\">忍者</font>身上1个<font color=\"#4dc831\">不良状态</font>，同时提升<font color=\"#4dc831\">70%</font>的<font color=\"#4dc831\">连击</font>持续至回合末，并使其获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21309513": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Dispersa 1 <font color=\"#4dc831\">Status negativos</font> de 1 aliado e ao mesmo tempo eleva o <font color=\"#4dc831\">Combo</font> em <font color=\"#4dc831\">70%</font> até o final da rodada. Também faz com que ele ganhe 1 Ataque Comum extra (não pode ser acumulado com outros ataques extras).",
+          "translation": "驱散己方随机1体<font color=\"#4dc831\">忍者</font>身上1个<font color=\"#4dc831\">不良状态</font>，同时提升<font color=\"#4dc831\">70%</font>的<font color=\"#4dc831\">连击</font>持续至回合末，并使其获得1次额外普攻次数（无法与其他额外普攻效果叠加）。"
+        }
+      },
+      "21309514": {
+        "name": {
+          "source": "Redemoinho da Cachoeira",
+          "translation": "泷隐旋风"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa dano aumentado em <font color=\"#4dc831\">50%</font> e <font color=\"#4dc831\">Queda</font>. Também causa <font color=\"#4dc831\">50%</font> de <font color=\"#4dc831\">Choque</font> aos inimigos ao redor do alvo. Pode ser lançado até 3 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成提升<font color=\"#4dc831\">50%</font>的伤害及<font color=\"#4dc831\">倒地</font>，同时对周围1格目标造成<font color=\"#4dc831\">50%</font>的震伤。每回合至多触发3次。"
+        }
+      },
+      "21309515": {
+        "name": {
+          "source": "Arte Ninja: Plano de seda",
+          "translation": "忍法·绢丝结界"
+        },
+        "desc": {
+          "source": "No início das rodadas ímpares lança o plano <font color=\"#4dc831\">Odor de Insetos +2</font>, e aplica <font color=\"#4dc831\">Ocultação</font> aos alvos <font color=\"#4dc831\">Jinchuuriki</font> da equipe, durando até o final da rodada. Fuu também obtém <font color=\"#4dc831\">Imunidade a <font color=\"#4dc831\">Status negativos</font> por 2 rodadas.",
+          "translation": "奇数回合开始时发动结界<font color=\"#4dc831\">虫薰+2</font>，为己方阵营<font color=\"#4dc831\">人柱力</font>目标施加<font color=\"#4dc831\">隐匿</font>持续至回合末，芙额外获得<font color=\"#4dc831\">免疫不良状态</font>，持续2回合。"
+        }
+      },
+      "21309517": {
+        "name": {
+          "source": "Voo Veloz",
+          "translation": "极速飞翔"
+        },
+        "desc": {
+          "source": "Tem grande chance de Esquiva contra ataques de <font color=\"#4dc831\">Esotéricas</font>. Também restaura <font color=\"#4dc831\">12%</font> da própria Vida em cada Esquiva.",
+          "translation": "大概率闪避<font color=\"#4dc831\">奥义</font>类技能。每次闪避时将恢复自身<font color=\"#4dc831\">12%</font>的血量。"
+        }
+      },
+      "21309518": {
+        "name": {
+          "source": "Técnica secreta: Ataque do Pó de Escamas",
+          "translation": "秘传·鳞粉散击之术"
+        },
+        "desc": {
+          "source": "Causa dano Ninjutsu e <font color=\"#4dc831\">Paralisia</font> a até 9 inimigos, e causa <font color=\"#4dc831\">Paralisia</font> que não pode ser evitada ou dispersada no alvo selecionado, e continua até o final da próxima rodada.",
+          "translation": "对敌阵营至多9体造成忍术伤害和<font color=\"#4dc831\">麻痹</font>，选定目标额外造成不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，持续至下回合结束。"
+        }
+      },
+      "21319519": {
+        "name": {
+          "source": "Odor de Insetos: Halo de Jinchuuriki",
+          "translation": "虫薰·人柱力光环"
+        },
+        "desc": {
+          "source": "Com o plano ativo nenhum lado consegue recuperar chakra acima da quantia inicial. Além disso, quando os aliados <font color=\"#4dc831\">Jinchuuriki</font> causam danos de <font color=\"#4dc831\">Fogo</font> no inimigo, reduz a Velocidade do alvo em <font color=\"#4dc831\">1%</font>. Ao causar danos de <font color=\"#4dc831\">Água</font>, o alvo recebe <font color=\"#4dc831\">Veneno</font> que não pode ser evitada ou dispersada.",
+          "translation": "结界存在时，双方除初始查克拉外无法恢复额外的查克拉，己方小队<font color=\"#4dc831\">人柱力</font>造成<font color=\"#4dc831\">火</font>属性伤害将额外降低目标<font color=\"#4dc831\">1%</font>的速度，造成<font color=\"#4dc831\">水</font>属性伤害将额外造成不可免疫及驱散的<font color=\"#4dc831\">中毒</font>。"
+        }
+      },
+      "21409511": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Reduz o <font color=\"#4dc831\">Resfriamento da Esotérica</font> de si mesmo e de 1 aliado <font color=\"#4dc831\">Rinnegan</font> ou <font color=\"#4dc831\">Jinchuuriki</font> em 1 rodada, e com uma certa chance de reduzir para um alvo extra.",
+          "translation": "降低自身及己方小队随机1体<font color=\"#4dc831\">轮回眼</font>或<font color=\"#4dc831\">人柱力</font>目标1回合<font color=\"#4dc831\">奥义冷却</font>，一定概率额外降低1体。"
+        }
+      },
+      "21409512": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Reduz o <font color=\"#4dc831\">Resfriamento da Esotérica</font> de si mesmo e de 1 aliado <font color=\"#4dc831\">Rinnegan</font> ou <font color=\"#4dc831\">Jinchuuriki</font> em 1 rodada, e com uma certa chance de reduzir para um alvo extra.",
+          "translation": "降低自身及己方小队随机1体<font color=\"#4dc831\">轮回眼</font>或<font color=\"#4dc831\">人柱力</font>目标1回合<font color=\"#4dc831\">奥义冷却</font>，一定概率额外降低1体。"
+        }
+      },
+      "21409513": {
+        "name": {
+          "source": "Ataque surpresa",
+          "translation": "突袭"
+        },
+        "desc": {
+          "source": "Reduz o <font color=\"#4dc831\">Resfriamento da Esotérica</font> de si mesmo e de 1 aliado <font color=\"#4dc831\">Rinnegan</font> ou <font color=\"#4dc831\">Jinchuuriki</font> em 1 rodada, e com uma certa chance de reduzir para um alvo extra.",
+          "translation": "降低自身及己方小队随机1体<font color=\"#4dc831\">轮回眼</font>或<font color=\"#4dc831\">人柱力</font>目标1回合<font color=\"#4dc831\">奥义冷却</font>，一定概率额外降低1体。"
+        }
+      },
+      "21409514": {
+        "name": {
+          "source": "Redemoinho da Cachoeira",
+          "translation": "泷隐旋风"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causa <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Decadência</font>. Também causa <font color=\"#4dc831\">50%</font> de <font color=\"#4dc831\">Choque</font> aos inimigos ao redor do alvo.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">颓废</font>及<font color=\"#4dc831\">倒地</font>，同时对周围1格目标造成<font color=\"#4dc831\">50%</font>的震伤。"
+        }
+      },
+      "21409515": {
+        "name": {
+          "source": "Arte Ninja: Plano de seda",
+          "translation": "忍法·绢丝结界"
+        },
+        "desc": {
+          "source": "Quando a Vida de Fuu cai para <font color=\"#4dc831\">95%</font>, <font color=\"#4dc831\">50%</font> e <font color=\"#4dc831\">20%</font> lança o plano <font color=\"#4dc831\">Odor de Insetos Y</font> e aplica <font color=\"#4dc831\">Ocultação</font> aos alvos <font color=\"#4dc831\">Jinchuuriki</font> da equipe, durando até o final da rodada. Fuu também obtém <font color=\"#4dc831\">Imunidade a <font color=\"#4dc831\">Status negativos</font> por 2 rodadas.",
+          "translation": "芙血量降至<font color=\"#4dc831\">95%</font>、<font color=\"#4dc831\">50%</font>及<font color=\"#4dc831\">20%</font>时发动结界<font color=\"#4dc831\">虫薰Y</font>，为己方阵营<font color=\"#4dc831\">人柱力</font>目标施加<font color=\"#4dc831\">隐匿</font>持续至回合末，芙额外获得<font color=\"#4dc831\">免疫不良状态</font>，持续2回合。"
+        }
+      },
+      "21409517": {
+        "name": {
+          "source": "Voo Veloz",
+          "translation": "极速飞翔"
+        },
+        "desc": {
+          "source": "Extremamente provável de esquivar de 1 <font color=\"#4dc831\">ataque esotérico</font>, <font color=\"#4dc831\">Ataque Comum</font> ou <font color=\"#4dc831\">Perseguição</font>, pode ser lançado até 1 vez por rodada. Após a Esquiva, recupera <font color=\"#4dc831\">40</font> de Chakra.",
+          "translation": "极大概率闪避1次<font color=\"#4dc831\">奥义</font>、<font color=\"#4dc831\">普攻</font>及<font color=\"#4dc831\">追打</font>类技能，每回合至多触发1次，闪避时将回复<font color=\"#4dc831\">40</font>点查克拉。"
+        }
+      },
+      "21409518": {
+        "name": {
+          "source": "Técnica secreta: Ataque do Pó de Escamas",
+          "translation": "秘传·鳞粉散击之术"
+        },
+        "desc": {
+          "source": "Causa dano Ninjutsu e <font color=\"#4dc831\">Paralisia</font> a até 7 inimigos, e causa <font color=\"#4dc831\">Paralisia</font> que não pode ser evitada ou dispersada no alvo selecionado, dura 1 rodada.",
+          "translation": "对敌阵营至多7体造成忍术伤害和<font color=\"#4dc831\">麻痹</font>，选定目标额外造成不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，持续1回合。"
+        }
+      },
+      "21419519": {
+        "name": {
+          "source": "Odor de Insetos: Halo de Jinchuuriki",
+          "translation": "虫薰·人柱力光环"
+        },
+        "desc": {
+          "source": "Com o plano ativo, nenhum lado consegue recuperar chakra acima da quantia inicial, além disso, Alvos que não são <font color=\"#4dc831\">Jinchuuriki</font> ou <font color=\"#4dc831\">Rinnegan</font> não podem realizar o Ataque Comum.",
+          "translation": "结界存在时，双方除初始查克拉外无法恢复额外的查克拉，且除<font color=\"#4dc831\">人柱力</font>及<font color=\"#4dc831\">轮回眼</font>目标外无法进行普攻。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "4": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续2回合。"
+        }
+      },
+      "7": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status por 1 rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "8": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status até o fim da próxima rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续至下回合结束。此状态无法被免疫以及驱散。"
+        }
+      },
+      "25": {
+        "keys": {
+          "source": "Veneno",
+          "translation": "中毒"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano igual a 3% do limite de Vida máxima ao fim da rodada sob este status (acumulável até 4 níveis, limite de dano: 25000) por 3 rodadas. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到最大生命上限3%的伤害（至多叠加4层，伤害上限为25000），持续3回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "178": {
+        "keys": {
+          "source": "Ocultação",
+          "translation": "隐匿"
+        },
+        "desc": {
+          "source": "Sob este status, o ninja não se tornará o alvo selecionado por habilidades de Esotérica inimigas.",
+          "translation": "此状态下，忍者不会成为敌方[奥义]类技能选定的目标。"
+        }
+      },
+      "193": {
+        "keys": {
+          "source": "Decadência",
+          "translation": "颓废"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber [status positivos] e [Escudo]. Este status não pode ser imunizado nem dispersado, e dura até o fim da próxima rodada. Caso o portador libere a Esotérica, o status será removido antecipadamente.",
+          "translation": "不良状态，无法获得[时效增益]及[护盾]。此状态无法被免疫及驱散，持续至下回合结束，但若携带者释放奥义，状态将提前解除。"
+        }
+      },
+      "274": {
+        "keys": {
+          "source": "Odor de Insetos",
+          "translation": "虫薰"
+        },
+        "desc": {
+          "source": "Com o plano ativo, nenhum lado consegue recuperar chakra acima da quantia inicial. O plano dura por 2 rodadas.",
+          "translation": "结界存在时，双方除初始查克拉外无法恢复额外的查克拉。结界持续2回合。"
+        }
+      },
+      "275": {
+        "keys": {
+          "source": "Odor de Insetos +1",
+          "translation": "虫薰+1"
+        },
+        "desc": {
+          "source": "Com o plano ativo nenhum lado consegue recuperar chakra acima da quantia inicial. Além disso, quando os aliados [Jinchuuriki] causam danos de [Fogo] no inimigo, reduz a Velocidade do alvo em [0,5%]. Ao causar danos de [Água], o alvo recebe [Veneno] que não pode ser evitada ou dispersada. O plano dura por 2 rodadas.",
+          "translation": "结界存在时，双方除初始查克拉外无法恢复额外的查克拉，己方小队[人柱力]造成[火]属性伤害将额外降低目标[0.5%]的速度，造成[水]属性伤害将额外造成不可免疫及驱散的[中毒]。结界持续2回合。"
+        }
+      },
+      "276": {
+        "keys": {
+          "source": "Odor de Insetos +2",
+          "translation": "虫薰+2"
+        },
+        "desc": {
+          "source": "Com o plano ativo nenhum lado consegue recuperar chakra acima da quantia inicial. Além disso, quando os aliados [Jinchuuriki] causam danos de [Fogo] no inimigo, reduz a Velocidade do alvo em [1%]. Ao causar danos de [Água], o alvo recebe [Veneno] que não pode ser evitada ou dispersada. O plano dura por 2 rodadas.",
+          "translation": "结界存在时，双方除初始查克拉外无法恢复额外的查克拉，己方小队[人柱力]造成[火]属性伤害将额外降低目标[1%]的速度，造成[水]属性伤害将额外造成不可免疫及驱散的[中毒]。结界持续2回合。"
+        }
+      },
+      "277": {
+        "keys": {
+          "source": "Odor de Insetos Y",
+          "translation": "虫薰Y"
+        },
+        "desc": {
+          "source": "Com o plano ativo, nenhum lado consegue recuperar chakra acima da quantia inicial, além disso, Alvos que não são [Jinchuuriki] ou [Rinnegan] não podem realizar o Ataque Comum. O plano dura por 2 rodadas.",
+          "translation": "结界存在时，双方除初始查克拉外无法恢复额外的查克拉，且除[人柱力]及[轮回眼]目标外无法进行普攻。结界持续2回合。"
+        }
+      }
+    }
+  }
+}

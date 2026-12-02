@@ -1,0 +1,189 @@
+{
+  "id": "naruto-ninja-target-62-zh-CN-v1",
+  "rootId": "11006071",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006071": {
+        "name": {
+          "source": "Obito Uchiha",
+          "translation": "宇智波带土"
+        },
+        "title": {
+          "source": "[Conexão da Dez Caudas]",
+          "translation": "[连接十尾]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006071": {
+        "name": {
+          "source": "Estilo Fogo: Tempestade Explosiva",
+          "translation": "火遁·爆风乱舞"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">7</font> inimigos e causa <font color=\"#4dc831\">Combo de 4</font>. Causa <font color=\"#4dc831\">30%</font> a mais de dano a alvos com <font color=\"#4dc831\">Imunidade a Status negativos</font> e, a cada vez que é usada, reduz seu próprio <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击敌方阵营<font color=\"#4dc831\">7</font>体造成<font color=\"#4dc831\">4连击</font>，此技能对<font color=\"#4dc831\">免疫不良状态</font>目标将提升<font color=\"#4dc831\">30%</font>的伤害，且每次使用将降低自身<font color=\"#4dc831\">奥义冷却</font>1回合。"
+        }
+      },
+      "21006072": {
+        "name": {
+          "source": "Estilo Fogo: Tempestade Explosiva",
+          "translation": "火遁·爆风乱舞"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">7</font> inimigos e causa <font color=\"#4dc831\">Combo de 4</font>. Causa <font color=\"#4dc831\">30%</font> a mais de dano a alvos com <font color=\"#4dc831\">Imunidade a Status negativos</font> e, a cada vez que é usada, reduz seu próprio <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击敌方阵营<font color=\"#4dc831\">7</font>体造成<font color=\"#4dc831\">4连击</font>，此技能对<font color=\"#4dc831\">免疫不良状态</font>目标将提升<font color=\"#4dc831\">30%</font>的伤害，且每次使用将降低自身<font color=\"#4dc831\">奥义冷却</font>1回合。"
+        }
+      },
+      "21006073": {
+        "name": {
+          "source": "Estilo Fogo: Tempestade Explosiva",
+          "translation": "火遁·爆风乱舞"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">7</font> inimigos e causa <font color=\"#4dc831\">Combo de 4</font>. Causa <font color=\"#4dc831\">30%</font> a mais de dano a alvos com <font color=\"#4dc831\">Imunidade a Status negativos</font> e, a cada vez que é usada, reduz seu próprio <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "攻击敌方阵营<font color=\"#4dc831\">7</font>体造成<font color=\"#4dc831\">4连击</font>，此技能对<font color=\"#4dc831\">免疫不良状态</font>目标将提升<font color=\"#4dc831\">30%</font>的伤害，且每次使用将降低自身<font color=\"#4dc831\">奥义冷却</font>1回合。"
+        }
+      },
+      "21006074": {
+        "name": {
+          "source": "Estilo Madeira: Jutsu Cortante",
+          "translation": "木遁·扦插之术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa <font color=\"#4dc831\">Combo de 3</font> com dano de Terra e Água e <font color=\"#4dc831\">Marca Kamui</font> a <font color=\"#4dc831\">5</font> inimigos aleatórios, além de <font color=\"#4dc831\">Queda</font> a 1 inimigo aleatório. Após o lançamento desta habilidade, as <font color=\"#4dc831\">Perseguições</font> de aliados com <font color=\"#4dc831\">Rinnegan</font> sempre <font color=\"#4dc831\">acertam</font> até o fim da rodada.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌阵营随机<font color=\"#4dc831\">5</font>体造成<font color=\"#4dc831\">3连击</font>的土属性、水属性伤害及<font color=\"#4dc831\">神威标记</font>，随机1体造成<font color=\"#4dc831\">倒地</font>。触发此技能后，己方小队<font color=\"#4dc831\">轮回眼</font>目标<font color=\"#4dc831\">追打</font>类技<font color=\"#4dc831\">必中</font>，持续至回合结束。"
+        }
+      },
+      "21006075": {
+        "name": {
+          "source": "Mangekyo Sharingan: Rinnegan",
+          "translation": "万花筒写轮眼·轮回眼"
+        },
+        "desc": {
+          "source": "Obito tem grande chance de se esquivar de habilidades <font color=\"#4dc831\">comuns</font>. Quando lança <font color=\"#4dc831\">Perseguições</font>, seu <font color=\"#4dc831\">Ninjutsu</font> aumenta <font color=\"#4dc831\">12%</font> e recupera <font color=\"#4dc831\">8%</font> de Vida. Enquanto Obito está vivo, na primeira vez que um inimigo recebe uma <font color=\"#4dc831\">Esotérica</font> na rodada, não pode receber <font color=\"#4dc831\">Escudos</font> ou <font color=\"#4dc831\">status positivos</font> até o final da rodada e ao realizar <font color=\"#4dc831\">Ataques comuns</font>, seu <font color=\"#4dc831\">Crítico</font> é reduzido em <font color=\"#4dc831\">3%</font>.",
+          "translation": "带土大概率闪避<font color=\"#4dc831\">普攻</font>类技能，使用<font color=\"#4dc831\">追打</font>类技能时将提升自身<font color=\"#4dc831\">12%</font>的<font color=\"#4dc831\">忍术</font>并回复<font color=\"#4dc831\">8%</font>的生命。带土存活时，敌阵营忍者每回合首次受到<font color=\"#4dc831\">奥义</font>类攻击后将无法获得<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>持续至回合结束，使用<font color=\"#4dc831\">普攻</font>类技能时将降低<font color=\"#4dc831\">3%</font>的<font color=\"#4dc831\">暴击</font>。"
+        }
+      },
+      "21006076": {
+        "name": {
+          "source": "Bastão Negro de Chakra",
+          "translation": "查克拉黑棒"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> ou <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Interrupção</font> e <font color=\"#4dc831\">Repelimento</font>. Também causa dano e absorve <font color=\"#4dc831\">20</font> de Chakra de cada alvo na mesma linha. Pode ser lançado até 2 vezes por rodada. Caso o alvo da perseguição tenha <font color=\"#4dc831\">Marca Kamui</font>, também ignora parte de sua <font color=\"#4dc831\">Defesa</font> e aumenta seu <font color=\"#4dc831\">Resfriamento</font> em 1 rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>或<font color=\"#4dc831\">小浮空</font>的敌人造成<font color=\"#4dc831\">打断</font>及<font color=\"#4dc831\">击退</font>，并对其所在一横行造成伤害及并吸收每个目标<font color=\"#4dc831\">20</font>点查克拉。每回合至多触发2次。若追打目标存在<font color=\"#4dc831\">神威标记</font>，此技能额外对<font color=\"#4dc831\">击退</font>的目标增加1回合<font color=\"#4dc831\">奥义冷却</font>并无视一定<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21006077": {
+        "name": {
+          "source": "Dez Caudas: Bola Bijuu",
+          "translation": "十尾·尾兽玉"
+        },
+        "desc": {
+          "source": "Causa dano Ninjutsu e <font color=\"#4dc831\">Combo de 3</font> a até <font color=\"#4dc831\">12</font> inimigos , além de <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Caso este tenha a <font color=\"#4dc831\">Marca Kamui</font>, será lançado um <font color=\"#4dc831\">Novo Efeito</font> em seu lugar. Após lançar esta habilidade, Obito ganha <font color=\"#4dc831\">Imunidade a Perseguição</font>, até o fim da rodada.",
+          "translation": "攻击全阵营至多<font color=\"#4dc831\">12</font>体敌人造成忍术伤害及<font color=\"#4dc831\">3连击</font>，选定敌人额外造成<font color=\"#4dc831\">倒地</font>。当选定目标存在<font color=\"#4dc831\">神威标记</font>时，此技能替换为<font color=\"#4dc831\">新效果</font>。使用此技能后，带土将<font color=\"#4dc831\">免疫追打状态</font>，持续至回合结束。"
+        }
+      },
+      "21006078": {
+        "name": {
+          "source": "Mangekyo Sharingan: Rinnegan",
+          "translation": "万花筒写轮眼·轮回眼"
+        },
+        "desc": {
+          "source": "Enquanto Obito está vivo, na primeira vez que um inimigo recebe uma <font color=\"#4dc831\">Esotérica</font> na rodada, não pode receber <font color=\"#4dc831\">Escudos</font> ou <font color=\"#4dc831\">status positivos</font> até o final da rodada e ao realizar <font color=\"#4dc831\">Ataques comuns</font>, seu <font color=\"#4dc831\">Crítico</font> é reduzido em <font color=\"#4dc831\">3%</font>.",
+          "translation": "带土存活时，敌阵营忍者每回合首次受到<font color=\"#4dc831\">奥义</font>类攻击后将无法获得<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>持续至回合结束，使用<font color=\"#4dc831\">普攻</font>类技能时将降低<font color=\"#4dc831\">3%</font>的<font color=\"#4dc831\">暴击</font>。"
+        }
+      },
+      "21206076": {
+        "name": {
+          "source": "Bastão Negro de Chakra",
+          "translation": "查克拉黑棒"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> ou <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Repelimento</font> e aumento de 1 rodada de seu <font color=\"#4dc831\">Resfriamento</font>. Também causa dano e absorve <font color=\"#4dc831\">20</font> de Chakra de cada alvo na mesma linha. Pode ser lançado até 2 vezes por rodada e ignora parte da <font color=\"#4dc831\">Defesa</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>或<font color=\"#4dc831\">小浮空</font>的敌人造成<font color=\"#4dc831\">打断</font>、<font color=\"#4dc831\">击退</font>并增加1回合<font color=\"#4dc831\">奥义冷却</font>，并对其所在一横行造成伤害并吸收每个目标<font color=\"#4dc831\">20</font>点查克拉。此技能每回合至多触发2次，无视一定<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21206077": {
+        "name": {
+          "source": "Dez Caudas: Bola Bijuu",
+          "translation": "十尾·尾兽玉"
+        },
+        "desc": {
+          "source": "Causa dano Ninjutsu levemente aumentado <font color=\"#4dc831\">na certa</font>, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Terror</font> a até <font color=\"#4dc831\">7</font> inimigos , além de <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Terror</font> que não pode ser evitado ou dispersado ao inimigo escolhido (caso o portador lance uma <font color=\"#4dc831\">Esotérica</font>, esta habilidade é removida antes). Após lançar esta habilidade, Obito ganha <font color=\"#4dc831\">Imunidade a Perseguição</font>, até o fim da rodada.",
+          "translation": "攻击全阵营至多<font color=\"#4dc831\">7</font>体敌人造成略微提升的<font color=\"#4dc831\">必中</font>忍术伤害及<font color=\"#4dc831\">3连击</font>，同时造成<font color=\"#4dc831\">恐惧</font>，选定敌人额外造成不可免疫及驱散的<font color=\"#4dc831\">恐惧</font>（若携带者使用<font color=\"#4dc831\">奥义</font>类技能，此状态将提前解除）及<font color=\"#4dc831\">倒地</font>。使用此技能后，带土将<font color=\"#4dc831\">免疫追打状态</font>，持续至回合结束。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "80": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. O ninja não pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da rodada. Caso seu Chakra esteja acima de 40, este status não pode ser dispersado com habilidade.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且本回合无法再进行普攻。此状态持续至回合末，查克拉高于40时无法通过驱散类技能解除此状态。"
+        }
+      },
+      "81": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da próxima rodada. Este status não pode ser imunizado ou dispersado, mas se o portador usar habilidades de [Esotérica], o status será removido antecipadamente.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且无法再进行普攻。此状态持续至下回合结束，无法被免疫以及驱散，但若携带者使用[奥义]类技能，此状态将提前解除。"
+        }
+      },
+      "83": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da próxima rodada. Este status não pode ser imunizado ou dispersado, mas se o portador usar habilidades de [Esotérica], o status será removido antecipadamente.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且无法再进行普攻。此状态持续至下回合结束，无法被免疫以及驱散，但若携带者使用[奥义]类技能，此状态将提前解除。"
+        }
+      },
+      "148": {
+        "keys": {
+          "source": "Marca Kamui",
+          "translation": "神威标记"
+        },
+        "desc": {
+          "source": "Status negativo. Ninjas sob este status têm sua Taxa de Esquiva reduzida para [35%] do valor e sua [Defesa] e [Resistência] para [15%]. Este status não pode ser imunizado ou dispersado e dura até o fim da rodada seguinte.",
+          "translation": "不良状态，此状态下忍者的闪避率将被压制至[35%]，且[防御]及[抗性]将被压制至面板属性的[15%]。此状态无法被免疫及驱散，持续至下回合结束。"
+        }
+      },
+      "293": {
+        "keys": {
+          "source": "Novo Efeito",
+          "translation": "新效果"
+        },
+        "desc": {
+          "source": "Novo Efeito da [Dez Caudas: Bola Bijuu] (Resfriamento inicial [1 rodada] / Resfriamento de Jutsu de Fúria [2 rodadas] / [40] de Chakra) ataca até um máximo de [7] inimigos em toda a facção, causando um ligeiro aumento de dano de Ninjutsu [certeiro] e [Combo de 3], ao mesmo tempo, causa [medo], selecionando um inimigo adicional para receber [medo] que não pode ser imunizado ou dispersado (se o portador usar habilidades de classe [Jutsu de Fúria], este status será removido antecipadamente) e [Queda].Após lançar esta habilidade, Obito ganha [Imunidade a Perseguição], até o fim da rodada.",
+          "translation": "[十尾·尾兽玉新效果]（进场冷却[1回合]/奥义冷却[2回合]/[40]查克拉/）攻击全阵营至多[7]体敌人造成略微提升的[必中]忍术伤害及[3连击]，同时造成[恐惧]，选定敌人额外造成不可免疫及驱散的[恐惧]（若携带者使用[奥义]类技能，此状态将提前解除）及[倒地]。使用此技能后，带土将[免疫追打状态]，持续至回合结束。"
+        }
+      }
+    }
+  }
+}

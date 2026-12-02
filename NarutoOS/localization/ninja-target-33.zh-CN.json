@@ -1,0 +1,309 @@
+{
+  "id": "naruto-ninja-target-33-zh-CN-v1",
+  "rootId": "11016311",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11016311": {
+        "name": {
+          "source": "Ichi & San",
+          "translation": "壹·叁"
+        },
+        "title": {
+          "source": "[Herdeiro da Vontade do Fogo]",
+          "translation": "[火之意志继承者]"
+        }
+      },
+      "11016411": {
+        "name": {
+          "source": "Ichi & San",
+          "translation": "壹·叁"
+        },
+        "title": {
+          "source": "[Herdeiro da Vontade do Fogo]",
+          "translation": "[火之意志继承者]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21016311": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório e causa dano, com certa probabilidade de substituir por atacar uma linha horizontal de inimigos e infligir <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>.",
+          "translation": "攻击随机敌人造成伤害，一定概率改为攻击一横行敌人并<font color=\"#4dc831\">压制追打状态免疫</font>。"
+        }
+      },
+      "21016312": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório e causa dano, com certa probabilidade de substituir por atacar uma linha horizontal de inimigos e infligir <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>.",
+          "translation": "攻击随机敌人造成伤害，一定概率改为攻击一横行敌人并<font color=\"#4dc831\">压制追打状态免疫</font>。"
+        }
+      },
+      "21016313": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório e causa dano, com certa probabilidade de substituir por atacar uma linha horizontal de inimigos e infligir <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>.",
+          "translation": "攻击随机敌人造成伤害，一定概率改为攻击一横行敌人并<font color=\"#4dc831\">压制追打状态免疫</font>。"
+        }
+      },
+      "21016314": {
+        "name": {
+          "source": "Bombardeio de Penas",
+          "translation": "羽翼轰炸"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, ataca a equipe inimiga causando dano e aplica <font color=\"#4dc831\">Chamas</font> que não podem ser imunizadas e dispersadas. Após usar <font color=\"#4dc831\">Invocação Mútua</font> durante a rodada, esta habilidade <font color=\"#4dc831\">sempre acerta</font> e possui bônus adicional de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，攻击敌小队造成伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>。回合内若使用过<font color=\"#4dc831\">互相通灵</font>，则此技能<font color=\"#4dc831\">必中</font>并拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21016315": {
+        "name": {
+          "source": "Invocação Mútua",
+          "translation": "互相通灵"
+        },
+        "desc": {
+          "source": "Quando qualquer ninja inimigo usa habilidade <font color=\"#4dc831\">Esotérica</font>, é lançada a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Invocação Mútua</font> e <font color=\"#4dc831\">San</font> invoca <font color=\"#4dc831\">Ichi</font> para entrar no campo.",
+          "translation": "敌阵营任意忍者使用<font color=\"#4dc831\">奥义</font>类技能后将触发<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">互相通灵</font>，<font color=\"#4dc831\">叁</font>将召唤<font color=\"#4dc831\">壹</font>入场。"
+        }
+      },
+      "21016316": {
+        "name": {
+          "source": "Jutsu Quimera",
+          "translation": "鬼芽罗之术"
+        },
+        "desc": {
+          "source": "San recebe <font color=\"#4dc831\">Imunidade a Status negativos</font> e ganha <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Ninjutsu</font> ao usar habilidade <font color=\"#4dc831\">Esotérica</font>. Para cada <font color=\"#4dc831\">1</font> ninja na equipe que domina o <font color=\"#4dc831\">Jutsu Quimera</font>, <font color=\"#4dc831\">San</font> ganha adicionalmente <font color=\"#4dc831\">30%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font>. Cada vez que <font color=\"#4dc831\">San</font> entra no campo, se <font color=\"#4dc831\">Ichi</font> ou <font color=\"#4dc831\">San</font> invocado por <font color=\"#4dc831\">Invocação Mútua</font> estiver presente na equipe inimiga, a <font color=\"#4dc831\">Invocação Mútua</font> será limitada a <font color=\"#4dc831\">1</font> única ativação na rodada.",
+          "translation": "叁<font color=\"#4dc831\">免疫不良状态</font>，使用<font color=\"#4dc831\">奥义</font>类技能将成长自身<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">忍术</font>。己方小队每存在<font color=\"#4dc831\">1</font>名拥有<font color=\"#4dc831\">鬼芽罗之术</font>忍者，<font color=\"#4dc831\">叁</font>额外提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。<font color=\"#4dc831\">叁</font>每次入场时，若敌阵营存在<font color=\"#4dc831\">互相通灵</font>召唤入场的<font color=\"#4dc831\">壹</font>或者<font color=\"#4dc831\">叁</font>，则回合内<font color=\"#4dc831\">互相通灵</font>触发次数限制为<font color=\"#4dc831\">1</font>次。"
+        }
+      },
+      "21016317": {
+        "name": {
+          "source": "Tempestade de Serpentes e Penas",
+          "translation": "羽爆群蛇阵"
+        },
+        "desc": {
+          "source": "Ataca a equipe inimiga causando dano e aplica <font color=\"#4dc831\">Chamas</font> que não podem ser imunizadas e dispersadas, e absorve <font color=\"#4dc831\">20</font> pontos de Chakra de cada alvo, infligindo <font color=\"#4dc831\">Interrupção</font> ao alvo selecionado. Esta habilidade causa <font color=\"#4dc831\">30%</font> mais dano em ninjas da <font color=\"#4dc831\">Aldeia da Folha</font>.",
+          "translation": "攻击敌小队造成伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>同时吸取每个目标<font color=\"#4dc831\">20</font>点查克拉，选定目标额外造成<font color=\"#4dc831\">打断</font>。此技能对<font color=\"#4dc831\">木叶</font>忍者造成伤害提升<font color=\"#4dc831\">30%</font>。"
+        }
+      },
+      "21016318": {
+        "name": {
+          "source": "Invocação Mútua",
+          "translation": "互相通灵"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">San</font> invoca <font color=\"#4dc831\">Ichi</font> para entrar no campo.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">叁</font>将召唤<font color=\"#4dc831\">壹</font>入场。"
+        }
+      },
+      "21016411": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e absorve <font color=\"#4dc831\">20</font> pontos de Chakra, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人并吸取<font color=\"#4dc831\">20</font>点查克拉，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21016412": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e absorve <font color=\"#4dc831\">20</font> pontos de Chakra, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人并吸取<font color=\"#4dc831\">20</font>点查克拉，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21016413": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e absorve <font color=\"#4dc831\">20</font> pontos de Chakra, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人并吸取<font color=\"#4dc831\">20</font>点查克拉，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21016414": {
+        "name": {
+          "source": "Presas da Serpente",
+          "translation": "蛇刺咬"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, ataca a equipe inimiga causando dano e absorvendo <font color=\"#4dc831\">20</font> pontos de Chakra de cada alvo. Após usar <font color=\"#4dc831\">Invocação Mútua</font> durante a rodada, esta habilidade <font color=\"#4dc831\">sempre acerta</font> e possui bônus adicional de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，攻击敌小队造成伤害并吸取每个目标<font color=\"#4dc831\">20</font>点查克拉。回合内若使用过<font color=\"#4dc831\">互相通灵</font>，则此技能<font color=\"#4dc831\">必中</font>并拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21016415": {
+        "name": {
+          "source": "Invocação Mútua",
+          "translation": "互相通灵"
+        },
+        "desc": {
+          "source": "Quando qualquer ninja inimigo usa habilidade <font color=\"#4dc831\">Esotérica</font>, é lançada a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Invocação Mútua</font> e <font color=\"#4dc831\">Ichi</font> invoca <font color=\"#4dc831\">San</font> para entrar no campo. Na primeira vez que <font color=\"#4dc831\">San</font> receber dano <font color=\"#4dc831\">Esotérico</font> em cada rodada, o dano será reduzido em <font color=\"#4dc831\">70%</font>.",
+          "translation": "敌阵营任意忍者使用<font color=\"#4dc831\">奥义</font>类技能后将触发<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">互相通灵</font>，<font color=\"#4dc831\">壹</font>将召唤<font color=\"#4dc831\">叁</font>入场，<font color=\"#4dc831\">叁</font>每回合受到首次<font color=\"#4dc831\">奥义</font>类伤害将减免<font color=\"#4dc831\">70%</font>。"
+        }
+      },
+      "21016416": {
+        "name": {
+          "source": "Jutsu Quimera",
+          "translation": "鬼芽罗之术"
+        },
+        "desc": {
+          "source": "Ichi recebe <font color=\"#4dc831\">Imunidade a Status negativos</font> e ganha <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Ataque</font> ao usar habilidade <font color=\"#4dc831\">Esotérica</font>. Para cada <font color=\"#4dc831\">1</font> ninja na equipe que domina a <font color=\"#4dc831\">Jutsu Quimera</font>, <font color=\"#4dc831\">Ichi</font> ganha adicionalmente <font color=\"#4dc831\">30%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font>. Cada vez que <font color=\"#4dc831\">Ichi</font> entra no campo, se <font color=\"#4dc831\">Ichi</font> ou <font color=\"#4dc831\">San</font> invocado por <font color=\"#4dc831\">Invocação Mútua</font> estiver presente na equipe inimiga, a <font color=\"#4dc831\">Invocação Mútua</font> será limitada a <font color=\"#4dc831\">1</font> única ativação na rodada.",
+          "translation": "壹<font color=\"#4dc831\">免疫不良状态</font>，使用<font color=\"#4dc831\">奥义</font>类技能将成长自身<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">攻击</font>。己方小队每存在<font color=\"#4dc831\">1</font>名拥有<font color=\"#4dc831\">鬼芽罗之术</font>忍者，<font color=\"#4dc831\">壹</font>额外提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。<font color=\"#4dc831\">壹</font>每次入场时，若敌阵营存在<font color=\"#4dc831\">互相通灵</font>召唤入场的<font color=\"#4dc831\">壹</font>或者<font color=\"#4dc831\">叁</font>，自身回合内<font color=\"#4dc831\">互相通灵</font>触发次数限制为<font color=\"#4dc831\">1</font>次。"
+        }
+      },
+      "21016417": {
+        "name": {
+          "source": "Tempestade de Serpentes e Penas",
+          "translation": "羽爆群蛇阵"
+        },
+        "desc": {
+          "source": "Ataca a equipe inimiga causando dano e aplica <font color=\"#4dc831\">Chamas</font> que não podem ser imunizadas e dispersadas, e absorve <font color=\"#4dc831\">20</font> pontos de Chakra de cada alvo, infligindo <font color=\"#4dc831\">Interrupção</font> ao alvo selecionado. Esta habilidade causa <font color=\"#4dc831\">30%</font> mais dano em ninjas da <font color=\"#4dc831\">Aldeia da Folha</font>.",
+          "translation": "攻击敌小队造成伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>同时吸取每个目标<font color=\"#4dc831\">20</font>点查克拉，选定目标额外造成<font color=\"#4dc831\">打断</font>。此技能对<font color=\"#4dc831\">木叶</font>忍者造成伤害提升<font color=\"#4dc831\">30%</font>。"
+        }
+      },
+      "21016418": {
+        "name": {
+          "source": "Invocação Mútua",
+          "translation": "互相通灵"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Ichi</font> invoca <font color=\"#4dc831\">San</font> para entrar no campo.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">壹</font>将召唤<font color=\"#4dc831\">叁</font>入场。"
+        }
+      },
+      "21216314": {
+        "name": {
+          "source": "Bombardeio de Penas",
+          "translation": "羽翼轰炸"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, ataca a equipe inimiga causando dano e aplica <font color=\"#4dc831\">Chamas</font> que não podem ser imunizadas e dispersadas. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e possui bônus adicional de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，攻击敌小队造成伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>。此技能<font color=\"#4dc831\">必中</font>并拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21216315": {
+        "name": {
+          "source": "Invocação Mútua",
+          "translation": "互相通灵"
+        },
+        "desc": {
+          "source": "Quando qualquer ninja inimigo usa habilidade <font color=\"#4dc831\">Esotérica</font>, <font color=\"#4dc831\">San</font> lança a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Invocação Mútua</font>.",
+          "translation": "敌阵营任意忍者使用<font color=\"#4dc831\">奥义</font>类技能后<font color=\"#4dc831\">叁</font>将触发<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">互相通灵</font>。"
+        }
+      },
+      "21216316": {
+        "name": {
+          "source": "Jutsu Quimera",
+          "translation": "鬼芽罗之术"
+        },
+        "desc": {
+          "source": "Cada vez que <font color=\"#4dc831\">San</font> entra no campo, se <font color=\"#4dc831\">Ichi</font> ou <font color=\"#4dc831\">San</font> invocado por <font color=\"#4dc831\">Invocação Mútua</font> estiver presente na equipe inimiga, a <font color=\"#4dc831\">Invocação Mútua</font> será limitada a <font color=\"#4dc831\">1</font> única ativação na rodada.",
+          "translation": "<font color=\"#4dc831\">叁</font>每次入场时，若敌阵营存在<font color=\"#4dc831\">互相通灵</font>召唤入场的<font color=\"#4dc831\">壹</font>或者<font color=\"#4dc831\">叁</font>，自身回合内<font color=\"#4dc831\">互相通灵</font>触发次数限制为<font color=\"#4dc831\">1</font>次。"
+        }
+      },
+      "21216414": {
+        "name": {
+          "source": "Presas da Serpente",
+          "translation": "蛇刺咬"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, ataca a equipe inimiga causando dano e absorvendo <font color=\"#4dc831\">20</font> pontos de Chakra de cada alvo. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e possui bônus adicional de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，攻击敌小队造成伤害并吸取每个目标<font color=\"#4dc831\">20</font>点查克拉。此技能<font color=\"#4dc831\">必中</font>并拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21216415": {
+        "name": {
+          "source": "Invocação Mútua",
+          "translation": "互相通灵"
+        },
+        "desc": {
+          "source": "Quando qualquer ninja inimigo usa habilidade <font color=\"#4dc831\">Esotérica</font>, <font color=\"#4dc831\">Ichi</font> lança a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Invocação Mútua</font>.",
+          "translation": "敌阵营任意忍者使用<font color=\"#4dc831\">奥义</font>类技能后<font color=\"#4dc831\">壹</font>将触发<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">互相通灵</font>。"
+        }
+      },
+      "21216416": {
+        "name": {
+          "source": "Jutsu Quimera",
+          "translation": "鬼芽罗之术"
+        },
+        "desc": {
+          "source": "Cada vez que <font color=\"#4dc831\">Ichi</font> entra no campo, se <font color=\"#4dc831\">Ichi</font> ou <font color=\"#4dc831\">San</font> invocado por <font color=\"#4dc831\">Invocação Mútua</font> estiver presente na equipe inimiga, a <font color=\"#4dc831\">Invocação Mútua</font> será limitada a <font color=\"#4dc831\">1</font> única ativação na rodada.",
+          "translation": "<font color=\"#4dc831\">壹</font>每次入场时，若敌阵营存在<font color=\"#4dc831\">互相通灵</font>召唤入场的<font color=\"#4dc831\">壹</font>或者<font color=\"#4dc831\">叁</font>，自身回合内<font color=\"#4dc831\">互相通灵</font>触发次数限制为<font color=\"#4dc831\">1</font>次。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "21": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "50": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "52": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续1回合。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "609": {
+        "keys": {
+          "source": "Ichi",
+          "translation": "壹"
+        },
+        "desc": {
+          "source": "Na primeira vez que [Ichi] receber dano [Esotérico] em cada rodada, o dano será reduzido em [70%].",
+          "translation": "[壹]每回合受到首次[奥义]类伤害将减免[70%]。"
+        }
+      }
+    }
+  }
+}

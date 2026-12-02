@@ -1,0 +1,557 @@
+{
+  "id": "naruto-ninja-target-52-zh-CN-v1",
+  "rootId": "11009631",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009631": {
+        "name": {
+          "source": "Nagato",
+          "translation": "长门"
+        },
+        "title": {
+          "source": "[Dia de Inverno]",
+          "translation": "[冬日]"
+        }
+      },
+      "19008711": {
+        "name": {
+          "source": "Cérbero",
+          "translation": "地狱犬"
+        }
+      },
+      "19008911": {
+        "name": {
+          "source": "Camaleão Gigante",
+          "translation": "变色龙"
+        }
+      },
+      "19009011": {
+        "name": {
+          "source": "Rinoceronte",
+          "translation": "犀牛"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009631": {
+        "name": {
+          "source": "Jutsu de Invocação: Rinnegan",
+          "translation": "通灵之术·轮回眼"
+        },
+        "desc": {
+          "source": "Invoca aleatoriamente 1 Besta Psíquica entre <font color=\"#4dc831\">Camaleão Gigante</font>, <font color=\"#4dc831\">Rinoceronte</font> ou <font color=\"#4dc831\">Cérbero</font>, possuindo a Habilidade <font color=\"#4dc831\">Criatura Gigante</font> (máximo de 1). Usa essa habilidade até uma vez por turno. O <font color=\"#4dc831\">Camaleão Gigante</font> tem hab. extras de <font color=\"#4dc831\">Disfarce</font> e <font color=\"#4dc831\">Ataque de Língua</font>; o Rinoceronte tem hab. de <font color=\"#4dc831\">Pisada</font> e <font color=\"#4dc831\">Colisão</font>; já o <font color=\"#4dc831\">Cérbero</font> tem hab. de <font color=\"#4dc831\">Sede de Sangue</font> e <font color=\"#4dc831\">Mordida</font>.",
+          "translation": "在<font color=\"#4dc831\">变色龙</font>、<font color=\"#4dc831\">犀牛</font>、<font color=\"#4dc831\">地狱犬</font>中随机召唤1只携带<font color=\"#4dc831\">巨兽</font>技能的通灵兽（至多存在1体），此技能每回合至多使用1次。<font color=\"#4dc831\">变色龙</font>额外拥有<font color=\"#4dc831\">伪装</font>及<font color=\"#4dc831\">舌攻击</font>，犀牛拥有技能<font color=\"#4dc831\">踩踏</font>及<font color=\"#4dc831\">冲撞</font>，<font color=\"#4dc831\">地狱犬</font>拥有技能<font color=\"#4dc831\">嗜血</font>及<font color=\"#4dc831\">撕咬</font>。"
+        }
+      },
+      "21009632": {
+        "name": {
+          "source": "Jutsu de Invocação: Rinnegan",
+          "translation": "通灵之术·轮回眼"
+        },
+        "desc": {
+          "source": "Invoca aleatoriamente 1 Besta Psíquica entre <font color=\"#4dc831\">Camaleão Gigante</font>, <font color=\"#4dc831\">Rinoceronte</font> ou <font color=\"#4dc831\">Cérbero</font>, possuindo a Habilidade <font color=\"#4dc831\">Criatura Gigante</font> (máximo de 1). Usa essa habilidade até uma vez por turno. O <font color=\"#4dc831\">Camaleão Gigante</font> tem hab. extras de <font color=\"#4dc831\">Disfarce</font> e <font color=\"#4dc831\">Ataque de Língua</font>; o Rinoceronte tem hab. de <font color=\"#4dc831\">Pisada</font> e <font color=\"#4dc831\">Colisão</font>; já o <font color=\"#4dc831\">Cérbero</font> tem hab. de <font color=\"#4dc831\">Sede de Sangue</font> e <font color=\"#4dc831\">Mordida</font>.",
+          "translation": "在<font color=\"#4dc831\">变色龙</font>、<font color=\"#4dc831\">犀牛</font>、<font color=\"#4dc831\">地狱犬</font>中随机召唤1只携带<font color=\"#4dc831\">巨兽</font>技能的通灵兽（至多存在1体），此技能每回合至多使用1次。<font color=\"#4dc831\">变色龙</font>额外拥有<font color=\"#4dc831\">伪装</font>及<font color=\"#4dc831\">舌攻击</font>，犀牛拥有技能<font color=\"#4dc831\">踩踏</font>及<font color=\"#4dc831\">冲撞</font>，<font color=\"#4dc831\">地狱犬</font>拥有技能<font color=\"#4dc831\">嗜血</font>及<font color=\"#4dc831\">撕咬</font>。"
+        }
+      },
+      "21009633": {
+        "name": {
+          "source": "Jutsu de Invocação: Rinnegan",
+          "translation": "通灵之术·轮回眼"
+        },
+        "desc": {
+          "source": "Invoca aleatoriamente 1 Besta Psíquica entre <font color=\"#4dc831\">Camaleão Gigante</font>, <font color=\"#4dc831\">Rinoceronte</font> ou <font color=\"#4dc831\">Cérbero</font>, possuindo a Habilidade <font color=\"#4dc831\">Criatura Gigante</font> (máximo de 1). Usa essa habilidade até uma vez por turno. O <font color=\"#4dc831\">Camaleão Gigante</font> tem hab. extras de <font color=\"#4dc831\">Disfarce</font> e <font color=\"#4dc831\">Ataque de Língua</font>; o Rinoceronte tem hab. de <font color=\"#4dc831\">Pisada</font> e <font color=\"#4dc831\">Colisão</font>; já o <font color=\"#4dc831\">Cérbero</font> tem hab. de <font color=\"#4dc831\">Sede de Sangue</font> e <font color=\"#4dc831\">Mordida</font>.",
+          "translation": "在<font color=\"#4dc831\">变色龙</font>、<font color=\"#4dc831\">犀牛</font>、<font color=\"#4dc831\">地狱犬</font>中随机召唤1只携带<font color=\"#4dc831\">巨兽</font>技能的通灵兽（至多存在1体），此技能每回合至多使用1次。<font color=\"#4dc831\">变色龙</font>额外拥有<font color=\"#4dc831\">伪装</font>及<font color=\"#4dc831\">舌攻击</font>，犀牛拥有技能<font color=\"#4dc831\">踩踏</font>及<font color=\"#4dc831\">冲撞</font>，<font color=\"#4dc831\">地狱犬</font>拥有技能<font color=\"#4dc831\">嗜血</font>及<font color=\"#4dc831\">撕咬</font>。"
+        }
+      },
+      "21009634": {
+        "name": {
+          "source": "Pesadelo Reencarnado",
+          "translation": "噩梦轮回"
+        },
+        "desc": {
+          "source": "No início de cada rodada, ataca 1 inimigo à frente e até 4 inimigos com <font color=\"#4dc831\">Distúrbio do Chakra</font>, causando dano Ninjutsu e <font color=\"#4dc831\">Dor</font>. Também aumenta o <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> de Nagato em <font color=\"#4dc831\">10%</font> para cada alvo inimigo com <font color=\"#4dc831\">Distúrbio do Chakra</font> em campo (até 4x por turno).",
+          "translation": "每回合开始时，攻击正面1体敌人和敌阵营处于<font color=\"#4dc831\">查克拉紊乱</font>状态的至多4体敌人造成忍术伤害，并造成<font color=\"#4dc831\">痛楚</font>。且触发时，敌阵营每存在1体<font color=\"#4dc831\">查克拉紊乱</font>的目标，提升长门<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>（每回合至多提升4次）。"
+        }
+      },
+      "21009635": {
+        "name": {
+          "source": "Jutsu de Invocação: Caranguejo Gigante",
+          "translation": "通灵之术·地狱蟹"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Ativado com combos de 15 golpes ou mais</font>; causa Dano Ninjutsu de Água em 5 inimigos aleatórios, além de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font>.",
+          "translation": "<font color=\"#4dc831\">15连击及以上时触发</font>，对敌小队随机5体造成<font color=\"#4dc831\">水</font>属性忍术伤害并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>。"
+        }
+      },
+      "21009636": {
+        "name": {
+          "source": "Impulso Todo-poderoso",
+          "translation": "神罗天征"
+        },
+        "desc": {
+          "source": "Nagato tem o Buff de <font color=\"#4dc831\">Rinnegan</font> e uma probabilidade altíssima de se esquivar de habilidades de <font color=\"#4dc831\">Perseguição</font>. Além disso, sempre Esquiva e Reflete <font color=\"#4dc831\">12%</font> de sua Vida atual de dano. Nas primeiras 2 vezes em que é atacado em cada rodada, sua Esquiva aumenta em <font color=\"#4dc831\">40%</font> (acumula até 2 níveis e dura até o final da rodada).",
+          "translation": "长门拥有<font color=\"#4dc831\">轮回眼</font>增益，且极大概率闪避<font color=\"#4dc831\">追打</font>类技能。闪避时反弹相当于自身当前生命<font color=\"#4dc831\">12%</font>的伤害。每回合前<font color=\"#4dc831\">2</font>次受击使自身的<font color=\"#4dc831\">闪避</font>提升<font color=\"#4dc831\">40%</font>（至多叠加<font color=\"#4dc831\">2</font>层，持续至回合结束）。"
+        }
+      },
+      "21009637": {
+        "name": {
+          "source": "Jutsu do Renascimento Rinne",
+          "translation": "外道·轮回天生之术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Golpe Mortal</font> Revive todos os alvos aliados derrotados e recupera <font color=\"#4dc831\">40%</font> de Vida.",
+          "translation": "【绝杀】复活己方小队所有战败目标，并回复<font color=\"#4dc831\">40%</font>的血量。"
+        }
+      },
+      "21009638": {
+        "name": {
+          "source": "Devastação Planetária",
+          "translation": "地爆天星"
+        },
+        "desc": {
+          "source": "Ataca até <font color=\"#4dc831\">12</font> inimigos e causa Dano de <font color=\"#4dc831\">Terra</font> e de <font color=\"#4dc831\">Água</font>; também causa <font color=\"#4dc831\">Queda</font> no inimigo selecionado. Cada uso desta habilidade aumenta o consumo de Chakra em <font color=\"#4dc831\">20</font>.",
+          "translation": "攻击敌阵营至多<font color=\"#4dc831\">12</font>体敌人造成<font color=\"#4dc831\">土</font>、<font color=\"#4dc831\">水</font>属性伤害，选定敌人额外造成<font color=\"#4dc831\">倒地</font>。此技能每次使用将增加<font color=\"#4dc831\">20</font>点查克拉消耗。"
+        }
+      },
+      "21009639": {
+        "name": {
+          "source": "Impulso Todo-poderoso",
+          "translation": "神罗天征"
+        },
+        "desc": {
+          "source": "Nagato tem <font color=\"#4dc831\">Imunidade a Status negativos</font>. Depois de usar a <font color=\"#4dc831\">Devastação Planetária</font>, aciona a <font color=\"#4dc831\">Habilidade adicional</font> <font color=\"#4dc831\">Jutsu de Invocação: Rinnegan</font> para invocar o <font color=\"#4dc831\">Rinoceronte</font> 1 vez. Após acionado, Nagato não pode mais usar as habilidades de <font color=\"#4dc831\">Ataque Comum</font> até o final da rodada. Quando derrotado, fica com 1 de Vida até o final da rodada, quando lança o <font color=\"#4dc831\">Golpe Mortal</font> <font color=\"#4dc831\">Jutsu do Renascimento Rinne</font>, que revive todos os alvos aliados derrotados, e ainda recupera <font color=\"#4dc831\">40%</font> de Vida.",
+          "translation": "长门<font color=\"#4dc831\">免疫不良状态</font>，使用<font color=\"#4dc831\">地爆天星</font>后，将触发1次<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">通灵之术·轮回眼</font>召唤<font color=\"#4dc831\">犀牛</font>，触发后长门无法使用<font color=\"#4dc831\">普攻</font>类技能持续至回合结束。战败时锁定为1血持续至回合结束时战败，并触发<font color=\"#4dc831\">绝杀</font>--<font color=\"#4dc831\">外道·轮回天生之术</font>，复活选定己方小队所有战败目标，并恢复<font color=\"#4dc831\">40%</font>的血量。"
+        }
+      },
+      "21009641": {
+        "name": {
+          "source": "Pisada",
+          "translation": "踩踏"
+        },
+        "desc": {
+          "source": "Atacar os inimigos na linha de frente causando dano Taijutsu <font color=\"#4dc831\">na certa</font> e <font color=\"#4dc831\">Interrupção</font>, além de reduzir a <font color=\"#4dc831\">Defesa</font> em <font color=\"#4dc831\">10%</font>, com alta probabilidade de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌小队最前排敌人造成<font color=\"#4dc831\">必中</font>体术伤害，<font color=\"#4dc831\">打断</font>并降低<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">防御</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009642": {
+        "name": {
+          "source": "Pisada",
+          "translation": "踩踏"
+        },
+        "desc": {
+          "source": "Atacar os inimigos na linha de frente causando dano Taijutsu <font color=\"#4dc831\">na certa</font> e <font color=\"#4dc831\">Interrupção</font>, além de reduzir a <font color=\"#4dc831\">Defesa</font> em <font color=\"#4dc831\">10%</font>, com alta probabilidade de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌小队最前排敌人造成<font color=\"#4dc831\">必中</font>体术伤害，<font color=\"#4dc831\">打断</font>并降低<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">防御</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009643": {
+        "name": {
+          "source": "Pisada",
+          "translation": "踩踏"
+        },
+        "desc": {
+          "source": "Atacar os inimigos na linha de frente causando dano Taijutsu <font color=\"#4dc831\">na certa</font> e <font color=\"#4dc831\">Interrupção</font>, além de reduzir a <font color=\"#4dc831\">Defesa</font> em <font color=\"#4dc831\">10%</font>, com alta probabilidade de causar <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击敌小队最前排敌人造成<font color=\"#4dc831\">必中</font>体术伤害，<font color=\"#4dc831\">打断</font>并降低<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">防御</font>，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009644": {
+        "name": {
+          "source": "Visão Rinnegan",
+          "translation": "轮回眼视觉"
+        },
+        "desc": {
+          "source": "Com o Rinoceronte presente, se Nagato <font color=\"#4dc831\">Inverno</font> e a Invocação do Rinnegan forem atacados, reduz o Resfriamento da Esotérica em 1 e o <font color=\"#4dc831\">Crítico</font> em <font color=\"#4dc831\">3%</font>. Sempre que se Esquiva, Nagato ganha <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Ninjutsu</font> (até 5x) e recupera <font color=\"#4dc831\">20</font> de Chakra.",
+          "translation": "犀牛在场时，长门<font color=\"#4dc831\">冬日</font>及轮回眼通灵兽受到攻击将降低1回合奥义冷却及<font color=\"#4dc831\">3%</font>的<font color=\"#4dc831\">暴击</font>。长门闪避时额外成长<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">忍术</font>（每回合至多5次）并恢复<font color=\"#4dc831\">20</font>点查克拉。"
+        }
+      },
+      "21009645": {
+        "name": {
+          "source": "Força Selvagem",
+          "translation": "蛮力"
+        },
+        "desc": {
+          "source": "Imune a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font>, <font color=\"#4dc831\">Queda</font> e todos os <font color=\"#4dc831\">status positivos e negativos</font>, sem sofrer Supressão de Imunidade e Armadura. Quando o Rinoceronte faz um Crítico, ele causa Ruptura de Defesa no alvo e quando derrotado, aciona <font color=\"#4dc831\">Golpe Mortal: Colisão</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>、<font color=\"#4dc831\">倒地</font>和所有<font color=\"#4dc831\">负面状态</font>以及<font color=\"#4dc831\">增益状态</font>，不可被压制免疫或压制霸体。犀牛暴击时对受击者造成破防，战败时触发<font color=\"#4dc831\">绝杀</font>--<font color=\"#4dc831\">冲撞</font>"
+        }
+      },
+      "21009646": {
+        "name": {
+          "source": "Colisão",
+          "translation": "冲撞"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Golpe Mortal</font> Lançado quando o Rinoceronte é derrotado. Ataca todos os inimigos causando dano <font color=\"#4dc831\">na certa</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o final da rodada. Esta habilidade possui bônus de Crítico extra.",
+          "translation": "【绝杀】犀牛战败时触发，攻击随机小队全体敌人造成<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">压制追打免疫状态</font>持续至回合结束。此技能拥有额外暴击加成。"
+        }
+      },
+      "21009647": {
+        "name": {
+          "source": "Sem Corpo",
+          "translation": "无尸"
+        },
+        "desc": {
+          "source": "O Rinoceronte não deixa seu corpo após ser derrotado.",
+          "translation": "犀牛被击败不会留下尸体。"
+        }
+      },
+      "21009648": {
+        "name": {
+          "source": "Jutsu de Invocação: Rinnegan",
+          "translation": "通灵之术·轮回眼"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font> Invocação o <font color=\"#4dc831\">Rinoceronte</font>, mas não pode realizar ataques normais após isso.",
+          "translation": "【附加技】召唤<font color=\"#4dc831\">犀牛</font>，召唤后无法普攻。"
+        }
+      },
+      "21009649": {
+        "name": {
+          "source": "Colapso",
+          "translation": "虚脱"
+        },
+        "desc": {
+          "source": "Nagato renascido não pode ressuscitar após a derrota.",
+          "translation": "轮回天生的长门战败后无法复活。"
+        }
+      },
+      "21209641": {
+        "name": {
+          "source": "Ataque de Língua",
+          "translation": "舌攻击"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos aleatórios e reduz a <font color=\"#4dc831\">Resistência</font> em <font color=\"#4dc831\">10%</font>.",
+          "translation": "攻击敌小队随机4体敌人并降低<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21209642": {
+        "name": {
+          "source": "Ataque de Língua",
+          "translation": "舌攻击"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos aleatórios e reduz a <font color=\"#4dc831\">Resistência</font> em <font color=\"#4dc831\">10%</font>.",
+          "translation": "攻击敌小队随机4体敌人并降低<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21209643": {
+        "name": {
+          "source": "Ataque de Língua",
+          "translation": "舌攻击"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos aleatórios e reduz a <font color=\"#4dc831\">Resistência</font> em <font color=\"#4dc831\">10%</font>.",
+          "translation": "攻击敌小队随机4体敌人并降低<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21209644": {
+        "name": {
+          "source": "Confusão",
+          "translation": "模糊"
+        },
+        "desc": {
+          "source": "Imune a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font>, <font color=\"#4dc831\">Queda</font> e todos os <font color=\"#4dc831\">status positivos e negativos</font>, sem sofrer Supressão de Imunidade e Armadura. Após o Camaleão Gigante ser derrotado, ele lança o <font color=\"#4dc831\">Golpe Mortal: Disfarce</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>、<font color=\"#4dc831\">倒地</font>和所有<font color=\"#4dc831\">负面状态</font>以及<font color=\"#4dc831\">增益状态</font>，不可被压制免疫或压制霸体。变色龙战败时触发<font color=\"#4dc831\">绝杀</font>--<font color=\"#4dc831\">伪装</font>。"
+        }
+      },
+      "21209645": {
+        "name": {
+          "source": "Disfarce",
+          "translation": "伪装"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Golpe Mortal</font> Aciona quando o Camaleão Gigante é derrotado; Nagato, Konan e Yahiko ganham <font color=\"#4dc831\">Ocultação</font>, ao mesmo tempo, suas <font color=\"#4dc831\">Esotéricas</font> acertam na certa, dura até o final da rodada.",
+          "translation": "【绝杀】变色龙战败时触发，为己方小队长门、小南及弥彦施加<font color=\"#4dc831\">隐匿</font>，同时使其<font color=\"#4dc831\">奥义</font>类技能必中，持续至回合结束。"
+        }
+      },
+      "21209646": {
+        "name": {
+          "source": "Visão Rinnegan",
+          "translation": "轮回眼视觉"
+        },
+        "desc": {
+          "source": "Com o Camaleão Gigante presente, se Nagato <font color=\"#4dc831\">Inverno</font> ou a Invocação do Rinnegan forem atacados, eles adicionarão uma <font color=\"#4dc831\">Marca</font> que não pode ser dispersada ou evitada aos atacantes. Sempre que se Esquiva, Nagato ganha <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Ninjutsu</font> (até 5x) e recupera <font color=\"#4dc831\">20</font> de Chakra.",
+          "translation": "变身龙在场时长门<font color=\"#4dc831\">冬日</font>和轮回眼通灵兽受击将为攻击方施加不可免疫及驱散<font color=\"#4dc831\">标记</font>。长门闪避时额外成长<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">忍术</font>（每回合至多5次）并恢复<font color=\"#4dc831\">20</font>点查克拉。"
+        }
+      },
+      "21209647": {
+        "name": {
+          "source": "Sem Corpo",
+          "translation": "无尸"
+        },
+        "desc": {
+          "source": "O Camaleão Gigante não deixa seu corpo após ser derrotado.",
+          "translation": "变色龙被击败不会留下尸体。"
+        }
+      },
+      "21309641": {
+        "name": {
+          "source": "Mordida",
+          "translation": "撕咬"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos aleatórios e causa Dano Taijutsu e <font color=\"#4dc831\">Laceração</font>.",
+          "translation": "攻击随机小队4体敌人造成体术伤害，并造成<font color=\"#4dc831\">裂伤</font>。"
+        }
+      },
+      "21309642": {
+        "name": {
+          "source": "Mordida",
+          "translation": "撕咬"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos aleatórios e causa Dano Taijutsu e <font color=\"#4dc831\">Laceração</font>.",
+          "translation": "攻击随机小队4体敌人造成体术伤害，并造成<font color=\"#4dc831\">裂伤</font>。"
+        }
+      },
+      "21309643": {
+        "name": {
+          "source": "Mordida",
+          "translation": "撕咬"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos aleatórios e causa Dano Taijutsu e <font color=\"#4dc831\">Laceração</font>.",
+          "translation": "攻击随机小队4体敌人造成体术伤害，并造成<font color=\"#4dc831\">裂伤</font>。"
+        }
+      },
+      "21309644": {
+        "name": {
+          "source": "Jutsu de Invocação de Replicação",
+          "translation": "增幅通灵术"
+        },
+        "desc": {
+          "source": "Imune a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font>, <font color=\"#4dc831\">Queda</font> e todos os <font color=\"#4dc831\">status positivos e negativos</font>, sem sofrer Supressão de Imunidade e Armadura. Após o Cérbero ser derrotado, ele lança a <font color=\"#4dc831\">Golpe Mortal: Divisão</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>、<font color=\"#4dc831\">倒地</font>和所有<font color=\"#4dc831\">负面状态</font>以及<font color=\"#4dc831\">增益状态</font>，不可被压制免疫或压制霸体。地狱犬战败时触发<font color=\"#4dc831\">绝杀</font>--<font color=\"#4dc831\">分裂</font>。"
+        }
+      },
+      "21309645": {
+        "name": {
+          "source": "Sede de Sangue",
+          "translation": "嗜血"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Golpe Mortal</font> Lançado quando Cérbero é derrotado. Aumenta o <font color=\"#4dc831\">Crítico</font> de Nagato, Konan e Yahiko em <font color=\"#4dc831\">15%</font> e, ao causar dano, recebe <font color=\"#4dc831\">15%</font> deste dano de cura até o fim da próxima rodada.",
+          "translation": "【绝杀】地狱犬战败时触发，提升己方小队长门、小南、弥彦<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">暴击</font>，且造成伤害时将以<font color=\"#4dc831\">15%</font>的比率医疗自身，持续至下回合结束。"
+        }
+      },
+      "21309646": {
+        "name": {
+          "source": "Visão Rinnegan",
+          "translation": "轮回眼视觉"
+        },
+        "desc": {
+          "source": "Com o Cérbero presente, a Cura de Nagato <font color=\"#4dc831\">Inverno</font> e da Invocação do Rinnegan aumentam em <font color=\"#4dc831\">30%</font>. Sempre que se Esquiva, Nagato ganha <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Ninjutsu</font> (até 5x) e recupera <font color=\"#4dc831\">20</font> de Chakra.",
+          "translation": "地狱犬在场时长门<font color=\"#4dc831\">冬日</font>及轮回眼通灵兽提升<font color=\"#4dc831\">30%</font>的受治疗量。长门闪避时额外成长<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">忍术</font>（每回合至多5次）并恢复<font color=\"#4dc831\">20</font>点查克拉。"
+        }
+      },
+      "21309647": {
+        "name": {
+          "source": "Sem Corpo",
+          "translation": "无尸"
+        },
+        "desc": {
+          "source": "O Cérbero não deixa seu corpo após ser derrotado.",
+          "translation": "地狱犬被击败不会留下尸体。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "50": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      },
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "112": {
+        "keys": {
+          "source": "Golpe Mortal",
+          "translation": "绝杀"
+        },
+        "desc": {
+          "source": "A habilidade ativada quando um ninja entra em estado de morte iminente é chamada de [Golpe Mortal]. Quando a [Golpe Mortal] é bloqueada ou falha por não encontrar um alvo válido, o ninja terá sua vida fixada em 1 ponto de HP e será derrotado ao final do turno.",
+          "translation": "忍者在濒死时触发的技能，为[绝杀]。当[绝杀]被禁止或找不到技能对象导致[绝杀]触发失败时，忍者将锁定自身血量为1，在回合结束时战败。"
+        }
+      },
+      "178": {
+        "keys": {
+          "source": "Ocultação",
+          "translation": "隐匿"
+        },
+        "desc": {
+          "source": "Sob este status, o ninja não se tornará o alvo selecionado por habilidades de Esotérica inimigas.",
+          "translation": "此状态下，忍者不会成为敌方[奥义]类技能选定的目标。"
+        }
+      },
+      "323": {
+        "keys": {
+          "source": "Criatura Gigante",
+          "translation": "巨兽"
+        },
+        "desc": {
+          "source": "Imunidade a [Perseguição] e [Status negativos], não pode ser [suprimido].",
+          "translation": "免疫[追打状态]及[不良状态]，无法被[压制]。"
+        }
+      },
+      "324": {
+        "keys": {
+          "source": "Rinoceronte",
+          "translation": "犀牛"
+        },
+        "desc": {
+          "source": "Obtém [80%] da vida de Nagato e possui o ataque comum [Pisada]. Quando Rinoceronte acerta um [Crítico], causa [Ruptura]. E enquanto estiver vivo, sempre que Nagato e a Invocação do Rinnegan sofrerem dano, reduzirão seu [Resfriamento da Esotérica] em 1 rodada e aumentarão [3%] de [Crítico]. Quando Nagato esquivar, ele ganha um aumento adicional de [20%] em [Ninjutsu] (até 5 vezes por rodada) e recupera [20] pontos de Chakra. Ao ser derrotado, Rinoceronte ativa uma habilidade adicional [Colisão].",
+          "translation": "继承长门[80%]的血量，拥有普攻技能[踩踏]。犀牛[暴击]时将造成[破防]且存活时，长门及轮回眼通灵兽受到伤害时将降低自身[奥义冷却]1回合并提升[3%]的[暴击]，长门闪避时额外成长[20%]的[忍术]（每回合至多5次）并恢复[20]点查克拉。战败时，犀牛将额外触发[冲撞]。"
+        }
+      },
+      "325": {
+        "keys": {
+          "source": "Camaleão Gigante",
+          "translation": "变色龙"
+        },
+        "desc": {
+          "source": "Obtém [60%] da vida de Nagato e possui o ataque comum [Ataque de Língua]. Enquanto o Camaleão Gigante estiver vivo, sempre que Nagato e a Invocação da Rinnegan forem atacados, eles aplicarão [Marca] ao atacante, que não pode ser imunizada ou dispersada (dura até o final da rodada). Quando Nagato esquivar, ele ganha um aumento adicional de [20%] em [Ninjutsu] (até 5 vezes por rodada) e recupera [20] pontos de Chakra. Quando o Camaleão Gigante for derrotado, ele ativará a habilidade [Disfarce].",
+          "translation": "继承长门[60%]的血量，拥有普攻技能[舌攻击]。变色龙存活时，长门及轮回眼通灵兽受到攻击时将对攻击者造成不可免疫及驱散的[标记]（持续至回合结束），长门闪避时额外成长[20%]的[忍术]（每回合至多5次）并恢复[20]点查克拉。变色龙战败时将触发技能[伪装]。"
+        }
+      },
+      "326": {
+        "keys": {
+          "source": "Cérbero",
+          "translation": "地狱犬"
+        },
+        "desc": {
+          "source": "Obtém [50%] da vida de Nagato e possui o ataque comum [Mordida]. Quando o Cérbero está vivo, Nagato e a Invocação da Rinnegan recebem um aumento de [30%] na quantidade de cura. Quando Nagato esquivar, ele ganhará um aumento adicional de [20%] em [Ninjutsu] (até 5 vezes por rodada) e recuperará [20] pontos de Chakra. Quando o Cérbero for derrotado, ele ativará a habilidade [Sede de Sangue].",
+          "translation": "继承长门[50%]的血量，拥有普攻技能[撕咬]。地狱犬存活时，长门及轮回眼通灵兽提升[30%]的受治疗量，长门闪避时额外成长[20%]的[忍术]（每回合至多5次）并恢复[20]点查克拉。地狱犬战败时将触发技能[嗜血]。"
+        }
+      },
+      "327": {
+        "keys": {
+          "source": "Pisada",
+          "translation": "踩踏"
+        },
+        "desc": {
+          "source": "Atacar os inimigos na linha de frente causando dano Taijutsu [na certa] e [Interrupção], além de reduzir a [Defesa] em [10%], com alta probabilidade de causar [Repelimento].",
+          "translation": "攻击敌小队最前排敌人造成[必中]体术伤害，[打断]并降低[10%]的[防御]，大概率造成[击退]。"
+        }
+      },
+      "328": {
+        "keys": {
+          "source": "Colisão",
+          "translation": "冲撞"
+        },
+        "desc": {
+          "source": "[Golpe Mortal]: Ataca toda a equipe inimiga, causando dano com [acerto garantido] e [Supressão de Imunidade a Perseguição], que dura até o final da rodada. Além disso, a habilidade tem um bônus adicional de [crítico].",
+          "translation": "[绝杀]：攻击敌方全小队造成[必中]伤害并[压制追打状态免疫]持续至回合结束，且技能拥有额外[暴击]加成。"
+        }
+      },
+      "329": {
+        "keys": {
+          "source": "Ataque de Língua",
+          "translation": "舌攻击"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos aleatórios e reduz a [Resistência] em [10%].",
+          "translation": "攻击敌小队随机4体敌人并降低[10%]的[抗性]。"
+        }
+      },
+      "330": {
+        "keys": {
+          "source": "Disfarce",
+          "translation": "伪装"
+        },
+        "desc": {
+          "source": "[Golpe Mortal]: Nagato, Konan e Yahiko ganham [Ocultação], ao mesmo tempo, suas [Esotéricas] acertam na certa, dura até o final da rodada.",
+          "translation": "[绝杀]：为己方小队长门、小南及弥彦施加[隐匿]，同时使其[奥义]类技能必中，持续至回合结束。"
+        }
+      },
+      "331": {
+        "keys": {
+          "source": "Mordida",
+          "translation": "撕咬"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos aleatórios e causa Dano Taijutsu e [Laceração].",
+          "translation": "攻击随机小队4体敌人造成体术伤害，并造成[裂伤]。"
+        }
+      },
+      "332": {
+        "keys": {
+          "source": "Sede de Sangue",
+          "translation": "嗜血"
+        },
+        "desc": {
+          "source": "[Golpe Mortal]: aumenta o [Crítico] de Nagato, Konan e Yahiko em [15%], e ao casar danos, faz uma autocura a uma taxa de [15%], durando até o fim da próxima rodada.",
+          "translation": "[绝杀]：提升己方小队长门、小南、弥彦[15%]的[暴击]，且造成伤害时将以[15%]的比率医疗自身，持续至下回合结束。"
+        }
+      },
+      "333": {
+        "keys": {
+          "source": "Rinnegan",
+          "translation": "轮回眼"
+        },
+        "desc": {
+          "source": "Nagato tem [Imunidade a Status negativos]. Após o uso de [Devastação Planetária], ele desencadeará uma [habilidade adicional]--[Jutsu de Invocação Rinnegan], convocando [Rinoceronte]. Após a ativação, ele não poderá usar habilidades de [ataque comum] até o final da rodada. Quando ele sofre dano letal, ele fica com 1 de vida e aciona [Golpe Mortal] -- [Jutsu do Renascimento Rinne], ressuscitando todos os alvos derrotados da equipe selecionada e recuperando [40%] de sua vida, mas Nagato será derrotado ao final da rodada.",
+          "translation": "长门[免疫不良状态]，使用[地爆天星]后，将触发一次[附加技]--[通灵之术·轮回眼]召唤[犀牛]，触发后无法使用[普攻]类技能持续至回合结束。受到致命伤害时，将锁定为1血，触发[绝杀]--[外道·轮回天生之术]，复活选定小队所有战败目标，恢复[40%]的血量，长门会在回合结束战败。"
+        }
+      },
+      "334": {
+        "keys": {
+          "source": "Dor",
+          "translation": "痛楚"
+        },
+        "desc": {
+          "source": "Status negativos. Neste status, [Defesa] e [Resistência] são reduzidos para [75%] dos valores base, e o uso de habilidades [ataque comum] resulta em uma perda adicional de [10%] da vida atual. Esta condição não pode ser imunizada ou dispersada e dura até o final da rodada.",
+          "translation": "不良状态，此状态下[防御]及[抗性]将被压制到面板属性的[75%]，且使用[普攻]类技能，额外扣除当前血量[10%]的生命。此状态无法被免疫及驱散，持续至回合结束。"
+        }
+      },
+      "344": {
+        "keys": {
+          "source": "Distúrbio do Chakra",
+          "translation": "查克拉紊乱"
+        },
+        "desc": {
+          "source": "Status negativo. Para cada inimigo com [Rinnegan] sob este status, seu [Ataque] e [Ninjutsu] é reduzido em [10%]. Este status não pode ser evitado ou dispersado e dura até o fim da rodada seguinte.",
+          "translation": "不良状态，此状态下携带者的敌方阵营每存在1体[轮回眼]忍者，都将降低自身[10%]的[攻击]及[忍术]。此状态无法被免疫及驱散，持续至下回合结束。"
+        }
+      }
+    }
+  }
+}

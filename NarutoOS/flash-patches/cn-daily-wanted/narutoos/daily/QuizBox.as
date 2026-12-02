@@ -34,5 +34,24 @@ package narutoos.daily
         {
             return box != null && box.isShow && stage != null && box.stage === stage;
         }
+
+        public static function readQuestionNumber(view:Object):int
+        {
+            var match:Object = /^\s*(\d+)\s*[.．]/.exec(readPrompt(view));
+            return match != null ? int(match[1]) : -1;
+        }
+
+        public static function questionKey(view:Object, number:int):String
+        {
+            var prompt:String = readPrompt(view).replace(/\s+/g, " ");
+            return prompt.length > 0 ? String(number) + "|" + prompt : "";
+        }
+
+        private static function readPrompt(view:Object):String
+        {
+            var question:Object = view != null ? view.questionArea : null;
+            if (question == null || question.questionText == null) return "";
+            return String(question.questionText.htmlText).replace(/<[^>]*>/g, "");
+        }
     }
 }

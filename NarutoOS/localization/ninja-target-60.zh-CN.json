@@ -1,0 +1,179 @@
+{
+  "id": "naruto-ninja-target-60-zh-CN-v1",
+  "rootId": "11008561",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11008561": {
+        "name": {
+          "source": "Itachi Uchiha",
+          "translation": "宇智波鼬"
+        },
+        "title": {
+          "source": "[Oriental]",
+          "translation": "[新中国风]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21008561": {
+        "name": {
+          "source": "Amaterasu: Explosão de Clone",
+          "translation": "天照·分身爆破"
+        },
+        "desc": {
+          "source": "Causa dano de Fogo e <font color=\"#4dc831\">Chama Negra</font> a 3 inimigos, obtém 1/2 <font color=\"#4dc831\">Ponto de Habilidade</font> e tem chance de lançar <font color=\"#4dc831\">Combo de 5</font>, causar <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada, por 1 rodada.",
+          "translation": "攻击敌小队随机3体造成火属性伤害及<font color=\"#4dc831\">黑炎</font>，并获得1/2个<font color=\"#4dc831\">技巧点</font>，一定概率发动<font color=\"#4dc831\">5连击</font>，造成<font color=\"#4dc831\">倒地</font>及不可免疫及驱散<font color=\"#4dc831\">点燃</font>，持续1回合。"
+        }
+      },
+      "21008562": {
+        "name": {
+          "source": "Amaterasu: Explosão de Clone",
+          "translation": "天照·分身爆破"
+        },
+        "desc": {
+          "source": "Causa dano de Fogo e <font color=\"#4dc831\">Chama Negra</font> a 3 inimigos, obtém 1/2 <font color=\"#4dc831\">Ponto de Habilidade</font> e tem chance de lançar <font color=\"#4dc831\">Combo de 5</font>, causar <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada, por 1 rodada.",
+          "translation": "攻击敌小队随机3体造成火属性伤害及<font color=\"#4dc831\">黑炎</font>，并获得1/2个<font color=\"#4dc831\">技巧点</font>，一定概率发动<font color=\"#4dc831\">5连击</font>，造成<font color=\"#4dc831\">倒地</font>及不可免疫及驱散<font color=\"#4dc831\">点燃</font>，持续1回合。"
+        }
+      },
+      "21008563": {
+        "name": {
+          "source": "Amaterasu: Explosão de Clone",
+          "translation": "天照·分身爆破"
+        },
+        "desc": {
+          "source": "Causa dano de Fogo e <font color=\"#4dc831\">Chama Negra</font> a 3 inimigos, obtém 1/2 <font color=\"#4dc831\">Ponto de Habilidade</font> e tem chance de lançar <font color=\"#4dc831\">Combo de 5</font>, causar <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada, por 1 rodada.",
+          "translation": "攻击敌小队随机3体造成火属性伤害及<font color=\"#4dc831\">黑炎</font>，并获得1/2个<font color=\"#4dc831\">技巧点</font>，一定概率发动<font color=\"#4dc831\">5连击</font>，造成<font color=\"#4dc831\">倒地</font>及不可免疫及驱散<font color=\"#4dc831\">点燃</font>，持续1回合。"
+        }
+      },
+      "21008564": {
+        "name": {
+          "source": "Susano’o: Captura",
+          "translation": "须佐能乎·攫"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Voo</font> ou <font color=\"#4dc831\">Repelimento</font>, causando <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Interrupção</font> e obtém 1 <font color=\"#4dc831\">Ponto de Habilidade</font>. Pode ser lançado até 2 vezes por rodada e ignora parte da <font color=\"#4dc831\">Defesa</font>. Caso o alvo tenha <font color=\"#4dc831\">Chama Negra</font>, também causa <font color=\"#4dc831\">Terror</font> até o fim da rodada seguinte.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>或<font color=\"#4dc831\">击退</font>的敌人，造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">打断</font>并获得1个<font color=\"#4dc831\">技巧点</font>。此技能每回合至多触发2次，无视一定<font color=\"#4dc831\">防御</font>。若目标存在<font color=\"#4dc831\">黑炎</font>，则此技能将额外造成<font color=\"#4dc831\">恐惧</font>，持续至下回合结束。"
+        }
+      },
+      "21008565": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Itachi pode obter até 5 <font color=\"#4dc831\">Pontos de Chocolate</font>, tem <font color=\"#4dc831\">Imunidade a Status negativos</font> e pode usar a <font color=\"#4dc831\">Esotérica</font> 2 vezes por rodada. Ao causar <font color=\"#4dc831\">Queda</font> ou <font color=\"#4dc831\">Flutuação</font> ganha <font color=\"#4dc831\">15%</font> de <font color=\"#4dc831\">Ataque</font>, mas seus companheiros perdem <font color=\"#4dc831\">15%</font> de <font color=\"#4dc831\">Ninjutsu</font> ao causarem <font color=\"#4dc831\">Repelimento</font> ou <font color=\"#4dc831\">Voo</font>.",
+          "translation": "鼬至多可获得5个<font color=\"#4dc831\">技巧点</font>，且每回合至多可使用2次<font color=\"#4dc831\">奥义</font>并<font color=\"#4dc831\">免疫不良状态</font>。鼬在造成<font color=\"#4dc831\">倒地</font>及<font color=\"#4dc831\">小浮空</font>时将提升自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">攻击</font>，但己方小队忍者每次造成<font color=\"#4dc831\">击退</font>及<font color=\"#4dc831\">大浮空</font>时将降低自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21008566": {
+        "name": {
+          "source": "Análise estratégica",
+          "translation": "战术分析"
+        },
+        "desc": {
+          "source": "No início da rodada consome 1 <font color=\"#4dc831\">Ponto de Habilidade</font> para não poder ser alvo de <font color=\"#4dc831\">Esotéricas</font> e também faz com que as <font color=\"#4dc831\">Esotéricas</font> de companheiros com <font color=\"#4dc831\">Habilidade Secreta</font> <font color=\"#4dc831\">sempre acertem</font>, até o fim da rodada.",
+          "translation": "每回合开始时，消耗1个<font color=\"#4dc831\">技巧点</font>并使自身无法成为<font color=\"#4dc831\">奥义</font>选定的目标，同时使己方小队<font color=\"#4dc831\">秘传技</font>忍者<font color=\"#4dc831\">奥义</font>类技能<font color=\"#4dc831\">必中</font>，持续至回合结束。"
+        }
+      },
+      "21008567": {
+        "name": {
+          "source": "Perfectivo: Susano'o",
+          "translation": "完成体须佐能乎"
+        },
+        "desc": {
+          "source": "Itachi gasta 1 <font color=\"#4dc831\">Ponto de Habilidade</font> para usar o Perfectivo: Susano'o para causar dano de Fogo e <font color=\"#4dc831\">Chama Negra</font> a até 9 inimigos e dispersar todos os seus <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status Positivos</font>. Inimigos mortos por essa habilidade <font color=\"#4dc831\">não podem ressuscitar</font> e, caso o alvo já tenha <font color=\"#4dc831\">Chama Negra</font>, um <font color=\"#4dc831\">Novo Efeito</font> é causado.",
+          "translation": "消耗1点<font color=\"#4dc831\">技巧点</font>释放，鼬使用完成体须佐能乎攻击敌阵营至多9体敌人造成火属性伤害及<font color=\"#4dc831\">黑炎</font>，并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>。此技能击败目标将<font color=\"#4dc831\">无法复活</font>，若选定目标已经被<font color=\"#4dc831\">黑炎</font>，则此技能替换为<font color=\"#4dc831\">新效果</font>。"
+        }
+      },
+      "21008568": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Seus companheiros perdem <font color=\"#4dc831\">15%</font> de <font color=\"#4dc831\">Ninjutsu</font> ao causarem <font color=\"#4dc831\">Repelimento</font> ou <font color=\"#4dc831\">Voo</font>.",
+          "translation": "己方小队忍者每次造成<font color=\"#4dc831\">击退</font>及<font color=\"#4dc831\">大浮空</font>时将降低自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21208564": {
+        "name": {
+          "source": "Susano’o: Captura",
+          "translation": "须佐能乎·攫"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Voo</font> ou <font color=\"#4dc831\">Repelimento</font>, causando <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Interrupção</font> e <font color=\"#4dc831\">Terror</font> até o fim da rodada seguinte e obtém 1 <font color=\"#4dc831\">Ponto de Habilidade</font>. Pode ser lançado até 2 vezes por rodada e ignora parte da <font color=\"#4dc831\">Defesa</font>.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>或<font color=\"#4dc831\">击退</font>的敌人，造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">打断</font>及持续至下回合结束的<font color=\"#4dc831\">恐惧</font>，并获得1个<font color=\"#4dc831\">技巧点</font>。此技能每回合至多触发2次，无视一定<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21208567": {
+        "name": {
+          "source": "Perfectivo: Susano'o",
+          "translation": "完成体须佐能乎"
+        },
+        "desc": {
+          "source": "Itachi gasta 1 <font color=\"#4dc831\">Ponto de Habilidade</font> para usar o Perfectivo: Susano'o para causar dano de Fogo e <font color=\"#4dc831\">Chama Negra</font> a até 9 inimigos e <font color=\"#4dc831\">30%</font> de dano de Choque aos inimigos ao redor do alvo. Inimigos mortos por essa habilidade <font color=\"#4dc831\">não podem ressuscitar</font>.",
+          "translation": "消耗1点<font color=\"#4dc831\">技巧点</font>释放，鼬使用完成体须佐能乎攻击敌阵营至多9体敌人造成火属性伤害及<font color=\"#4dc831\">黑炎</font>，并对周围1格范围内敌人造成<font color=\"#4dc831\">30%</font>的震伤。此技能击败目标将无法复活。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "21": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "78": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. O ninja não pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da rodada. Este status não pode ser evitado ou dispersado.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且本回合无法再进行普攻。此状态持续至回合末，且无法被免疫以及驱散。"
+        }
+      },
+      "79": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. O ninja não pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da rodada. Este status não pode ser evitado ou dispersado.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且本回合无法再进行普攻。此状态持续至回合末，且无法被免疫以及驱散。"
+        }
+      },
+      "266": {
+        "keys": {
+          "source": "Novo Efeito",
+          "translation": "新效果"
+        },
+        "desc": {
+          "source": "[Efeito Novo de Susano'o Completo] (Resfriamento inicial [0 rodadas] / Resfriamento Esotérico [1 rodada] / [20] chakra / [1] ponto de chocolate) Itachi utiliza o Susano'o Completo para atacar até 9 inimigos na facção inimiga, causando dano de atributo de fogo e [chamas negras], além de infligir [30%] de Dano de choque em inimigos dentro de 1 célula ao redor. Este poder faz com que os alvos derrotados [Não possam ser revivido].",
+          "translation": "[完成体须佐能乎新效果]（进场冷却[0回合]/奥义冷却[1回合]/[20]查克拉/[1]技巧点）鼬使用完成体须佐能乎攻击敌阵营至多9体敌人造成火属性伤害及[黑炎]，并对周围1格范围内敌人造成[30%]的震伤。此技能击败目标将[无法复活]。"
+        }
+      },
+      "267": {
+        "keys": {
+          "source": "Chama Negra",
+          "translation": "黑炎"
+        },
+        "desc": {
+          "source": "Status negativos: neste status, sempre que o ninja causa dano, seus [Taijutsu] e [Ninjutsu] são reduzidos em [1%]. Ao receber dano, sua [Defesa] e [Resistência] são reduzidas em [2%]. O efeito dura até o final da a próxima rodada e o status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下忍者造成伤害时将减少自身[1%]的[体术]及[忍术]，受到伤害时将减少自身[2%]的[防御]及[抗性]，持续至下回合结束。此状态无法被免疫及驱散。"
+        }
+      }
+    }
+  }
+}

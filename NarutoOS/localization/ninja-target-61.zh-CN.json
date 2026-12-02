@@ -1,0 +1,108 @@
+{
+  "id": "naruto-ninja-target-61-zh-CN-v1",
+  "rootId": "11006041",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006041": {
+        "name": {
+          "source": "Obito",
+          "translation": "宇智波带土"
+        },
+        "title": {
+          "source": "[Grande Guerra Ninja]",
+          "translation": "[忍界大战]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006041": {
+        "name": {
+          "source": "Estilo Madeira: Caos Infernal",
+          "translation": "木遁·地狱之乱"
+        },
+        "desc": {
+          "source": "Ataca e causa dano a 7 inimigos aleatórios e absorve 15 de Chakra de cada um.",
+          "translation": "攻击敌方阵营随机7个单位并造成伤害，并且吸收每个目标15点查克拉。"
+        }
+      },
+      "21006042": {
+        "name": {
+          "source": "Estilo Madeira: Caos Infernal",
+          "translation": "木遁·地狱之乱"
+        },
+        "desc": {
+          "source": "Ataca e causa dano a 7 inimigos aleatórios e absorve 15 de Chakra de cada um.",
+          "translation": "攻击敌方阵营随机7个单位并造成伤害，并且吸收每个目标15点查克拉。"
+        }
+      },
+      "21006043": {
+        "name": {
+          "source": "Estilo Madeira: Caos Infernal",
+          "translation": "木遁·地狱之乱"
+        },
+        "desc": {
+          "source": "Ataca e causa dano a 7 inimigos aleatórios e absorve 15 de Chakra de cada um.",
+          "translation": "攻击敌方阵营随机7个单位并造成伤害，并且吸收每个目标15点查克拉。"
+        }
+      },
+      "21006044": {
+        "name": {
+          "source": "Dimensão Paralela: Shuriken",
+          "translation": "时空间·手里剑"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano a 4 inimigos, <font color=\"#4dc831\">Combo de 5</font> e dispersa todos seus <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status Positivos</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌随机4体造成伤害、<font color=\"#4dc831\">5连击</font>并驱散所有目标身上的<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>。"
+        }
+      },
+      "21006045": {
+        "name": {
+          "source": "Finta",
+          "translation": "佯攻"
+        },
+        "desc": {
+          "source": "Quando está em combate, caso membros de sua equipe sofram <font color=\"#4dc831\">Interrupção</font>, o Resfriamento destes cai a 0. Pode ser lançado 3 vezes por combate.",
+          "translation": "此忍者在场时，己方小队忍者被打断奥义时奥义冷却降低至0，整场战斗至多触发3次。"
+        }
+      },
+      "21006046": {
+        "name": {
+          "source": "Kamui: Vazio",
+          "translation": "神威·虚化"
+        },
+        "desc": {
+          "source": "Grande chance de evitar perseguições e cada vez que se esquiva ou recupera Chakra também recupera 6% de Vida.",
+          "translation": "此忍者大概率闪避追打类技能。且每次触发闪避或者回复查克拉时将回复自身6%的生命。"
+        }
+      },
+      "21006047": {
+        "name": {
+          "source": "Kamui: Transferência",
+          "translation": "神威·转移"
+        },
+        "desc": {
+          "source": "Transporta o alvo para fora de combate por 1 rodada, sendo 2 rodadas caso você tenha 100 de Chakra.",
+          "translation": "将选定目标传送出战场1轮，当查克拉为100时改为2轮。"
+        }
+      },
+      "21006048": {
+        "name": {
+          "source": "Kamui: Transferência",
+          "translation": "神威·转移"
+        },
+        "desc": {
+          "source": "Transporta o alvo para fora de combate por 2 rodadas.",
+          "translation": "将选定目标传送出战场严格2回合。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {}
+  }
+}

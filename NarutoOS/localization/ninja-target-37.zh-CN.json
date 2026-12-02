@@ -1,0 +1,359 @@
+{
+  "id": "naruto-ninja-target-37-zh-CN-v1",
+  "rootId": "11011601",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11011601": {
+        "name": {
+          "source": "Zetsu",
+          "translation": "绝"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21011601": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 1 cópia do Zetsu Branco com 25% de sua Vida. (Só 1 cópia do Zetsu Branco pode existir por vez)",
+          "translation": "召唤1个基于自身25%生命的白绝复制体。（白绝复制体至多存在1体）"
+        }
+      },
+      "21011602": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 1 cópia do Zetsu Branco com 25% de sua Vida. (Só 1 cópia do Zetsu Branco pode existir por vez)",
+          "translation": "召唤1个基于自身25%生命的白绝复制体。（白绝复制体至多存在1体）"
+        }
+      },
+      "21011603": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 1 cópia do Zetsu Branco com 25% de sua Vida. (Só 1 cópia do Zetsu Branco pode existir por vez)",
+          "translation": "召唤1个基于自身25%生命的白绝复制体。（白绝复制体至多存在1体）"
+        }
+      },
+      "21011606": {
+        "name": {
+          "source": "Transformação: Nepenthes",
+          "translation": "变化·猪笼草"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano e <font color=\"#4dc831\">Veneno</font> a 4 inimigos e obtém um ataque comum extra.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌随机4体造成伤害并附带<font color=\"#4dc831\">中毒</font>，之后获得一次额外普攻。"
+        }
+      },
+      "21011607": {
+        "name": {
+          "source": "Efêmera",
+          "translation": "蜉蝣"
+        },
+        "desc": {
+          "source": "Alta chance de esquivar de Esotéricas, podendo ser lançada até 1 vez por rodada.",
+          "translation": "大概率闪避奥义，每回合至多触发1次。"
+        }
+      },
+      "21011611": {
+        "name": {
+          "source": "Fortalecimento das paredes",
+          "translation": "外壁强化"
+        },
+        "desc": {
+          "source": "Para cada membro da Akatsuki em seu grupo você ganha aumento de 15% de Defesa e Resistência.",
+          "translation": "己方小队内每个晓组织忍者提升此忍者15%的防御与抗性。"
+        }
+      },
+      "21011613": {
+        "name": {
+          "source": "Jutsu de Transformação",
+          "translation": "变化之术"
+        },
+        "desc": {
+          "source": "Destrói todas as Cópias do Zetsu Branco da equipe aliada, e convoca uma quantidade igual de Cópias de um ninja aleatório da equipe inimiga, com 45% da Vida, 40% da Defesa e Resistência, além de 60% dos outros atributos do Zetsu.",
+          "translation": "消灭己方小队内所有白绝复制体，召唤等量与敌小队内随机忍者相同的复制体，继承绝45%的生命、40%防御及抗性和60%的其他属性。"
+        }
+      },
+      "21211601": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 2 cópias do Zetsu Branco com 25% de sua Vida. (Só 2 cópias do Zetsu Branco podem existir por vez)",
+          "translation": "召唤2个基于自身25%生命的白绝复制体。（白绝复制体至多存在2体）"
+        }
+      },
+      "21211602": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 2 cópias do Zetsu Branco com 25% de sua Vida. (Só 2 cópias do Zetsu Branco podem existir por vez)",
+          "translation": "召唤2个基于自身25%生命的白绝复制体。（白绝复制体至多存在2体）"
+        }
+      },
+      "21211603": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 2 cópias do Zetsu Branco com 25% de sua Vida. (Só 2 cópias do Zetsu Branco podem existir por vez)",
+          "translation": "召唤2个基于自身25%生命的白绝复制体。（白绝复制体至多存在2体）"
+        }
+      },
+      "21211606": {
+        "name": {
+          "source": "Transformação: Nepenthes",
+          "translation": "变化·猪笼草"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano e <font color=\"#4dc831\">Veneno</font> a todos os inimigos e obtém um ataque comum extra.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌全小队造成伤害并附带<font color=\"#4dc831\">中毒</font>，之后获得一次额外普攻。"
+        }
+      },
+      "21211607": {
+        "name": {
+          "source": "Efêmera",
+          "translation": "蜉蝣"
+        },
+        "desc": {
+          "source": "Alta chance de esquivar de Esotéricas, podendo ser lançada até 2 vez por rodada.",
+          "translation": "大概率闪避奥义，每回合至多触发2次。"
+        }
+      },
+      "21211611": {
+        "name": {
+          "source": "Fortalecimento das paredes",
+          "translation": "外壁强化"
+        },
+        "desc": {
+          "source": "Para cada membro da Akatsuki em seu grupo você ganha aumento de 20% de Defesa e Resistência.",
+          "translation": "己方小队内每个晓组织忍者提升此忍者20%的防御与抗性。"
+        }
+      },
+      "21211613": {
+        "name": {
+          "source": "Jutsu de Transformação",
+          "translation": "变化之术"
+        },
+        "desc": {
+          "source": "Destrói todas as Cópias do Zetsu Branco da equipe aliada, e convoca uma quantidade igual de Cópias de um ninja aleatório da equipe inimiga, com 55% da Vida, 40% da Defesa e Resistência, além de 60% dos outros atributos do Zetsu.",
+          "translation": "消灭己方小队内所有白绝复制体，召唤等量与敌小队内随机忍者相同的复制体，继承绝55%的生命、40%防御及抗性和60%的其他属性。"
+        }
+      },
+      "21311601": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 3 cópias do Zetsu Branco com 35% de sua Vida. Além disso, antes de sua transformação eles não morrem por ataques comuns. (Só 3 cópias do Zetsu Branco podem existir por vez)",
+          "translation": "召唤3个基于自身35%生命的白绝复制体，且复制体在变化之前不会被普攻杀死。（白绝复制体至多存在3体）"
+        }
+      },
+      "21311602": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 3 cópias do Zetsu Branco com 35% de sua Vida. Além disso, antes de sua transformação eles não morrem por ataques comuns. (Só 3 cópias do Zetsu Branco podem existir por vez)",
+          "translation": "召唤3个基于自身35%生命的白绝复制体，且复制体在变化之前不会被普攻杀死。（白绝复制体至多存在3体）"
+        }
+      },
+      "21311603": {
+        "name": {
+          "source": "Cópia do Zetsu Branco",
+          "translation": "白绝复制体"
+        },
+        "desc": {
+          "source": "Convoca 3 cópias do Zetsu Branco com 35% de sua Vida. Além disso, antes de sua transformação eles não morrem por ataques comuns. (Só 3 cópias do Zetsu Branco podem existir por vez)",
+          "translation": "召唤3个基于自身35%生命的白绝复制体，且复制体在变化之前不会被普攻杀死。（白绝复制体至多存在3体）"
+        }
+      },
+      "21311606": {
+        "name": {
+          "source": "Transformação: Nepenthes",
+          "translation": "变化·猪笼草"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano e <font color=\"#4dc831\">Toxicidade</font> a todos os inimigos e obtém um ataque comum extra.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌全小队造成伤害并附带<font color=\"#4dc831\">剧毒</font>，之后获得一次额外普攻。"
+        }
+      },
+      "21311607": {
+        "name": {
+          "source": "Efêmera",
+          "translation": "蜉蝣"
+        },
+        "desc": {
+          "source": "Alta chance de esquivar de Esotéricas, podendo ser lançada até 3 vez por rodada.",
+          "translation": "大概率闪避奥义，每回合至多触发3次。"
+        }
+      },
+      "21311611": {
+        "name": {
+          "source": "Fortalecimento das paredes",
+          "translation": "外壁强化"
+        },
+        "desc": {
+          "source": "Para cada membro da Akatsuki em seu grupo você ganha aumento de 30% de Defesa e Resistência.",
+          "translation": "己方小队内每个晓组织忍者提升此忍者30%的防御与抗性。"
+        }
+      },
+      "21311613": {
+        "name": {
+          "source": "Jutsu de Transformação",
+          "translation": "变化之术"
+        },
+        "desc": {
+          "source": "Destrói todas as Cópias do Zetsu Branco da equipe aliada, e convoca uma quantidade igual de Cópias de um ninja aleatório da equipe inimiga, com 70% da Vida, 40% da Defesa e Resistência, além de 60% dos outros atributos do Zetsu.",
+          "translation": "消灭己方小队内所有白绝复制体，召唤等量与敌小队内随机忍者相同的复制体，继承绝70%的生命、40%防御及抗性和60%的其他属性。"
+        }
+      },
+      "21411601": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      },
+      "21411602": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      },
+      "21411603": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      },
+      "21411606": {
+        "name": {
+          "source": "Transformação: Nepenthes",
+          "translation": "变化·猪笼草"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano e <font color=\"#4dc831\">Veneno</font> a 4 inimigos e reduz seu Resfriamento em 1.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌随机4体造成伤害并附带<font color=\"#4dc831\">中毒</font>，之后降低自身奥义冷却1。"
+        }
+      },
+      "21411611": {
+        "name": {
+          "source": "Fortalecimento das paredes",
+          "translation": "外壁强化"
+        },
+        "desc": {
+          "source": "Os membros da Akatsuki em sua facção ganham 15% de Defesa e Resistência",
+          "translation": "己方阵营的晓组织忍者提升15%防御和抗性。"
+        }
+      },
+      "21411613": {
+        "name": {
+          "source": "Jutsu de Transformação",
+          "translation": "变化之术"
+        },
+        "desc": {
+          "source": "Destrói todas as Cópias do Zetsu Branco da equipe aliada, e convoca uma quantidade igual de Cópias de um ninja aleatório da equipe inimiga, com 45% da Vida, 40% da Defesa e Resistência, além de 60% dos outros atributos do Zetsu.",
+          "translation": "消灭己方小队内所有白绝复制体，召唤等量与敌小队内随机忍者相同的复制体，继承绝45%的生命、40%防御及抗性和60%的其他属性。"
+        }
+      },
+      "21511601": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      },
+      "21511602": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      },
+      "21511603": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      },
+      "21511611": {
+        "name": {
+          "source": "Fortalecimento das paredes",
+          "translation": "外壁强化"
+        },
+        "desc": {
+          "source": "Os membros da Akatsuki em sua facção ganham 25% de Defesa e Resistência",
+          "translation": "己方阵营的晓组织忍者提升25%防御和抗性。"
+        }
+      },
+      "21511613": {
+        "name": {
+          "source": "Jutsu de Transformação",
+          "translation": "变化之术"
+        },
+        "desc": {
+          "source": "Destrói todas as Cópias do Zetsu Branco da equipe aliada, e convoca uma quantidade igual de Cópias de um ninja aleatório da equipe inimiga, com 45% da Vida, 40% da Defesa e Resistência, além de 60% dos outros atributos do Zetsu.",
+          "translation": "消灭己方小队内所有白绝复制体，召唤等量与敌小队内随机忍者相同的复制体，继承绝45%的生命、40%防御及抗性和60%的其他属性。"
+        }
+      },
+      "21611601": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      },
+      "21611602": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      },
+      "21611603": {
+        "name": {
+          "source": "白绝复制体",
+          "translation": "白绝复制体"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "23": {
+        "keys": {
+          "source": "Veneno",
+          "translation": "中毒"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano igual a 3% do limite de Vida máxima ao fim da rodada sob este status (acumulável até 4 níveis, limite de dano: 25000) por 3 rodadas.",
+          "translation": "不良状态，此状态下回合结束时受到最大生命上限3%的伤害（至多叠加4层，伤害上限为25000），持续3回合。"
+        }
+      },
+      "57": {
+        "keys": {
+          "source": "Toxicidade",
+          "translation": "剧毒"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano igual a 4% do limite de Vida máxima ao fim da rodada sob este status (acumulável até 4 níveis, limite de dano: 25000) por 3 rodadas.",
+          "translation": "不良状态，此状态下回合结束时受到最大生命上限4%的伤害（至多叠加4层，伤害上限为25000），持续3回合。"
+        }
+      }
+    }
+  }
+}

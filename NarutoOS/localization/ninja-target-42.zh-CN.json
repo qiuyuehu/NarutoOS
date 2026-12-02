@@ -1,0 +1,559 @@
+{
+  "id": "naruto-ninja-target-42-zh-CN-v1",
+  "rootId": "11011821",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11011821": {
+        "name": {
+          "source": "Shisui Uchiha",
+          "translation": "宇智波止水"
+        },
+        "title": {
+          "source": "[Susano’o]",
+          "translation": "[须佐能乎]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21011821": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> à linha de inimigos na frente, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma pequena quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成<font color=\"#4dc831\">5连击</font>的<font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视少量防御与抗性。"
+        }
+      },
+      "21011822": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> à linha de inimigos na frente, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma pequena quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成<font color=\"#4dc831\">5连击</font>的<font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视少量防御与抗性。"
+        }
+      },
+      "21011823": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> à linha de inimigos na frente, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma pequena quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成<font color=\"#4dc831\">5连击</font>的<font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视少量防御与抗性。"
+        }
+      },
+      "21011824": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font>, causa dano, <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Chamas</font> e <font color=\"#4dc831\">Voo</font>, aumenta seu próprio <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> em <font color=\"#4dc831\">12%</font> (acumulável), pode ser ativada 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">打断</font>和<font color=\"#4dc831\">点燃</font>，同时提升自身12%的<font color=\"#4dc831\">攻击</font>和<font color=\"#4dc831\">忍术</font>。每回合至多触发2次。"
+        }
+      },
+      "21011825": {
+        "name": {
+          "source": "Corpo Ágil",
+          "translation": "灵巧身法"
+        },
+        "desc": {
+          "source": "Lançado no início de rodadas pares, Shisui e um ninja aleatório da equipe aliada recebem <font color=\"#4dc831\">Violência</font>.",
+          "translation": "偶数回合开始时，使自身与随机1名队友进入<font color=\"#4dc831\">暴走</font>状态。"
+        }
+      },
+      "21011826": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Shisui tem <font color=\"#4dc831\">Imunidade a Combo</font>, e reflete 2 <font color=\"#4dc831\">Status Negativos</font> recebidos por rodada. Sempre que for atacado, diminui o <font color=\"#4dc831\">Crítico</font> do atacante em <font color=\"#4dc831\">50%</font> (não acumulável, dura até o final da rodada).",
+          "translation": "此忍者<font color=\"#4dc831\">免疫追打状态</font>，并反弹每回合前2次以其为目标的<font color=\"#4dc831\">不良状态</font>。且自身受到攻击时降低攻击方50%暴击，持续至回合末（不可叠加）。"
+        }
+      },
+      "21011827": {
+        "name": {
+          "source": "Susano'o: Tsukumo",
+          "translation": "须佐能乎·九十九"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font>, <font color=\"#4dc831\">Combo de 4</font>, <font color=\"#4dc831\">Supressão de Imunidade a Combo</font> (até o final da rodada) a até 9 inimigos do campo adversário, causa <font color=\"#4dc831\">Queda</font> e trava o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 2 (até o final da próxima rodada) ao alvo selecionado.",
+          "translation": "对敌阵营至多9体造成<font color=\"#4dc831\">必中</font>伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，选定敌人附带<font color=\"#4dc831\">倒地</font>并且锁定奥义冷却为2回合（持续至下回合结束）。"
+        }
+      },
+      "21011828": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes (aum. Tai. Nin.)",
+          "translation": "宇智波流·剑跃炎（体忍增益）"
+        },
+        "desc": {
+          "source": "Sempre que lança uma perseguição, seu próprio Ataque e Ninjutsu aumentam em 12%.",
+          "translation": "每次触发追打时提升自身12%的攻击和忍术。"
+        }
+      },
+      "21011829": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Habilidade com chance de Esquiva 0, não sendo exibida.",
+          "translation": "闪避率为0的技能，界面上不显示。"
+        }
+      },
+      "21211821": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">10%</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> à linha de inimigos na frente, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成提升10%的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21211822": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">10%</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> à linha de inimigos na frente, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成提升10%的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21211823": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">10%</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> à linha de inimigos na frente, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成提升10%的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">点燃</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21211824": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font>, causa dano, <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Chamas</font> e <font color=\"#4dc831\">Voo</font>, aumenta seu próprio <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> em <font color=\"#4dc831\">12%</font> (acumulável), pode ser ativada 2 vezes por rodada. No início de cada rodada, Shisui tem seu número de <font color=\"#4dc831\">Perseguições</font> aumentado em 1 (acumulável até 5x).",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">打断</font>和<font color=\"#4dc831\">点燃</font>，同时提升自身12%的<font color=\"#4dc831\">攻击</font>和<font color=\"#4dc831\">忍术</font>。每回合至多触发2次。此忍者每回合<font color=\"#4dc831\">追打类</font>技能最大触发次数增加1次（至多增至5次）。"
+        }
+      },
+      "21211825": {
+        "name": {
+          "source": "Corpo Ágil",
+          "translation": "灵巧身法"
+        },
+        "desc": {
+          "source": "Lançado no início de rodadas pares, Shisui e um ninja aleatório da equipe aliada recebem <font color=\"#4dc831\">Violência nv. 1</font>. Shisui tem grandes chances de esquivar de 1 ataque por rodada.",
+          "translation": "偶数回合开始时，止水与己方小队随机1名队友进入<font color=\"#4dc831\">1级暴走</font>状态。止水每回合有很大概率闪避1次攻击。"
+        }
+      },
+      "21211826": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Shisui tem <font color=\"#4dc831\">Imunidade a Combo</font>, e reflete 2 <font color=\"#4dc831\">Status Negativos</font> recebidos por rodada. Sempre que for atacado, diminui o <font color=\"#4dc831\">Crítico</font> do atacante em <font color=\"#4dc831\">50%</font> (não acumulável, dura até o final da rodada) e a <font color=\"#4dc831\">Resistência</font> em <font color=\"#4dc831\">5%</font> (acumulável).",
+          "translation": "此忍者<font color=\"#4dc831\">免疫追打状态</font>，并反弹每回合前2次以其为目标的<font color=\"#4dc831\">不良状态</font>。且自身受到攻击时降低攻击方50%<font color=\"#4dc831\">暴击</font>（不可叠加，持续至回合末）及5%的<font color=\"#4dc831\">抗性</font>（可叠加）。"
+        }
+      },
+      "21211827": {
+        "name": {
+          "source": "Susano'o: Tsukumo",
+          "translation": "须佐能乎·九十九"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font>, <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Supressão de Imunidade a Combo</font> (até o final da rodada) a até 12 inimigos do campo adversário, recupera <font color=\"#4dc831\">25%</font> do dano causado em Vida, causa <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Queda</font> e trava o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 2 (até o final da próxima rodada) ao alvo selecionado.",
+          "translation": "对敌阵营至多12体造成<font color=\"#4dc831\">必中</font>伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，选定敌人附带<font color=\"#4dc831\">打断</font>及<font color=\"#4dc831\">倒地</font>，并锁定奥义冷却为2回合（持续至下回合结束）。此技能拥有<font color=\"#4dc831\">25%</font>吸血率。"
+        }
+      },
+      "21211828": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes (aum. Tai. Nin.)",
+          "translation": "宇智波流·剑跃炎（体忍增益）"
+        },
+        "desc": {
+          "source": "Sempre que lança uma perseguição, seu próprio Ataque e Ninjutsu aumentam em 12%. Também ganha 1 Perseguições por rodada, até o máximo de 5 adições).",
+          "translation": "每次触发追打时提升自身12%的攻击和忍术。每回合额外获得1次追打，至多额外增加5次。"
+        }
+      },
+      "21211829": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Extremamente provável de esquivar de ataques esotéricos, comuns ou perseguições, pode ser lançado até 1 vez(es) por rodada.",
+          "translation": "极大概率闪避奥义、普攻或追打，每回合至多触发1次。"
+        }
+      },
+      "21311821": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">30%</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada (por 2 rodadas) à linha de inimigos na frente, e causa <font color=\"#4dc831\">30%</font> de dano de choque aos inimigos a 1 espaço de distância dos alvos, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续2回合），并对周围1格范围内目标造成30%的震伤，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21311822": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">30%</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada (por 2 rodadas) à linha de inimigos na frente, e causa <font color=\"#4dc831\">30%</font> de dano de choque aos inimigos a 1 espaço de distância dos alvos, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续2回合），并对周围1格范围内目标造成30%的震伤，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21311823": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">30%</font>, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada (por 2 rodadas) à linha de inimigos na frente, e causa <font color=\"#4dc831\">30%</font> de dano de choque aos inimigos a 1 espaço de distância dos alvos, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击正面一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续2回合），并对周围1格范围内目标造成30%的震伤，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21311824": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font>, causa dano, <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Chamas</font> e <font color=\"#4dc831\">Voo</font>, aumenta seu próprio <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> em <font color=\"#4dc831\">15%</font> (acumulável), pode ser ativada 2 vezes por rodada. No início de cada rodada, Shisui tem seu número de <font color=\"#4dc831\">Perseguições</font> aumentado em 1 (acumulável até 8x).",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">打断</font>和<font color=\"#4dc831\">点燃</font>，同时提升自身15%的<font color=\"#4dc831\">攻击</font>和<font color=\"#4dc831\">忍术</font>。每回合至多触发2次。此忍者每回合<font color=\"#4dc831\">追打类</font>技能最大触发次数增加1次（至多增至8次）。"
+        }
+      },
+      "21311825": {
+        "name": {
+          "source": "Corpo Ágil",
+          "translation": "灵巧身法"
+        },
+        "desc": {
+          "source": "Lançado no início de rodadas pares, Shisui e todos os ninjas da equipe aliada recebem <font color=\"#4dc831\">Violência nv. 2</font>, e Shisui diminui seu próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 2. Shisui tem grandes chances de esquivar de 1 ataque por rodada, e tem <font color=\"#4dc831\">50%</font> de chance de esquivar de <font color=\"#4dc831\">Ataques Comuns</font>.",
+          "translation": "偶数回合开始时，止水与己方小队全体忍者进入<font color=\"#4dc831\">2级暴走</font>状态，止水的<font color=\"#4dc831\">奥义冷却</font>降低2回合。止水每回合有很大概率闪避1次攻击，并有<font color=\"#4dc831\">50%</font>的概率闪避<font color=\"#4dc831\">普攻</font>。"
+        }
+      },
+      "21311826": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Shisui tem <font color=\"#4dc831\">Imunidade a Combo</font>, e reflete 3 <font color=\"#4dc831\">Status Negativos</font> recebidos por rodada. Sempre que for atacado, diminui o <font color=\"#4dc831\">Crítico</font> do atacante em <font color=\"#4dc831\">50%</font> (não acumulável, dura até o final da próxima rodada) e a <font color=\"#4dc831\">Resistência</font> em <font color=\"#4dc831\">8%</font> (acumulável).",
+          "translation": "此忍者<font color=\"#4dc831\">免疫追打状态</font>，并反弹每回合前3次以其为目标的<font color=\"#4dc831\">不良状态</font>。且自身受到攻击时降低攻击方50%<font color=\"#4dc831\">暴击</font>（不可叠加，持续至下回合结束）及8%的<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21311827": {
+        "name": {
+          "source": "Susano'o: Tsukumo",
+          "translation": "须佐能乎·九十九"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font>, <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Supressão de Imunidade a Combo</font> (até o final da rodada) a até 12 inimigos do campo adversário, recupera <font color=\"#4dc831\">50%</font> do dano causado em Vida, causa <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Queda</font> e trava o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 2 (até o final da próxima rodada) ao alvo selecionado.",
+          "translation": "对敌阵营至多12体造成<font color=\"#4dc831\">必中</font>伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，对选定敌人造成<font color=\"#4dc831\">打断</font>并附带<font color=\"#4dc831\">倒地</font>，且锁定奥义冷却为2回合（持续至下回合结束）。此技能拥有<font color=\"#4dc831\">50%</font>吸血率。"
+        }
+      },
+      "21311828": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes (aum. Tai. Nin.)",
+          "translation": "宇智波流·剑跃炎（体忍增益）"
+        },
+        "desc": {
+          "source": "Sempre que lança uma perseguição, seu próprio Ataque e Ninjutsu aumentam em 15%. Também ganha 1 Perseguições por rodada, até o máximo de 8 adições).",
+          "translation": "每次触发追打时提升自身15%的攻击和忍术。每回合额外获得1次追打，至多额外增加8次。"
+        }
+      },
+      "21311829": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Extremamente provável de esquivar de ataques esotéricos, comuns ou perseguições, pode ser lançado até 1 vez(es) por rodada. A chance de Esquiva a Ataques comuns aumenta 50%.",
+          "translation": "极大概率闪避奥义、普攻或追打，每回合至多触发1次。提升50%闪避普攻概率。"
+        }
+      },
+      "21411821": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">30%</font>, <font color=\"#4dc831\">Combo de 5</font>, <font color=\"#4dc831\">Decadência</font>, <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada (por 1 rodada) e dispersa todos <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Buffs</font> à uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续1回合），驱散全部<font color=\"#4dc831\">时效增益</font>及<font color=\"#4dc831\">护盾</font>并造成<font color=\"#4dc831\">颓废</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21411822": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">30%</font>, <font color=\"#4dc831\">Combo de 5</font>, <font color=\"#4dc831\">Decadência</font>, <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada (por 1 rodada) e dispersa todos <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Buffs</font> à uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续1回合），驱散全部<font color=\"#4dc831\">时效增益</font>及<font color=\"#4dc831\">护盾</font>并造成<font color=\"#4dc831\">颓废</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21411823": {
+        "name": {
+          "source": "Susano'o: Impulso de Fogo",
+          "translation": "须佐能乎·突火"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font> aumentado em <font color=\"#4dc831\">30%</font>, <font color=\"#4dc831\">Combo de 5</font>, <font color=\"#4dc831\">Decadência</font>, <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada (por 1 rodada) e dispersa todos <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Buffs</font> à uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora uma certa quantidade de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">5连击</font><font color=\"#4dc831\">必中</font>伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续1回合），驱散全部<font color=\"#4dc831\">时效增益</font>及<font color=\"#4dc831\">护盾</font>并造成<font color=\"#4dc831\">颓废</font>，大概率造成<font color=\"#4dc831\">击退</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21411824": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes",
+          "translation": "宇智波流·剑跃炎"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font>, causa dano, <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada, <font color=\"#4dc831\">Lentidão</font> e <font color=\"#4dc831\">Voo</font>, pode ser ativada 2 vezes por rodada. Sempre que Shisui atacar ou for atacado, aumenta seu próprio <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> em <font color=\"#4dc831\">6%</font> (acumulável).",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">打断</font>、<font color=\"#4dc831\">迟缓</font>及不可驱散及免疫的<font color=\"#4dc831\">点燃</font>。每回合至多触发2次。止水每次造成伤害及受到攻击时，提升自身6%的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21411825": {
+        "name": {
+          "source": "Corpo ágil",
+          "translation": "灵巧身法"
+        },
+        "desc": {
+          "source": "Shisui tem grande chance de <font color=\"#4dc831\">Esquivar</font> da primeira <font color=\"#4dc831\">Esotérica</font>, <font color=\"#4dc831\">Ataque Comum</font> ou <font color=\"#4dc831\">Perseguição</font> da rodada. No início de rodadas pares, seu <font color=\"#4dc831\">Resfriamento</font> é reduzido em 2 rodadas, companheiros <font color=\"#4dc831\">Ninjas</font> têm 1 nível de <font color=\"#4dc831\">Status Negativos</font> dispersados e ganham <font color=\"#4dc831\">Violência Y nv. 2</font>.",
+          "translation": "止水极大概率闪避每回合首次受到的<font color=\"#4dc831\">奥义</font>、<font color=\"#4dc831\">普攻</font>或<font color=\"#4dc831\">追打</font>攻击。偶数回合开始时触发，止水<font color=\"#4dc831\">奥义冷却</font>降低2回合，并驱散己方小队<font color=\"#4dc831\">忍者</font>1层<font color=\"#4dc831\">不良状态</font>且使其进入<font color=\"#4dc831\">2级暴走Y</font>状态。"
+        }
+      },
+      "21411826": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Shisui tem <font color=\"#4dc831\">Imunidade a Combo</font>, e sempre que recebe um <font color=\"#4dc831\">Status Negativos</font> (exceto aqueles que não podem ser evitados ou dispersados), absorve ele e recebe 1 <font color=\"#4dc831\">Ataque Comum</font> adicional (acumulável até 5x por rodada). Sempre que for atacado, diminui o <font color=\"#4dc831\">Crítico</font> do atacante em <font color=\"#4dc831\">50%</font> (não acumulável, dura até o final da rodada).",
+          "translation": "此忍者<font color=\"#4dc831\">免疫追打状态</font>，且每次受到<font color=\"#4dc831\">不良状态</font>时将取消（不可免疫及驱散不良状态除外）并获得1次额外的普攻（每回合至多触发5次）。且自身受到攻击时降低攻击方50%<font color=\"#4dc831\">暴击</font>，持续至回合末（不可叠加）。"
+        }
+      },
+      "21411827": {
+        "name": {
+          "source": "Susano'o: Tsukumo",
+          "translation": "须佐能乎·九十九"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">garantido</font>, <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Supressão de Imunidade a Combo</font> (até o final da rodada) a até 9 inimigos do campo adversário, recupera <font color=\"#4dc831\">50%</font> do dano causado em Vida, causa <font color=\"#4dc831\">Selamento</font> que não pode ser evitado ou dispersado (por 2 rodadas) e <font color=\"#4dc831\">Queda</font> ao alvo selecionado.",
+          "translation": "对敌阵营至多9体造成<font color=\"#4dc831\">必中</font>伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，选定敌人造成不可免疫及驱散的<font color=\"#4dc831\">封穴</font>及<font color=\"#4dc831\">倒地</font>（持续2回合）。此技能拥有<font color=\"#4dc831\">50%</font>吸血率。"
+        }
+      },
+      "21411828": {
+        "name": {
+          "source": "Estilo Uchiha: Chamas de Lâminas Saltantes (aum. Tai. Nin.)",
+          "translation": "宇智波流·剑跃炎（体忍增益）"
+        },
+        "desc": {
+          "source": "Sempre que Shisui atacar ou for atacado, aumenta seu próprio <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> em <font color=\"#4dc831\">6%</font> (acumulável).",
+          "translation": "止水每次造成伤害及受到攻击时，提升自身6%的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21411829": {
+        "name": {
+          "source": "Jutsu de Teletransporte",
+          "translation": "瞬身术"
+        },
+        "desc": {
+          "source": "Extremamente provável de esquivar de ataques esotéricos, comuns ou perseguições, pode ser lançado até 1 vez(es) por rodada.",
+          "translation": "极大概率闪避奥义、普攻或追打，每回合至多触发1次。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "2": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法行动，持续2回合。"
+        }
+      },
+      "14": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status por 3 rodadas.",
+          "translation": "不良状态，此状态下无法释放奥义，持续3回合。"
+        }
+      },
+      "16": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status até o fim da próxima rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法释放奥义，持续至下回合结束。此状态无法被免疫及驱散。"
+        }
+      },
+      "17": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status até o fim da próxima rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法释放奥义，持续至下回合结束。此状态无法被免疫及驱散。"
+        }
+      },
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      },
+      "21": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "22": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 2 rodadas. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续2回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "34": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status por 3 rodadas.",
+          "translation": "不良状态，此状态下无法释放奥义，持续3回合。"
+        }
+      },
+      "43": {
+        "keys": {
+          "source": "Lentidão",
+          "translation": "减速"
+        },
+        "desc": {
+          "source": "Status negativo, o ninja só consegue realizar uma ação ao fim da rodada.",
+          "translation": "不良状态，此状态下忍者只能在回合结束时行动。"
+        }
+      },
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      },
+      "56": {
+        "keys": {
+          "source": "Prisão Celestial",
+          "translation": "天牢"
+        },
+        "desc": {
+          "source": "Status negativo, o ninja recebe dano ao lançar Esotérica por 3 rodadas.",
+          "translation": "不良状态，此状态下使用奥义时会扣除一定生命，持续3回合。"
+        }
+      },
+      "185": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Shisui Uchiha [Susano'o] Sob o status de [Violência], aumenta a velocidade de personagem em 5%, aumenta em 2 o lançamento de Perseguições por rodada, e aumenta permanentemente a própria [Defesa] em 5%. O status de Violência dura até o fim da rodada.",
+          "translation": "宇智波止水[须佐能乎]专属，[暴走]状态下速度提升5%，追打次数每回合增加2次，并永久提升自身5%的[防御]。暴走状态持续至回合末。"
+        }
+      },
+      "186": {
+        "keys": {
+          "source": "Violência nv. 1",
+          "translation": "1级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Shisui Uchiha [Susano'o] Sob o status de [Violência], aumenta a velocidade de personagem em 5%, aumenta em 2 o lançamento de Perseguições por rodada, e aumenta permanentemente a própria [Defesa] em 5%. O status de Violência dura até o fim da rodada.",
+          "translation": "宇智波止水[须佐能乎]专属，[暴走]状态下的角色速度提升5%，每项追打的回合触发次数增加2次，且受到攻击时将提升自身5%的[防御]（永久提升），暴走状态将持续至回合末。"
+        }
+      },
+      "187": {
+        "keys": {
+          "source": "Violência nv. 2",
+          "translation": "2级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Shisui Uchiha [Susano'o] Sob o status de [Violência], aumenta a velocidade de personagem em 5%, aumenta em 2 o lançamento de Perseguições por rodada, e aumenta permanentemente a própria [Defesa] em 5%. O status de Violência dura até o fim da rodada.",
+          "translation": "宇智波止水[须佐能乎]专属，[暴走]状态下的角色速度提升5%，每项追打的回合触发次数增加2次，且受到攻击时将提升自身5%的[防御]（永久提升），暴走状态将持续至回合末。"
+        }
+      },
+      "188": {
+        "keys": {
+          "source": "Violência Y nv. 2",
+          "translation": "2级暴走Y"
+        },
+        "desc": {
+          "source": "Exclusivo de Shisui Uchiha [Susano'o] Sob o status de [Violência], aumenta a velocidade de personagem em 5%, reduz o dano recebido em 20% ao ser atacado, e tem 45% de chance de causar ao atacador [Supressão de Imunidade a Status Negativos] (até o fim da rodada). O status de Violência dura até o fim da rodada.",
+          "translation": "宇智波止水[须佐能乎]专属，[暴走]状态下的角色速度提升5%，受到攻击时将减免20%的伤害并有45%的几率对攻击者[压制不良状态免疫]（持续至回合末）。暴走状态将持续至回合末。"
+        }
+      },
+      "189": {
+        "keys": {
+          "source": "Lentidão",
+          "translation": "迟缓"
+        },
+        "desc": {
+          "source": "Status negativo. Sob este status, o portador tem 60% de chance de lançar 1 ataque comum extra ao atacador ao receber dano de Taijutsu (cada ninja pode receber até 5 ataques comuns por rodada). O status dura até o fim da rodada e não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下携带者受到体术伤害时将有60%的几率令攻击者获得1次额外的普攻（每名忍者每回合获得普攻次数至多为5次），持续至回合结束。此状态无法被免疫及驱散。"
+        }
+      },
+      "193": {
+        "keys": {
+          "source": "Decadência",
+          "translation": "颓废"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber [status positivos] e [Escudo]. Este status não pode ser imunizado nem dispersado, e dura até o fim da próxima rodada. Caso o portador libere a Esotérica, o status será removido antecipadamente.",
+          "translation": "不良状态，无法获得[时效增益]及[护盾]。此状态无法被免疫及驱散，持续至下回合结束，但若携带者释放奥义，状态将提前解除。"
+        }
+      }
+    }
+  }
+}

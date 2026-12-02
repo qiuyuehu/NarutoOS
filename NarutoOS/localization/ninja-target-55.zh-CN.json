@@ -1,0 +1,84 @@
+{
+  "id": "naruto-ninja-target-55-zh-CN-v1",
+  "rootId": "11010001",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11010001": {
+        "name": {
+          "source": "Zaku",
+          "translation": "萨克"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21010001": {
+        "name": {
+          "source": "Onda Sonora Cortante",
+          "translation": "斩空极"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21010002": {
+        "name": {
+          "source": "Onda Sonora Cortante",
+          "translation": "斩空极"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21010003": {
+        "name": {
+          "source": "Onda Sonora Cortante",
+          "translation": "斩空极"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, grande chance de <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，大概率造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21010004": {
+        "name": {
+          "source": "Onda Supersônica Cortante",
+          "translation": "斩空极波"
+        },
+        "desc": {
+          "source": "Causa dano de Vento ao inimigo escolhido e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "对选定敌人造成风属性伤害，并附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21010005": {
+        "name": {
+          "source": "Armadilha de Esferas de Aço",
+          "translation": "铁球陷阱"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font> e causa Crítico.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，必定暴击。"
+        }
+      },
+      "21010006": {
+        "name": {
+          "source": "Aprendizado Crítico",
+          "translation": "暴击心得"
+        },
+        "desc": {
+          "source": "O Crítico deste ninja aumenta.",
+          "translation": "此忍者的暴击率增加。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {}
+  }
+}

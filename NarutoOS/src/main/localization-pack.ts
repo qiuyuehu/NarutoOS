@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { createHash } from 'crypto';
+import type { WeeklyResourceKind, WeeklyTranslationEntry } from './weekly-localization-converter';
 
 // Single source of truth for the localization pack contract: the game resource
 // versions the pack replaces and the validation applied before any replacement.
@@ -17,8 +18,6 @@ const TASK_DETAIL_UI_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha6.93
 const DAILY_TRAINING_UI_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha6.93Build300/flash/hud/activityDashboard.swf';
 const AI_MANAGE_UI_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.39Build301/flash/ai/AIManageUI.swf';
 const EQUIPMENT_UI_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha8.10Build300/flash/equipment/EquipmentUI.swf';
-const NINJA_ARCHIVE_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.40Build300/config/archives/item1.pkg';
-const NINJA_SKILL_DETAILS_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.37Build301/config/skill/SkillKeyDescCFG.cfg';
 const TALENT_UI_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.05Build306/flash/majorRole/ui.talent.swf';
 const NINJA_AID_SKILLS_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.35Build301/config/ninjaAid/NinjaAidSkillCFG.cfg';
 const BEAST_MONSTERS_URL = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.31Build300/config/throughTheBeast/SummonMonsterCFG.cfg';
@@ -41,13 +40,55 @@ export const LOCALIZATION_OVERRIDES: OverrideSpec[] = [
   { id: 'naruto-beast-monsters-zh-CN-v1', url: BEAST_MONSTERS_URL, file: 'SummonMonsterCFG.zh-CN.cfg', contentType: 'application/octet-stream' },
   { id: 'naruto-beast-skills-zh-CN-v1', url: BEAST_SKILLS_URL, file: 'BeastDevelopSkillCFG.zh-CN.cfg', contentType: 'application/octet-stream' },
   { id: 'naruto-major-role-plugin-zh-CN-v1', url: MAJOR_ROLE_PLUGIN_URL, file: 'MajorRolePlugin.zh-CN.swf', contentType: 'application/x-shockwave-flash' },
-  { id: 'naruto-beast-ui-zh-CN-v1', url: BEAST_UI_URL, file: 'throughTheBeastUI.zh-CN.swf', contentType: 'application/x-shockwave-flash' },
-  { id: 'naruto-ninja-madara-final-valley-zh-CN-v1-archive', url: NINJA_ARCHIVE_URL, file: 'item1.madara-zh-CN.pkg', contentType: 'application/octet-stream' },
-  { id: 'naruto-ninja-madara-final-valley-zh-CN-v1-skill-details', url: NINJA_SKILL_DETAILS_URL, file: 'SkillKeyDescCFG.madara-zh-CN.cfg', contentType: 'application/octet-stream' }
+  { id: 'naruto-beast-ui-zh-CN-v1', url: BEAST_UI_URL, file: 'throughTheBeastUI.zh-CN.swf', contentType: 'application/x-shockwave-flash' }
 ];
 
 export type LocalizationResource = { url: string; bytes: Buffer; contentType: string };
 export type LocalizationPack = { entryBytes: Buffer; resources: LocalizationResource[] };
+export const NINJA_LOCALIZATION_KINDS = ['archive', 'detail'] as const;
+const NINJA_RULES_VERSION = 1;
+export type NinjaLocalizationRules = {
+  version: typeof NINJA_RULES_VERSION;
+  kind: WeeklyResourceKind;
+  digest: string;
+  entries: WeeklyTranslationEntry[];
+};
+
+function validNinjaEntry(kind: WeeklyResourceKind, value: unknown): value is WeeklyTranslationEntry {
+  if (!value || typeof value !== 'object') return false;
+  const entry = value as Partial<WeeklyTranslationEntry>;
+  if (typeof entry.rowId !== 'string' || !/^(?:0|[1-9][0-9]*)$/.test(entry.rowId) ||
+      typeof entry.source !== 'string' || typeof entry.translation !== 'string' ||
+      (entry.source !== '' && entry.translation === '')) return false;
+  if (kind === 'detail') {
+    return entry.member === undefined && (entry.field === 'keys' || entry.field === 'desc');
+  }
+  if (entry.member === 'config/skill/SkillCFG.cfg') return entry.field === 'name' || entry.field === 'desc';
+  return entry.member === 'config/user/NinjaInfoCFG.cfg' && (entry.field === 'name' || entry.field === 'title');
+}
+
+// Each response rule has its own file and validation so the other rule and the
+// static pack are still usable if this file is missing or corrupt.
+export function readNinjaLocalizationRules(directory: string, kind: WeeklyResourceKind): NinjaLocalizationRules {
+  if (!NINJA_LOCALIZATION_KINDS.includes(kind)) throw new Error('未知忍者汉化资源');
+  const file = `ninja-${kind}.zh-CN.json`;
+  const invalid = () => new Error(`忍者汉化规则校验失败：${file}`);
+  const raw = fs.readFileSync(path.join(directory, 'pack', file), 'utf8');
+  const rules = JSON.parse(raw) as Partial<NinjaLocalizationRules> | null;
+  if (!rules || rules.version !== NINJA_RULES_VERSION || rules.kind !== kind ||
+      !Array.isArray(rules.entries) || !rules.entries.length) throw invalid();
+
+  const found = new Set<string>();
+  for (const entry of rules.entries) {
+    if (!validNinjaEntry(kind, entry)) throw invalid();
+    const key = `${entry.member ?? ''}:${entry.rowId}:${entry.field}`;
+    if (found.has(key)) throw invalid();
+    found.add(key);
+  }
+  const digest = createHash('sha256').update(JSON.stringify([rules.version, kind, rules.entries])).digest('hex');
+  if (rules.digest !== digest) throw invalid();
+  return { version: NINJA_RULES_VERSION, kind, digest, entries: rules.entries };
+}
 
 export function isCfgxResource(url: string) {
   try { return /\.cfgx$/i.test(new URL(url).pathname); } catch { return false; }

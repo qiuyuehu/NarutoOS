@@ -1,0 +1,139 @@
+{
+  "id": "naruto-ninja-target-59-zh-CN-v1",
+  "rootId": "11008531",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11008531": {
+        "name": {
+          "source": "Itachi Uchiha",
+          "translation": "宇智波鼬"
+        },
+        "title": {
+          "source": "[Kimono]",
+          "translation": "[和服]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21008531": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo: Dança do Corvo",
+          "translation": "鸦分身术·鸦舞"
+        },
+        "desc": {
+          "source": "Causa dano a 1 a 3 inimigos em uma linha horizontal e <font color=\"#4dc831\">Sono</font>.",
+          "translation": "对随机一横行的敌人的1-3体造成伤害并附带<font color=\"#4dc831\">睡眠</font>。"
+        }
+      },
+      "21008532": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo: Dança do Corvo",
+          "translation": "鸦分身术·鸦舞"
+        },
+        "desc": {
+          "source": "Causa dano a 1 a 3 inimigos em uma linha horizontal e <font color=\"#4dc831\">Sono</font>.",
+          "translation": "对随机一横行的敌人的1-3体造成伤害并附带<font color=\"#4dc831\">睡眠</font>。"
+        }
+      },
+      "21008533": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo: Dança do Corvo",
+          "translation": "鸦分身术·鸦舞"
+        },
+        "desc": {
+          "source": "Causa dano a 1 a 3 inimigos em uma linha horizontal e <font color=\"#4dc831\">Sono</font>.",
+          "translation": "对随机一横行的敌人的1-3体造成伤害并附带<font color=\"#4dc831\">睡眠</font>。"
+        }
+      },
+      "21008534": {
+        "name": {
+          "source": "Ilusão demoníaca: Jutsu Estacas de Agrilhoar",
+          "translation": "魔幻·枷杭之术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font> Causa dano e <font color=\"#4dc831\">Imobilidade</font> a 2 inimigos.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌随机2体造成伤害并附带<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21008535": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo",
+          "translation": "鸦分身术"
+        },
+        "desc": {
+          "source": "Tem grande chance de esquivar dos primeiros 2 ataques Esotéricos da rodada. Itachi também não é afetado pelo Tsukuyomi.",
+          "translation": "鼬大概率闪避每回合受到的前2次奥义类攻击。且鼬自身不受幻术结界<font color=\"#4dc831\">月读</font>的影响。"
+        }
+      },
+      "21008536": {
+        "name": {
+          "source": "Cooperação para combate",
+          "translation": "协同作战"
+        },
+        "desc": {
+          "source": "Quando está presente, seu grupo e demais ninjas na mesma linha vertical ganham 30% de Ninjutsu.",
+          "translation": "此忍者存活时，己方阵营与其同一竖排的忍者提升30%忍术。"
+        }
+      },
+      "21008537": {
+        "name": {
+          "source": "Tsukuyomi",
+          "translation": "月读"
+        },
+        "desc": {
+          "source": "Ataca 4 inimigos e ganha 10 de Chakra por cada alvo, causando <font color=\"#4dc831\">Interrupção</font> ao alvo escolhido e aumentando seu resfriamento em 2. Após isso lança um Plano por 2 rodadas que impede ambos os lados de realizarem ataques comuns caso o Chakra esteja maior que 50.",
+          "translation": "攻击敌小队4体并为每个目标增加10点查克拉，选定目标附带<font color=\"#4dc831\">打断</font>且奥义冷却增加2，之后开启持续2回合的结界，结界存在时双方大于50查克拉的小队无法释放<font color=\"#4dc831\">普攻</font>。"
+        }
+      },
+      "21008538": {
+        "name": {
+          "source": "Tsukuyomi",
+          "translation": "月读"
+        },
+        "desc": {
+          "source": "Causa dano ao grupo inimigo, aumenta em 2 o resfriamento do alvo e ganha 15 de chakra para cada alvo.",
+          "translation": "对敌方小队造成伤害，选定目标奥义冷却增加2，并为每个目标增加15查克拉。"
+        }
+      },
+      "21008539": {
+        "name": {
+          "source": "Tsukuyomi: Genjutsu",
+          "translation": "月读·幻术"
+        },
+        "desc": {
+          "source": "Ninjas de ambos os lados não podem lançar ataques comuns.",
+          "translation": "结界内双方所有忍者不能释放普通攻击。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "26": {
+        "keys": {
+          "source": "Sono",
+          "translation": "睡眠"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada. O status será removido ao receber dano de Taijutsu.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。但受到体术伤害时解除。"
+        }
+      }
+    }
+  }
+}

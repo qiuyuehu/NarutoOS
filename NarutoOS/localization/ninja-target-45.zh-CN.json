@@ -1,0 +1,159 @@
+{
+  "id": "naruto-ninja-target-45-zh-CN-v1",
+  "rootId": "11009321",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009321": {
+        "name": {
+          "source": "Han",
+          "translation": "汉"
+        },
+        "title": {
+          "source": "[Status Bijuu]",
+          "translation": "[尾兽状态]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009321": {
+        "name": {
+          "source": "Combo super forte",
+          "translation": "怪力连击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada, com chance de que o alvo se torne 3 inimigos de uma mesma coluna, causando <font color=\"#4dc831\">Repelimento</font> a 1 inimigo.",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打免疫状态</font>（持续至回合结束），一定概率改为攻击敌小队内一竖排3体敌人，随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009322": {
+        "name": {
+          "source": "Combo super forte",
+          "translation": "怪力连击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada, com chance de que o alvo se torne 3 inimigos de uma mesma coluna, causando <font color=\"#4dc831\">Repelimento</font> a 1 inimigo.",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打免疫状态</font>（持续至回合结束），一定概率改为攻击敌小队内一竖排3体敌人，随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009323": {
+        "name": {
+          "source": "Combo super forte",
+          "translation": "怪力连击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada, com chance de que o alvo se torne 3 inimigos de uma mesma coluna, causando <font color=\"#4dc831\">Repelimento</font> a 1 inimigo.",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打免疫状态</font>（持续至回合结束），一定概率改为攻击敌小队内一竖排3体敌人，随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009324": {
+        "name": {
+          "source": "Golpe de Super-força",
+          "translation": "怪力震击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Voo</font>, causando também <font color=\"#4dc831\">30%</font> de dano de Choque aos inimigos no raio de 1 espaço. Esta habilidade ignora parte da <font color=\"#4dc831\">Defesa</font> e pode ser lançada até 2 vezes por rodada.",
+          "translation": "追打<font color=\"#4dc831\">倒地</font>的敌人，造成<font color=\"#4dc831\">大浮空</font>，并对周围1格的敌人造成<font color=\"#4dc831\">30%</font>震伤。此技能无视一定<font color=\"#4dc831\">防御</font>，每回合至多触发2次。"
+        }
+      },
+      "21009325": {
+        "name": {
+          "source": "Exaltação",
+          "translation": "狂暴化"
+        },
+        "desc": {
+          "source": "Lançado quando a Vida cai abaixo de <font color=\"#4dc831\">50%</font>. Han ganha 2 <font color=\"#4dc831\">Pontos de Habilidade</font> e todas as suas habilidades <font color=\"#4dc831\">sempre acertam</font> até que morra ou o combate termine. Também recupera <font color=\"#4dc831\">100</font> de Chakra e faz com que seus companheiros <font color=\"#4dc831\">Jinchuuriki</font> e com <font color=\"#4dc831\">Rinnegan</font> tenham o seu <font color=\"#4dc831\">Resfriamento</font> zerado e ganhem <font color=\"#4dc831\">Excitação</font>.",
+          "translation": "血量低于<font color=\"#4dc831\">50%</font>时触发，汉获得2点<font color=\"#4dc831\">技巧点</font>并使自身所有技能<font color=\"#4dc831\">必中</font>（持续至战败或战斗结束），同时恢复<font color=\"#4dc831\">100</font>点查克拉，且使己方小队<font color=\"#4dc831\">人柱力</font>及<font color=\"#4dc831\">轮回眼</font>目标<font color=\"#4dc831\">奥义冷却</font>清零并获<font color=\"#4dc831\">兴奋</font>。"
+        }
+      },
+      "21009326": {
+        "name": {
+          "source": "Estilo Vapor: Força Inigualável",
+          "translation": "沸遁·怪力无双"
+        },
+        "desc": {
+          "source": "Han tem <font color=\"#4dc831\">Imunidade a Status negativos</font> e, cada vez que recebe dano, o dano de sua <font color=\"#4dc831\">Esoterica</font> aumenta em <font color=\"#4dc831\">30%</font> e recebe <font color=\"#4dc831\">Imunidade a Perseguição</font> até o fim da rodada. Pode obter até 2 <font color=\"#4dc831\">Pontos de Habilidade</font>. Quando os <font color=\"#4dc831\">Pontos de Habilidade</font> chegam ao limite, lança o <font color=\"#4dc831\">Kokuo de 5 caudas: Bomba Bijuu</font> 1 vez. Além disso, quando companheiros <font color=\"#4dc831\">Jinchuuriki</font> e com <font color=\"#4dc831\">Rinnegan</font> usam <font color=\"#4dc831\">Perseguição</font>, seu próprio <font color=\"#4dc831\">Ataque</font> aumenta <font color=\"#4dc831\">15%</font>.",
+          "translation": "汉<font color=\"#4dc831\">免疫不良状态</font>，每次受到伤害将在回合内提升<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">奥义</font>伤害并<font color=\"#4dc831\">免疫追打状态</font>。至多可获2点<font color=\"#4dc831\">技巧点</font>，达到上限时将触发1次<font color=\"#4dc831\">五尾穆王·尾兽玉</font>。此外，己方小队<font color=\"#4dc831\">人柱力</font>、<font color=\"#4dc831\">轮回眼</font>使用<font color=\"#4dc831\">追打</font>将成长自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">攻击</font>。"
+        }
+      },
+      "21009327": {
+        "name": {
+          "source": "Kokuo de 5 caudas: Bomba Bijuu",
+          "translation": "五尾穆王·尾兽玉"
+        },
+        "desc": {
+          "source": "Ataca até 9 inimigos, causando <font color=\"#4dc831\">Queda</font> ao inimigo selecionado. Esta habilidade tem bônus extra de <font color=\"#4dc831\">Crítico</font>, causa <font color=\"#4dc831\">30%</font> de dano extra a ninjas com <font color=\"#4dc831\">Imunidade a Perseguição</font> e, sempre que é usada, aumenta o dano da <font color=\"#4dc831\">Esotérica</font> de Han em <font color=\"#4dc831\">10%</font>, podendo acumular.",
+          "translation": "攻击敌阵营至多9体敌人，选定敌人造成<font color=\"#4dc831\">倒地</font>。此技能拥有额外<font color=\"#4dc831\">暴击</font>加成，对<font color=\"#4dc831\">免疫追打状态</font>忍者提升<font color=\"#4dc831\">30%</font>的伤害。此技能每次使用提升汉<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">奥义</font>伤害（可叠加）。"
+        }
+      },
+      "21009328": {
+        "name": {
+          "source": "Estilo Vapor: Força Inigualável",
+          "translation": "沸遁·怪力无双"
+        },
+        "desc": {
+          "source": "Sempre que companheiros <font color=\"#4dc831\">Jinchuuriki</font> e com <font color=\"#4dc831\">Rinnegan</font> usam <font color=\"#4dc831\">Perseguição</font>, seu próprio <font color=\"#4dc831\">Ataque</font> aumenta <font color=\"#4dc831\">15%</font>.",
+          "translation": "己方小队<font color=\"#4dc831\">人柱力</font>及<font color=\"#4dc831\">轮回眼</font>每次使用<font color=\"#4dc831\">追打</font>都将成长自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">攻击</font>。"
+        }
+      },
+      "21009329": {
+        "name": {
+          "source": "Kokuo de 5 caudas: Bomba Bijuu",
+          "translation": "五尾穆王·尾兽玉"
+        },
+        "desc": {
+          "source": "Ataca até 9 inimigos, causando <font color=\"#4dc831\">Queda</font> a um inimigo aleatório. Esta habilidade tem bônus extra de <font color=\"#4dc831\">Crítico</font>, causa <font color=\"#4dc831\">30%</font> de dano extra a ninjas com <font color=\"#4dc831\">Imunidade a Perseguição</font> e, sempre que é usada, aumenta o dano da <font color=\"#4dc831\">Esotérica</font> de Han em <font color=\"#4dc831\">10%</font>, podendo acumular.",
+          "translation": "攻击敌阵营至多9体敌人，随机敌人造成<font color=\"#4dc831\">倒地</font>。此技能拥有额外<font color=\"#4dc831\">暴击</font>加成，对<font color=\"#4dc831\">免疫追打状态</font>忍者提升<font color=\"#4dc831\">30%</font>的伤害。此技能每次使用提升汉<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">奥义</font>伤害（可叠加）。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      },
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "68": {
+        "keys": {
+          "source": "Excitação",
+          "translation": "兴奋"
+        },
+        "desc": {
+          "source": "Status positivo. O Ataque e Ninjutsu do ninja aumenta 60% e a Defesa e Resistência aumentam 30% (não acumula).",
+          "translation": "增益状态，此状态下忍者的攻击和忍术提升60%，防御和抗性提升30%（不可叠加）。"
+        }
+      },
+      "372": {
+        "keys": {
+          "source": "Kokuo de 5 caudas: Bomba Bijuu",
+          "translation": "五尾穆王·尾兽玉"
+        },
+        "desc": {
+          "source": "Ataca até 9 inimigos, causando [Queda] a um inimigo aleatório. Esta habilidade tem bônus extra de [Crítico], causa [30%] de dano extra a ninjas com [Imunidade a Perseguição] e, sempre que é usada, aumenta o dano da [Esotérica] de Han em [10%], podendo acumular.",
+          "translation": "攻击敌阵营至多9体敌人，随机敌人造成[倒地]。此技能拥有额外[暴击]加成，对[免疫追打状态]忍者提升[30%]的伤害。此技能每次使用提升汉[10%]的[奥义]伤害（可叠加）。"
+        }
+      }
+    }
+  }
+}

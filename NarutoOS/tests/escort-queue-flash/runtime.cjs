@@ -182,6 +182,37 @@ app.whenReady().then(async () => {
     assert.equal(state.panel.acceptClicks, 1);
     console.log('PASS free S refresh, one S acceptance, safe continuation after stop, and same-window skip');
 
+    for (const region of ['cn', 'br']) {
+      await call('reset', region);
+      await call('panel', 'list|accept|63|0|1');
+      await call('startAssistantS', `${region}|0`);
+      state = await until(current => current.panel.acceptClicks === 1, `${region}: role A did not accept a free S card`);
+      assert.deepEqual(state.panel.grades, [4]);
+      await call('transit', 'active|63||4');
+      await until(current => current.panel.advanceClicks === 1, `${region}: role A did not depart`);
+      await call('transit', 'ended|63||4|completed');
+      await until(current => current.assistantStatus.includes('本单已结束'), `${region}: delivery receipt was not observed`);
+      await call('transit', 'none');
+      await call('popup', region === 'br' ? 'pt' : '');
+      await until(current => current.rewardClicks === 1, `${region}: role A did not confirm the native reward`);
+      await call('closePopup');
+      await call('finishPopupClose');
+      await until(current => current.assistantStatus.includes('S 镖单已送达'), `${region}: role A did not finish`);
+
+      await call('removeAssistant');
+      await call('panel', 'clear|accept|64|0|1');
+      await call('startAssistantS', `${region}|0`);
+      state = await until(current => current.assistantStatus.includes('已接过一单 S 镖') || current.panel.acceptClicks > 1,
+        `${region}: rebuilt assistant did not finish or attempt a new S order`);
+      assert.equal(state.panel.acceptClicks, 1, `${region}: rebuilt assistant accepted another S order for role A`);
+      assert.equal(state.panel.opens, 0, `${region}: rebuilt assistant reopened the escort panel for role A`);
+      assert.match(state.assistantStatus, /已接过一单 S 镖/);
+
+      await call('startAssistantS', `${region}|1`);
+      await until(current => current.panel.acceptClicks === 2, `${region}: role B did not accept its own S order`);
+      console.log(`PASS ${region.toUpperCase()} assistant keeps S progress after HUD rebuild and allows another role to accept`);
+    }
+
     await call('reset');
     await call('panel', 'list|accept|71|0|1||paid');
     await call('start', 'escortS,next');

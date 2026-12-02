@@ -1,0 +1,679 @@
+{
+  "id": "naruto-ninja-target-40-zh-CN-v1",
+  "rootId": "11011711",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11011711": {
+        "name": {
+          "source": "Madara Uchiha",
+          "translation": "宇智波斑"
+        },
+        "title": {
+          "source": "[Jinchuuriki da Dez Caudas]",
+          "translation": "[十尾人柱力]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21011711": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com uma alta chance de lançar Combo de 7 e causar <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，大概率发动7连击并造成<font color=\"#4dc831\">倒地</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21011712": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com uma alta chance de lançar Combo de 7 e causar <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，大概率发动7连击并造成<font color=\"#4dc831\">倒地</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21011713": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com uma alta chance de lançar Combo de 7 e causar <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，大概率发动7连击并造成<font color=\"#4dc831\">倒地</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21011714": {
+        "name": {
+          "source": "Ataque da Esfera da Busca da Verdade",
+          "translation": "求道玉攻击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font> e causa <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font>, ignorando parte da Defesa e Resistência e podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">倒地</font>和<font color=\"#4dc831\">定身</font>。此技能无视一定防御与抗性，每回合至多触发2次。"
+        }
+      },
+      "21011715": {
+        "name": {
+          "source": "Arte Sábia: Relâmpago Yin",
+          "translation": "仙法·阴遁雷派"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano a <font color=\"#4dc831\">4</font> inimigos e <font color=\"#4dc831\">Paralisia</font>.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌小队随机<font color=\"#4dc831\">4</font>体造成伤害和<font color=\"#4dc831\">麻痹</font>。"
+        }
+      },
+      "21011716": {
+        "name": {
+          "source": "Crepúsculo do Limbo",
+          "translation": "轮墓·边狱"
+        },
+        "desc": {
+          "source": "Imunidade a qualquer <font color=\"#4dc831\">status negativo</font>, e tem uma certa chance de se esquivar a todos os tipos de ataques inimigos.",
+          "translation": "此忍者免疫所有<font color=\"#4dc831\">不良状态</font>，且一定概率闪避敌人所有类型的攻击。"
+        }
+      },
+      "21011717": {
+        "name": {
+          "source": "Crepúsculo do Limbo (Esquiva)",
+          "translation": "轮墓·边狱（闪避）"
+        },
+        "desc": {
+          "source": "Esquiva dos ataques inimigos (a chance começa em 0)",
+          "translation": "此忍者闪避敌人攻击（初始0概率）。"
+        }
+      },
+      "21011718": {
+        "name": {
+          "source": "Meteoro do Horizonte",
+          "translation": "天涯流星"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> até o fim da rodada a até 9 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多9体造成伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制不良状态免疫</font>至回合结束，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21011719": {
+        "name": {
+          "source": "Status de Violência",
+          "translation": "暴走状态"
+        },
+        "desc": {
+          "source": "Antes de lançar a Esotérica, obtém o <font color=\"#4dc831\">status de Violência</font>.",
+          "translation": "奥义前触发，使自身获得<font color=\"#4dc831\">暴走状态</font>。"
+        }
+      },
+      "21211711": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com grnade chance de lançar Combo de 7, causa <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas e <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência nv. 1</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，大概率发动7连击并造成<font color=\"#4dc831\">倒地</font>和无法被驱散或者免疫的<font color=\"#4dc831\">点燃</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">1级暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21211712": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com grnade chance de lançar Combo de 7, causa <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas e <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência nv. 1</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，大概率发动7连击并造成<font color=\"#4dc831\">倒地</font>和无法被驱散或者免疫的<font color=\"#4dc831\">点燃</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">1级暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21211713": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com grnade chance de lançar Combo de 7, causa <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas e <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência nv. 1</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，大概率发动7连击并造成<font color=\"#4dc831\">倒地</font>和无法被驱散或者免疫的<font color=\"#4dc831\">点燃</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">1级暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21211714": {
+        "name": {
+          "source": "Ataque da Esfera da Busca da Verdade",
+          "translation": "求道玉攻击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font> e causa dano aumentado em 20%, <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font>, ignorando parte da Defesa e Resistência e podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成提升20%的伤害以及<font color=\"#4dc831\">倒地</font>和<font color=\"#4dc831\">定身</font>。此技能无视一定防御与抗性，每回合至多触发2次。"
+        }
+      },
+      "21211715": {
+        "name": {
+          "source": "Arte Sábia: Relâmpago Yin",
+          "translation": "仙法·阴遁雷派"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano a <font color=\"#4dc831\">6</font> inimigos e <font color=\"#4dc831\">Paralisia</font>.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌小队随机<font color=\"#4dc831\">6</font>体造成伤害和<font color=\"#4dc831\">麻痹</font>。"
+        }
+      },
+      "21211716": {
+        "name": {
+          "source": "Crepúsculo do Limbo",
+          "translation": "轮墓·边狱"
+        },
+        "desc": {
+          "source": "Imunidade a qualquer <font color=\"#4dc831\">status negativo</font>, e tem uma certa chance de se esquivar a todos os tipos de ataques inimigos. Também aumenta sua própria Defesa e Resistência em 15%.",
+          "translation": "此忍者免疫所有<font color=\"#4dc831\">不良状态</font>，且一定概率闪避敌人所有类型的攻击。同时自身提升15%的防御与抗性。"
+        }
+      },
+      "21211718": {
+        "name": {
+          "source": "Meteoro do Horizonte",
+          "translation": "天涯流星"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> até o fim da rodada a até 12 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多12体造成伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制不良状态免疫</font>至回合结束，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21211719": {
+        "name": {
+          "source": "Status de Violência",
+          "translation": "暴走状态"
+        },
+        "desc": {
+          "source": "Antes de lançar a Esotérica, obtém o <font color=\"#4dc831\">status de Violência nv. 1</font>.",
+          "translation": "奥义前触发，使自身获得<font color=\"#4dc831\">1级暴走状态</font>。"
+        }
+      },
+      "21311711": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, lança Combo de 7 <font color=\"#4dc831\">Na Certa</font>, causa <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas e <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência nv. 2</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，必定发动7连击并造成<font color=\"#4dc831\">倒地</font>和无法被驱散或者免疫的<font color=\"#4dc831\">点燃</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">2级暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21311712": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, lança Combo de 7 <font color=\"#4dc831\">Na Certa</font>, causa <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas e <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência nv. 2</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，必定发动7连击并造成<font color=\"#4dc831\">倒地</font>和无法被驱散或者免疫的<font color=\"#4dc831\">点燃</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">2级暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21311713": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, lança Combo de 7 <font color=\"#4dc831\">Na Certa</font>, causa <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas e <font color=\"#4dc831\">Queda</font>. Também ganha <font color=\"#4dc831\">Violência nv. 2</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，必定发动7连击并造成<font color=\"#4dc831\">倒地</font>和无法被驱散或者免疫的<font color=\"#4dc831\">点燃</font>。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">2级暴走状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21311714": {
+        "name": {
+          "source": "Ataque da Esfera da Busca da Verdade",
+          "translation": "求道玉攻击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font> e causa dano aumentado em 20%, <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font>, além de ganhar 1 ataque comum extra. Esta habilidade ignora parte da Defesa e Resistência e pode ser lançada até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成提升20%的伤害以及<font color=\"#4dc831\">倒地</font>和<font color=\"#4dc831\">定身</font>，同时自身获得1次额外的普攻机会。此技能无视一定防御与抗性，每回合至多触发2次。"
+        }
+      },
+      "21311715": {
+        "name": {
+          "source": "Arte Sábia: Relâmpago Yin",
+          "translation": "仙法·阴遁雷派"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano a <font color=\"#4dc831\">6</font> inimigos e <font color=\"#4dc831\">Paralisia</font>. Quando sua própria Vida não é inferior a <font color=\"#4dc831\">50%</font>, o alcance se expande para <font color=\"#4dc831\">9</font> inimigos.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌阵营随机<font color=\"#4dc831\">6</font>体造成伤害和<font color=\"#4dc831\">麻痹</font>。当自身血量不低于<font color=\"#4dc831\">50%</font>时，范围将扩大至阵营<font color=\"#4dc831\">9</font>体。"
+        }
+      },
+      "21311716": {
+        "name": {
+          "source": "Crepúsculo do Limbo",
+          "translation": "轮墓·边狱"
+        },
+        "desc": {
+          "source": "Imunidade a qualquer <font color=\"#4dc831\">status negativo</font>, <font color=\"#4dc831\">Interrupção</font>, e tem uma certa chance de se esquivar a todos os tipos de ataques inimigos. Também aumenta sua própria Defesa e Resistência em 30%.",
+          "translation": "此忍者免疫所有<font color=\"#4dc831\">不良状态</font>和<font color=\"#4dc831\">打断</font>，且一定概率闪避敌人所有类型的攻击。同时自身提升30%的防御与抗性。"
+        }
+      },
+      "21311718": {
+        "name": {
+          "source": "Meteoro do Horizonte",
+          "translation": "天涯流星"
+        },
+        "desc": {
+          "source": "Causa dano aumentado em 30%, <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> a até 12 inimigos, até o fim da rodada, e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多12体造成提升30%的伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制不良状态免疫</font>至回合结束，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21311719": {
+        "name": {
+          "source": "Status de Violência",
+          "translation": "暴走状态"
+        },
+        "desc": {
+          "source": "Antes de lançar a Esotérica, obtém o <font color=\"#4dc831\">status de Violência nv. 2</font>.",
+          "translation": "奥义前触发，使自身获得<font color=\"#4dc831\">2级暴走状态</font>。"
+        }
+      },
+      "21411711": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com certa chance de lançar Combo de 7, causar <font color=\"#4dc831\">Queda</font> e diminuir seu próprio resfriamento em 1 rodada. Também ganha <font color=\"#4dc831\">Violência Y nv. 2</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，一定概率发动7连击并造成<font color=\"#4dc831\">倒地</font>，并降低自身奥义冷却1。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">2级暴走Y状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21411712": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com certa chance de lançar Combo de 7, causar <font color=\"#4dc831\">Queda</font> e diminuir seu próprio resfriamento em 1 rodada. Também ganha <font color=\"#4dc831\">Violência Y nv. 2</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，一定概率发动7连击并造成<font color=\"#4dc831\">倒地</font>，并降低自身奥义冷却1。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">2级暴走Y状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21411713": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja inimigo com a vida mais baixa, com certa chance de lançar Combo de 7, causar <font color=\"#4dc831\">Queda</font> e diminuir seu próprio resfriamento em 1 rodada. Também ganha <font color=\"#4dc831\">Violência Y nv. 2</font> por 1 rodada antes de soltar sua Esotérica. Esta habilidade ignora Zombaria e Provocação.",
+          "translation": "攻击生命最低的敌方忍者，一定概率发动7连击并造成<font color=\"#4dc831\">倒地</font>，并降低自身奥义冷却1。且自身释放奥义前获得持续1回合的<font color=\"#4dc831\">2级暴走Y状态</font>。此技能无视嘲讽和挑衅。"
+        }
+      },
+      "21411714": {
+        "name": {
+          "source": "Ataque da Esfera da Busca da Verdade",
+          "translation": "求道玉攻击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font> e causa <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font> até o final da próxima rodada. Esta habilidade ignora parte da Defesa e Resistência.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">倒地</font>和持续至下一回合结束的<font color=\"#4dc831\">定身</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21411715": {
+        "name": {
+          "source": "Arte Sábia: Relâmpago Yin",
+          "translation": "仙法·阴遁雷派"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano a <font color=\"#4dc831\">2</font> inimigos e <font color=\"#4dc831\">Paralisia</font>; também reduz a Defesa e a Resistência do alvo em 5% (acumulável).",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌小队随机<font color=\"#4dc831\">2</font>体造成伤害和<font color=\"#4dc831\">麻痹</font>，并使目标降低5%的防御与抗性（可叠加）。"
+        }
+      },
+      "21411716": {
+        "name": {
+          "source": "Crepúsculo do Limbo",
+          "translation": "轮墓·边狱"
+        },
+        "desc": {
+          "source": "Imunidade a qualquer <font color=\"#4dc831\">status negativo</font>, e tem uma certa chance de se esquivar a todos os tipos de ataques inimigos. Ao mesmo tempo, para cada 10 pontos de Chakra ativamente consumidos pelos membros da equipe, o próprio ataque e Ninjutsu de Madara Uchiha aumenta em 5%.",
+          "translation": "此忍者免疫所有<font color=\"#4dc831\">不良状态</font>，且一定概率闪避敌人所有类型的攻击。同时己方小队成员每主动消耗10点查克拉则提升宇智波斑自身5%的攻击和忍术。"
+        }
+      },
+      "21411718": {
+        "name": {
+          "source": "Meteoro do Horizonte",
+          "translation": "天涯流星"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> a até 9 inimigos por 1 rodada, e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多9体造成伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制不良状态免疫</font>1回合，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21411719": {
+        "name": {
+          "source": "Status de Violência",
+          "translation": "暴走状态"
+        },
+        "desc": {
+          "source": "Antes de lançar a Esotérica, obtém o <font color=\"#4dc831\">status de Violência Y nv. 2</font>.",
+          "translation": "奥义前触发，使自身获得<font color=\"#4dc831\">2级暴走状态Y</font>。"
+        }
+      },
+      "21511714": {
+        "name": {
+          "source": "Ataque da Esfera da Busca da Verdade",
+          "translation": "求道玉攻击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Repelimento</font> e causa <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font> por 2 rodadas. Esta habilidade ignora parte da Defesa e Resistência.",
+          "translation": "<font color=\"#4dc831\">追打击退</font>的敌人，造成<font color=\"#4dc831\">倒地</font>和持续2回合的<font color=\"#4dc831\">定身</font>。此技能无视一定防御与抗性。"
+        }
+      },
+      "21511715": {
+        "name": {
+          "source": "Arte Sábia: Relâmpago Yin",
+          "translation": "仙法·阴遁雷派"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano a <font color=\"#4dc831\">3</font> inimigos e <font color=\"#4dc831\">Paralisia</font>; também reduz a Defesa e a Resistência do alvo em 8% (acumulável). Quando sua Vida não é inferior a <font color=\"#4dc831\">50%</font>, a <font color=\"#4dc831\">Paralisia</font> causada não pode ser imune ou dissipada.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌小队随机<font color=\"#4dc831\">3</font>体造成伤害和<font color=\"#4dc831\">麻痹</font>，并使目标降低8%的防御与抗性（可叠加）。当自身血量不低于<font color=\"#4dc831\">50%</font>时，造成的<font color=\"#4dc831\">麻痹</font>将不可免疫及驱散。"
+        }
+      },
+      "21511716": {
+        "name": {
+          "source": "Crepúsculo do Limbo",
+          "translation": "轮墓·边狱"
+        },
+        "desc": {
+          "source": "O ataque deste ninja acerta na certa, e tem Imunidade a qualquer <font color=\"#4dc831\">status negativo</font>, além de possuir uma certa chance de se esquivar a todos os tipos de ataques inimigos. Ao mesmo tempo, para cada 10 pontos de Chakra ativamente consumidos pelos membros da equipe, o próprio ataque e Ninjutsu de Madara Uchiha aumenta em 10%.",
+          "translation": "此忍者攻击<font color=\"#4dc831\">必中</font>并免疫所有<font color=\"#4dc831\">不良状态</font>，且一定概率闪避敌人所有类型的攻击。同时己方小队成员每主动消耗10点查克拉提升宇智波斑自身10%的攻击和忍术。"
+        }
+      },
+      "21511718": {
+        "name": {
+          "source": "Meteoro do Horizonte",
+          "translation": "天涯流星"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> a até 9 inimigos, até o fim da próxima rodada e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多9体造成伤害和<font color=\"#4dc831\">4连击</font>并<font color=\"#4dc831\">压制不良状态免疫</font>至下一回合结束，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21611715": {
+        "name": {
+          "source": "Arte Sábia: Relâmpago Yin",
+          "translation": "仙法·阴遁雷派"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano a <font color=\"#4dc831\">9</font> inimigos e <font color=\"#4dc831\">Paralisia</font>.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌阵营随机<font color=\"#4dc831\">9</font>体造成伤害和<font color=\"#4dc831\">麻痹</font>。"
+        }
+      },
+      "21711715": {
+        "name": {
+          "source": "Arte Sábia: Relâmpago Yin",
+          "translation": "仙法·阴遁雷派"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano a <font color=\"#4dc831\">3</font> inimigos e <font color=\"#4dc831\">Paralisia</font> que não pode ser imune ou dissipada; também reduz a Defesa e a Resistência do alvo em 8% (acumulável).",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌小队随机<font color=\"#4dc831\">3</font>体造成伤害和不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，并使目标降低8%的防御与抗性（可叠加）。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "2": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法行动，持续2回合。"
+        }
+      },
+      "3": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status até o fim da próxima rodada.",
+          "translation": "不良状态，此状态下无法行动，持续至下一回合结束。"
+        }
+      },
+      "4": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续2回合。"
+        }
+      },
+      "9": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status por 2 rodadas. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续2回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "21": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "45": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] é desativada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力。"
+        }
+      },
+      "46": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至回合结束。"
+        }
+      },
+      "47": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续1回合。"
+        }
+      },
+      "48": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada. O efeito dura até o final da próxima rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至下回合结束。"
+        }
+      },
+      "88": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 30% e a Esquiva 50%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升30%，且闪避提升50%。"
+        }
+      },
+      "89": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 30% e a Esquiva 50%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升30%，且闪避提升50%。"
+        }
+      },
+      "90": {
+        "keys": {
+          "source": "Violência nv. 1",
+          "translation": "1级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 35% e a Esquiva 55%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升35%，且闪避提升55%。"
+        }
+      },
+      "91": {
+        "keys": {
+          "source": "Violência nv. 1",
+          "translation": "1级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 35% e a Esquiva 55%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升35%，且闪避提升55%。"
+        }
+      },
+      "92": {
+        "keys": {
+          "source": "Violência nv. 2",
+          "translation": "2级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 40% e a Esquiva 60%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升40%，且闪避提升60%。"
+        }
+      },
+      "93": {
+        "keys": {
+          "source": "Violência nv. 2",
+          "translation": "2级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 40% e a Esquiva 60%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升40%，且闪避提升60%。"
+        }
+      },
+      "94": {
+        "keys": {
+          "source": "Violência Y nv. 2",
+          "translation": "2级暴走Y"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 30% e a Esquiva 35%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升30%，且闪避提升35%。"
+        }
+      },
+      "95": {
+        "keys": {
+          "source": "Violência Y nv. 2",
+          "translation": "2级暴走Y"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 30% e a Esquiva 35%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升30%，且闪避提升35%。"
+        }
+      },
+      "96": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 30% e a Esquiva 50%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升30%，且闪避提升50%。"
+        }
+      },
+      "97": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 30% e a Esquiva 50%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升30%，且闪避提升50%。"
+        }
+      },
+      "98": {
+        "keys": {
+          "source": "Violência nv. 1",
+          "translation": "1级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 35% e a Esquiva 55%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升35%，且闪避提升55%。"
+        }
+      },
+      "99": {
+        "keys": {
+          "source": "Violência nv. 1",
+          "translation": "1级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 35% e a Esquiva 55%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升35%，且闪避提升55%。"
+        }
+      },
+      "100": {
+        "keys": {
+          "source": "Violência nv. 2",
+          "translation": "2级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 40% e a Esquiva 60%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升40%，且闪避提升60%。"
+        }
+      },
+      "101": {
+        "keys": {
+          "source": "Violência nv. 2",
+          "translation": "2级暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 40% e a Esquiva 60%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升40%，且闪避提升60%。"
+        }
+      },
+      "102": {
+        "keys": {
+          "source": "Violência Y nv. 2",
+          "translation": "2级暴走Y"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 30% e a Esquiva 35%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升30%，且闪避提升35%。"
+        }
+      },
+      "103": {
+        "keys": {
+          "source": "Violência Y nv. 2",
+          "translation": "2级暴走Y"
+        },
+        "desc": {
+          "source": "Exclusivo de Madara [Jinchuuriki da Dez Caudas]. Neste status seu Ataque e Ninjutsu sobem 30% e a Esquiva 35%.",
+          "translation": "宇智波斑[十尾人柱力]专属，此状态下宇智波斑自身攻击和忍术提升30%，且闪避提升35%。"
+        }
+      }
+    }
+  }
+}

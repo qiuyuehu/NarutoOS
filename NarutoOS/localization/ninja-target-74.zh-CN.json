@@ -1,0 +1,109 @@
+{
+  "id": "naruto-ninja-target-74-zh-CN-v1",
+  "rootId": "11002421",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11002421": {
+        "name": {
+          "source": "Hiruzen Sarutobi",
+          "translation": "猿飞日斩"
+        },
+        "title": {
+          "source": "[Reanimação]",
+          "translation": "[秽土转生]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21002421": {
+        "name": {
+          "source": "Ataque com Bastão Adamantino",
+          "translation": "金刚如意攻击"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21002422": {
+        "name": {
+          "source": "Ataque com Bastão Adamantino",
+          "translation": "金刚如意攻击"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21002423": {
+        "name": {
+          "source": "Ataque com Bastão Adamantino",
+          "translation": "金刚如意攻击"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21002424": {
+        "name": {
+          "source": "Estilo Fogo: Bomba do Dragão Flamejante",
+          "translation": "火遁·火龙炎弹"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 30</font>, causa dano e <font color=\"#4dc831\">Chamas</font> a 4 inimigos.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对敌随机4体造成伤害并附带<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21002425": {
+        "name": {
+          "source": "Vontade de Ferro",
+          "translation": "顽强的意志"
+        },
+        "desc": {
+          "source": "Por cada 1% de vida perdida, a defesa e a resistência aumentam 1.5%.",
+          "translation": "此忍者每存在损失1%的生命，提升自身1.5%的防御和抗性。"
+        }
+      },
+      "21002426": {
+        "name": {
+          "source": "Fortalecimento dos Cinco Estilos",
+          "translation": "五遁忍者强化"
+        },
+        "desc": {
+          "source": "O Ninjutsu e Ataque de até 9 ninjas do grupo aumentam em 40% por 5 rodadas. (Não pode ser acumulado com habilidades de fortalecimento de estilos do personagem principal.) Adicionalmente, Hiruzen Sarutobi pode receber bônus de atributos dos cinco elementos.",
+          "translation": "本阵营至多9个忍者的忍术与攻击提升40%，持续5回合（无法与主角遁术强化技能叠加）。此外猿飞日斩可接受全部五种元素属性的加成。"
+        }
+      },
+      "21002427": {
+        "name": {
+          "source": "Combo Jutsu Massivo de Cinco Estilos",
+          "translation": "五遁·大连弹之术"
+        },
+        "desc": {
+          "source": "Causa dano garantido de Água, Fogo, Vento, Relâmpago e Terra a até 9 inimigos e causa <font color=\"#4dc831\">Combo de 5</font> a todos os inimigos.",
+          "translation": "对敌阵营至多9体造成水、火、风、雷、土属性必中伤害，并对每个敌人造成<font color=\"#4dc831\">5连击</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      }
+    }
+  }
+}

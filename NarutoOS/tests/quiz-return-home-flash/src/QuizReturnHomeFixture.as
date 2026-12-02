@@ -287,9 +287,10 @@ package
 
         private function startQueue(brazil:Boolean, ids:Array):void
         {
-            factory = new DailyTaskFactory(brazil, owner, {});
+            factory = new DailyTaskFactory(brazil, owner);
+            var windowProgress:Object = {};
             queue = new DailyQueue(function(id:String, done:Function, progress:Function, hasNext:Boolean):IDailyTask {
-                return factory.create(id, done, progress);
+                return factory.create(id, done, progress, windowProgress);
             }, function(message:String):void {}, function(message:String):void { results.push(message); });
             factory.beginRound();
             queue.start(ids);

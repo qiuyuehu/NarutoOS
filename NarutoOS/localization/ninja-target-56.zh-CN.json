@@ -1,0 +1,349 @@
+{
+  "id": "naruto-ninja-target-56-zh-CN-v1",
+  "rootId": "11010111",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11010111": {
+        "name": {
+          "source": "Kinkaku e Ginkaku",
+          "translation": "金角·银角"
+        },
+        "title": {
+          "source": "[Irmãos Reunidos]",
+          "translation": "[兄弟集结]"
+        }
+      },
+      "11010112": {
+        "name": {
+          "source": "Kinkaku e Ginkaku",
+          "translation": "金角·银角"
+        },
+        "title": {
+          "source": "[Irmãos Reunidos]",
+          "translation": "[兄弟集结]"
+        }
+      },
+      "11010221": {
+        "name": {
+          "source": "Kinkaku e Ginkaku",
+          "translation": "金角·银角"
+        },
+        "title": {
+          "source": "[Irmãos Reunidos]",
+          "translation": "[兄弟集结]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21010111": {
+        "name": {
+          "source": "Bashosen: Ataque dos 5 Elementos",
+          "translation": "芭蕉扇·五行攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja com a Vida mais baixa, causando dano de relâmpago, infligindo <font color=\"#4dc831\">Voo</font> e reduzindo <font color=\"#4dc831\">20%</font> da <font color=\"#4dc831\">Defesa</font> (acumulável). Esta habilidade ignora a Zombaria e a Provocação.",
+          "translation": "攻击血量最低的忍者造成雷属性伤害，造成<font color=\"#4dc831\">大浮空</font>并降低<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">防御</font>（可叠加）。此技能无视嘲讽及挑衅。"
+        }
+      },
+      "21010112": {
+        "name": {
+          "source": "Bashosen: Ataque dos 5 Elementos",
+          "translation": "芭蕉扇·五行攻击"
+        },
+        "desc": {
+          "source": "Ataca o ninja com a Vida mais baixa, causando dano de Água, infligindo <font color=\"#4dc831\">Repelimento</font> e reduzindo <font color=\"#4dc831\">10%</font> do <font color=\"#4dc831\">Ataque</font> e do <font color=\"#4dc831\">Ninjutsu</font> (acumulável). Esta habilidade ignora a Zombaria e a Provocação.",
+          "translation": "攻击血量最低的忍者造成水属性伤害，造成<font color=\"#4dc831\">击退</font>并降低<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>（可叠加）。此技能无视嘲讽及挑衅。"
+        }
+      },
+      "21010113": {
+        "name": {
+          "source": "Bashosen: Ataque dos 5 Elementos",
+          "translation": "芭蕉扇·五行攻击"
+        },
+        "desc": {
+          "source": "Causa dano de <font color=\"#4dc831\">Relâmpago</font>, <font color=\"#4dc831\">Água</font> ou <font color=\"#4dc831\">Fogo</font>  aleatoriamente <font color=\"#4dc831\">na certa</font>. Quando substituído por Ginkaku, o Ataque Comum se torna <font color=\"#4dc831\">Ataque de Shichiseiken</font>.",
+          "translation": "随机造成<font color=\"#4dc831\">雷</font>、<font color=\"#4dc831\">水</font>或<font color=\"#4dc831\">火</font>属性的<font color=\"#4dc831\">必中</font>伤害。换为银角上场后，普攻替换为<font color=\"#4dc831\">七星剑攻击</font>。"
+        }
+      },
+      "21010114": {
+        "name": {
+          "source": "Ataque da Corda Koukinjou",
+          "translation": "愰金绳攻击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> ou <font color=\"#4dc831\">Queda</font> e tem <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> até o final da rodada; causa <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Marca Kizuna</font>. Quando substituído por Ginkaku, a perseguição é substituída por <font color=\"#4dc831\">Benihisago: Atração</font>.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>或<font color=\"#4dc831\">倒地</font>的敌人并<font color=\"#4dc831\">压制不良状态免疫</font>持续至回合结束，造成<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">定身</font>及<font color=\"#4dc831\">言灵标记</font>。换为银角上场后，追打替换为<font color=\"#4dc831\">红葫芦·吸引</font>。"
+        }
+      },
+      "21010115": {
+        "name": {
+          "source": "Força da Terra Impura",
+          "translation": "秽土之力"
+        },
+        "desc": {
+          "source": "Kinkaku e Ginkaku, ressuscitam na rodada após sua morte com <font color=\"#4dc831\">20%</font> de Vida.",
+          "translation": "此忍者从战败的回合起，下个回合开始时将复活，拥有<font color=\"#4dc831\">20%</font>的血量。"
+        }
+      },
+      "21010116": {
+        "name": {
+          "source": "Chakra da Bijuu",
+          "translation": "尾兽查克拉"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Kinkaku</font> entra nas rodadas ímpares, e <font color=\"#4dc831\">Ginkaku</font> nas rodadas pares. E a partir da 2ª rodada, no início de cada rodada, Kinkaku e Ginkaku restauram <font color=\"#4dc831\">15%</font> do Limite de Vida, obtendo <font color=\"#4dc831\">Violência</font>.",
+          "translation": "奇数回合时为<font color=\"#4dc831\">金角</font>上场，偶数回合时为<font color=\"#4dc831\">银角</font>上场。且从第2回合开始起，每回合开始时金角、银角将回复自身最大生命<font color=\"#4dc831\">15%</font>的血量，并获得<font color=\"#4dc831\">暴走</font>状态。"
+        }
+      },
+      "21010117": {
+        "name": {
+          "source": "Dois Raios nas Nuvens",
+          "translation": "云层中的两道光芒"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 4</font> a 7 inimigos e <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> ao inimigo selecionado até o fim da rodada seguinte. Quando Ginkaku entrar, o <font color=\"#4dc831\">Efeito da Esotérica</font> também é substituída.",
+          "translation": "对敌方阵营7体造成伤害及<font color=\"#4dc831\">4连击</font>，选定敌人额外造成<font color=\"#4dc831\">倒地</font>并<font color=\"#4dc831\">压制追打状态免疫</font>持续至下回合结束。银角上场后将替换<font color=\"#4dc831\">奥义效果</font>。"
+        }
+      },
+      "21010118": {
+        "name": {
+          "source": "Chakra da Bijuu",
+          "translation": "尾兽查克拉"
+        },
+        "desc": {
+          "source": "Kinkaku tem Imunidade a <font color=\"#4dc831\">Status negativos</font>; em cada vez que causa dano, aumenta seu <font color=\"#4dc831\">Ninjutsu</font> em <font color=\"#4dc831\">15%</font> e diminui a <font color=\"#4dc831\">Resistência</font> em <font color=\"#4dc831\">5%</font>.",
+          "translation": "金角免疫<font color=\"#4dc831\">不良状态</font>，且每次造成伤害时，将提升自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">忍术</font>，降低<font color=\"#4dc831\">5%</font>的<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21010119": {
+        "name": {
+          "source": "Dois Raios nas Nuvens",
+          "translation": "云层中的两道光芒"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 4</font> a 7 inimigos e <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> ao inimigo selecionado até o fim da rodada seguinte. Quando Ginkaku entrar, o <font color=\"#4dc831\">Efeito da Esotérica</font> também é substituída.",
+          "translation": "对敌方阵营7体造成伤害及<font color=\"#4dc831\">4连击</font>，选定敌人额外造成<font color=\"#4dc831\">倒地</font>并<font color=\"#4dc831\">压制追打状态免疫</font>持续至下回合结束。银角上场后将替换<font color=\"#4dc831\">奥义效果</font>。"
+        }
+      },
+      "21010211": {
+        "name": {
+          "source": "Ataque de Shichiseiken",
+          "translation": "七星剑攻击"
+        },
+        "desc": {
+          "source": "Ataca inimigos de uma linha horizontal com grande chance de causar <font color=\"#4dc831\">Queda</font>. Esta habilidade aumenta os danos de alvos com a <font color=\"#4dc831\">Marca Kizuna</font> em <font color=\"#4dc831\">30%</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">倒地</font>。此技能对存在<font color=\"#4dc831\">言灵标记</font>目标提升<font color=\"#4dc831\">30%</font>的伤害。"
+        }
+      },
+      "21010212": {
+        "name": {
+          "source": "Ataque de Shichiseiken",
+          "translation": "七星剑攻击"
+        },
+        "desc": {
+          "source": "Ataca inimigos de uma linha horizontal com grande chance de causar <font color=\"#4dc831\">Queda</font>. Esta habilidade aumenta os danos de alvos com a <font color=\"#4dc831\">Marca Kizuna</font> em <font color=\"#4dc831\">30%</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">倒地</font>。此技能对存在<font color=\"#4dc831\">言灵标记</font>目标提升<font color=\"#4dc831\">30%</font>的伤害。"
+        }
+      },
+      "21010213": {
+        "name": {
+          "source": "Ataque de Shichiseiken",
+          "translation": "七星剑攻击"
+        },
+        "desc": {
+          "source": "Ataca inimigos de uma linha horizontal com grande chance de causar <font color=\"#4dc831\">Queda</font>. Esta habilidade aumenta os danos de alvos com a <font color=\"#4dc831\">Marca Kizuna</font> em <font color=\"#4dc831\">30%</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">倒地</font>。此技能对存在<font color=\"#4dc831\">言灵标记</font>目标提升<font color=\"#4dc831\">30%</font>的伤害。"
+        }
+      },
+      "21010214": {
+        "name": {
+          "source": "Benihisago: Atração",
+          "translation": "红葫芦·吸引"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> ou <font color=\"#4dc831\">Queda</font>, causando <font color=\"#4dc831\">Flutuação</font> e rouba o número atual de Ataques Comuns do alvo. Se o alvo tiver a <font color=\"#4dc831\">Marca Kizuna</font>, o efeito muda para Transferir o alvo por 1 rodada. (Depois de acionar a transferência, Ginkaku não pode usar habilidades de <font color=\"#4dc831\">Perseguição</font> até o final da rodada.)",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>或<font color=\"#4dc831\">倒地</font>的敌人，造成<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">打断</font>并夺取目标当前普攻次数。若目标存在<font color=\"#4dc831\">言灵标记</font>时，则效果变更为转移目标1回合。（触发转移后，银角将无法使用<font color=\"#4dc831\">追打类</font>技能持续至回合结束。）"
+        }
+      },
+      "21010215": {
+        "name": {
+          "source": "Força da Terra Impura",
+          "translation": "秽土之力"
+        },
+        "desc": {
+          "source": "Este ninja ressuscita na rodada após sua morte com <font color=\"#4dc831\">20%</font> de Vida.",
+          "translation": "此忍者从战败的回合起，下个回合开始时将复活，拥有<font color=\"#4dc831\">20%</font>的血量。"
+        }
+      },
+      "21010216": {
+        "name": {
+          "source": "Chakra da Bijuu",
+          "translation": "尾兽查克拉"
+        },
+        "desc": {
+          "source": "Aciona no início de uma rodada ímpar, substitui por Kinkaku, recupera <font color=\"#4dc831\">15%</font> do Limite de Vida, e obtém <font color=\"#4dc831\">Violência</font>.",
+          "translation": "奇数回合开始时触发，换为金角上场，回复自身最大生命<font color=\"#4dc831\">15%</font>的血量，并获得<font color=\"#4dc831\">暴走</font>状态。"
+        }
+      },
+      "21010217": {
+        "name": {
+          "source": "Dois Raios nas Nuvens",
+          "translation": "云层中的两道光芒"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">Na Certa</font> e <font color=\"#4dc831\">Combo de 4</font> a 7 inimigos, com <font color=\"#4dc831\">Queda</font> ao inimigo escolhido e causa <font color=\"#4dc831\">50%</font> de Dano de Choque em um raio de 2 espaços ao redor.",
+          "translation": "对敌方阵营7体造成<font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">4连击</font>，选定敌人额外造成<font color=\"#4dc831\">倒地</font>并对周围2格范围内造成<font color=\"#4dc831\">50%</font>的震伤。"
+        }
+      },
+      "21010219": {
+        "name": {
+          "source": "Chakra da Bijuu",
+          "translation": "尾兽查克拉"
+        },
+        "desc": {
+          "source": "Ginkaku tem Imunidade a <font color=\"#4dc831\">Status negativos</font>; em cada vez que causa dano, aumenta seu <font color=\"#4dc831\">Ataque</font> em <font color=\"#4dc831\">15%</font> e diminui a <font color=\"#4dc831\">Defesa</font> em <font color=\"#4dc831\">5%</font>.",
+          "translation": "银角免疫<font color=\"#4dc831\">不良状态</font>，且每次造成伤害时，将提升自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">攻击</font>，降低<font color=\"#4dc831\">5%</font>的<font color=\"#4dc831\">防御</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "46": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至回合结束。"
+        }
+      },
+      "53": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da próxima rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至下回合结束。"
+        }
+      },
+      "209": {
+        "keys": {
+          "source": "Ataque de Shichiseiken",
+          "translation": "七星剑攻击"
+        },
+        "desc": {
+          "source": "Ataca inimigos de uma linha horizontal com grande chance de causar [Queda]. Esta habilidade aumenta os danos de alvos com a [Marca Kizuna] em [30%].",
+          "translation": "攻击随机一横行的敌人，大概率造成[倒地]。此技能对存在[言灵标记]目标提升[30%]的伤害。"
+        }
+      },
+      "210": {
+        "keys": {
+          "source": "Benihisago: Atração",
+          "translation": "红葫芦·吸引"
+        },
+        "desc": {
+          "source": "Persegue inimigos com [Flutuação] ou [Queda], causando [Flutuação], [Interrupção] e rouba o número atual de Ataques Comuns do alvo. Se o alvo tiver a [Marca Kizuna], o efeito muda para Transferir o alvo por 1 rodada. (Depois de acionar a transferência, Ginkaku não pode usar habilidades de [Perseguição] até o final da rodada.)",
+          "translation": "[追打小浮空]或[倒地]的敌人，造成[小浮空]、[打断]并夺取目标当前普攻次数。若目标存在[言灵标记]时，则效果变更为转移目标1回合。（触发转移后，银角将无法使用[追打类]技能持续至回合结束。）"
+        }
+      },
+      "211": {
+        "keys": {
+          "source": "Marca Kizuna",
+          "translation": "言灵标记"
+        },
+        "desc": {
+          "source": "Status negativo. Sob este status, reduz a Chance de Combo em [30%] até o fim da próxima rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下连击率将降低[30%]持续至下回合结束。此状态无法被驱散及免疫。"
+        }
+      },
+      "212": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "Exclusivo de Kinkaku e Ginkaku [Irmãos Reunidos]. Habilidades de [Perseguição] têm acerto [na certa]. Sob o status de [Violência], Ginkaku curará a si mesmo a uma taxa de [35%] ao causar dano, e Kinkaku causará [Marca Kizuna] ao atacante ao ser atacado.",
+          "translation": "金角·银角[兄弟集结]专属，[追打]类技能[必中]。[暴走]状态下银角造成伤害时将以[35%]的比率医疗自身。[暴走]状态下金角在受到攻击时将对攻击方造成[言灵标记]。"
+        }
+      },
+      "213": {
+        "keys": {
+          "source": "Relâmpago",
+          "translation": "雷属性"
+        },
+        "desc": {
+          "source": "Ataca o ninja com a Vida mais baixa, causando dano de Relâmpago, infligindo [Voo] e reduzindo [20%] da [Defesa] (acumulável). Esta habilidade ignora a Zombaria e a Provocação.",
+          "translation": "攻击血量最低的忍者造成雷属性伤害，造成[大浮空]并降低[20%]的[防御]（可叠加）。此技能无视嘲讽及挑衅。"
+        }
+      },
+      "214": {
+        "keys": {
+          "source": "Água",
+          "translation": "水属性"
+        },
+        "desc": {
+          "source": "Ataca o ninja com a Vida mais baixa, causando dano de Água, infligindo [Repelimento] e reduzindo [10%] do [Ataque] e do [Ninjutsu] (acumulável). Esta habilidade ignora a Zombaria e a Provocação.",
+          "translation": "攻击血量最低的忍者造成水属性伤害，造成[击退]并降低[10%]的[攻击]及[忍术]（可叠加）。此技能无视嘲讽及挑衅。"
+        }
+      },
+      "215": {
+        "keys": {
+          "source": "Fogo",
+          "translation": "火属性"
+        },
+        "desc": {
+          "source": "Ataca o ninja com a Vida mais baixa, causando dano de Fogo, infligindo [Queda] e reduzindo [20%] da [Resistência] (acumulável). Esta habilidade ignora a Zombaria e a Provocação.",
+          "translation": "攻击血量最低的忍者造成火属性伤害，造成[倒地]并降低[20%]的[抗性]（可叠加）。此技能无视嘲讽及挑衅。"
+        }
+      },
+      "216": {
+        "keys": {
+          "source": "Kinkaku",
+          "translation": "金角"
+        },
+        "desc": {
+          "source": "Kinkaku tem Imunidade a [Status negativos]; em cada vez que causa dano, aumenta seu [Ninjutsu] em [15%] e diminui a [Resistência] em [5%].",
+          "translation": "免疫[不良状态]，且每次造成伤害时，将提升自身[15%]的[忍术]，降低[5%]的[抗性]。"
+        }
+      },
+      "217": {
+        "keys": {
+          "source": "Ginkaku",
+          "translation": "银角"
+        },
+        "desc": {
+          "source": "Ginkaku tem Imunidade a [Status negativos]; em cada vez que causa dano, aumenta seu [Ataque] em [15%] e diminui a [Defesa] em [5%].",
+          "translation": "免疫[不良状态]，且每次造成伤害时，将提升自身[15%]的[攻击]，降低[5%]的[防御]。"
+        }
+      },
+      "218": {
+        "keys": {
+          "source": "Efeito da Esotérica",
+          "translation": "奥义效果"
+        },
+        "desc": {
+          "source": "(Resfriamento inicial: [0 rodada]/Resfriamento da Esotérica: [2 rodadas]/Chakra: [40]) Causa dano [Na Certa] e [Combo de 4] a 7 inimigos, com [Queda] ao inimigo escolhido e causa [50%] de Dano de Choque em um raio de 2 espaços ao redor.",
+          "translation": "（进场冷却[0回合]/奥义冷却[2回合]/[40]查克拉）对敌方阵营7体造成[必中]伤害及[4连击]，选定敌人额外造成[倒地]并对周围2格范围内造成[50%]的震伤。"
+        }
+      }
+    }
+  }
+}

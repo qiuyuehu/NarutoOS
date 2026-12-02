@@ -1,0 +1,249 @@
+{
+  "id": "naruto-ninja-target-35-zh-CN-v1",
+  "rootId": "11016611",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11016611": {
+        "name": {
+          "source": "Madara Uchiha",
+          "translation": "宇智波斑"
+        },
+        "title": {
+          "source": "[Road to Ninja]",
+          "translation": "[忍者之路]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21016611": {
+        "name": {
+          "source": "Kamui: Transferência",
+          "translation": "神威·转移"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">1</font> inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Se o alvo estiver sujeito a <font color=\"#4dc831\">Imobilidade</font>, esta habilidade <font color=\"#4dc831\">sempre acerta</font> e remove o alvo por <font color=\"#4dc831\">1</font> rodada. Depois disso, não pode lançar habilidade de <font color=\"#4dc831\">Ataque Comum</font> até o final da rodada.",
+          "translation": "攻击随机<font color=\"#4dc831\">1</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>。若目标已存在<font color=\"#4dc831\">定身</font>，则此技能<font color=\"#4dc831\">必中</font>并移除目标<font color=\"#4dc831\">1</font>回合，之后自身无法使用<font color=\"#4dc831\">普攻</font>类技能持续至回合结束。"
+        }
+      },
+      "21016612": {
+        "name": {
+          "source": "Kamui: Transferência",
+          "translation": "神威·转移"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">1</font> inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Se o alvo estiver sujeito a <font color=\"#4dc831\">Imobilidade</font>, esta habilidade <font color=\"#4dc831\">sempre acerta</font> e remove o alvo por <font color=\"#4dc831\">1</font> rodada. Depois disso, não pode lançar habilidade de <font color=\"#4dc831\">Ataque Comum</font> até o final da rodada.",
+          "translation": "攻击随机<font color=\"#4dc831\">1</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>。若目标已存在<font color=\"#4dc831\">定身</font>，则此技能<font color=\"#4dc831\">必中</font>并移除目标<font color=\"#4dc831\">1</font>回合，之后自身无法使用<font color=\"#4dc831\">普攻</font>类技能持续至回合结束。"
+        }
+      },
+      "21016613": {
+        "name": {
+          "source": "Kamui: Transferência",
+          "translation": "神威·转移"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">1</font> inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Se o alvo estiver sujeito a <font color=\"#4dc831\">Imobilidade</font>, esta habilidade <font color=\"#4dc831\">sempre acerta</font> e remove o alvo por <font color=\"#4dc831\">1</font> rodada. Depois disso, não pode lançar habilidade de <font color=\"#4dc831\">Ataque Comum</font> até o final da rodada.",
+          "translation": "攻击随机<font color=\"#4dc831\">1</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>。若目标已存在<font color=\"#4dc831\">定身</font>，则此技能<font color=\"#4dc831\">必中</font>并移除目标<font color=\"#4dc831\">1</font>回合，之后自身无法使用<font color=\"#4dc831\">普攻</font>类技能持续至回合结束。"
+        }
+      },
+      "21016614": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Imobilidade</font>, causando dano que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Queda</font>, além de reduzir o próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> em <font color=\"#4dc831\">1</font> rodada. Esta habilidade pode ser ativada até <font color=\"#4dc831\">3</font> vezes por rodada.",
+          "translation": "追打<font color=\"#4dc831\">定身</font>的敌人造成<font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">倒地</font>并降低自身<font color=\"#4dc831\">1</font>回合<font color=\"#4dc831\">奥义冷却</font>。每回合可触发<font color=\"#4dc831\">3</font>次。"
+        }
+      },
+      "21016615": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ativada no início de cada rodada, ataca inimigos à frente e causa dano que <font color=\"#4dc831\">sempre acerta</font>, <font color=\"#4dc831\">Amarração Ilusória</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. A cada rodada, acrescenta <font color=\"#4dc831\">1</font> alvo extra na linha à frente e após atingir <font color=\"#4dc831\">3</font> alvos, o efeito de <font color=\"#4dc831\">Amarração Ilusória</font> é aprimorado. (O efeito é válido mesmo sob controle)",
+          "translation": "每回合开始时触发，攻击正面敌人造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">幻缚</font>并<font color=\"#4dc831\">压制不良状态免疫</font>。每回合额外增加正面一横行<font color=\"#4dc831\">1</font>体目标，达到<font color=\"#4dc831\">3</font>体时<font color=\"#4dc831\">幻缚</font>效果将提升。（被控制时仍生效）"
+        }
+      },
+      "21016616": {
+        "name": {
+          "source": "Kamui: Transferência do Vazio",
+          "translation": "神威·虚空转移"
+        },
+        "desc": {
+          "source": "Tem alta probabilidade de se esquivar de habilidades de <font color=\"#4dc831\">Perseguição</font>. Cada vez que usar a habilidade de <font color=\"#4dc831\">Esquiva</font>, recupera <font color=\"#4dc831\">12%</font> de vida e <font color=\"#4dc831\">20</font> pontos de Chakra. Após sofrer dano <font color=\"#4dc831\">2</font> vezes em uma rodada, lança adicionalmente <font color=\"#4dc831\">Kamui: Transferência do Vazio</font>: <font color=\"#4dc831\">Habilidade adicional</font>: Remove a <font color=\"#4dc831\">Marca Kamui</font> da equipe e o próprio <font color=\"#4dc831\">Selamento</font>, alterando o <font color=\"#4dc831\">Limite de Chakra</font> da equipe aliada para <font color=\"#4dc831\">100</font>. Ao mesmo tempo, dispersa todos os próprios <font color=\"#4dc831\">Status negativos</font> e do Homem Mascarado Misterioso em <font color=\"#4dc831\">Caminho do Ninja</font>. Ambos ganharão <font color=\"#4dc831\">1.5%</font> de <font color=\"#4dc831\">Velocidade</font> na primeira vez que causarem <font color=\"#4dc831\">Crítico</font> na rodada.",
+          "translation": "大概率闪避<font color=\"#4dc831\">追打</font>类技能，且每次使用<font color=\"#4dc831\">闪避</font>技能时恢复自身<font color=\"#4dc831\">12%</font>的生命及<font color=\"#4dc831\">20</font>点查克拉。每回合受到伤害达到<font color=\"#4dc831\">2</font>次额外触发<font color=\"#4dc831\">神威·虚空转移</font>：<font color=\"#4dc831\">附加技</font>--取消小队<font color=\"#4dc831\">神威标记</font>及自身<font color=\"#4dc831\">封穴</font>并调整己方小队<font color=\"#4dc831\">查克拉上限</font>为<font color=\"#4dc831\">100</font>。同时驱散自身及神秘面具男<font color=\"#4dc831\">忍者之路</font>全部<font color=\"#4dc831\">不良状态</font>，且二者在回合内首次造成<font color=\"#4dc831\">暴击</font>时，将成长<font color=\"#4dc831\">1.5%</font>的<font color=\"#4dc831\">速度</font>。"
+        }
+      },
+      "21016617": {
+        "name": {
+          "source": "Manipulador nos Bastidores",
+          "translation": "幕后的操控者"
+        },
+        "desc": {
+          "source": "Madara possui a habilidade <font color=\"#4dc831\">Kamui: Transferência do Vazio</font>. Além disso, se ele estiver vivo, todos os ninjas inimigos que lançam e dispersam <font color=\"#4dc831\">Plano</font> e <font color=\"#4dc831\">Campo</font> receberão uma redução de <font color=\"#4dc831\">80%</font> na cura recebida após lançar habilidade de tipo <font color=\"#4dc831\">gatilho</font> (não acumula).",
+          "translation": "斑拥有技能<font color=\"#4dc831\">神威·虚空转移</font>。此外，斑存活时，敌阵营所有展开和破坏<font color=\"#4dc831\">结界</font>及<font color=\"#4dc831\">场地</font>的忍者在使用<font color=\"#4dc831\">触发</font>类技能后，将降低自身<font color=\"#4dc831\">80%</font>的受治疗量（不可叠加）。"
+        }
+      },
+      "21016618": {
+        "name": {
+          "source": "Tsukuyomi Limitado",
+          "translation": "限定月读"
+        },
+        "desc": {
+          "source": "Causa <font color=\"#4dc831\">na certa</font> na equipe inimiga do alvo selecionado um efeito de controle que <font color=\"#4dc831\">sempre acerta</font>, fazendo com que apliquem a si mesmos <font color=\"#4dc831\">Imobilidade</font> ao usar habilidade na rodada e causando adicionalmente <font color=\"#4dc831\">Interrupção</font> no alvo selecionado. Após o uso, tem alta probabilidade de se esquivar dos <font color=\"#4dc831\">3</font> primeiros ataques na rodada.",
+          "translation": "对选定目标敌小队造成<font color=\"#4dc831\">必定成功</font>的<font color=\"#4dc831\">必中</font>控制，使其回合内使用技能后将对自身施加<font color=\"#4dc831\">定身</font>，选定目标额外造成<font color=\"#4dc831\">打断</font>。使用后，回合内大概率闪避前<font color=\"#4dc831\">3</font>次攻击。"
+        }
+      },
+      "21216611": {
+        "name": {
+          "source": "Kamui: Transferência",
+          "translation": "神威·转移"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">1</font> inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e remove o alvo por <font color=\"#4dc831\">1</font> rodada. Depois disso, não pode lançar habilidade de <font color=\"#4dc831\">Ataque Comum</font> até o final da rodada.",
+          "translation": "攻击随机<font color=\"#4dc831\">1</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，移除目标<font color=\"#4dc831\">1</font>回合。此技能<font color=\"#4dc831\">必中</font>，之后自身无法使用<font color=\"#4dc831\">普攻</font>类技能持续至回合结束。"
+        }
+      },
+      "21216612": {
+        "name": {
+          "source": "Kamui: Transferência",
+          "translation": "神威·转移"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">1</font> inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e remove o alvo por <font color=\"#4dc831\">1</font> rodada. Depois disso, não pode lançar habilidade de <font color=\"#4dc831\">Ataque Comum</font> até o final da rodada.",
+          "translation": "攻击随机<font color=\"#4dc831\">1</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，移除目标<font color=\"#4dc831\">1</font>回合。此技能<font color=\"#4dc831\">必中</font>，之后自身无法使用<font color=\"#4dc831\">普攻</font>类技能持续至回合结束。"
+        }
+      },
+      "21216613": {
+        "name": {
+          "source": "Kamui: Transferência",
+          "translation": "神威·转移"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">1</font> inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e remove o alvo por <font color=\"#4dc831\">1</font> rodada. Depois disso, não pode lançar habilidade de <font color=\"#4dc831\">Ataque Comum</font> até o final da rodada.",
+          "translation": "攻击随机<font color=\"#4dc831\">1</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，移除目标<font color=\"#4dc831\">1</font>回合。此技能<font color=\"#4dc831\">必中</font>，之后自身无法使用<font color=\"#4dc831\">普攻</font>类技能持续至回合结束。"
+        }
+      },
+      "21216615": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ativada no início de cada rodada, ataca inimigos à frente e causa dano que <font color=\"#4dc831\">sempre acerta</font>, <font color=\"#4dc831\">Amarração Ilusória</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. (O efeito é válido mesmo sob controle)",
+          "translation": "每回合开始时触发，攻击正面敌人造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">幻缚</font>并<font color=\"#4dc831\">压制不良状态免疫</font>。（被控制时仍生效）"
+        }
+      },
+      "21216616": {
+        "name": {
+          "source": "Kamui: Transferência do Vazio",
+          "translation": "神威·虚空转移"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Remove a <font color=\"#4dc831\">Marca Kamui</font> da equipe e o próprio <font color=\"#4dc831\">Selamento</font>, alterando o <font color=\"#4dc831\">Limite de Chakra</font> da equipe aliada para <font color=\"#4dc831\">100</font>. Ao mesmo tempo, dispersa todos os próprios <font color=\"#4dc831\">Status negativos</font> e do Homem Mascarado Misterioso em <font color=\"#4dc831\">Caminho do Ninja</font>. Ambos ganharão <font color=\"#4dc831\">1.5%</font> de <font color=\"#4dc831\">Velocidade</font> na primeira vez que causarem <font color=\"#4dc831\">Crítico</font> de habilidade na rodada.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--取消小队<font color=\"#4dc831\">神威标记</font>及自身<font color=\"#4dc831\">封穴</font>并调整己方小队<font color=\"#4dc831\">查克拉上限</font>为<font color=\"#4dc831\">100</font>。同时驱散自身及神秘面具男<font color=\"#4dc831\">忍者之路</font>全部<font color=\"#4dc831\">不良状态</font>，且二者在回合内技能首次<font color=\"#4dc831\">暴击</font>时，将成长<font color=\"#4dc831\">1.5%</font>的<font color=\"#4dc831\">速度</font>。"
+        }
+      },
+      "21316615": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ativada no início de cada rodada, ataca <font color=\"#4dc831\">2</font> alvos à frente e causa dano que <font color=\"#4dc831\">sempre acerta</font>, <font color=\"#4dc831\">Amarração Ilusória</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. (O efeito é válido mesmo sob controle)",
+          "translation": "每回合开始时触发，攻击正面一横行<font color=\"#4dc831\">2</font>体造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">幻缚</font>并<font color=\"#4dc831\">压制不良状态免疫</font>。（被控制时仍生效）"
+        }
+      },
+      "21416615": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Acionada no início de cada rodada, ataca a linha de inimigos à frente e causa dano que <font color=\"#4dc831\">sempre acerta</font>, <font color=\"#4dc831\">Amarração Ilusória</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. (O efeito é válido mesmo sob controle)",
+          "translation": "每回合开始时触发，攻击正面一横行敌人造成<font color=\"#4dc831\">必中</font>伤害、<font color=\"#4dc831\">幻缚</font>并<font color=\"#4dc831\">压制不良状态免疫</font>。（被控制时仍生效）"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "45": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] é desativada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力。"
+        }
+      },
+      "46": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至回合结束。"
+        }
+      },
+      "47": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续1回合。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "148": {
+        "keys": {
+          "source": "Marca Kamui",
+          "translation": "神威标记"
+        },
+        "desc": {
+          "source": "Status negativo. Ninjas sob este status têm sua Taxa de Esquiva reduzida para [35%] do valor e sua [Defesa] e [Resistência] para [15%]. Este status não pode ser imunizado ou dispersado e dura até o fim da rodada seguinte.",
+          "translation": "不良状态，此状态下忍者的闪避率将被压制至[35%]，且[防御]及[抗性]将被压制至面板属性的[15%]。此状态无法被免疫及驱散，持续至下回合结束。"
+        }
+      },
+      "633": {
+        "keys": {
+          "source": "Kamui: Transferência do Vazio",
+          "translation": "神威·虚空转移"
+        },
+        "desc": {
+          "source": "Tem alta probabilidade de se esquivar de habilidades de [Perseguição]. Cada vez que usar a habilidade de [Esquiva], recupera [12%] de vida e [20] pontos de Chakra. Após sofrer dano [2] vezes em uma rodada, lança adicionalmente [Kamui: Transferência do Vazio]: [Habilidade adicional]: Remove a [Marca Kamui] da equipe e o próprio [Selamento], alterando o [Limite de Chakra] da equipe aliada para [100]. Ao mesmo tempo, dispersa todos os próprios [Status negativos] e do Homem Mascarado Misterioso em [Caminho do Ninja]. Ambos ganharão [1.5%] de [Velocidade] na primeira vez que causarem [Crítico] na rodada.",
+          "translation": "大概率闪避[追打]类技能，且每次使用[闪避]技能时恢复自身[12%]的生命及[20]点查克拉。每回合受到伤害达到[2]次额外触发[神威·虚空转移]：[附加技]--取消小队[神威标记]及自身[封穴]并调整己方小队[查克拉上限]为[100]。同时驱散自身及神秘面具男[忍者之路]全部[不良状态]，且二者在回合内首次造成[暴击]时，将成长[1.5%]的[速度]。"
+        }
+      },
+      "634": {
+        "keys": {
+          "source": "Amarração Ilusória",
+          "translation": "幻缚"
+        },
+        "desc": {
+          "source": "Status negativo. Não pode ser imunizado nem dispersado até o final da rodada. Neste status, cada vez que sofre o ataque, perde [15%] de dano de habilidade [Esotérica] durante a rodada (até 6 acúmulos). Após o aprimoramento do efeito, passa a ser um status especial.",
+          "translation": "不良状态，此状态无法被免疫及驱散，持续至回合结束。此状态下每次受到攻击时，将在回合内降低[15%]的[奥义]类技能伤害（可叠6层）。效果升级时，此状态为特殊状态。"
+        }
+      }
+    }
+  }
+}

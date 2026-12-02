@@ -1,0 +1,199 @@
+{
+  "id": "naruto-ninja-target-64-zh-CN-v1",
+  "rootId": "11006091",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006091": {
+        "name": {
+          "source": "Madara Uchiha",
+          "translation": "宇智波斑"
+        },
+        "title": {
+          "source": "[Lâmina da Noite Escarlate]",
+          "translation": "[红夜之刃]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006091": {
+        "name": {
+          "source": "Kamui: Flash",
+          "translation": "神威·一闪"
+        },
+        "desc": {
+          "source": "Ataca inimigos em uma linha horizontal aleatória, causando dano que <font color=\"#4dc831\">Ignora o Escudo</font>, com chance de causar a um alvo aleatório <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Ruptura</font>.",
+          "translation": "攻击随机1横行的敌人造成<font color=\"#4dc831\">无视护盾</font>伤害，一定概率对随机1体造成<font color=\"#4dc831\">小浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21006092": {
+        "name": {
+          "source": "Kamui: Flash",
+          "translation": "神威·一闪"
+        },
+        "desc": {
+          "source": "Ataca inimigos em uma linha horizontal aleatória, causando dano que <font color=\"#4dc831\">Ignora o Escudo</font>, com chance de causar a um alvo aleatório <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Ruptura</font>.",
+          "translation": "攻击随机1横行的敌人造成<font color=\"#4dc831\">无视护盾</font>伤害，一定概率对随机1体造成<font color=\"#4dc831\">小浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21006093": {
+        "name": {
+          "source": "Kamui: Flash",
+          "translation": "神威·一闪"
+        },
+        "desc": {
+          "source": "Ataca inimigos em uma linha horizontal aleatória, causando dano que <font color=\"#4dc831\">Ignora o Escudo</font>, com chance de causar a um alvo aleatório <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Ruptura</font>.",
+          "translation": "攻击随机1横行的敌人造成<font color=\"#4dc831\">无视护盾</font>伤害，一定概率对随机1体造成<font color=\"#4dc831\">小浮空</font>及<font color=\"#4dc831\">破防</font>。"
+        }
+      },
+      "21006094": {
+        "name": {
+          "source": "Golpe Veloz",
+          "translation": "速斩"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano e <font color=\"#4dc831\">Laceração</font> a 2 inimigos aleatórios. Cada vez que a habilidade é lançada, o número de alvos aumenta em 1 (até um máximo de 7). Quando o número de alvos chega a 4 ou mais, a habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌小队随机2体造成伤害及<font color=\"#4dc831\">裂伤</font>。此技能每次使用将提升1体目标（至多提升至7体），提升至4体及以上时将<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21006095": {
+        "name": {
+          "source": "Kamui: Transferência do Vazio",
+          "translation": "神威·虚空转移"
+        },
+        "desc": {
+          "source": "Este ninja causa <font color=\"#4dc831\">30%</font> a mais de dano contra ninjas do <font color=\"#4dc831\">Clã Uchiha</font>. Ao causar dano de <font color=\"#4dc831\">Taijutsu</font>, ganha <font color=\"#4dc831\">15%</font> de <font color=\"#4dc831\">Taijutsu</font>, com grande probabilidade de esquivar habilidades de <font color=\"#4dc831\">Perseguição</font>. Após sofrer dano 2 vezes em uma rodada, ativa adicionalmente <font color=\"#4dc831\">Kamui: Transferência do Vazio</font>. Além disso, o uso da <font color=\"#4dc831\">Noite Eterna</font> para atacar ninjas do <font color=\"#4dc831\">Clã Uchiha</font> ativará <font color=\"#4dc831\">Lâmina da Noite Escarlate</font> 1 vez.",
+          "translation": "此忍者对<font color=\"#4dc831\">宇智波一族</font>忍者提升<font color=\"#4dc831\">30%</font>的伤害，造成<font color=\"#4dc831\">体术</font>伤害时成长<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">体术</font>并极大概率闪避<font color=\"#4dc831\">追打</font>类技能，每回合受到伤害达到2次后将额外触发<font color=\"#4dc831\">神威·虚空转移</font>。此外，使用<font color=\"#4dc831\">永夜</font>攻击<font color=\"#4dc831\">宇智波一族</font>忍者后将触发1次<font color=\"#4dc831\">绯夜之刃</font>。"
+        }
+      },
+      "21006096": {
+        "name": {
+          "source": "Kamui: Lâmina Celestial",
+          "translation": "神威·天刃"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> ou <font color=\"#4dc831\">Flutuação</font>, causando <font color=\"#4dc831\">Queda</font> e roubando chances de ataque comum do alvo. A habilidade pode ser lançada até 2 vezes por rodada. Caso o alvo esteja sujeito a <font color=\"#4dc831\">Corrente</font>, o atacante cura a si mesmo no valor igual a <font color=\"#4dc831\">20%</font> do dano causado.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>或<font color=\"#4dc831\">小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>并夺取目标普攻次数。每回合可触发2次，若目标存在<font color=\"#4dc831\">锁链</font>，则额外以造成伤害的<font color=\"#4dc831\">20%</font>比率医疗自身。"
+        }
+      },
+      "21006097": {
+        "name": {
+          "source": "Noite Eterna",
+          "translation": "永夜"
+        },
+        "desc": {
+          "source": "Ataca a equipe do alvo, causando dano que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Marca Kamui</font>, além de aplicar <font color=\"#4dc831\">Interrupção</font> ao alvo selecionado. Caso o alvo seja do <font color=\"#4dc831\">Clã Uchiha</font>, causa adicionalmente <font color=\"#4dc831\">Corrente</font> a ele com bônus extra de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "攻击选定目标所在小队造成<font color=\"#4dc831\">必中</font>伤害并造成<font color=\"#4dc831\">神威标记</font>，选定目标造成<font color=\"#4dc831\">打断</font>。若选定目标为<font color=\"#4dc831\">宇智波一族</font>，则对其额外造成<font color=\"#4dc831\">锁链</font>且拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21006099": {
+        "name": {
+          "source": "Lâmina da Noite Escarlate",
+          "translation": "绯夜之刃"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: ataca um alvo aleatório com <font color=\"#4dc831\">Corrente</font>, causando <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Selamento</font> que não pode ser imunizado ou dispersado (o efeito dura até o final da próxima rodada.). Esta habilidade <font color=\"#4dc831\">sempre acerta</font>, após o uso, aumenta em <font color=\"#4dc831\">15%</font> o dano das suas habilidades (acumula no máximo 10 vezes) e concede mais 1 chance de <font color=\"#4dc831\">Perseguição</font> durante rodada.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--攻击随机1体存在<font color=\"#4dc831\">锁链</font>的目标造成<font color=\"#4dc831\">倒地</font>及不可免疫及驱散的<font color=\"#4dc831\">封穴</font>（持续至下回合结束）。此技能<font color=\"#4dc831\">必中</font>且使用后将提升自身<font color=\"#4dc831\">15%</font>的技能伤害（至多叠加10层），回合内额外增加1次<font color=\"#4dc831\">追打</font>次数。"
+        }
+      },
+      "21206095": {
+        "name": {
+          "source": "Kamui: Transferência do Vazio",
+          "translation": "神威·虚空转移"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: remove todos os <font color=\"#4dc831\">Status negativos</font> de si mesmo, reduz em 1 rodada o <font color=\"#4dc831\">Resfriamento da Esotérica</font> e remove os status de <font color=\"#4dc831\">Selamento</font> e <font color=\"#4dc831\">Imobilidade</font>.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--驱散自身全部<font color=\"#4dc831\">不良状态</font>并降低1回合<font color=\"#4dc831\">奥义冷却</font>，同时取消自身<font color=\"#4dc831\">封穴</font>及<font color=\"#4dc831\">定身</font>状态。"
+        }
+      },
+      "21306095": {
+        "name": {
+          "source": "Kamui: Transferência do Vazio",
+          "translation": "神威·虚空转移"
+        },
+        "desc": {
+          "source": "O uso da <font color=\"#4dc831\">Noite Eterna</font> para atacar ninjas do <font color=\"#4dc831\">Clã Uchiha</font> ativa <font color=\"#4dc831\">Lâmina da Noite Escarlate</font> 1 vez.",
+          "translation": "使用<font color=\"#4dc831\">永夜</font>攻击<font color=\"#4dc831\">宇智波一族</font>忍者后将触发1次<font color=\"#4dc831\">绯夜之刃</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "137": {
+        "keys": {
+          "source": "Laceração",
+          "translation": "裂伤"
+        },
+        "desc": {
+          "source": "Status negativo. Ninjas sob este status terão sua cura recebida reduzida em 50%. Este status não pode ser imunizado e dispersado e dura até o fim da próxima rodada.",
+          "translation": "不良状态，此状态下忍者受到治疗时将降低[50%]的治疗量。此状态无法被免疫及驱散，持续至下回合结束。"
+        }
+      },
+      "148": {
+        "keys": {
+          "source": "Marca Kamui",
+          "translation": "神威标记"
+        },
+        "desc": {
+          "source": "Status negativo. Ninjas sob este status têm sua Taxa de Esquiva reduzida para [35%] do valor e sua [Defesa] e [Resistência] para [15%]. Este status não pode ser imunizado ou dispersado e dura até o fim da rodada seguinte.",
+          "translation": "不良状态，此状态下忍者的闪避率将被压制至[35%]，且[防御]及[抗性]将被压制至面板属性的[15%]。此状态无法被免疫及驱散，持续至下回合结束。"
+        }
+      },
+      "190": {
+        "keys": {
+          "source": "Ruptura",
+          "translation": "破防"
+        },
+        "desc": {
+          "source": "Status negativo. Sob este status, o portador tem 60% de chance de lançar 2 Perseguições ao atacador ao receber dano de Ninjutsu (não acumulável). O status dura até o fim da rodada e não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下携带者受到忍术伤害时将有60%的几率令攻击者获得2次追打次数（不可叠加），持续至回合结束。此状态无法被免疫及驱散。"
+        }
+      },
+      "515": {
+        "keys": {
+          "source": "Lâmina da Noite Escarlate",
+          "translation": "绯夜之刃"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: ataca um alvo aleatório com [Corrente], causando [Queda] e [Selamento] que não pode ser imunizado ou dispersado (o efeito dura até o final da próxima rodada.). Esta habilidade [sempre acerta], após o uso, aumenta em [15%] o dano das suas habilidades (acumula no máximo 10 vezes) e concede mais 1 chance de [Perseguição] durante rodada.",
+          "translation": "[附加技]--攻击随机1体存在[锁链]的目标造成[倒地]及不可免疫及驱散的[封穴]（持续至下回合结束）。此技能[必中]且使用后将提升自身[15%]的技能伤害（至多叠加10层），回合内额外增加1次[追打]次数。"
+        }
+      },
+      "516": {
+        "keys": {
+          "source": "Corrente",
+          "translation": "锁链"
+        },
+        "desc": {
+          "source": "Status especial: neste status, a cura recebida pelo ninja é reduzida em [99%] ao receber cura e seu atributo de [Ataque] será limitado a [100%] dos valores exibidos. O status dura 1 rodada.",
+          "translation": "特殊状态，此状态忍者受到治疗时将降低[99%]的治疗量，且[攻击]属性被压制到面板属性的[100%]，状态持续1回合。"
+        }
+      },
+      "517": {
+        "keys": {
+          "source": "Corrente",
+          "translation": "锁链"
+        },
+        "desc": {
+          "source": "Status especial: neste status, a cura recebida pelo ninja é reduzida em [99%] ao receber cura e seu atributo de [Ataque] será limitado a [100%] dos valores exibidos. O status dura 1 rodada.",
+          "translation": "特殊状态，此状态忍者受到治疗时将降低[99%]的治疗量，且[攻击]属性被压制到面板属性的[100%]，状态持续1回合。"
+        }
+      },
+      "518": {
+        "keys": {
+          "source": "Kamui: Transferência do Vazio",
+          "translation": "神威·虚空转移"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: remove todos os [Status negativos] de si mesmo, reduz em 1 rodada o [Resfriamento da Esotérica] e remove os status de [Selamento] e [Imobilidade].",
+          "translation": "[附加技]--驱散自身全部[不良状态]并降低1回合[奥义冷却]，同时取消自身[封穴]及[定身]状态。"
+        }
+      }
+    }
+  }
+}
