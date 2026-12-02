@@ -1,0 +1,409 @@
+{
+  "id": "naruto-ninja-target-72-zh-CN-v1",
+  "rootId": "11004431",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11004431": {
+        "name": {
+          "source": "Minato Namikaze",
+          "translation": "波风水门"
+        },
+        "title": {
+          "source": "[Reanimação]",
+          "translation": "[秽土转生]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21004427": {
+        "name": {
+          "source": "Relâmpago Amarelo de Konoha",
+          "translation": "金色闪光"
+        },
+        "desc": {
+          "source": "De cada vez que realiza uma perseguição a chance de combo aumenta em 12% e o taijutsu em 9%.",
+          "translation": "每次触发追打时提升自身12%连击率和9%体术。"
+        }
+      },
+      "21004431": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente e causa <font color=\"#4dc831\">Marca</font>, com chance de lançar um Combo de 10 e causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21004432": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente e causa <font color=\"#4dc831\">Marca</font>, com chance de lançar um Combo de 10 e causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21004433": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente e causa <font color=\"#4dc831\">Marca</font>, com chance de lançar um Combo de 10 e causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21004434": {
+        "name": {
+          "source": "Rasengan",
+          "translation": "螺旋丸"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causa <font color=\"#4dc831\">Repelimento</font> e aumenta sua própria chance de Combo em 12% e o Ataque em 9%. Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">击退</font>，然后提升自身12%连击率和9%攻击，每回合至多触发2次。"
+        }
+      },
+      "21004435": {
+        "name": {
+          "source": "Proteção do Chakra de Nove Caudas",
+          "translation": "九尾查克拉守护"
+        },
+        "desc": {
+          "source": "Fica imune a todos os <font color=\"#4dc831\">Status negativos</font> e quando sofre ataque Taijutsu o atacante sofre <font color=\"#4dc831\">Chamas</font> e <font color=\"#4dc831\">Marca</font>",
+          "translation": "波风水门免疫所有<font color=\"#4dc831\">不良状态</font>，且当对其造成体术伤害时，攻击方被<font color=\"#4dc831\">点燃</font>并<font color=\"#4dc831\">标记</font>。"
+        }
+      },
+      "21004436": {
+        "name": {
+          "source": "Jutsu Raijin Voador",
+          "translation": "飞雷神之术"
+        },
+        "desc": {
+          "source": "Extremamente provável de esquivar de ataques esotéricos, comuns ou perseguições, pode ser lançado até 1 vez por rodada.",
+          "translation": "极大概率闪避奥义、普攻或追打，每回合至多触发1次。"
+        }
+      },
+      "21004437": {
+        "name": {
+          "source": "Rasengan Raio do Deus do Relâmpago",
+          "translation": "飞雷神闪光螺旋丸"
+        },
+        "desc": {
+          "source": "Causa dano de Vento, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Interrupção</font> na certa a até 10 inimigos e <font color=\"#4dc831\">Repelimento</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多10体造成必中风属性伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21004439": {
+        "name": {
+          "source": "Rasengan (Bônus de combo)",
+          "translation": "螺旋丸（连击增益）"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causa dano e <font color=\"#4dc831\">Repelimento</font>, aumenta o próprio <font color=\"#4dc831\">Combo</font> em 15%(Acumula) e o <font color=\"#4dc831\">Ataque</font> em 10%(Acumula), recupera 8% de <font color=\"#4dc831\">Vida</font>. Pode ser ativada 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成伤害及<font color=\"#4dc831\">击退</font>，然后提升自身15%<font color=\"#4dc831\">连击率</font>及10%<font color=\"#4dc831\">攻击</font>（均可叠加），并恢复8%的<font color=\"#4dc831\">生命</font>。每回合至多触发2次。"
+        }
+      },
+      "21024431": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Causa dano aumentado em 10% e <font color=\"#4dc831\">Marca</font> ao inimigo à frente, com chance de causar <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成提升10%的伤害和<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21024432": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Causa dano aumentado em 10% e <font color=\"#4dc831\">Marca</font> ao inimigo à frente, com chance de causar <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成提升10%的伤害和<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21024433": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Causa dano aumentado em 10% e <font color=\"#4dc831\">Marca</font> ao inimigo à frente, com chance de causar <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成提升10%的伤害和<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21024434": {
+        "name": {
+          "source": "Rasengan",
+          "translation": "螺旋丸"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causando <font color=\"#4dc831\">Repelimento</font> e aumentando sua chance de Combo em 15%, Ataque em 10%, podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">击退</font>，然后提升自身15%连击率和10%攻击，每回合至多触发2次。"
+        }
+      },
+      "21024435": {
+        "name": {
+          "source": "Proteção do Chakra de Nove Caudas",
+          "translation": "九尾查克拉守护"
+        },
+        "desc": {
+          "source": "Minato Namikaze fica imune a todos os <font color=\"#4dc831\">Status negativos</font>. Ao causar dano a ele, o atacante sofre <font color=\"#4dc831\">Chamas</font> e <font color=\"#4dc831\">Marca</font>, ao mesmo tempo, o atacante tem sua defesa reduzida em 5% (pode acumular).",
+          "translation": "波风水门免疫所有<font color=\"#4dc831\">不良状态</font>，且当对其造成伤害时，攻击方被<font color=\"#4dc831\">点燃</font>并<font color=\"#4dc831\">标记</font>，同时攻击方降低5%防御（可叠加）。"
+        }
+      },
+      "21024436": {
+        "name": {
+          "source": "Jutsu Rajin Voador",
+          "translation": "飞雷神之术"
+        },
+        "desc": {
+          "source": "Minato tem grandes chances de esquivar de 1 ataque por rodada, e tem 30% de chance de esquivar de <font color=\"#4dc831\">Ataques Comuns</font>.",
+          "translation": "水门每回合有很大概率闪避1次攻击，并有30%的概率闪避<font color=\"#4dc831\">普攻</font>。"
+        }
+      },
+      "21024437": {
+        "name": {
+          "source": "Rasengan Raio do Deus do Relâmpago",
+          "translation": "飞雷神闪光螺旋丸"
+        },
+        "desc": {
+          "source": "Causa <font color=\"#4dc831\">Dano Garantido</font> aumentado em 30%, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Interrupção</font> a até 10 inimigos do campo adversário, causa <font color=\"#4dc831\">Repelimento</font> ao alvo selecionado.",
+          "translation": "对敌阵营至多10体造成提升30%的必中风属性伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21024439": {
+        "name": {
+          "source": "Rasengan (Bônus de combo)",
+          "translation": "螺旋丸（连击增益）"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causa dano e <font color=\"#4dc831\">Repelimento</font>, aumenta o próprio <font color=\"#4dc831\">Combo</font> em 15%(Acumula) e o <font color=\"#4dc831\">Ataque</font> em 10%(Acumula), recupera 8% de <font color=\"#4dc831\">Vida</font>. Pode ser ativada 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成伤害及<font color=\"#4dc831\">击退</font>，然后提升自身15%<font color=\"#4dc831\">连击率</font>及10%<font color=\"#4dc831\">攻击</font>（均可叠加），并恢复8%的<font color=\"#4dc831\">生命</font>。每回合至多触发2次。"
+        }
+      },
+      "21034431": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Causa dano aumentado em 30% e <font color=\"#4dc831\">Marca</font> ao inimigo à frente, com chance de causar <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成提升30%的伤害和<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21034432": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Causa dano aumentado em 30% e <font color=\"#4dc831\">Marca</font> ao inimigo à frente, com chance de causar <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成提升30%的伤害和<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21034433": {
+        "name": {
+          "source": "Teleporte: Cenário de Sequência",
+          "translation": "时空间·连段"
+        },
+        "desc": {
+          "source": "Causa dano aumentado em 30% e <font color=\"#4dc831\">Marca</font> ao inimigo à frente, com chance de causar <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人并造成提升30%的伤害和<font color=\"#4dc831\">标记</font>，一定概率发动<font color=\"#4dc831\">10连击</font>并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21034434": {
+        "name": {
+          "source": "Rasengan",
+          "translation": "螺旋丸"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causa dano e <font color=\"#4dc831\">Repelimento</font>, aumenta o próprio <font color=\"#4dc831\">Combo</font> em 15%(Acumula) e o <font color=\"#4dc831\">Ataque</font> em 10%(Acumula), recupera 8% de <font color=\"#4dc831\">Vida</font>. Pode ser ativada 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成伤害及<font color=\"#4dc831\">击退</font>，然后提升自身15%<font color=\"#4dc831\">连击率</font>及10%<font color=\"#4dc831\">攻击</font>（均可叠加），并恢复8%的<font color=\"#4dc831\">生命</font>。每回合至多触发2次。"
+        }
+      },
+      "21034435": {
+        "name": {
+          "source": "Proteção do Chakra de Nove Caudas",
+          "translation": "九尾查克拉守护"
+        },
+        "desc": {
+          "source": "Minato Namikaze fica imune a todos os <font color=\"#4dc831\">Status negativos</font>. Ao causar dano a ele, o atacante sofre <font color=\"#4dc831\">Chamas</font> e <font color=\"#4dc831\">Marca</font>, ao mesmo tempo, o atacante tem sua defesa reduzida em 8% (pode acumular).",
+          "translation": "波风水门免疫所有<font color=\"#4dc831\">不良状态</font>，且当对其造成伤害时，攻击方被<font color=\"#4dc831\">点燃</font>并<font color=\"#4dc831\">标记</font>，同时攻击方降低8%防御（可叠加）。"
+        }
+      },
+      "21034436": {
+        "name": {
+          "source": "Jutsu Rajin Voador",
+          "translation": "飞雷神之术"
+        },
+        "desc": {
+          "source": "Minato tem grandes chances de esquivar de 1 ataque por rodada, e tem 50% de chance de esquivar de <font color=\"#4dc831\">Ataques Comuns</font>.",
+          "translation": "水门每回合有很大概率闪避1次攻击，并有50%的概率闪避<font color=\"#4dc831\">普攻</font>。"
+        }
+      },
+      "21034437": {
+        "name": {
+          "source": "Rasengan Raio do Deus do Relâmpago",
+          "translation": "飞雷神闪光螺旋丸"
+        },
+        "desc": {
+          "source": "Causa <font color=\"#4dc831\">Dano Garantido</font> aumentado em 30%, <font color=\"#4dc831\">Combo de 3</font>, <font color=\"#4dc831\">Marca</font> e <font color=\"#4dc831\">Interrupção</font> a até 12 inimigos do campo adversário, causa <font color=\"#4dc831\">Repelimento</font> ao alvo selecionado.",
+          "translation": "对敌阵营至多12体造成提升30%的必中风属性伤害、<font color=\"#4dc831\">3连击</font>、<font color=\"#4dc831\">打断</font>和<font color=\"#4dc831\">标记</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21034439": {
+        "name": {
+          "source": "Rasengan (Bônus de combo)",
+          "translation": "螺旋丸（连击增益）"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causa dano e <font color=\"#4dc831\">Repelimento</font>, aumenta o próprio <font color=\"#4dc831\">Combo</font> em 12%(Acumula) e o <font color=\"#4dc831\">Ataque</font> em 9%(Acumula), reduz o Resfriamento da Esotérica em 1.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成伤害及<font color=\"#4dc831\">击退</font>，提升自身12%<font color=\"#4dc831\">连击率</font>及9%<font color=\"#4dc831\">攻击</font>（均可叠加），并降低自身奥义冷却1回合。"
+        }
+      },
+      "21044434": {
+        "name": {
+          "source": "Rasengan",
+          "translation": "螺旋丸"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causa dano e <font color=\"#4dc831\">Repelimento</font>, aumenta o próprio <font color=\"#4dc831\">Combo</font> em 12%(Acumula) e o <font color=\"#4dc831\">Ataque</font> em 9%(Acumula), reduz o Resfriamento da Esotérica em 1.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成伤害及<font color=\"#4dc831\">击退</font>，提升自身12%<font color=\"#4dc831\">连击率</font>及9%<font color=\"#4dc831\">攻击</font>（均可叠加），并降低自身奥义冷却1回合。"
+        }
+      },
+      "21044435": {
+        "name": {
+          "source": "Proteção do Chakra de Nove Caudas",
+          "translation": "九尾查克拉守护"
+        },
+        "desc": {
+          "source": "Minato Namikaze fica imune a todos os <font color=\"#4dc831\">Status negativos</font>. Ao causar dano a ele, o atacante sofre <font color=\"#4dc831\">Chamas</font> e <font color=\"#4dc831\">Marca</font>, ao mesmo tempo, tem 45% de chance de entrar no status de <font color=\"#4dc831\">Fraqueza</font> por 1 rodada.",
+          "translation": "波风水门免疫所有<font color=\"#4dc831\">不良状态</font>，且当对其造成伤害时，攻击方被<font color=\"#4dc831\">点燃</font>并<font color=\"#4dc831\">标记</font>，同时有45%的几率陷入持续1回合的<font color=\"#4dc831\">虚弱</font>状态。"
+        }
+      },
+      "21044436": {
+        "name": {
+          "source": "Força da Terra Impura",
+          "translation": "秽土之力"
+        },
+        "desc": {
+          "source": "Se o Minato for derrotado, revive 2 rodadas depois com 20% de <font color=\"#4dc831\">Vida</font> e reativa todas as habilidades de início do combate.",
+          "translation": "从死亡回合起，第二次回合开始时复活，拥有20%的血量，并重新释放进场技能。"
+        }
+      },
+      "21044437": {
+        "name": {
+          "source": "Rasengan Raio do Deus do Relâmpago",
+          "translation": "飞雷神闪光螺旋丸"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Interrupção</font> a até 6 inimigos do campo adversário, causa <font color=\"#4dc831\">Repelimento</font> ao alvo selecionado.",
+          "translation": "对敌阵营至多6体造成风属性伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21044439": {
+        "name": {
+          "source": "Rasengan (Bônus de combo)",
+          "translation": "螺旋丸（连击增益）"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causa dano e <font color=\"#4dc831\">Repelimento</font>, aumenta o próprio <font color=\"#4dc831\">Combo</font> em 12%(Acumula) e o <font color=\"#4dc831\">Ataque</font> em 9%(Acumula), reduz o Resfriamento da Esotérica em 1.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成伤害及<font color=\"#4dc831\">击退</font>，提升自身12%<font color=\"#4dc831\">连击率</font>及9%<font color=\"#4dc831\">攻击</font>（均可叠加），并降低自身奥义冷却1回合。"
+        }
+      },
+      "21054435": {
+        "name": {
+          "source": "Proteção do Chakra de Nove Caudas",
+          "translation": "九尾查克拉守护"
+        },
+        "desc": {
+          "source": "Minato Namikaze fica imune a todos os <font color=\"#4dc831\">Status negativos</font>. Ao causar dano a ele, o atacante sofre <font color=\"#4dc831\">Chamas</font> e <font color=\"#4dc831\">Marca</font>, ao mesmo tempo, tem 70% de chance de entrar no status de <font color=\"#4dc831\">Fraqueza</font> por 1 rodada.",
+          "translation": "波风水门免疫所有<font color=\"#4dc831\">不良状态</font>，且当对其造成伤害时，攻击方被<font color=\"#4dc831\">点燃</font>并<font color=\"#4dc831\">标记</font>，同时有70%的几率陷入持续1回合的<font color=\"#4dc831\">虚弱</font>状态。"
+        }
+      },
+      "21054436": {
+        "name": {
+          "source": "Força da Terra Impura",
+          "translation": "秽土之力"
+        },
+        "desc": {
+          "source": "Se o Minato for derrotado, revive 2 rodadas depois com 40% de <font color=\"#4dc831\">Vida</font> e reativa todas as habilidades de início do combate.",
+          "translation": "从死亡回合起，第二次回合开始时复活，拥有40%的血量，并重新释放进场技能。"
+        }
+      },
+      "21054437": {
+        "name": {
+          "source": "Rasengan Raio do Deus do Relâmpago",
+          "translation": "飞雷神闪光螺旋丸"
+        },
+        "desc": {
+          "source": "Causa dano, <font color=\"#4dc831\">Combo de 3</font>, <font color=\"#4dc831\">Marca</font> e <font color=\"#4dc831\">Interrupção</font> a até 8 inimigos do campo adversário, causa <font color=\"#4dc831\">Repelimento</font> ao alvo selecionado.",
+          "translation": "对敌阵营至多8体造成风属性伤害、<font color=\"#4dc831\">3连击</font>、<font color=\"#4dc831\">打断</font>和<font color=\"#4dc831\">标记</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21104437": {
+        "name": {
+          "source": "Rasengan Raio do Deus do Relâmpago",
+          "translation": "飞雷神闪光螺旋丸"
+        },
+        "desc": {
+          "source": "Causa dano de Vento, <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Interrupção</font> na certa a até 10 inimigos e <font color=\"#4dc831\">Repelimento</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多10体造成必中风属性伤害、<font color=\"#4dc831\">3连击</font>和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">击退</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      },
+      "29": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      },
+      "31": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      },
+      "62": {
+        "keys": {
+          "source": "Fraqueza",
+          "translation": "虚弱"
+        },
+        "desc": {
+          "source": "Status negativo. O Ataque e Ninjutsu do ninja serão reduzidos a [75%] do valor original por 1 rodada.",
+          "translation": "不良状态，此状态下的攻击和忍术属性将被压制到只有面板数值的[75%]，持续1回合。"
+        }
+      }
+    }
+  }
+}

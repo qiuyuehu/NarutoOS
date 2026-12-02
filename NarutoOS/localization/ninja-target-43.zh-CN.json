@@ -1,0 +1,529 @@
+{
+  "id": "naruto-ninja-target-43-zh-CN-v1",
+  "rootId": "11009301",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009301": {
+        "name": {
+          "source": "Han",
+          "translation": "汉"
+        },
+        "title": {
+          "source": "[Jinchuuriki da Cinco Caudas]",
+          "translation": "[五尾人柱力]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009301": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca os 3 inimigos da coluna da frente, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多3体，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009302": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca os 3 inimigos da coluna da frente, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多3体，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009303": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca os 3 inimigos da coluna da frente, com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多3体，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009304": {
+        "name": {
+          "source": "Armadura de Vapor",
+          "translation": "蒸汽护盾"
+        },
+        "desc": {
+          "source": "Grande chance de se esquivar de ataques comuns, pode ser lançado até 1 vez por rodada.",
+          "translation": "大概率闪避受到的普攻，每回合至多触发1次。"
+        }
+      },
+      "21009305": {
+        "name": {
+          "source": "Chute da Erupção",
+          "translation": "喷钢脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Queda</font>.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009306": {
+        "name": {
+          "source": "Chakra do Bijuu: Tenacidade",
+          "translation": "尾兽查克拉·坚韧"
+        },
+        "desc": {
+          "source": "Recupera 10% do Ninjutsu em Vida antes da primeira ação de cada rodada e é imune a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "每回合首次行动前，恢复基于自身忍术10%的生命值。且免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009307": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font>, caso seja usado novamente causa dano à equipe inimiga e Queda ao inimigo escolhido.",
+          "translation": "驱散双方全阵营所有<font color=\"#4dc831\">护盾</font>与<font color=\"#4dc831\">时效增益</font>，再次使用时对敌全小队造成伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009308": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Causa dano à equipe inimiga e <font color=\"#4dc831\">Queda</font> ao alvo.",
+          "translation": "对敌全小队造成伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009309": {
+        "name": {
+          "source": "Chakra do Bijuu (Armadura)",
+          "translation": "尾兽查克拉（霸体）"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>"
+        }
+      },
+      "21009398": {
+        "name": {
+          "source": "Habilidade vazia",
+          "translation": "空技能"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用。"
+        }
+      },
+      "21209301": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos da coluna da frente causando dano aumentado em 30% e com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多3体造成提升30%的伤害，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21209302": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos da coluna da frente causando dano aumentado em 30% e com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多3体造成提升30%的伤害，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21209303": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos da coluna da frente causando dano aumentado em 30% e com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多3体造成提升30%的伤害，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21209304": {
+        "name": {
+          "source": "Armadura de Vapor",
+          "translation": "蒸汽护盾"
+        },
+        "desc": {
+          "source": "Alta chance de esquivar de ataques, podendo ser lançada até 1 vez por rodada.",
+          "translation": "大概率闪避受到攻击，每回合至多触发1次。"
+        }
+      },
+      "21209305": {
+        "name": {
+          "source": "Chute da Erupção",
+          "translation": "喷钢脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causando dano aumentado 30% e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成提升30%的伤害和<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21209306": {
+        "name": {
+          "source": "Chakra do Bijuu: Tenacidade",
+          "translation": "尾兽查克拉·坚韧"
+        },
+        "desc": {
+          "source": "Recupera 20% do Ninjutsu em Vida antes da primeira ação de cada rodada e é imune a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "每回合首次行动前，恢复基于自身忍术20%的生命值。且免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21209307": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font>, caso seja usado novamente causa dano à equipe inimiga aumentado em 30% e Queda ao inimigo escolhido.",
+          "translation": "驱散双方全阵营所有<font color=\"#4dc831\">护盾</font>与<font color=\"#4dc831\">时效增益</font>，再次使用时对敌全小队造成提升30%的伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21209308": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Causa dano à equipe inimiga e <font color=\"#4dc831\">Queda</font> ao alvo.",
+          "translation": "对敌全小队造成伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21209309": {
+        "name": {
+          "source": "Chakra do Bijuu (Armadura)",
+          "translation": "尾兽查克拉（霸体）"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>"
+        }
+      },
+      "21209398": {
+        "name": {
+          "source": "Habilidade vazia",
+          "translation": "空技能"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用。"
+        }
+      },
+      "21309301": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 5 inimigos da coluna da frente causando dano aumentado em 30% e com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多5体造成提升30%的伤害，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21309302": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 5 inimigos da coluna da frente causando dano aumentado em 30% e com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多5体造成提升30%的伤害，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21309303": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 5 inimigos da coluna da frente causando dano aumentado em 30% e com chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击最前排至多5体造成提升30%的伤害，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21309304": {
+        "name": {
+          "source": "Armadura de Vapor",
+          "translation": "蒸汽护盾"
+        },
+        "desc": {
+          "source": "Alta chance de esquivar de ataques, podendo ser lançada até 1 vez por rodada. Também aumenta em 50% sua chance de Esquiva de ataques comuns.",
+          "translation": "大概率闪避受到攻击，每回合至多触发1次，同时汉提升50%闪避普攻的概率。"
+        }
+      },
+      "21309305": {
+        "name": {
+          "source": "Chute da Erupção",
+          "translation": "喷钢脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causando dano aumentado 30% e <font color=\"#4dc831\">Queda</font>. Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成提升30%的伤害和<font color=\"#4dc831\">倒地</font>。每回合至多触发2次。"
+        }
+      },
+      "21309306": {
+        "name": {
+          "source": "Chakra do Bijuu: Tenacidade",
+          "translation": "尾兽查克拉·坚韧"
+        },
+        "desc": {
+          "source": "Recupera 20% do Ninjutsu em Vida e dispersa todos os seus <font color=\"#4dc831\">Status negativos</font> antes da primeira ação de cada rodada e é imune a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "每回合首次行动前，驱散自身所有<font color=\"#4dc831\">不良状态</font>并且恢复基于自身忍术20%的生命值。且免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21309307": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font>, caso seja usado novamente causa dano à equipe inimiga aumentado em 30% e Queda ao inimigo escolhido. Esta habilidade não pode sofrer <font color=\"#4dc831\">Interrupção</font>.",
+          "translation": "驱散双方全阵营所有<font color=\"#4dc831\">护盾</font>与<font color=\"#4dc831\">时效增益</font>，再次使用时对敌全小队造成提升30%的伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。此技能无法被打断。"
+        }
+      },
+      "21309308": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Causa dano à equipe inimiga e <font color=\"#4dc831\">Queda</font> ao alvo. Esta habilidade não pode sofrer <font color=\"#4dc831\">Interrupção</font>.",
+          "translation": "对敌全小队造成伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。此技能无法被打断。"
+        }
+      },
+      "21309309": {
+        "name": {
+          "source": "Chakra do Bijuu (Armadura)",
+          "translation": "尾兽查克拉（霸体）"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>"
+        }
+      },
+      "21309398": {
+        "name": {
+          "source": "Anti-interrupção",
+          "translation": "防打断"
+        },
+        "desc": {
+          "source": "A Esotérica deste ninja não pode ser interrompida.",
+          "translation": "此忍者的奥义无法被打断。"
+        }
+      },
+      "21409301": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos de uma coluna aleatória, com chance de causar <font color=\"#4dc831\">Queda</font> ao alvo.",
+          "translation": "攻击敌随机一排至多3体，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21409302": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos de uma coluna aleatória, com chance de causar <font color=\"#4dc831\">Queda</font> ao alvo.",
+          "translation": "攻击敌随机一排至多3体，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21409303": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos de uma coluna aleatória, com chance de causar <font color=\"#4dc831\">Queda</font> ao alvo.",
+          "translation": "攻击敌随机一排至多3体，一定概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21409304": {
+        "name": {
+          "source": "Armadura de Vapor",
+          "translation": "蒸汽护盾"
+        },
+        "desc": {
+          "source": "Alta chance de esquivar de ataques, podendo ser lançada até 1 vez por rodada. Quando Han é atacado, o atacante receber <font color=\"#4dc831\">Chamas</font> e sua Resistência é reduzida em 6% (pode acumular).",
+          "translation": "大概率闪避受到攻击，每回合至多触发1次。且汉受到攻击时，攻击者将被<font color=\"#4dc831\">点燃</font>且降低6%的抗性（可叠加）。"
+        }
+      },
+      "21409305": {
+        "name": {
+          "source": "Chute da Erupção",
+          "translation": "喷钢脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Queda</font>. Também aumenta o Taijutsu de Han em 5% (pode acumular).",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>。同时汉提升自身5%的体术（可叠加）。"
+        }
+      },
+      "21409306": {
+        "name": {
+          "source": "Chakra do Bijuu: Tenacidade",
+          "translation": "尾兽查克拉·坚韧"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>. Além disso, cada vez que recebe um ataque, recupera 2% de Vida.",
+          "translation": "汉免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。且每次受到攻击时将回复自身2%的生命值"
+        }
+      },
+      "21409307": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font>, caso seja usado novamente causa dano a até 7 inimigos e Queda ao inimigo escolhido.",
+          "translation": "驱散双方全阵营所有<font color=\"#4dc831\">护盾</font>与<font color=\"#4dc831\">时效增益</font>，再次使用时对阵营至多7体伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21409308": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Causa dano de Fogo a até 7 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo selecionado.",
+          "translation": "对敌阵营至多7体造成火属性伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21409309": {
+        "name": {
+          "source": "Chakra do Bijuu (Armadura)",
+          "translation": "尾兽查克拉（霸体）"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>"
+        }
+      },
+      "21409398": {
+        "name": {
+          "source": "Habilidade vazia",
+          "translation": "空技能"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用。"
+        }
+      },
+      "21509301": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos de uma coluna aleatória, com grande chance de causar <font color=\"#4dc831\">Queda</font> ao alvo.",
+          "translation": "攻击敌随机一排至多3体，大概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21509302": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos de uma coluna aleatória, com grande chance de causar <font color=\"#4dc831\">Queda</font> ao alvo.",
+          "translation": "攻击敌随机一排至多3体，大概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21509303": {
+        "name": {
+          "source": "Ataque de Pisada",
+          "translation": "踏付攻击"
+        },
+        "desc": {
+          "source": "Ataca até 3 inimigos de uma coluna aleatória, com grande chance de causar <font color=\"#4dc831\">Queda</font> ao alvo.",
+          "translation": "攻击敌随机一排至多3体，大概率造成目标<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21509305": {
+        "name": {
+          "source": "Chute da Erupção",
+          "translation": "喷钢脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Queda</font>. Também aumenta o Taijutsu de Han em 10% (pode acumular).",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>。同时汉提升自身10%的体术（可叠加）。"
+        }
+      },
+      "21509306": {
+        "name": {
+          "source": "Chakra do Bijuu: Tenacidade",
+          "translation": "尾兽查克拉·坚韧"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>. Além disso, cada vez que recebe um ataque, recupera 4% de Vida.",
+          "translation": "汉免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。且每次受到攻击时将回复自身4%的生命值"
+        }
+      },
+      "21509307": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font>, caso seja usado novamente causa dano a até 9 inimigos e Queda ao inimigo escolhido. Esta habilidade não pode sofrer <font color=\"#4dc831\">Interrupção</font>.",
+          "translation": "驱散双方全阵营所有<font color=\"#4dc831\">护盾</font>与<font color=\"#4dc831\">时效增益</font>，再次使用时对阵营至多9体伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。此技能无法被打断。"
+        }
+      },
+      "21509308": {
+        "name": {
+          "source": "Pulo das Cinco Montanhas",
+          "translation": "五山跳"
+        },
+        "desc": {
+          "source": "Causa dano de Fogo a até 9 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo selecionado. Esta habilidade não pode sofrer <font color=\"#4dc831\">Interrupção</font>.",
+          "translation": "对敌阵营至多9体造成火属性伤害，并对选定目标造成<font color=\"#4dc831\">倒地</font>。此技能无法被打断。"
+        }
+      },
+      "21509309": {
+        "name": {
+          "source": "Chakra do Bijuu (Armadura)",
+          "translation": "尾兽查克拉（霸体）"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>"
+        }
+      },
+      "21509398": {
+        "name": {
+          "source": "Anti-interrupção",
+          "translation": "防打断"
+        },
+        "desc": {
+          "source": "A Esotérica deste ninja não pode ser interrompida.",
+          "translation": "此忍者的奥义无法被打断。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      }
+    }
+  }
+}

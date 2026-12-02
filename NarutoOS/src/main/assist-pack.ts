@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { createHash } from 'crypto';
+import { localResourceError } from './resource-local-diagnostic';
 
 // Read and validate the bundled assist manifest. Each module is validated on
 // its own so one broken or unknown target never disables the others.
@@ -20,7 +21,8 @@ export type AssistTargetResource = AssistTarget & { bytes: Buffer; identity: str
 
 export type AssistModule = { id: string; nameKey: string; targets: AssistTargetResource[] };
 
-export type AssistRejection = { moduleId: string; reason: string };
+type AssistConflict = { target: string; region: AssistRegion; build: string; occupiedBy: string };
+export type AssistRejection = { moduleId: string; reason: string; diagnosticReason?: string; conflict?: AssistConflict };
 
 export type AssistPack = { modules: AssistModule[]; rejected: AssistRejection[] };
 
@@ -85,7 +87,8 @@ export function readAssistPack(directory: string): AssistPack {
       seenModules.add(moduleId);
       validated.push({ id: moduleId, nameKey: definition.nameKey, targets });
     } catch (error) {
-      rejected.push({ moduleId: moduleId || '(unknown)', reason: error instanceof Error ? error.message : String(error) });
+      rejected.push({ moduleId: moduleId || '(unknown)', reason: error instanceof Error ? error.message : String(error),
+        diagnosticReason: localResourceError(error) });
     }
   }
   // Only modules that could actually load compete for a resource. Sharing one means
@@ -97,16 +100,21 @@ export function readAssistPack(directory: string): AssistPack {
     set.add(entry.id);
     owners.set(target.identity, set);
   }
-  const conflicted = new Map<string, string>();
+  const conflicted = new Map<string, { identity: string; ids: Set<string> }>();
   for (const [identity, ids] of owners) {
     if (ids.size < 2) continue;
-    const names = [...ids].join('、');
-    for (const id of ids) conflicted.set(id, `资源冲突：${identity} 同时被 ${names} 声明`);
+    for (const id of ids) conflicted.set(id, { identity, ids });
   }
   const modules: AssistModule[] = [];
   for (const entry of validated) {
-    const reason = conflicted.get(entry.id);
-    if (reason) { rejected.push({ moduleId: entry.id, reason }); continue; }
+    const conflict = conflicted.get(entry.id);
+    if (conflict) {
+      const target = entry.targets.find(item => item.identity === conflict.identity)!;
+      const owners = [...conflict.ids];
+      rejected.push({ moduleId: entry.id, reason: `资源冲突：${conflict.identity} 同时被 ${owners.join('、')} 声明`,
+        conflict: { target: target.identity, region: target.region, build: target.build, occupiedBy: owners.find(id => id !== entry.id)! } });
+      continue;
+    }
     modules.push({ id: entry.id, nameKey: entry.nameKey, targets: entry.targets });
   }
   return { modules, rejected };

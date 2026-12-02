@@ -7,16 +7,14 @@ package narutoos.daily
     {
         private var brazil:Boolean;
         private var owner:Sprite;
-        private var windowProgress:Object;
         private var round:uint;
         private var previousComplete:String;
         private var generation:uint;
 
-        public function DailyTaskFactory(brazil:Boolean, owner:Sprite, windowProgress:Object)
+        public function DailyTaskFactory(brazil:Boolean, owner:Sprite)
         {
             this.brazil = brazil;
             this.owner = owner;
-            this.windowProgress = windowProgress;
         }
 
         public function beginRound():void
@@ -26,7 +24,7 @@ package narutoos.daily
             generation++;
         }
 
-        public function create(id:String, done:Function, progress:Function,
+        public function create(id:String, done:Function, progress:Function, windowProgress:Object,
                                grade:int = 0, handleActiveS:Boolean = false):IDailyTask
         {
             var returnHome:Boolean = id == "quiz" && previousComplete == "wanted";

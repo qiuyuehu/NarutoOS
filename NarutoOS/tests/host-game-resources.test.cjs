@@ -29,12 +29,22 @@ for (const [name, localization, assists, speed, variant] of [
 ]) {
   test('host registers ' + name + ' resources through one bridge per page', async t => {
     const {load} = fixture(t);
-    const {bridge, status, localizationActive, speedOverrides} = load(project, {localization, assists, speed}, () => {});
+    const {bridge, status, localizationActive, speedOverrides, localResources, diagnosticTargets} =
+      load(project, {localization, assists, speed}, () => {});
     const activity = status.extraResources.find(item => item.moduleId === 'naruto-activity-assist-v1');
     assert.equal(localizationActive, localization);
     assert.equal(activity?.variant, variant);
     assert.deepEqual(status.rejected, []);
     assert.deepEqual([...speedOverrides.keys()].sort(), speed ? ['br','cn'] : []);
+    const targetSources = new Map(diagnosticTargets.map(item => [item.target, item.source]));
+    assert.deepEqual(diagnosticTargets, bridge.diagnosticTargets());
+    assert.equal(localResources.some(item => item.moduleId === 'naruto-hud-zh-CN-v1' && item.state === 'accepted'), localization);
+    assert.equal(localResources.some(item => item.moduleId === 'cn-daily-wanted' && item.state === 'accepted'), assists);
+    for (const item of localResources.filter(item => item.target)) {
+      assert.equal(item.state, 'accepted');
+      const {target, state, ...source} = item;
+      assert.deepEqual(targetSources.get(target), source);
+    }
     for (const [id, region] of ['cn', 'br'].entries()) {
       const debug = new EventEmitter();
       const commands = [];
@@ -43,7 +53,7 @@ for (const [name, localization, assists, speed, variant] of [
       debug.sendCommand = async (method, params) => commands.push({method, params});
       const page = Object.assign(new EventEmitter(), {id, debugger: debug, getURL: () => 'about:blank',
         session: {webRequest: {onHeadersReceived() {}}}});
-      await bridge.attach(page, speedOverrides.get(region));
+      await bridge.attach(page, speedOverrides.get(region), {onEvent() {}, getNavigationGeneration: () => 1});
       await bridge.attach(page, speedOverrides.get(region));
       assert.equal(attachments, 1);
       const fetch = commands.filter(call => call.method === 'Fetch.enable');
@@ -55,11 +65,16 @@ for (const [name, localization, assists, speed, variant] of [
       assert.equal(urls.includes(brHud), assists, 'the BR daily assistant follows the assist switch');
       assert.equal(urls.includes(liveBrHud), assists, 'the HUD requested by the 9.42 client follows the assist switch');
       assert.equal(urls.includes(brMainUI), localization, 'the translated BR HUD artwork follows the localization switch');
+      const weekly = fetch[0].params.patterns.filter(p => p.urlPattern.includes('PT_NarutoAlpha*Build*'));
+      assert.equal(weekly.length, localization ? 2 : 0);
+      assert(weekly.every(p => p.requestStage === 'Response'));
+      assert(!urls.some(url => /Alpha[\d.]+Build\d+\/config\/(archives\/item1.pkg|skill\/SkillKeyDescCFG.cfg)/.test(url)));
       for (const item of status.extraResources) {
         assert.equal(item.state, 'accepted');
         assert.ok(urls.includes(item.target + '*'));
       }
-      assert.equal(commands.some(call => call.method === 'Page.enable'), speed);
+      assert.ok(commands.some(call => call.method === 'Page.enable'));
+      assert.ok(commands.some(call => call.method === 'Network.enable'));
       assert.equal(bridge.trackedOverrideStatus(page), 'pending');
     }
   });
@@ -70,7 +85,8 @@ test('speed-only host reports a bad CN patch and still tracks the BR patch', t =
   const dir = 'assets/assists/global2x';
   fs.cpSync(path.join(project, dir), path.join(profile, dir), {recursive: true});
   fs.appendFileSync(path.join(profile, dir, 'naruto-core-patched.swf'), 'damaged');
-  const {bridge, status, speedOverrides} = load(profile, {localization: false, assists: false, speed: true}, () => {});
+  const {bridge, status, speedOverrides, localResources, diagnosticTargets} =
+    load(profile, {localization: false, assists: false, speed: true}, () => {});
   assert.ok(bridge);
   assert.deepEqual([...speedOverrides.keys()], ['br']);
   const bad = status.extraResources.find(item => item.region === 'cn');
@@ -78,16 +94,66 @@ test('speed-only host reports a bad CN patch and still tracks the BR patch', t =
   assert.match(bad.target, /res\.huoying\.qq\.com\/.*\/naruto\.core\.swf$/);
   assert.equal(bad.state, 'unavailable');
   assert.match(bad.reason, /摘要|SHA-256/);
+  assert.deepEqual(localResources.find(item => item.region === 'cn'), {
+    moduleId: 'game-speed-v1', region: 'cn', build: 'NarutoBeta11.38Build301', target: bad.target,
+    state: 'unavailable', reason: '补丁 SHA-256 与内置值不匹配',
+  });
+  assert.deepEqual(diagnosticTargets.map(item => item.source.region), ['br']);
 });
 
 test('localization can serve accepted extras when the assist receipt directory is unusable', t => {
   const {profile, load} = fixture(t);
   fs.writeFileSync(path.join(profile, 'assists'), 'occupied');
-  const {bridge, localizationActive, status, speedOverrides} = load(project,
+  const {bridge, localizationActive, status, speedOverrides, diagnosticTargets, localResources} = load(project,
     {localization: true, assists: false, speed: true}, () => {});
   assert.ok(bridge && localizationActive);
   assert.equal(status.bridge, false);
   assert.equal(status.extraResources.filter(item => item.state === 'accepted').length, 3);
   assert.ok(status.rejected.some(item => item.moduleId === 'naruto-assists-v1'));
   assert.deepEqual([...speedOverrides.keys()].sort(), ['br', 'cn']);
+  assert.equal(diagnosticTargets.length, 3);
+  assert.deepEqual(localResources.find(item => item.moduleId === 'naruto-assists-v1'),
+    {moduleId: 'naruto-assists-v1', state: 'unavailable', reason: 'EEXIST'});
+});
+
+test('host keeps an accepted assist source local when the localization bridge serves that address first', t => {
+  const {profile, load} = fixture(t);
+  const checkout = path.join(profile, 'project');
+  const assets = path.join(checkout, 'assets');
+  const assists = path.join(assets, 'assists');
+  fs.mkdirSync(assists, {recursive: true});
+  fs.symlinkSync(path.join(project, 'assets/localization'), path.join(assets, 'localization'));
+  const activity = 'activity-assist-9.40Build300';
+  fs.symlinkSync(path.join(project, 'assets', activity), path.join(assets, activity));
+  const manifest = require('../assets/assists/manifest.json');
+  const installedTarget = manifest.modules[0].targets[0];
+  const target = 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.19Build301/flash/hud/mainUI.swf';
+  fs.mkdirSync(path.dirname(path.join(assists, installedTarget.file)), {recursive: true});
+  fs.copyFileSync(path.join(project, 'assets/assists', installedTarget.file), path.join(assists, installedTarget.file));
+  fs.writeFileSync(path.join(assists, 'manifest.json'), JSON.stringify({...manifest, modules: [{
+    ...manifest.modules[0], targets: [{...installedTarget, region: 'br', build: 'PT_NarutoAlpha9.19Build301', url: target + '?version=secret'}],
+  }]}));
+  const assistsOnly = load(checkout, {localization: false, assists: true, speed: false}, () => {});
+  assert.deepEqual(assistsOnly.diagnosticTargets.filter(item => item.target === target), [{
+    target, source: {moduleId: manifest.modules[0].id, region: 'br', build: 'PT_NarutoAlpha9.19Build301'},
+  }]);
+  const combined = load(checkout, {localization: true, assists: true, speed: false}, () => {});
+  assert.ok(combined.localizationActive);
+  assert.ok(combined.localResources.some(item => item.state === 'accepted' && item.target === target &&
+    item.moduleId === manifest.modules[0].id));
+  assert.ok(!combined.diagnosticTargets.some(item => item.target === target));
+});
+
+test('resource summary records missing requested packs without exposing installation paths', t => {
+  const {profile, load} = fixture(t);
+  const off = load(profile, {localization: false, assists: false, speed: false}, () => {});
+  assert.deepEqual(off.localResources, []);
+  assert.deepEqual(off.diagnosticTargets, []);
+  const missing = load(profile, {localization: true, assists: false, speed: false}, () => {});
+  assert.deepEqual(missing.localResources.map(({moduleId, state, reason}) => [moduleId, state, reason]), [
+    ['naruto-activity-assist-v1', 'unavailable', 'ENOENT'],
+    ['naruto-hud-zh-CN-v1', 'unavailable', 'ENOENT'],
+  ]);
+  assert.ok(!JSON.stringify(missing.localResources).includes(profile));
+  assert.deepEqual(missing.diagnosticTargets, []);
 });

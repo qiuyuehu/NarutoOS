@@ -1,0 +1,239 @@
+{
+  "id": "naruto-ninja-target-29-zh-CN-v1",
+  "rootId": "11015421",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11015421": {
+        "name": {
+          "source": "Terceiro Kazekage",
+          "translation": "三代风影"
+        },
+        "title": {
+          "source": "[Reanimação]",
+          "translation": "[秽土转生]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21015421": {
+        "name": {
+          "source": "Estilo Magneto: Ataque de Agulhas de Satetsu",
+          "translation": "磁遁·砂铁针袭"
+        },
+        "desc": {
+          "source": "Ataca até 3 unidades da equipe inimiga, causando <font color=\"#4dc831\">Paralisia</font> que não pode ser dispersada ou e imunizada, com chance de o alvo de ataque ser um <font color=\"#4dc831\">Ninja</font>, e causando <font color=\"#4dc831\">Flutuação</font> em um alvo aleatório. Se o alvo estiver com <font color=\"#4dc831\">Paralisia</font>, a habilidade <font color=\"#4dc831\">sempre acerta</font> e aumentará o <font color=\"#4dc831\">Resfriamento da Esotérica</font> do alvo com <font color=\"#4dc831\">Flutuação</font> em 1 rodada.",
+          "translation": "攻击敌小队至多3体敌人，造成不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，一定概率攻击目标为<font color=\"#4dc831\">忍者</font>，并对随机1体造成<font color=\"#4dc831\">小浮空</font>。若目标已存在<font color=\"#4dc831\">麻痹</font>，此技能<font color=\"#4dc831\">必中</font>，额外提升<font color=\"#4dc831\">小浮空</font>目标1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21015422": {
+        "name": {
+          "source": "Estilo Magneto: Ataque de Agulhas de Satetsu",
+          "translation": "磁遁·砂铁针袭"
+        },
+        "desc": {
+          "source": "Ataca até 3 unidades da equipe inimiga, causando <font color=\"#4dc831\">Paralisia</font> que não pode ser dispersada ou e imunizada, com chance de o alvo de ataque ser um <font color=\"#4dc831\">Ninja</font>, e causando <font color=\"#4dc831\">Flutuação</font> em um alvo aleatório. Se o alvo estiver com <font color=\"#4dc831\">Paralisia</font>, a habilidade <font color=\"#4dc831\">sempre acerta</font> e aumentará o <font color=\"#4dc831\">Resfriamento da Esotérica</font> do alvo com <font color=\"#4dc831\">Flutuação</font> em 1 rodada.",
+          "translation": "攻击敌小队至多3体敌人，造成不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，一定概率攻击目标为<font color=\"#4dc831\">忍者</font>，并对随机1体造成<font color=\"#4dc831\">小浮空</font>。若目标已存在<font color=\"#4dc831\">麻痹</font>，此技能<font color=\"#4dc831\">必中</font>，额外提升<font color=\"#4dc831\">小浮空</font>目标1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21015423": {
+        "name": {
+          "source": "Estilo Magneto: Ataque de Agulhas de Satetsu",
+          "translation": "磁遁·砂铁针袭"
+        },
+        "desc": {
+          "source": "Ataca até 3 unidades da equipe inimiga, causando <font color=\"#4dc831\">Paralisia</font> que não pode ser dispersada ou e imunizada, com chance de o alvo de ataque ser um <font color=\"#4dc831\">Ninja</font>, e causando <font color=\"#4dc831\">Flutuação</font> em um alvo aleatório. Se o alvo estiver com <font color=\"#4dc831\">Paralisia</font>, a habilidade <font color=\"#4dc831\">sempre acerta</font> e aumentará o <font color=\"#4dc831\">Resfriamento da Esotérica</font> do alvo com <font color=\"#4dc831\">Flutuação</font> em 1 rodada.",
+          "translation": "攻击敌小队至多3体敌人，造成不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，一定概率攻击目标为<font color=\"#4dc831\">忍者</font>，并对随机1体造成<font color=\"#4dc831\">小浮空</font>。若目标已存在<font color=\"#4dc831\">麻痹</font>，此技能<font color=\"#4dc831\">必中</font>，额外提升<font color=\"#4dc831\">小浮空</font>目标1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21015424": {
+        "name": {
+          "source": "Estilo Magneto: Agulha Gigante de Satetsu",
+          "translation": "磁遁·砂铁巨针"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causando <font color=\"#4dc831\">Repelimento</font> e dano na equipe inimiga. Se o alvo estiver com <font color=\"#4dc831\">Paralisia</font>, a habilidade <font color=\"#4dc831\">sempre acerta</font> e ignora uma parte da <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "追打<font color=\"#4dc831\">小浮空</font>，造成<font color=\"#4dc831\">击退</font>，同时对敌小队造成伤害。若目标已被<font color=\"#4dc831\">麻痹</font>，此技能<font color=\"#4dc831\">必中</font>，无视一定<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21015425": {
+        "name": {
+          "source": "Estilo Magneto: Proteção das Asas de Areia",
+          "translation": "磁遁·砂翼守护"
+        },
+        "desc": {
+          "source": "O Terceiro Kazekage tem seu dano aumentado em <font color=\"#4dc831\">10%</font> para <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font>. Ao usar uma habilidade, ganha um aumento de <font color=\"#4dc831\">3%</font> em <font color=\"#4dc831\">Crítico</font>. Quando recebe dano de Taijutsu, há <font color=\"#4dc831\">50%</font> de chance de causar <font color=\"#4dc831\">Paralisia</font> que não pode ser imunizada nem dispersada ao atacante. O efeito dura até o final da rodada.",
+          "translation": "三代风影造成伤害成长<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>，使用技能将成长<font color=\"#4dc831\">3%</font>的<font color=\"#4dc831\">暴击</font>，受到体术伤害时<font color=\"#4dc831\">50%</font>几率对攻击方造成不可免疫及驱散的<font color=\"#4dc831\">麻痹</font>，持续至回合结束。"
+        }
+      },
+      "21015426": {
+        "name": {
+          "source": "Estilo Magneto: Sepultamento Letal de Satetsu",
+          "translation": "磁遁·砂铁葬杀"
+        },
+        "desc": {
+          "source": "No final de cada rodada, a habilidade é ativada quando você está em status de <font color=\"#4dc831\">Imobilidade</font>, <font color=\"#4dc831\">Paralisia</font> e <font color=\"#4dc831\">Terror</font>. Ataca uma equipe inimiga aleatória, causando dano de <font color=\"#4dc831\">Vento</font>, <font color=\"#4dc831\">Terra</font> aplicando <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> e <font color=\"#4dc831\">Paralisia</font>. Esta habilidade possui bônus de <font color=\"#4dc831\">Crítico</font> extra e permite zerar o próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font>.",
+          "translation": "每回合结束时，自身存在<font color=\"#4dc831\">定身</font>、<font color=\"#4dc831\">麻痹</font>或<font color=\"#4dc831\">恐惧</font>状态时触发，攻击敌随机小队造成<font color=\"#4dc831\">风</font>、<font color=\"#4dc831\">土</font>属性伤害并<font color=\"#4dc831\">压制不良状态免疫</font>造成<font color=\"#4dc831\">麻痹</font>，此技能拥有额外<font color=\"#4dc831\">暴击</font>加成，清零自身<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21015427": {
+        "name": {
+          "source": "Reanimação",
+          "translation": "秽土转生"
+        },
+        "desc": {
+          "source": "O Terceiro Kazekage ganha <font color=\"#4dc831\">Imunidade a Status negativos</font> e no início da rodada seguinte após ser derrotado, ressuscita e recebe <font color=\"#4dc831\">25%</font> de vida. Além disso, o Terceiro Kazekage possui a habilidade passiva <font color=\"#4dc831\">Estilo Magneto: Proteção das Asas de Areia</font>. Após usar <font color=\"#4dc831\">Areia de Ferro Solte</font>, é ativada 1 vez a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Estilo Magneto: Proteção das Asas de Areia</font>.",
+          "translation": "三代风影<font color=\"#4dc831\">免疫不良状态</font>，从战败的回合起，下个回合开始时复活并拥有<font color=\"#4dc831\">25%</font>的血量。此外，三代风影拥有被动技<font color=\"#4dc831\">磁遁·砂翼守护</font>，使用<font color=\"#4dc831\">磁遁·沙铁界法</font>后则触发1次<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">磁遁·砂翼守护</font>。"
+        }
+      },
+      "21015428": {
+        "name": {
+          "source": "Estilo Magneto: Areia de Ferro Solte",
+          "translation": "磁遁·砂铁界法"
+        },
+        "desc": {
+          "source": "Ataca 9 inimigos e causa dano de <font color=\"#4dc831\">Vento</font> e <font color=\"#4dc831\">Terra</font>. Além disso, causa adicionalmente <font color=\"#4dc831\">Interrupção</font> e <font color=\"#4dc831\">Queda</font> em um inimigo escolhido e aumenta o <font color=\"#4dc831\">Resfriamento da Esotérica</font> dele em 1 rodada. Se o alvo estiver com <font color=\"#4dc831\">Paralisia</font>, a habilidade <font color=\"#4dc831\">sempre acerta</font>, e a cura que recupera <font color=\"#4dc831\">10%</font> da vida será ativada ao causar dano.",
+          "translation": "攻击敌阵营9体敌人造成<font color=\"#4dc831\">风</font>、<font color=\"#4dc831\">土</font>属性伤害，选定敌人额外造成<font color=\"#4dc831\">打断</font>、<font color=\"#4dc831\">倒地</font>并增加目标1回合<font color=\"#4dc831\">奥义冷却</font>。若目标已存在<font color=\"#4dc831\">麻痹</font>，此技能<font color=\"#4dc831\">必中</font>，造成伤害以<font color=\"#4dc831\">10%</font>的比率医疗自身。"
+        }
+      },
+      "21215421": {
+        "name": {
+          "source": "Estilo Magneto: Ataque de Agulhas de Satetsu",
+          "translation": "磁遁·砂铁针袭"
+        },
+        "desc": {
+          "source": "Ataca até 3 unidades da equipe inimiga, causando <font color=\"#4dc831\">Paralisia</font> que não pode ser dispersada ou imunizada, com chance de o alvo de ataque ser um <font color=\"#4dc831\">Ninja</font>, e causando <font color=\"#4dc831\">Flutuação</font> em um alvo aleatório e aumentando o <font color=\"#4dc831\">Resfriamento da Esotérica</font> do alvo em 1 rodada. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "攻击敌小队至多3体敌人，造成不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，一定概率攻击目标为<font color=\"#4dc831\">忍者</font>，并对随机1体造成<font color=\"#4dc831\">小浮空</font>并提升1回合<font color=\"#4dc831\">奥义冷却</font>。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21215422": {
+        "name": {
+          "source": "Estilo Magneto: Ataque de Agulhas de Satetsu",
+          "translation": "磁遁·砂铁针袭"
+        },
+        "desc": {
+          "source": "Ataca até 3 unidades da equipe inimiga, causando <font color=\"#4dc831\">Paralisia</font> que não pode ser dispersada ou imunizada, com chance de o alvo de ataque ser um <font color=\"#4dc831\">Ninja</font>, e causando <font color=\"#4dc831\">Flutuação</font> em um alvo aleatório e aumentando o <font color=\"#4dc831\">Resfriamento da Esotérica</font> do alvo em 1 rodada. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "攻击敌小队至多3体敌人，造成不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，一定概率攻击目标为<font color=\"#4dc831\">忍者</font>，并对随机1体造成<font color=\"#4dc831\">小浮空</font>并提升1回合<font color=\"#4dc831\">奥义冷却</font>。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21215423": {
+        "name": {
+          "source": "Estilo Magneto: Ataque de Agulhas de Satetsu",
+          "translation": "磁遁·砂铁针袭"
+        },
+        "desc": {
+          "source": "Ataca até 3 unidades da equipe inimiga, causando <font color=\"#4dc831\">Paralisia</font> que não pode ser dispersada ou imunizada, com chance de o alvo de ataque ser um <font color=\"#4dc831\">Ninja</font>, e causando <font color=\"#4dc831\">Flutuação</font> em um alvo aleatório e aumentando o <font color=\"#4dc831\">Resfriamento da Esotérica</font> do alvo em 1 rodada. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "攻击敌小队至多3体敌人，造成不可驱散及免疫的<font color=\"#4dc831\">麻痹</font>，一定概率攻击目标为<font color=\"#4dc831\">忍者</font>，并对随机1体造成<font color=\"#4dc831\">小浮空</font>并提升1回合<font color=\"#4dc831\">奥义冷却</font>。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21215424": {
+        "name": {
+          "source": "Estilo Magneto: Agulha Gigante de Satetsu",
+          "translation": "磁遁·砂铁巨针"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causando <font color=\"#4dc831\">Repelimento</font> e dano na equipe inimiga. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e ignora uma parte da <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "追打<font color=\"#4dc831\">小浮空</font>，造成<font color=\"#4dc831\">击退</font>，同时对敌小队造成伤害。此技能<font color=\"#4dc831\">必中</font>，无视一定<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21215425": {
+        "name": {
+          "source": "Estilo Magneto: Proteção das Asas de Areia",
+          "translation": "磁遁·砂翼守护"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: remove o status <font color=\"#4dc831\">Paralisia</font> de si mesmo e aumenta em <font color=\"#4dc831\">30%</font> o dano das habilidades do tipo <font color=\"#4dc831\">Ataque Comum</font> (pode acumular). Obtém o status <font color=\"#4dc831\">Violência</font>: quando um ataque do tipo <font color=\"#4dc831\">Ataque Comum</font> derrota um inimigo durante a rodada, pode ganhar 1 ataque comum adicional.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--取消自身<font color=\"#4dc831\">麻痹</font>状态并提升自身<font color=\"#4dc831\">30%</font>的<font color=\"#4dc831\">普攻</font>类技能伤害（可叠加），获得<font color=\"#4dc831\">暴走</font>状态：回合内<font color=\"#4dc831\">普攻</font>类技能击败敌人，将获得1次额外普攻次数。"
+        }
+      },
+      "21215428": {
+        "name": {
+          "source": "Estilo Magneto: Areia de Ferro Solte",
+          "translation": "磁遁·砂铁界法"
+        },
+        "desc": {
+          "source": "Ataca 9 inimigos e causa dano de <font color=\"#4dc831\">Vento</font> e <font color=\"#4dc831\">Terra</font>. Além disso, causa adicionalmente <font color=\"#4dc831\">Interrupção</font> e <font color=\"#4dc831\">Queda</font> em um inimigo escolhido e aumenta o <font color=\"#4dc831\">Resfriamento da Esotérica</font> dele em 1 rodada. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>, e a cura que recupera <font color=\"#4dc831\">10%</font> da vida será ativada ao causar dano.",
+          "translation": "攻击敌阵营9体敌人造成<font color=\"#4dc831\">风</font>、<font color=\"#4dc831\">土</font>属性伤害，选定敌人额外造成<font color=\"#4dc831\">打断</font>、<font color=\"#4dc831\">倒地</font>并增加目标1回合<font color=\"#4dc831\">奥义冷却</font>。此技能<font color=\"#4dc831\">必中</font>，造成伤害以<font color=\"#4dc831\">10%</font>的比率医疗自身。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "4": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续2回合。"
+        }
+      },
+      "6": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status até o fim da rodada atual. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续至回合末。此状态无法被免疫以及驱散。"
+        }
+      },
+      "45": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] é desativada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力。"
+        }
+      },
+      "48": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada. O efeito dura até o final da próxima rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至下回合结束。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "433": {
+        "keys": {
+          "source": "Estilo Magneto: Proteção das Asas de Areia",
+          "translation": "磁遁·砂翼守护"
+        },
+        "desc": {
+          "source": "[Habilidade passiva]: o Terceiro Kazekage tem seu dano aumentado em [10%] para [Ataque] e [Ninjutsu]. Ao usar uma habilidade, ganha um aumento de [3%] em [Crítico]. Quando recebe dano de Taijutsu, há [50%] de chance de causar [Paralisia] que não pode ser imunizada nem dispersada ao atacante. O efeito dura até o final da rodada.",
+          "translation": "[被动技]--三代风影造成伤害成长[10%]的[攻击]及[忍术]，使用技能将成长[3%]的[暴击]，受到体术伤害时[50%]几率对攻击方造成不可免疫及驱散的[麻痹]，持续至回合结束。"
+        }
+      },
+      "434": {
+        "keys": {
+          "source": "Estilo Magneto: Proteção das Asas de Areia",
+          "translation": "磁遁·砂翼守护"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: remove o status [Paralisia] de si mesmo e aumenta em [30%] o dano das habilidades do tipo [Ataque Comum] (pode acumular). Obtém o status [Violência]: quando um ataque do tipo [Ataque Comum] derrota um inimigo durante a rodada, pode ganhar 1 ataque comum adicional.",
+          "translation": "[附加技]--取消自身[麻痹]状态并提升自身[30%]的[普攻]类技能伤害（可叠加），获得[暴走]状态：回合内[普攻]类技能击败敌人，将获得1次额外普攻次数。"
+        }
+      }
+    }
+  }
+}

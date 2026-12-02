@@ -1,0 +1,581 @@
+{
+  "id": "naruto-ninja-target-28-zh-CN-v1",
+  "rootId": "11015001",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11015001": {
+        "name": {
+          "source": "Mecha-Naruto",
+          "translation": "机甲鸣人"
+        }
+      },
+      "11015002": {
+        "name": {
+          "source": "Mecha-Naruto",
+          "translation": "机甲鸣人"
+        }
+      },
+      "11015003": {
+        "name": {
+          "source": "Mecha-Naruto",
+          "translation": "机甲鸣人"
+        },
+        "title": {
+          "source": "[Transformação Bijuu]",
+          "translation": "[尾兽化]"
+        }
+      },
+      "11015004": {
+        "name": {
+          "source": "Mecha-Naruto",
+          "translation": "机甲鸣人"
+        },
+        "title": {
+          "source": "[Transformação Bijuu]",
+          "translation": "[尾兽化]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21015001": {
+        "name": {
+          "source": "Rajada do Naruto Mecânico",
+          "translation": "机甲鸣人连弹"
+        },
+        "desc": {
+          "source": "Ataca o ninja com menos vida e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>, com uma certa chance de causar <font color=\"#4dc831\">Combo de 8</font> e <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora Zoação e Provocação. Quando Chakra é igual ou superior a <font color=\"#4dc831\">50</font>, será usada a habilidade <font color=\"#4dc831\">Raio do Naruto Mecânico</font>.",
+          "translation": "攻击血量最低的忍者并<font color=\"#4dc831\">压制追打状态免疫</font>，一定概率造成<font color=\"#4dc831\">8连击</font>及<font color=\"#4dc831\">击退</font>。此技能无视嘲讽和挑衅。当查克拉不低于<font color=\"#4dc831\">50</font>时，将使用技能<font color=\"#4dc831\">机甲鸣人射线</font>。"
+        }
+      },
+      "21015002": {
+        "name": {
+          "source": "Rajada do Naruto Mecânico",
+          "translation": "机甲鸣人连弹"
+        },
+        "desc": {
+          "source": "Ataca o ninja com menos vida e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>, com uma certa chance de causar <font color=\"#4dc831\">Combo de 8</font> e <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora Zoação e Provocação. Quando Chakra é igual ou superior a <font color=\"#4dc831\">50</font>, será usada a habilidade <font color=\"#4dc831\">Raio do Naruto Mecânico</font>.",
+          "translation": "攻击血量最低的忍者并<font color=\"#4dc831\">压制追打状态免疫</font>，一定概率造成<font color=\"#4dc831\">8连击</font>及<font color=\"#4dc831\">击退</font>。此技能无视嘲讽和挑衅。当查克拉不低于<font color=\"#4dc831\">50</font>时，将使用技能<font color=\"#4dc831\">机甲鸣人射线</font>。"
+        }
+      },
+      "21015003": {
+        "name": {
+          "source": "Rajada do Naruto Mecânico",
+          "translation": "机甲鸣人连弹"
+        },
+        "desc": {
+          "source": "Ataca o ninja com menos vida e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>, com uma certa chance de causar <font color=\"#4dc831\">Combo de 8</font> e <font color=\"#4dc831\">Repelimento</font>. Esta habilidade ignora Zoação e Provocação. Quando Chakra é igual ou superior a <font color=\"#4dc831\">50</font>, será usada a habilidade <font color=\"#4dc831\">Raio do Naruto Mecânico</font>.",
+          "translation": "攻击血量最低的忍者并<font color=\"#4dc831\">压制追打状态免疫</font>，一定概率造成<font color=\"#4dc831\">8连击</font>及<font color=\"#4dc831\">击退</font>。此技能无视嘲讽和挑衅。当查克拉不低于<font color=\"#4dc831\">50</font>时，将使用技能<font color=\"#4dc831\">机甲鸣人射线</font>。"
+        }
+      },
+      "21015004": {
+        "name": {
+          "source": "Mecânico: Rasengan",
+          "translation": "机甲·螺旋丸"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> ou <font color=\"#4dc831\">Voo</font>, ganha chances de Ataque Comum do alvo e causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> até o final da rodada, assim como <font color=\"#4dc831\">Repelimento</font>. Pode ativar até 2 vezes por rodada. Se o alvo já tiver <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>, o <font color=\"#4dc831\">Efeito da Habilidade</font> será alterado.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>或<font color=\"#4dc831\">大浮空</font>的敌人夺取目标普攻次数并<font color=\"#4dc831\">压制不良状态免疫</font>持续至回合结束，造成<font color=\"#4dc831\">击退</font>，每回合至多触发2次。若目标已经被<font color=\"#4dc831\">压制不良状态免疫</font>，则替换<font color=\"#4dc831\">技能效果</font>。"
+        }
+      },
+      "21015005": {
+        "name": {
+          "source": "Modo Transformação Bijuu: Liberação",
+          "translation": "尾兽化模式·解放"
+        },
+        "desc": {
+          "source": "Depois de usar <font color=\"#4dc831\">Mecânico: Canhão de Bijuu</font>, Naruto Mecânico entra no <font color=\"#4dc831\">Modo Transformação Bijuu</font>, perdendo todas as habilidades e ganha a nova habilidade Esotérica <font color=\"#4dc831\">Kurama Mecânico: Bomba de Bijuu</font>, bem como as habilidades <font color=\"#4dc831\">Energia Mecânica: Acúmulo</font>, <font color=\"#4dc831\">Kurama Mecânico: Varredura</font> e <font color=\"#4dc831\">Kurama Mecânico: Patada</font>.",
+          "translation": "使用<font color=\"#4dc831\">机甲·尾兽炮</font>后，机甲鸣人将进入<font color=\"#4dc831\">尾兽化模式</font>，失去所有技能，获得新奥义<font color=\"#4dc831\">机甲九喇嘛·尾兽玉</font>，及<font color=\"#4dc831\">机甲能量·蓄积</font>、<font color=\"#4dc831\">机甲九喇嘛·横扫</font>、<font color=\"#4dc831\">机甲九喇嘛·爪击</font>技能。"
+        }
+      },
+      "21015006": {
+        "name": {
+          "source": "Jato de Chama da Cauda",
+          "translation": "尾焰喷射"
+        },
+        "desc": {
+          "source": "A esquiva é extremamente provável no primeiro ataque em cada rodada, e aumenta a própria probabilidade de esquiva de <font color=\"#4dc831\">Perseguição</font> em <font color=\"#4dc831\">45%</font>. Quando esquiva é ativada, recupera <font color=\"#4dc831\">20</font> pontos de Chakra e ativa <font color=\"#4dc831\">Raio do Naruto Mecânico</font> mais 1 vez (só se pode ativar até 3 vezes por rodada).",
+          "translation": "极大概率闪避每回合首次攻击，且提升自身对<font color=\"#4dc831\">追打</font>类技能<font color=\"#4dc831\">45%</font>的闪避概率。闪避时将回复<font color=\"#4dc831\">20</font>点查克拉并额外触发1次<font color=\"#4dc831\">机甲鸣人射线</font>（每回合至多触发3次）。"
+        }
+      },
+      "21015007": {
+        "name": {
+          "source": "Mecânico: Canhão de Bijuu",
+          "translation": "机甲·尾兽炮"
+        },
+        "desc": {
+          "source": "Causa dano de <font color=\"#4dc831\">Relâmpago</font> que <font color=\"#4dc831\">sempre acerta</font> à equipe inimiga, e ao alvo selecionado causa <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Queda</font> e fixa o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada (dura até o final da rodada). Se a própria vida for de pelo menos <font color=\"#4dc831\">60%</font>, a área de ataque da habilidade muda para até <font color=\"#4dc831\">9</font> inimigos.",
+          "translation": "对敌小队造成<font color=\"#4dc831\">雷</font>属性的<font color=\"#4dc831\">必中</font>伤害，选定敌人额外造成<font color=\"#4dc831\">打断</font>、<font color=\"#4dc831\">倒地</font>并锁定<font color=\"#4dc831\">奥义冷却</font>为1回合（持续至回合结束）。若自身血量不低于<font color=\"#4dc831\">60%</font>，此技能攻击范围改敌阵营<font color=\"#4dc831\">9</font>体。"
+        }
+      },
+      "21015008": {
+        "name": {
+          "source": "Raio do Naruto Mecânico",
+          "translation": "机甲鸣人射线"
+        },
+        "desc": {
+          "source": "Naruto Mecânico ganha <font color=\"#4dc831\">Imunidade a Status negativos</font>. Ao usar habilidades, ganha <font color=\"#4dc831\">8%</font> de <font color=\"#4dc831\">Crítico</font> e <font color=\"#4dc831\">15%</font> de <font color=\"#4dc831\">Ataque</font> (Só se pode ativar até 6 vezes por rodada).",
+          "translation": "机甲鸣人<font color=\"#4dc831\">免疫不良状态</font>，每次使用技能时将成长自身<font color=\"#4dc831\">8%</font>的<font color=\"#4dc831\">暴击</font>及<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">攻击</font>（每回合至多触发6次）。"
+        }
+      },
+      "21015009": {
+        "name": {
+          "source": "Mecânico: Canhão de Bijuu",
+          "translation": "机甲·尾兽炮"
+        },
+        "desc": {
+          "source": "Causa dano de <font color=\"#4dc831\">Relâmpago</font> que <font color=\"#4dc831\">sempre acerta</font> à equipe inimiga, e ao alvo selecionado causa <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Queda</font> e fixa o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada (dura até o final da rodada). Se a própria vida for de pelo menos <font color=\"#4dc831\">60%</font>, a área de ataque da habilidade muda para até <font color=\"#4dc831\">9</font> inimigos.",
+          "translation": "对敌小队造成<font color=\"#4dc831\">雷</font>属性的<font color=\"#4dc831\">必中</font>伤害，选定敌人额外造成<font color=\"#4dc831\">打断</font>、<font color=\"#4dc831\">倒地</font>并锁定<font color=\"#4dc831\">奥义冷却</font>为1回合（持续至回合结束）。若自身血量不低于<font color=\"#4dc831\">60%</font>，此技能攻击范围改敌阵营<font color=\"#4dc831\">9</font>体。"
+        }
+      },
+      "21015014": {
+        "name": {
+          "source": "Kurama Mecânico: Patada",
+          "translation": "机甲九喇嘛·爪击"
+        },
+        "desc": {
+          "source": "Ativado no início de rodadas pares, causa dano que <font color=\"#4dc831\">sempre acerta</font> à linha inimiga à frente, ao mesmo tempo causa <font color=\"#4dc831\">Interrupção</font> e fixa o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada (até o final da rodada). Causa <font color=\"#4dc831\">Flutuação</font> em 1 inimigo aleatório. (No máximo, só se pode ativar 1 vez por rodada)",
+          "translation": "偶数回合开始时触发，攻击正面一横行敌人造成<font color=\"#4dc831\">必中</font>的伤害，同时造成<font color=\"#4dc831\">打断</font>并锁定<font color=\"#4dc831\">奥义冷却</font>为1回合（持续至回合结束），随机1体造成<font color=\"#4dc831\">小浮空</font>。（每回合至多触发1次）"
+        }
+      },
+      "21015015": {
+        "name": {
+          "source": "Kurama Mecânico: Varredura",
+          "translation": "机甲九喇嘛·横扫"
+        },
+        "desc": {
+          "source": "Ativado no início de rodadas ímpares, ataca os inimigos na linha de frente causando dano de <font color=\"#4dc831\">Fogo</font> e causando <font color=\"#4dc831\">25%</font> de dano de choque aos inimigos no raio de 1 espaço ao redor do alvo, e causa <font color=\"#4dc831\">Queda</font> a 1 inimigo aleatório.",
+          "translation": "奇数回合开始时触发，攻击敌阵营最前排的敌人造成<font color=\"#4dc831\">火</font>属性伤害并对周围1格敌人造成<font color=\"#4dc831\">25%</font>的震伤，随机1体造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21015016": {
+        "name": {
+          "source": "Kurama Mecânico: Bomba de Bijuu",
+          "translation": "机甲九喇嘛·尾兽玉"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Ativada após o uso de <font color=\"#4dc831\">Energia Mecânica: Acúmulo</font>, causando dano a 12 inimigos no campo inimigo, e causa <font color=\"#4dc831\">Repelimento</font> a 1 inimigo aleatório. Esta habilidade tem bônus extra de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "【附加技】使用<font color=\"#4dc831\">机甲能量·蓄积</font>后触发，攻击敌阵营12体敌人造成伤害，随机1体敌人造成<font color=\"#4dc831\">击退</font>。此技能拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21015017": {
+        "name": {
+          "source": "Energia Mecânica: Acúmulo",
+          "translation": "机甲能量·蓄积"
+        },
+        "desc": {
+          "source": "Recupera <font color=\"#4dc831\">12%</font> da própria vida, e obtém <font color=\"#4dc831\">Imunidade a Perseguição Nv.2</font> e <font color=\"#4dc831\">Imunidade a Status negativos nv. 2</font>. Ao sofrer um Ataque Taijutsu, causa <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas ao atacante até o final da rodada.",
+          "translation": "回复自身<font color=\"#4dc831\">12%</font>的血量，并获得<font color=\"#4dc831\">2级免疫追打状态</font>及<font color=\"#4dc831\">2级不良状态免疫</font>，同时受到体术攻击时使攻击者受到不可免疫及驱散的<font color=\"#4dc831\">点燃</font>，持续至回合结束。"
+        }
+      },
+      "21015018": {
+        "name": {
+          "source": "Modo Transformação Bijuu",
+          "translation": "尾兽化模式"
+        },
+        "desc": {
+          "source": "Naruto Mecânico no Modo Transformação Bijuu tem <font color=\"#4dc831\">Imunidade a Status negativos</font> e <font color=\"#4dc831\">Perseguições</font>, a cada uso de habilidade <font color=\"#4dc831\">de tipo gatilho</font> aumenta o próprio <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> em <font color=\"#4dc831\">20%</font>.",
+          "translation": "机甲鸣人尾兽化模式<font color=\"#4dc831\">免疫不良状态</font>及<font color=\"#4dc831\">追打状态</font>，每次使用<font color=\"#4dc831\">触发</font>类技能提升自身<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21015019": {
+        "name": {
+          "source": "Modo Transformação Bijuu",
+          "translation": "尾兽化模式"
+        },
+        "desc": {
+          "source": "Depois de usar <font color=\"#4dc831\">Energia Mecânica: Acúmulo</font>, ativa <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Kurama Mecânico: Bomba de Bijuu</font> uma vez, a cada golpe recebido reduz o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada e entra no status <font color=\"#4dc831\">Violência</font>. No status de <font color=\"#4dc831\">Violência</font>, a cada ataque sofrido, Naruto Mecânico aplica a <font color=\"#4dc831\">Ardência</font> ao atacante (até 4 vezes). Sob o efeito de <font color=\"#4dc831\">Ardência</font>, a cada golpe de Taijutsu recebido, reduz <font color=\"#4dc831\">1%</font> da vida.",
+          "translation": "使用机甲能量·蓄积后触发1次<font color=\"#4dc831\">附加技</font>——机甲九喇嘛·尾兽玉。每次受击降低自身1回合<font color=\"#4dc831\">奥义冷却</font>并进入暴走状态。暴走时，机甲鸣人每次受到攻击会对攻击方施加炎附（至多4次）。炎附状态下，每次受到体术攻击将失去1%的血量。"
+        }
+      },
+      "21015021": {
+        "name": {
+          "source": "Energia Mecânica: Acúmulo",
+          "translation": "机甲能量·蓄积"
+        },
+        "desc": {
+          "source": "Causa um pouco dano a si mesmo e recupera <font color=\"#4dc831\">20</font> pontos de Chakra, ajustando ao mesmo tempo o limite de Chakra da equipe aliada para <font color=\"#4dc831\">100</font>.",
+          "translation": "对自身造成少量伤害，并恢复<font color=\"#4dc831\">20</font>点查克拉，同时调整己方小队查克拉上限为<font color=\"#4dc831\">100</font>。"
+        }
+      },
+      "21015022": {
+        "name": {
+          "source": "Energia Mecânica: Acúmulo",
+          "translation": "机甲能量·蓄积"
+        },
+        "desc": {
+          "source": "Causa um pouco dano a si mesmo e recupera <font color=\"#4dc831\">20</font> pontos de Chakra, ajustando ao mesmo tempo o limite de Chakra da equipe aliada para <font color=\"#4dc831\">100</font>.",
+          "translation": "对自身造成少量伤害，并恢复<font color=\"#4dc831\">20</font>点查克拉，同时调整己方小队查克拉上限为<font color=\"#4dc831\">100</font>。"
+        }
+      },
+      "21015023": {
+        "name": {
+          "source": "Energia Mecânica: Acúmulo",
+          "translation": "机甲能量·蓄积"
+        },
+        "desc": {
+          "source": "Causa um pouco dano a si mesmo e recupera <font color=\"#4dc831\">20</font> pontos de Chakra, ajustando ao mesmo tempo o limite de Chakra da equipe aliada para <font color=\"#4dc831\">100</font>.",
+          "translation": "对自身造成少量伤害，并恢复<font color=\"#4dc831\">20</font>点查克拉，同时调整己方小队查克拉上限为<font color=\"#4dc831\">100</font>。"
+        }
+      },
+      "21015024": {
+        "name": {
+          "source": "Kurama Mecânico: Patada",
+          "translation": "机甲九喇嘛·爪击"
+        },
+        "desc": {
+          "source": "Persegue inimigos sujeitos a <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Flutuação</font>. Ao mesmo tempo, causa <font color=\"#4dc831\">Interrupção</font> em todos os inimigos na mesma linha horizontal e fixa o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada (até o final da rodada). Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "追打<font color=\"#4dc831\">击退</font>或<font color=\"#4dc831\">倒地</font>的敌人造成<font color=\"#4dc831\">小浮空</font>，同时对其一横行所有敌人造成<font color=\"#4dc831\">打断</font>并锁定<font color=\"#4dc831\">奥义冷却</font>为1回合（持续至回合结束）。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21015025": {
+        "name": {
+          "source": "Kurama Mecânico: Varredura",
+          "translation": "机甲九喇嘛·横扫"
+        },
+        "desc": {
+          "source": "Ativado no início de cada rodada. Ataca uma coluna aleatória de inimigos e causa dano de <font color=\"#4dc831\">Fogo</font> e <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas (até o fim da rodada). Também causa <font color=\"#4dc831\">Queda</font> a 1 inimigo aleatório. Esta habilidade tem bônus extra de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "每回合开始时触发，攻击敌阵营随机一竖排的敌人造成<font color=\"#4dc831\">火</font>属性伤害并造成不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续至回合结束），随机1体造成<font color=\"#4dc831\">倒地</font>。此技能拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21015026": {
+        "name": {
+          "source": "Kurama Mecânico: Bomba de Bijuu",
+          "translation": "机甲九喇嘛·尾兽玉"
+        },
+        "desc": {
+          "source": "Ataca até 12 inimigos, causando dano de <font color=\"#4dc831\">Combo de 3</font> e <font color=\"#4dc831\">Repelimento</font> ao inimigo selecionado. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e tem um bônus adicional de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "攻击敌阵营至多12体敌人造成<font color=\"#4dc831\">3连击</font>的伤害，选定敌人造成<font color=\"#4dc831\">击退</font>。此技能<font color=\"#4dc831\">必中</font>且拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21015027": {
+        "name": {
+          "source": "Modo Transformação Bijuu",
+          "translation": "尾兽化模式"
+        },
+        "desc": {
+          "source": "Ao lançar um ataque <font color=\"#4dc831\">Crítico</font>, causa adicionalmente no alvo atingido <font color=\"#4dc831\">Ardência</font> e ganha o status de <font color=\"#4dc831\">Violência</font>. (Sob o status de <font color=\"#4dc831\">Ardência</font>, perderá <font color=\"#4dc831\">4%</font> de vida toda vez que causar dano de Taijutsu, o que não pode ser evitado ou dispersado até o fim da próxima rodada) (Sob o status de <font color=\"#4dc831\">Violência</font>, Naruto Mecânico ganha imunidade a todos os <font color=\"#4dc831\">status negativos</font> e <font color=\"#4dc831\">status positivos</font>, e não sofre <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> até o fim da rodada). Além disso, ao usar <font color=\"#4dc831\">Energia Mecânica: Acúmulo</font>, há certa chance de ativar adicionalmente <font color=\"#4dc831\">Kurama Mecânico: Varredura</font> 1 vez.",
+          "translation": "造成<font color=\"#4dc831\">暴击</font>时额外对受击者施加<font color=\"#4dc831\">炎附</font>并使自身获得<font color=\"#4dc831\">暴走</font>状态。炎附状态下，每次造成体术伤害会失去<font color=\"#4dc831\">4%</font>的血量，此状态无法免疫或驱散，持续至下回合结束。暴走状态下，机甲鸣人免疫所有不良状态和增益状态，且不会受到压制追打状态免疫和压制不良状态免疫，持续至回合结束。使用<font color=\"#4dc831\">机甲能量·蓄积</font>时，有一定概率额外触发1次机甲九喇嘛·横扫。"
+        }
+      },
+      "21015028": {
+        "name": {
+          "source": "Modo Transformação Bijuu",
+          "translation": "尾兽化模式"
+        },
+        "desc": {
+          "source": "Naruto Mecânico no Modo Transformação Bijuu tem <font color=\"#4dc831\">Imunidade a Perseguição</font>. A cada uso de habilidade, aumenta o próprio <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> em <font color=\"#4dc831\">20%</font>. A cada ataque recebido, reduz o próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada.",
+          "translation": "尾兽化模式下，机甲鸣人<font color=\"#4dc831\">免疫追打状态</font>，每次使用技能提升自身<font color=\"#4dc831\">20%</font>的攻击和忍术，每次受到攻击将降低自身1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21015029": {
+        "name": {
+          "source": "Modo Transformação Bijuu",
+          "translation": "尾兽化模式"
+        },
+        "desc": {
+          "source": "Sempre que um inimigo ganhar um Ataque Comum extra, Naruto Mecânico também obterá 1 Ataque Comum extra (até 6 vezes por rodada).",
+          "translation": "敌阵营每次获得额外普攻次数时，机甲鸣人也获得1次额外普攻次数（每回合至多获得6次）。"
+        }
+      },
+      "21215001": {
+        "name": {
+          "source": "Raio do Naruto Mecânico",
+          "translation": "机甲鸣人射线"
+        },
+        "desc": {
+          "source": "Ataca uma linha horizontal aleatória de ninjas inimigos, causando dano que <font color=\"#4dc831\">sempre acerta</font> e reduzindo o próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> por 1 rodada. Há uma grande chance de causar <font color=\"#4dc831\">Repelimento</font> em 1 alvo aleatóri e de reduzir o consumo de Chakra da equipe aliada em <font color=\"#4dc831\">20</font>. Alvos sujeitos a <font color=\"#4dc831\">Repelimento</font> terão seu <font color=\"#4dc831\">Resfriamento da Esotérica</font> aumentado em 1 rodada.",
+          "translation": "攻击敌阵营随机一横行造成<font color=\"#4dc831\">必中</font>伤害并降低自身1回合<font color=\"#4dc831\">奥义冷却</font>，大概率对随机1体造成<font color=\"#4dc831\">击退</font>并降低己方小队<font color=\"#4dc831\">20</font>点查克拉消耗，被<font color=\"#4dc831\">击退</font>目标将增加1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21215002": {
+        "name": {
+          "source": "Raio do Naruto Mecânico",
+          "translation": "机甲鸣人射线"
+        },
+        "desc": {
+          "source": "Ataca uma linha horizontal aleatória de ninjas inimigos, causando dano que <font color=\"#4dc831\">sempre acerta</font> e reduzindo o próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> por 1 rodada. Há uma grande chance de causar <font color=\"#4dc831\">Repelimento</font> em 1 alvo aleatóri e de reduzir o consumo de Chakra da equipe aliada em <font color=\"#4dc831\">20</font>. Alvos sujeitos a <font color=\"#4dc831\">Repelimento</font> terão seu <font color=\"#4dc831\">Resfriamento da Esotérica</font> aumentado em 1 rodada.",
+          "translation": "攻击敌阵营随机一横行造成<font color=\"#4dc831\">必中</font>伤害并降低自身1回合<font color=\"#4dc831\">奥义冷却</font>，大概率对随机1体造成<font color=\"#4dc831\">击退</font>并降低己方小队<font color=\"#4dc831\">20</font>点查克拉消耗，被<font color=\"#4dc831\">击退</font>目标将增加1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21215003": {
+        "name": {
+          "source": "Raio do Naruto Mecânico",
+          "translation": "机甲鸣人射线"
+        },
+        "desc": {
+          "source": "Ataca uma linha horizontal aleatória de ninjas inimigos, causando dano que <font color=\"#4dc831\">sempre acerta</font> e reduzindo o próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> por 1 rodada. Há uma grande chance de causar <font color=\"#4dc831\">Repelimento</font> em 1 alvo aleatóri e de reduzir o consumo de Chakra da equipe aliada em <font color=\"#4dc831\">20</font>. Alvos sujeitos a <font color=\"#4dc831\">Repelimento</font> terão seu <font color=\"#4dc831\">Resfriamento da Esotérica</font> aumentado em 1 rodada.",
+          "translation": "攻击敌阵营随机一横行造成<font color=\"#4dc831\">必中</font>伤害并降低自身1回合<font color=\"#4dc831\">奥义冷却</font>，大概率对随机1体造成<font color=\"#4dc831\">击退</font>并降低己方小队<font color=\"#4dc831\">20</font>点查克拉消耗，被<font color=\"#4dc831\">击退</font>目标将增加1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21215004": {
+        "name": {
+          "source": "Mecânico: Rasengan",
+          "translation": "机甲·螺旋丸"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> ou <font color=\"#4dc831\">Voo</font>, e ganha chances de Ataque Comum do alvo, causando <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Imobilidade</font>. Pode ativar até 2 vezes por rodada. Esta habilidade <font color=\"#4dc831\">sempre acerta</font> e ignora certa <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>或<font color=\"#4dc831\">大浮空</font>的敌人并夺取目标普攻次数，造成<font color=\"#4dc831\">击退</font>及<font color=\"#4dc831\">定身</font>，每回合至多触发2次。此技能<font color=\"#4dc831\">必中</font>，无视一定<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21215005": {
+        "name": {
+          "source": "Modo Transformação Bijuu: Liberação",
+          "translation": "尾兽化模式·解放"
+        },
+        "desc": {
+          "source": "Naruto entra no <font color=\"#4dc831\">Modo Transformação Bijuu</font>, perdendo todas as habilidades e ganha a nova habilidade Esotérica <font color=\"#4dc831\">Energia Mecânica: Acúmulo</font>, bem como as habilidades <font color=\"#4dc831\">Kurama Mecânico: Bomba de Bijuu</font>, <font color=\"#4dc831\">Kurama Mecânico: Varredura</font> e <font color=\"#4dc831\">Kurama Mecânico: Patada</font>.",
+          "translation": "鸣人进入<font color=\"#4dc831\">尾兽化模式</font>，失去所有技能，获得新奥义<font color=\"#4dc831\">机甲能量·蓄积</font>，及<font color=\"#4dc831\">机甲九喇嘛·尾兽玉</font>、<font color=\"#4dc831\">机甲九喇嘛·横扫</font>、<font color=\"#4dc831\">机甲九喇嘛·爪击</font>技能。"
+        }
+      },
+      "21215007": {
+        "name": {
+          "source": "Mecânico: Canhão de Bijuu",
+          "translation": "机甲·尾兽炮"
+        },
+        "desc": {
+          "source": "Causa dano de <font color=\"#4dc831\">Relâmpago</font> que <font color=\"#4dc831\">sempre acerta</font> em até 9 inimigos, e ao alvo selecionado causa adicionalmente <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Queda</font> e fixa seu <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada (até o final da rodada).",
+          "translation": "对敌阵营至多9体敌人造成<font color=\"#4dc831\">雷</font>属性的<font color=\"#4dc831\">必中</font>伤害，选定敌人额外造成<font color=\"#4dc831\">打断</font>、<font color=\"#4dc831\">倒地</font>并锁定<font color=\"#4dc831\">奥义冷却</font>为1回合（持续至回合结束）。"
+        }
+      },
+      "21215008": {
+        "name": {
+          "source": "Raio do Naruto Mecânico",
+          "translation": "机甲鸣人射线"
+        },
+        "desc": {
+          "source": "Ativado ao usar <font color=\"#4dc831\">Jato de Chama da Cauda</font>. Ataca uma linha horizontal aleatória de ninjas inimigos e causa dano que <font color=\"#4dc831\">sempre acerta</font>, reduzindo o consumo de Chakra da equipe aliada em <font color=\"#4dc831\">20</font> e o próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> por 1 rodada. Causa <font color=\"#4dc831\">Repelimento</font> em 1 alvo aleatório, que terá seu <font color=\"#4dc831\">Resfriamento da Esotérica</font> aumentado em 1 rodada.",
+          "translation": "使用<font color=\"#4dc831\">尾焰喷射</font>时触发，攻击敌阵营随机一横行造成<font color=\"#4dc831\">必中</font>伤害并降低己方小队<font color=\"#4dc831\">20</font>点查克拉消耗，同时降低自身1回合<font color=\"#4dc831\">奥义冷却</font>，随机1体造成<font color=\"#4dc831\">击退</font>，被<font color=\"#4dc831\">击退</font>目标将增加1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21215009": {
+        "name": {
+          "source": "Mecânico: Canhão de Bijuu",
+          "translation": "机甲·尾兽炮"
+        },
+        "desc": {
+          "source": "Causa dano de <font color=\"#4dc831\">Relâmpago</font> que <font color=\"#4dc831\">sempre acerta</font> em até 9 inimigos, e ao alvo selecionado causa adicionalmente <font color=\"#4dc831\">Interrupção</font>, <font color=\"#4dc831\">Queda</font> e fixa seu <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada (até o final da rodada).",
+          "translation": "对敌阵营至多9体敌人造成<font color=\"#4dc831\">雷</font>属性的<font color=\"#4dc831\">必中</font>伤害，选定敌人额外造成<font color=\"#4dc831\">打断</font>、<font color=\"#4dc831\">倒地</font>并锁定<font color=\"#4dc831\">奥义冷却</font>为1回合（持续至回合结束）。"
+        }
+      },
+      "21215025": {
+        "name": {
+          "source": "Kurama Mecânico: Varredura",
+          "translation": "机甲九喇嘛·横扫"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Há uma chance de ativar após o uso da <font color=\"#4dc831\">Energia Mecânica: Acúmulo</font>. Ataca uma coluna aleatória de inimigos e causa dano de <font color=\"#4dc831\">Fogo</font> e <font color=\"#4dc831\">Chamas</font> que não podem ser evitadas ou dispersadas (até o fim do rodada). Também causa <font color=\"#4dc831\">Queda</font> a 1 inimigo aleatório. Esta habilidade tem bônus extra de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "【附加技】使用<font color=\"#4dc831\">机甲能量 ·蓄积</font>后概率触发，攻击敌阵营随机一竖排的敌人造成<font color=\"#4dc831\">火</font>属性伤害并造成不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续至回合结束），随机1体造成<font color=\"#4dc831\">倒地</font>。此技能拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "21": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "45": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] é desativada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力。"
+        }
+      },
+      "46": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至回合结束。"
+        }
+      },
+      "50": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      },
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "55": {
+        "keys": {
+          "source": "Imunidade a Perseguição Nv.2",
+          "translation": "2级免疫追打状态"
+        },
+        "desc": {
+          "source": "Neste status, não poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. Além disso, não pode sofrer [Supressão de Imunidade a Perseguição] (exceto versões de nível mais alto de [Supressão de Imunidade a Perseguição]), durando até o final da rodada.",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。且不会被[压制追打状态免疫]（更高等级的[压制追打状态免疫]除外），持续至回合末。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "117": {
+        "keys": {
+          "source": "Imunidade a Status negativos nv. 2",
+          "translation": "2级不良状态免疫"
+        },
+        "desc": {
+          "source": "Imune a status negativos, e não pode ser afetado por [Supressão de Imunidade a Status negativos] (exceto versões de nível mais alto de [Supressão de Imunidade a Status negativos]), e o efeito dura até o final da rodada.",
+          "translation": "免疫不良状态，且不会被[压制不良状态免疫]（更高等级的[压制不良状态免疫]除外），持续至回合结束。"
+        }
+      },
+      "307": {
+        "keys": {
+          "source": "Raio do Naruto Mecânico",
+          "translation": "机甲鸣人射线"
+        },
+        "desc": {
+          "source": "Ataca uma linha horizontal aleatória de ninjas inimigos, causando dano que [sempre acerta] e reduzindo o próprio [Resfriamento da Esotérica] por 1 rodada. Há uma grande chance de causar [Repelimento] em 1 alvo aleatóri e de reduzir o consumo de Chakra da equipe aliada em [20]. Alvos sujeitos a [Repelimento] terão seu [Resfriamento da Esotérica] aumentado em 1 rodada.",
+          "translation": "攻击敌阵营随机一横行造成[必中]伤害并降低自身1回合[奥义冷却]，大概率对随机1体造成[击退]并降低己方小队[20]点查克拉消耗，被[击退]目标将增加1回合[奥义冷却]。"
+        }
+      },
+      "308": {
+        "keys": {
+          "source": "Raio do Naruto Mecânico",
+          "translation": "机甲鸣人射线"
+        },
+        "desc": {
+          "source": "Ativado ao usar [Jato de Chama da Cauda], ataca uma linha horizontal aleatória no campo inimigo com dano que [sempre acerta], reduz o consumo de Chakra da equipe aliada em [20] pontos e diminui em 1 rodada o [Resfriamento da Esotérica] de si mesmo. Além disso, causa [Repelimento] a um inimigo aleatório, e o inimigo atingido por [Repelimento] aumentará o [Resfriamento da Esotérica] em 1 rodada.",
+          "translation": "使用[尾焰喷射]时触发，攻击敌阵营随机一横行造成[必中]伤害并降低己方小队[20]点查克拉消耗，同时降低自身1回合[奥义冷却]，随机1体造成[击退]，被[击退]目标将增加1回合[奥义冷却]。"
+        }
+      },
+      "309": {
+        "keys": {
+          "source": "Modo Transformação Bijuu",
+          "translation": "尾兽化模式"
+        },
+        "desc": {
+          "source": "O efeito do status [Ardência] causado por Naruto Mecânico [Transformação em Bijuu]: neste status, a cada dano de Taijutsu causado, o alvo perde [4%] de sua vida. Este efeito não pode ser imunizado e dispersado e dura até o final da próxima rodada. O efeito do status de [Violência] obtido: neste status, Naruto Mecânico é imune a todos os [status negativos] e [status positivos], além de não poder ser afetado por [Supressão de Imunidade a Perseguição] e [Imunidade a Status negativos], durando até o final da rodada.",
+          "translation": "机甲鸣人[尾兽化]使目标受到[炎附]：每次造成体术伤害时失去[4%]的血量。此状态无法被免疫及驱散，持续至下回合结束。获得[暴走]后，机甲鸣人免疫所有[不良状态]和[增益状态]，且不会受到[压制追打状态免疫]及[压制不良状态免疫]，持续至回合结束。"
+        }
+      },
+      "310": {
+        "keys": {
+          "source": "Energia Mecânica: Acúmulo",
+          "translation": "机甲能量·蓄积"
+        },
+        "desc": {
+          "source": "Causa um pouco dano a si mesmo e recupera [20] pontos de Chakra, ajustando ao mesmo tempo o limite de Chakra da equipe aliada para [100].",
+          "translation": "对自身造成少量伤害，并恢复[20]点查克拉，同时调整己方小队查克拉上限为[100]。"
+        }
+      },
+      "311": {
+        "keys": {
+          "source": "Energia Mecânica: Acúmulo",
+          "translation": "机甲能量·蓄积"
+        },
+        "desc": {
+          "source": "Causa um pouco dano a si mesmo e recupera [20] pontos de Chakra, ajustando ao mesmo tempo o limite de Chakra da equipe aliada para [100].",
+          "translation": "对自身造成少量伤害，并恢复[20]点查克拉，同时调整己方小队查克拉上限为[100]。"
+        }
+      },
+      "312": {
+        "keys": {
+          "source": "Energia Mecânica: Acúmulo",
+          "translation": "机甲能量·蓄积"
+        },
+        "desc": {
+          "source": "Causa um pouco dano a si mesmo e recupera [20] pontos de Chakra, ajustando ao mesmo tempo o limite de Chakra da equipe aliada para [100].",
+          "translation": "对自身造成少量伤害，并恢复[20]点查克拉，同时调整己方小队查克拉上限为[100]。"
+        }
+      },
+      "313": {
+        "keys": {
+          "source": "Energia Mecânica: Acúmulo",
+          "translation": "机甲能量·蓄积"
+        },
+        "desc": {
+          "source": "Causa um pouco dano a si mesmo e recupera [20] pontos de Chakra, ajustando ao mesmo tempo o limite de Chakra da equipe aliada para [100].",
+          "translation": "对自身造成少量伤害，并恢复[20]点查克拉，同时调整己方小队查克拉上限为[100]。"
+        }
+      },
+      "314": {
+        "keys": {
+          "source": "Efeito da Habilidade",
+          "translation": "技能效果"
+        },
+        "desc": {
+          "source": "[Novo Efeito de Mecânico: Rasengan]: persegue inimigos com [Queda] ou [Voo], roubando as vezes de ataques comuns do alvo e causando [Repelimento] e [Imobilidade]. Pode ser ativado até 2 vezes por rodada. Esta habilidade [sempre acerta] e ignora parte da [Defesa] e [Resistência].",
+          "translation": "[机甲·螺旋丸新效果]：[追打倒地]或[大浮空]的敌人并夺取目标普攻次数，造成[击退]及[定身]，每回合至多触发2次。此技能[必中]，无视一定[防御]及[抗性]。"
+        }
+      },
+      "315": {
+        "keys": {
+          "source": "Violência",
+          "translation": "暴走"
+        },
+        "desc": {
+          "source": "Exclusivo para Naruto Mecânico: no status de [Violência], Naruto Mecânico não pode receber status de [Buff] ou [Debuff], e o efeito dura até o final da rodada.",
+          "translation": "机甲鸣人专属，[暴走]状态下，机甲鸣人无法被施加[增益]及[减益]状态，持续至回合结束"
+        }
+      },
+      "316": {
+        "keys": {
+          "source": "Ardência",
+          "translation": "炎附"
+        },
+        "desc": {
+          "source": "Status negativo. Ninjas sob este status cada vez que causa dano de [Taijutsu], reduz [4%] da própria vida. Este estatus não pode ser imunizado ou dispersado e dura até o final da próxima rodada.",
+          "translation": "不良状态，此状态下每次造成[体术]伤害将降低自身[4%]的血量。此状态无法被免疫及驱散，持续至下回合结束。"
+        }
+      }
+    }
+  }
+}

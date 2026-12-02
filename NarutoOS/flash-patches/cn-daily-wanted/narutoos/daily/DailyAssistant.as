@@ -127,7 +127,7 @@ package narutoos.daily
       {
          this.brazil = brazil;
          DailyTrace.loaded(brazil ? "br" : "cn");
-         regionalFactory = new DailyTaskFactory(brazil, this, windowProgress);
+         regionalFactory = new DailyTaskFactory(brazil, this);
          mouseEnabled = false;
          controls = new Sprite();
          controls.name = "dailyControls";
@@ -195,11 +195,11 @@ package narutoos.daily
          taskDefinitions = [
             {id:"wanted", label:"通缉任务", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return regionalFactory.create("wanted", done, progress);
+               return regionalFactory.create("wanted", done, progress, windowProgress);
             }},
             {id:"quiz", label:"忍者测验", battle:false, create:function(done:Function, progress:Function):IDailyTask
             {
-               return regionalFactory.create("quiz", done, progress);
+               return regionalFactory.create("quiz", done, progress, windowProgress);
             }},
             {id:"expedition", label:"生存演习", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
@@ -207,7 +207,7 @@ package narutoos.daily
             }},
             {id:"strong", label:"强者降临", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return regionalFactory.create("strong", done, progress);
+               return regionalFactory.create("strong", done, progress, windowProgress);
             }},
             {id:"teamDungeon", label:"组队副本", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
@@ -215,11 +215,11 @@ package narutoos.daily
             }},
             {id:"escort", label:"SS 级押镖", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return regionalFactory.create("escort", done, progress, 5, Boolean(selected.escortS));
+               return regionalFactory.create("escort", done, progress, windowProgress, 5, Boolean(selected.escortS));
             }},
             {id:"escortS", label:"S 级押镖（1 次）", battle:true, create:function(done:Function, progress:Function):IDailyTask
             {
-               return regionalFactory.create("escortS", done, progress, 4);
+               return regionalFactory.create("escortS", done, progress, windowProgress, 4);
             }},
             {id:"grocery", label:"杂货屋兑换", battle:false, create:function(done:Function, progress:Function):IDailyTask
             {

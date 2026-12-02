@@ -1,10 +1,14 @@
 package
 {
+    import flash.display.DisplayObjectContainer;
     import flash.display.Sprite;
     import fixture.EscortRewardEvidence;
+    import flash.events.MouseEvent;
     import flash.external.ExternalInterface;
+    import flash.text.TextField;
     import flash.utils.getTimer;
     import base.ApplicationData;
+    import narutoos.daily.DailyAssistant;
     import narutoos.daily.DailyQueue;
     import narutoos.daily.EscortNativePanel;
     import narutoos.daily.DailyTaskFactory;
@@ -17,6 +21,7 @@ package
     {
         private var owner:Sprite;
         private var application:ApplicationData;
+        private var assistant:DailyAssistant;
         private var queue:DailyQueue;
         private var started:Array = [];
         private var finished:Array = [];
@@ -43,6 +48,7 @@ package
         private function reset(brazil:Boolean = false):void
         {
             if (queue != null) queue.cancel();
+            removeAssistant();
             EscortNativePanel.reset();
             EscortTransit.reset();
             started = [];
@@ -52,7 +58,7 @@ package
             next = null;
             nextDone = null;
             windowProgress = {};
-            factory = new DailyTaskFactory(brazil, owner, windowProgress);
+            factory = new DailyTaskFactory(brazil, owner);
             reward = null;
             settledOrder = 0;
             cover = null;
@@ -66,7 +72,7 @@ package
             if (id == "escort" || id == "escortS")
             {
                 var grade:int = id == "escortS" ? 4 : 5;
-                task = factory.create(id, done, report, grade, both);
+                task = factory.create(id, done, report, windowProgress, grade, both);
                 return task;
             }
             nextDone = done;
@@ -76,6 +82,48 @@ package
 
         private function onProgress(value:String):void { progress.push(value); }
         private function onFinished(value:String):void { finished.push(value); }
+
+        private function startAssistantS(value:String):void
+        {
+            var fields:Array = value.split("|");
+            application.selfInfo.uin = 762;
+            application.selfInfo.svrId = 101;
+            application.selfInfo.role = int(fields[1]);
+            if (fields[0] == "br") DailyAssistant.installBR(owner, 0, 0);
+            else DailyAssistant.install(owner, 0, 0);
+            assistant = owner.getChildByName("narutoosDailyAssistant") as DailyAssistant;
+            var controls:DisplayObjectContainer = assistant.getChildByName("dailyControls") as DisplayObjectContainer;
+            clickControl(controls, "entry");
+            var modal:DisplayObjectContainer = stage.getChildByName("dailyAssistantModal") as DisplayObjectContainer;
+            var panel:DisplayObjectContainer = modal.getChildByName("panel") as DisplayObjectContainer;
+            if (panel.getChildByName("autoModeAfterDaily").accessibilityProperties.description == "已勾选")
+                clickControl(panel, "autoModeAfterDaily");
+            if (panel.getChildByName("escortS").accessibilityProperties.description != "已勾选")
+                clickControl(panel, "escortS");
+            clickControl(panel, "execute");
+        }
+
+        private static function clickControl(parent:DisplayObjectContainer, name:String):void
+        {
+            parent.getChildByName(name).dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
+        }
+
+        private function removeAssistant():void
+        {
+            if (assistant == null) return;
+            owner.removeChild(assistant);
+            assistant = null;
+        }
+
+        private function assistantStatus():String
+        {
+            if (assistant == null) return "";
+            var runtime:DisplayObjectContainer = stage.getChildByName("narutoosDailyRuntimeControls") as DisplayObjectContainer;
+            if (runtime != null) return runtime.getChildByName("stop").accessibilityProperties.name;
+            var modal:DisplayObjectContainer = assistant.getChildByName("dailyAssistantModal") as DisplayObjectContainer;
+            var panel:DisplayObjectContainer = modal.getChildByName("panel") as DisplayObjectContainer;
+            return TextField(panel.getChildByName("status")).text;
+        }
 
         private function setPanel(value:String):void
         {
@@ -105,6 +153,8 @@ package
         private function perform(action:String, value:String = ""):Object
         {
             if (action == "reset") reset(value == "br");
+            else if (action == "startAssistantS") startAssistantS(value);
+            else if (action == "removeAssistant") removeAssistant();
             else if (action == "start")
             {
                 var ids:Array = value ? value.split(",") : ["escort", "next"];
@@ -164,6 +214,7 @@ package
             return {running:queue != null && queue.running, started:started.concat(), finished:finished.concat(),
                 progress:progress.concat(), panel:EscortNativePanel.snapshot(), transit:EscortTransit.snapshot(),
                 rewardClicks:reward ? reward.clickCount : 0,
+                assistantStatus:assistantStatus(),
                 gameClock:getTimer(),
                 taskRunning:task != null && task.running, nextRunning:next != null && next.running};
         }

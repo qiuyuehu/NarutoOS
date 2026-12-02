@@ -1,0 +1,329 @@
+{
+  "id": "naruto-ninja-target-32-zh-CN-v1",
+  "rootId": "11016111",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11016111": {
+        "name": {
+          "source": "Hiruko",
+          "translation": "卑留呼"
+        },
+        "title": {
+          "source": "[Herdeiro da Vontade do Fogo]",
+          "translation": "[火之意志继承者]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21016111": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>, com chance de aplicar <font color=\"#4dc831\">Repelimento</font>. Após o uso do <font color=\"#4dc831\">Estilo Aço</font> na rodada, esta habilidade tem uma grande probabilidade de causar <font color=\"#4dc831\">Crítico</font> que <font color=\"#4dc831\">sempre acerta</font> e certamente causa <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打状态免疫</font>，一定概率造成<font color=\"#4dc831\">击退</font>。若回合内使用过<font color=\"#4dc831\">钢遁</font>，则此技能极大概率造成<font color=\"#4dc831\">暴击</font>，<font color=\"#4dc831\">必中</font>并必定造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21016112": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>, com chance de aplicar <font color=\"#4dc831\">Repelimento</font>. Após o uso do <font color=\"#4dc831\">Estilo Aço</font> na rodada, esta habilidade tem uma grande probabilidade de causar <font color=\"#4dc831\">Crítico</font> que <font color=\"#4dc831\">sempre acerta</font> e certamente causa <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打状态免疫</font>，一定概率造成<font color=\"#4dc831\">击退</font>。若回合内使用过<font color=\"#4dc831\">钢遁</font>，则此技能极大概率造成<font color=\"#4dc831\">暴击</font>，<font color=\"#4dc831\">必中</font>并必定造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21016113": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>, com chance de aplicar <font color=\"#4dc831\">Repelimento</font>. Após o uso do <font color=\"#4dc831\">Estilo Aço</font> na rodada, esta habilidade tem uma grande probabilidade de causar <font color=\"#4dc831\">Crítico</font> que <font color=\"#4dc831\">sempre acerta</font> e certamente causa <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击随机1体敌人并<font color=\"#4dc831\">压制追打状态免疫</font>，一定概率造成<font color=\"#4dc831\">击退</font>。若回合内使用过<font color=\"#4dc831\">钢遁</font>，则此技能极大概率造成<font color=\"#4dc831\">暴击</font>，<font color=\"#4dc831\">必中</font>并必定造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21016114": {
+        "name": {
+          "source": "Estilo Tempestade: Onda Interna da Nuvem Tempestuosa",
+          "translation": "岚遁·雷云腔波"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, ataca <font color=\"#4dc831\">7</font> inimigos causando dano de <font color=\"#4dc831\">Relâmpago</font> e <font color=\"#4dc831\">Água</font> e aplicando <font color=\"#4dc831\">Paralisia</font> que não pode ser imunizada ou dispersada, e inflige <font color=\"#4dc831\">Repelimento</font> a um alvo aleatório. Quando existem outros ninjas portadores do <font color=\"#4dc831\">Jutsu Quimera</font> na equipe, esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，攻击敌阵营<font color=\"#4dc831\">7</font>体造成<font color=\"#4dc831\">雷</font>、<font color=\"#4dc831\">水</font>属性伤害及不可免疫及驱散的<font color=\"#4dc831\">麻痹</font>，随机1体造成<font color=\"#4dc831\">击退</font>，小队存在其他拥有<font color=\"#4dc831\">鬼芽罗之术</font>忍者时，此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21016115": {
+        "name": {
+          "source": "Estilo Sombra: Julgamento",
+          "translation": "冥遁·邪自灭斗"
+        },
+        "desc": {
+          "source": "Ativado ao final de cada rodada, Ataca a linha horizontal onde o <font color=\"#4dc831\">ninja</font> com menos vida estiver e causa dano que <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "每回合结束时触发，攻击血量最低<font color=\"#4dc831\">忍者</font>所在的一横行造成<font color=\"#4dc831\">必中</font>伤害。"
+        }
+      },
+      "21016116": {
+        "name": {
+          "source": "Estilo Sombra: Boca Inaladora",
+          "translation": "冥遁·吸穴孔"
+        },
+        "desc": {
+          "source": "Nas primeiras <font color=\"#4dc831\">5</font> vezes em que sofre dano de habilidade de tipo <font color=\"#4dc831\">gatilho</font> a cada rodada, é ativado o <font color=\"#4dc831\">Estilo Sombra: Boca Inaladora</font>: Ao recuperar chakra durante o efeito, Hiruko regenera <font color=\"#4dc831\">12%</font> de vida. Além disso, Hiruko possui a habilidade <font color=\"#4dc831\">Estilo Sombra: Julgamento</font>.",
+          "translation": "每回合前<font color=\"#4dc831\">5</font>次受到<font color=\"#4dc831\">触发</font>类伤害后将触发<font color=\"#4dc831\">冥遁·吸穴孔</font>，卑留呼每次恢复查克拉时，回复自身<font color=\"#4dc831\">12%</font>的血量。此外，卑留呼拥有技能<font color=\"#4dc831\">冥遁·邪自灭斗</font>。"
+        }
+      },
+      "21016117": {
+        "name": {
+          "source": "Estilo Aço",
+          "translation": "钢遁"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Acionada com o uso de <font color=\"#4dc831\">Esotérica do Estilo Tempestade: Tempestade do Dragão Demoníaco</font>, ganha um escudo equivalente a <font color=\"#4dc831\">40%</font> da própria <font color=\"#4dc831\">Resistência</font> básica e o status de <font color=\"#4dc831\">Obstinação</font>.",
+          "translation": "<font color=\"#4dc831\">附加技</font>---使用<font color=\"#4dc831\">岚遁奥义·岚鬼龙</font>后触发，自身获得基于自身<font color=\"#4dc831\">40%</font>基础<font color=\"#4dc831\">抗性</font>的护盾及<font color=\"#4dc831\">坚韧</font>状态。"
+        }
+      },
+      "21016118": {
+        "name": {
+          "source": "Jutsu Quimera",
+          "translation": "鬼芽罗之术"
+        },
+        "desc": {
+          "source": "Hiruko recebe <font color=\"#4dc831\">Imunidade a Status negativos</font> e possui a habilidade <font color=\"#4dc831\">Estilo Aço</font>, que permite aprimorar o <font color=\"#4dc831\">Ninjutsu</font> do usuário em <font color=\"#4dc831\">15%</font> (até 8 vezes por rodada). Ao usar habilidade de tipo <font color=\"#4dc831\">gatilho</font>, ganha adicionalmente <font color=\"#4dc831\">10%</font> de <font color=\"#4dc831\">Crítico</font> (até 5 vezes por rodada).",
+          "translation": "卑留呼<font color=\"#4dc831\">免疫不良状态</font>并拥有技能<font color=\"#4dc831\">钢遁</font>，使用技能时将成长自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">忍术</font>（每回合至多8次），使用<font color=\"#4dc831\">触发</font>类技能时额外成长<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">暴击</font>（每回合至多5次）。"
+        }
+      },
+      "21016119": {
+        "name": {
+          "source": "Esotérica do Estilo Tempestade: Tempestade do Dragão Demoníaco",
+          "translation": "岚遁奥义·岚鬼龙"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">9</font> inimigos causando dano de <font color=\"#4dc831\">Relâmpago</font> e <font color=\"#4dc831\">Água</font> que <font color=\"#4dc831\">sempre acerta</font>. Além disso, inflige <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font> a um inimigo selecionado e remove seu status de <font color=\"#4dc831\">Obstinação</font>.",
+          "translation": "攻击敌阵营<font color=\"#4dc831\">9</font>体敌人造成<font color=\"#4dc831\">雷</font>、<font color=\"#4dc831\">水</font>属性的<font color=\"#4dc831\">必中</font>伤害，选定敌人额外造成<font color=\"#4dc831\">倒地</font>及<font color=\"#4dc831\">定身</font>，并取消目标<font color=\"#4dc831\">坚韧</font>状态。"
+        }
+      },
+      "21216111": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório, causando dano que <font color=\"#4dc831\">sempre acerta</font> e aplicando <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Repelimento</font>. Esta habilidade tem uma grande probabilidade de causar <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "攻击随机1体敌人造成<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">压制追打状态免疫</font>及<font color=\"#4dc831\">击退</font>。此技能极大概率造成<font color=\"#4dc831\">暴击</font>。"
+        }
+      },
+      "21216112": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório, causando dano que <font color=\"#4dc831\">sempre acerta</font> e aplicando <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Repelimento</font>. Esta habilidade tem uma grande probabilidade de causar <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "攻击随机1体敌人造成<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">压制追打状态免疫</font>及<font color=\"#4dc831\">击退</font>。此技能极大概率造成<font color=\"#4dc831\">暴击</font>。"
+        }
+      },
+      "21216113": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca um inimigo aleatório, causando dano que <font color=\"#4dc831\">sempre acerta</font> e aplicando <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> e <font color=\"#4dc831\">Repelimento</font>. Esta habilidade tem uma grande probabilidade de causar <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "攻击随机1体敌人造成<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">压制追打状态免疫</font>及<font color=\"#4dc831\">击退</font>。此技能极大概率造成<font color=\"#4dc831\">暴击</font>。"
+        }
+      },
+      "21216114": {
+        "name": {
+          "source": "Estilo Tempestade: Onda Interna da Nuvem Tempestuosa",
+          "translation": "岚遁·雷云腔波"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, ataca <font color=\"#4dc831\">7</font> inimigos causando dano de <font color=\"#4dc831\">Relâmpago</font> e <font color=\"#4dc831\">Água</font> e aplicando <font color=\"#4dc831\">Paralisia</font> que não pode ser imunizada ou dispersada, e inflige <font color=\"#4dc831\">Repelimento</font> a um alvo aleatório. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，攻击敌阵营<font color=\"#4dc831\">7</font>体造成<font color=\"#4dc831\">雷</font>、<font color=\"#4dc831\">水</font>属性伤害及不可免疫及驱散的<font color=\"#4dc831\">麻痹</font>，随机1体造成<font color=\"#4dc831\">击退</font>。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21216115": {
+        "name": {
+          "source": "Estilo Sombra: Julgamento",
+          "translation": "冥遁·邪自灭斗"
+        },
+        "desc": {
+          "source": "Ativado ao final de cada rodada, Ataca a linha horizontal onde o <font color=\"#4dc831\">ninja</font> com menos vida estiver e causa dano que <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "每回合结束时触发，攻击血量最低<font color=\"#4dc831\">忍者</font>所在的一横行造成<font color=\"#4dc831\">必中</font>伤害。"
+        }
+      },
+      "21216116": {
+        "name": {
+          "source": "Estilo Sombra: Boca Inaladora",
+          "translation": "冥遁·吸穴孔"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Absorve <font color=\"#4dc831\">20</font> pontos de chakra de cada um dos inimigos em uma linha horizontal aleatória e lhes causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> (por 1 rodada). O uso desta habilidade permite remover o próprio status de <font color=\"#4dc831\">Selamento</font> e diminuir o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em <font color=\"#4dc831\">1</font> rodada, além de aumentar o dano de habilidade de tipo <font color=\"#4dc831\">gatilho</font> em <font color=\"#4dc831\">20%</font> (até um máximo de <font color=\"#4dc831\">100%</font>).",
+          "translation": "<font color=\"#4dc831\">附加技</font>---吸收随机一横行的敌人每人<font color=\"#4dc831\">20</font>点查克拉并且<font color=\"#4dc831\">压制不良状态免疫</font>（持续1回合）。使用此技能取消自身<font color=\"#4dc831\">封穴</font>状态并降低<font color=\"#4dc831\">1</font>回合<font color=\"#4dc831\">奥义冷却</font>，同时提升<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">触发</font>类技能伤害（至多提升<font color=\"#4dc831\">100%</font>）。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "2": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法行动，持续2回合。"
+        }
+      },
+      "4": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续2回合。"
+        }
+      },
+      "7": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status por 1 rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "45": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] é desativada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力。"
+        }
+      },
+      "47": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续1回合。"
+        }
+      },
+      "50": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "52": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续1回合。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "458": {
+        "keys": {
+          "source": "Obstinação",
+          "translation": "坚韧"
+        },
+        "desc": {
+          "source": "Status especial: remove os efeitos de [Dissolução] e [Pólen Venenoso]. Neste status, o ninja sofre apenas 1 ponto de dano ao ser atacado. O efeito dura até o final da rodada.",
+          "translation": "特殊状态，可取消[溶解]及[花粉毒]状态，此状态下忍者受到伤害仅为1点。状态持续至回合结束。"
+        }
+      },
+      "459": {
+        "keys": {
+          "source": "Obstinação",
+          "translation": "坚韧"
+        },
+        "desc": {
+          "source": "Status positivos: pode remover os status [Dissolução] e [Pólen Venenoso]. Neste status, o ninja recebe apenas 1 ponto de dano ao ser atacado. O efeito dura até o final da rodada.",
+          "translation": "增益状态，可取消[溶解]及[花粉毒]状态，此状态下忍者受到伤害仅为1点。状态持续至回合结束。"
+        }
+      },
+      "460": {
+        "keys": {
+          "source": "Obstinação",
+          "translation": "坚韧"
+        },
+        "desc": {
+          "source": "Status positivos: pode remover os status [Dissolução] e [Pólen Venenoso]. Neste status, o ninja receberá apenas 1 ponto de dano ao ser atacado. O status dura 1 rodada.",
+          "translation": "增益状态，可取消[溶解]及[花粉毒]状态，此状态下忍者受到伤害仅为1点。状态持续1回合。"
+        }
+      },
+      "610": {
+        "keys": {
+          "source": "Estilo Sombra: Boca Inaladora",
+          "translation": "冥遁·吸穴孔"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Absorve [20] pontos de chakra de cada um dos inimigos em uma linha horizontal aleatória e lhes causa [Supressão de Imunidade a Status negativos] (por 1 rodada). O uso desta habilidade permite remover o próprio status de [Selamento] e diminuir o [Resfriamento da Esotérica] em [1] rodada, além de aumentar o dano de habilidade de tipo [gatilho] em [20%] (até um máximo de [100%]).",
+          "translation": "[附加技]---吸收随机一横行的敌人每人[20]点查克拉并且[压制不良状态免疫]（持续1回合）。使用此技能取消自身[封穴]状态并降低[1]回合[奥义冷却]，同时提升[20%]的[触发]类技能伤害（至多提升[100%]）。"
+        }
+      },
+      "611": {
+        "keys": {
+          "source": "Estilo Aço",
+          "translation": "钢遁"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Acionada com o uso de [Esotérica do Estilo Tempestade: Tempestade do Dragão Demoníaco], ganha um escudo equivalente a [40%] da própria [Resistência] básica e o status de [Obstinação].",
+          "translation": "[附加技]---使用[岚遁奥义·岚鬼龙]后触发，自身获得基于自身[40%]基础[抗性]的护盾及[坚韧]状态。"
+        }
+      },
+      "612": {
+        "keys": {
+          "source": "Estilo Sombra: Julgamento",
+          "translation": "冥遁·邪自灭斗"
+        },
+        "desc": {
+          "source": "Ativado ao final de cada rodada, Ataca a linha horizontal onde o [ninja] com menos vida estiver e causa dano que [sempre acerta].",
+          "translation": "每回合结束时触发，攻击血量最低[忍者]所在的一横行造成[必中]伤害。"
+        }
+      }
+    }
+  }
+}

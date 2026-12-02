@@ -1,0 +1,389 @@
+{
+  "id": "naruto-ninja-target-77-zh-CN-v1",
+  "rootId": "11003301",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11003301": {
+        "name": {
+          "source": "Hashirama Senju",
+          "translation": "千手柱间"
+        },
+        "title": {
+          "source": "[Primeiro Hokage]",
+          "translation": "[初代火影]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21003301": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, há chance de se lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人，一定概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21003302": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, há chance de se lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人，一定概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21003303": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, há chance de se lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font>.",
+          "translation": "攻击正面敌人，一定概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>。"
+        }
+      },
+      "21003304": {
+        "name": {
+          "source": "Estilo Madeira: Nascimento da Floresta Extensa",
+          "translation": "木遁·真树界降临"
+        },
+        "desc": {
+          "source": "Invoca um Plano que faz com que os ninjas da Folha de seu grupo ganhem 40% de Ataque e Ninjutsu. Além disso, no início de cada rodada 2 inimigos sofrem dano e <font color=\"#4dc831\">Imobilidade</font> e tem 20 de Chakra absorvidos.",
+          "translation": "发动结界使己方阵营木叶忍者攻击和忍术增加40%。且每回合首次行动前对敌方随机2个目标造成伤害与<font color=\"#4dc831\">定身</font>效果，并吸收每个单位至多20点查克拉。"
+        }
+      },
+      "21003305": {
+        "name": {
+          "source": "Espírito Ninja",
+          "translation": "忍者之神"
+        },
+        "desc": {
+          "source": "No início do combate aumenta em 30% o Ninjutsu de seu grupo por 5 rodadas.",
+          "translation": "战斗开始时，增加己方全阵营忍者30%的忍术，持续5回合。"
+        }
+      },
+      "21003306": {
+        "name": {
+          "source": "Estilo Madeira: Shinra Bansho",
+          "translation": "木遁·森罗万象"
+        },
+        "desc": {
+          "source": "Durante o Nascimento da Floresta Extensa, causa <font color=\"#4dc831\">Imobilidade</font> em até 2 inimigos no início de cada rodada.",
+          "translation": "树界降临时，每回合开始时候<font color=\"#4dc831\">定身</font>敌方至多2个单位。"
+        }
+      },
+      "21003307": {
+        "name": {
+          "source": "Terra Pura do Paraíso: Punhos da Dor Celestial",
+          "translation": "极乐净土·通天拳"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Interrupção</font>.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">大浮空</font>并<font color=\"#4dc831\">打断</font>。"
+        }
+      },
+      "21003308": {
+        "name": {
+          "source": "Chakra Estilo Madeira",
+          "translation": "木遁查克拉"
+        },
+        "desc": {
+          "source": "Ao recuperar Chakra em cada rodada também se recupera certa Vida.",
+          "translation": "千手柱间每回合回复查克拉时，也会恢复一定的生命。"
+        }
+      },
+      "21013301": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com chance de lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Imobilidade</font>",
+          "translation": "攻击正面敌人，一定概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21013302": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com chance de lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Imobilidade</font>",
+          "translation": "攻击正面敌人，一定概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21013303": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com chance de lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Imobilidade</font>",
+          "translation": "攻击正面敌人，一定概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21013305": {
+        "name": {
+          "source": "Espírito Ninja",
+          "translation": "忍者之神"
+        },
+        "desc": {
+          "source": "No início do combate aumenta permanentemente em 30% o Ninjutsu de seus ninjas.",
+          "translation": "战斗开始时，永久增加己方全阵营忍者30%的忍术。"
+        }
+      },
+      "21023301": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com grande chance de lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Imobilidade</font>",
+          "translation": "攻击正面敌人，大概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21023302": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com grande chance de lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Imobilidade</font>",
+          "translation": "攻击正面敌人，大概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21023303": {
+        "name": {
+          "source": "Estilo Madeira: Grande Árvore",
+          "translation": "木遁·大树崩击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo à frente, com chance de lançar um Combo de 4 e causar <font color=\"#4dc831\">Flutuação</font> e <font color=\"#4dc831\">Imobilidade</font>",
+          "translation": "攻击正面敌人，一定概率发动4连击并造成<font color=\"#4dc831\">小浮空</font>和<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21023304": {
+        "name": {
+          "source": "Estilo Madeira: Nascimento da Floresta Extensa",
+          "translation": "木遁·真树界降临"
+        },
+        "desc": {
+          "source": "Invoca um Plano que faz com que os ninjas da Folha de seu grupo ganhem 40% de Ataque e Ninjutsu. Além disso, no início de cada rodada 2 inimigos sofrem dano e <font color=\"#4dc831\">Imobilidade</font> e tem 30 de Chakra absorvidos.",
+          "translation": "发动结界使己方阵营木叶忍者攻击和忍术增加40%。且每回合首次行动前对敌方随机2个目标造成伤害与<font color=\"#4dc831\">定身</font>效果，并吸收每个单位至多30点查克拉。"
+        }
+      },
+      "21023306": {
+        "name": {
+          "source": "Estilo Madeira: Shinra Bansho",
+          "translation": "木遁·森罗万象"
+        },
+        "desc": {
+          "source": "Durante o plano Nascimento da Floresta Extensa, no início de cada rodada dispersa os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> de 2 inimigos, causando dano e <font color=\"#4dc831\">Imobilidade</font>.",
+          "translation": "树界降临时，每回合开始时驱散随机2个目标身上全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并造成伤害与<font color=\"#4dc831\">定身</font>效果。"
+        }
+      },
+      "21023307": {
+        "name": {
+          "source": "Terra Pura do Paraíso: Punhos da Dor Celestial",
+          "translation": "极乐净土·通天拳"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causa dano reduzido em 30%, <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Interrupção</font>, podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成降低30%的伤害和<font color=\"#4dc831\">大浮空</font>，并造成<font color=\"#4dc831\">打断</font>，每回合至多触发2次。"
+        }
+      },
+      "21023308": {
+        "name": {
+          "source": "Chakra Estilo Madeira",
+          "translation": "木遁查克拉"
+        },
+        "desc": {
+          "source": "Cada vez que recupera Chakra, recupera 10% de Vida.",
+          "translation": "千手柱间每次回复查克拉时，将恢复自身10%的生命。"
+        }
+      },
+      "21033304": {
+        "name": {
+          "source": "Arte Sábia: Portão Divino",
+          "translation": "仙法·明神门"
+        },
+        "desc": {
+          "source": "Causa dano de Terra e Água a pelo menos 3 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌小队至少3体造成土、水属性伤害，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21033306": {
+        "name": {
+          "source": "Estilo Madeira: Shinra Bansho",
+          "translation": "木遁·森罗万象"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用"
+        }
+      },
+      "21033307": {
+        "name": {
+          "source": "Terra Pura do Paraíso: Punhos da Dor Celestial",
+          "translation": "极乐净土·通天拳"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causa dano reduzido em 10%, <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Interrupção</font>, podendo ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成降低10%的伤害和<font color=\"#4dc831\">大浮空</font>，并造成<font color=\"#4dc831\">打断</font>，每回合至多触发2次。"
+        }
+      },
+      "21033308": {
+        "name": {
+          "source": "Chakra Estilo Madeira",
+          "translation": "木遁查克拉"
+        },
+        "desc": {
+          "source": "Cada vez que recupera Chakra, recupera 10% de Vida e fica imune a dano Ninjutsu.",
+          "translation": "千手柱间每次回复查克拉时，将恢复自身10%的生命，且千手柱间免疫忍术伤害。"
+        }
+      },
+      "21043304": {
+        "name": {
+          "source": "Arte Sábia: Portão Divino",
+          "translation": "仙法·明神门"
+        },
+        "desc": {
+          "source": "Causa dano de Terra e Água e <font color=\"#4dc831\">Interrupção</font> a pelo menos 3 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌小队至少3体造成土、水属性伤害和<font color=\"#4dc831\">打断</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21043306": {
+        "name": {
+          "source": "Estilo Madeira: Shinra Bansho",
+          "translation": "木遁·森罗万象"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用"
+        }
+      },
+      "21043307": {
+        "name": {
+          "source": "Terra Pura do Paraíso: Punhos da Dor Celestial",
+          "translation": "极乐净土·通天拳"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causando <font color=\"#4dc831\">Voo</font> e aumentando o resfriamento do alvo em 1.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">大浮空</font>，并且增加目标奥义冷却1回合。"
+        }
+      },
+      "21043308": {
+        "name": {
+          "source": "Corpo Sennin",
+          "translation": "仙人之体"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Status negativos</font>",
+          "translation": "千手柱间免疫<font color=\"#4dc831\">不良状态</font>。"
+        }
+      },
+      "21053304": {
+        "name": {
+          "source": "Arte Sábia: Portão Divino",
+          "translation": "仙法·明神门"
+        },
+        "desc": {
+          "source": "Causa dano de Terra e Água e <font color=\"#4dc831\">Interrupção</font> a até 3 inimigos. Também dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status Positivos</font> e causa <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font>.",
+          "translation": "对敌小队至多3体造成土、水属性伤害和<font color=\"#4dc831\">打断</font>，同时驱散选定敌人身上全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">倒地</font>和<font color=\"#4dc831\">定身</font>效果。"
+        }
+      },
+      "21053306": {
+        "name": {
+          "source": "Estilo Madeira: Shinra Bansho",
+          "translation": "木遁·森罗万象"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用"
+        }
+      },
+      "21103304": {
+        "name": {
+          "source": "Nascimento da Floresta Extensa: Fortalecimento da Folha",
+          "translation": "真树界降临·木叶强化"
+        },
+        "desc": {
+          "source": "Quando o Nascimento da Floresta Extensa está ativo o dano de todos os ninjas da Folha é aumentado.",
+          "translation": "树界降临存在时，增加全阵营木叶忍者造成的伤害。"
+        }
+      },
+      "21103308": {
+        "name": {
+          "source": "Chakra Estilo Madeira",
+          "translation": "木遁查克拉"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用"
+        }
+      },
+      "21123304": {
+        "name": {
+          "source": "Nascimento da Floresta Extensa: Fortalecimento da Folha",
+          "translation": "真树界降临·木叶强化"
+        },
+        "desc": {
+          "source": "Quando o Nascimento da Floresta Extensa está ativo o dano de todos os ninjas da Folha é aumentado.",
+          "translation": "树界降临存在时，增加全阵营木叶忍者造成的伤害。"
+        }
+      },
+      "21123308": {
+        "name": {
+          "source": "Chakra Estilo Madeira",
+          "translation": "木遁查克拉"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用"
+        }
+      },
+      "21133308": {
+        "name": {
+          "source": "Chakra Estilo Madeira",
+          "translation": "木遁查克拉"
+        },
+        "desc": {
+          "source": "Cada vez que recupera Chakra, recupera 10% de Vida e fica parcialmente imune a dano Ninjutsu.",
+          "translation": "千手柱间每次回复查克拉时恢复自身10%的生命，并免疫部分忍术伤害。"
+        }
+      },
+      "21143308": {
+        "name": {
+          "source": "Corpo Sennin",
+          "translation": "仙人之体"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能占位用"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      }
+    }
+  }
+}

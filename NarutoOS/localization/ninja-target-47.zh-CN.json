@@ -1,0 +1,569 @@
+{
+  "id": "naruto-ninja-target-47-zh-CN-v1",
+  "rootId": "11009411",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009411": {
+        "name": {
+          "source": "Utakata",
+          "translation": "羽高"
+        },
+        "title": {
+          "source": "[Reanimação]",
+          "translation": "[秽土转生]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009411": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um inimigo e tem chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机敌人并造成伤害，一定概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21009412": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um inimigo e tem chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机敌人并造成伤害，一定概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21009413": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um inimigo e tem chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机敌人并造成伤害，一定概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21009414": {
+        "name": {
+          "source": "Flutuação na Bolha",
+          "translation": "泡沫航行"
+        },
+        "desc": {
+          "source": "Persegue inimigo com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Repelimento</font>. Também cria um Escudo de 20% de sua Resistência.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">击退</font>。之后为自己施加一个基于自身20%基础抗性的<font color=\"#4dc831\">护盾</font>。"
+        }
+      },
+      "21009415": {
+        "name": {
+          "source": "Jutsu de Bolhas",
+          "translation": "泡沫之术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano de Água a 4 inimigos, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌随机4体造成水属性伤害和<font color=\"#4dc831\">5连击</font>，并附带<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21009416": {
+        "name": {
+          "source": "Chakra do Bijuu: Auto-cura",
+          "translation": "尾兽查克拉·自愈"
+        },
+        "desc": {
+          "source": "Recupera 10% de Ninjutsu e Vida e é imune a <font color=\"#4dc831\">status negativos</font>.",
+          "translation": "每回合首次行动前，恢复基于自身10%基础忍术的生命值。且羽高免疫所有<font color=\"#4dc831\">不良状态</font>。"
+        }
+      },
+      "21009417": {
+        "name": {
+          "source": "Bolhas de Lótus",
+          "translation": "荷叶泡沫"
+        },
+        "desc": {
+          "source": "Causa dano de Água e <font color=\"#4dc831\">Lentidão</font> a até 3 inimigos e <font color=\"#4dc831\">Queda</font> ao alvo selecionado. Caso o alvo já esteja sob Lentidão, até 3 ninjas da equipe inimiga sofrerão dano de Água e <font color=\"#4dc831\">Imobilidade</font>.",
+          "translation": "对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">减速</font>，选定目标造成<font color=\"#4dc831\">倒地</font>。当选定敌人为减速状态时，改为对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21009418": {
+        "name": {
+          "source": "Bolhas de Lótus",
+          "translation": "荷叶泡沫"
+        },
+        "desc": {
+          "source": "Causa dano de Água e <font color=\"#4dc831\">Imobilidade</font> em até 3 ninjas da equipe inimiga, assim como <font color=\"#4dc831\">Queda</font> ao inimigo selecionado.",
+          "translation": "对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">定身</font>，选定目标造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21009419": {
+        "name": {
+          "source": "Esquiva",
+          "translation": "闪避"
+        },
+        "desc": {
+          "source": "Habilidade com chance de Esquiva 0, não sendo exibida.",
+          "translation": "闪避率为零的闪避技能，不显示在UI上，只为有闪避动作而添加。"
+        }
+      },
+      "21109416": {
+        "name": {
+          "source": "Chakra do Bijuu (Imunidade)",
+          "translation": "尾兽查克拉（免疫）"
+        },
+        "desc": {
+          "source": "O Chakra do Bijuu permite a este ninja ficar imune a qualquer <font color=\"#4dc831\">status negativo</font>.",
+          "translation": "尾兽查克拉使得此忍者免疫所有<font color=\"#4dc831\">不良状态</font>。"
+        }
+      },
+      "21209411": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um inimigo aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机敌人并造成伤害，大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21209412": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um inimigo aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机敌人并造成伤害，大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21209413": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um inimigo aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机敌人并造成伤害，大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21209414": {
+        "name": {
+          "source": "Flutuação na Bolha",
+          "translation": "泡沫航行"
+        },
+        "desc": {
+          "source": "Persegue inimigo e causa dano aumentado em 30% e <font color=\"#4dc831\">Repelimento</font>. Também cria um Escudo de 20% de sua Resistência.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成提升30%的伤害并造成<font color=\"#4dc831\">击退</font>。之后为自己施加一个基于自身20%基础抗性的<font color=\"#4dc831\">护盾</font>。"
+        }
+      },
+      "21209415": {
+        "name": {
+          "source": "Jutsu de Bolhas",
+          "translation": "泡沫之术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano de Água a 6 inimigos, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌随机6体造成水属性伤害和<font color=\"#4dc831\">5连击</font>，并附带<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21209416": {
+        "name": {
+          "source": "Chakra do Bijuu: Auto-cura",
+          "translation": "尾兽查克拉·自愈"
+        },
+        "desc": {
+          "source": "Recupera 12% de Ninjutsu e Vida e é imune a <font color=\"#4dc831\">status negativos</font>.",
+          "translation": "每回合首次行动前，恢复基于自身12%基础忍术的生命值。且羽高免疫所有<font color=\"#4dc831\">不良状态</font>。"
+        }
+      },
+      "21209417": {
+        "name": {
+          "source": "Bolhas de Lótus",
+          "translation": "荷叶泡沫"
+        },
+        "desc": {
+          "source": "Causa dano de Água, <font color=\"#4dc831\">Lentidão</font> e <font color=\"#4dc831\">Veneno</font> a até 3 inimigos e <font color=\"#4dc831\">Queda</font> ao alvo selecionado. Caso o alvo já esteja sob Lentidão, até 3 ninjas da equipe inimiga sofrerão dano de Água, <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Veneno</font> que não pode ser evitado ou dispersado.",
+          "translation": "对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">减速</font>及<font color=\"#4dc831\">中毒</font>，选定目标造成<font color=\"#4dc831\">倒地</font>。当选定敌人为减速状态时，改为对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">定身</font>及不可免疫及驱散的<font color=\"#4dc831\">中毒</font>。"
+        }
+      },
+      "21209418": {
+        "name": {
+          "source": "Bolhas de Lótus",
+          "translation": "荷叶泡沫"
+        },
+        "desc": {
+          "source": "Causa dano de Água e <font color=\"#4dc831\">Imobilidade</font>, além de <font color=\"#4dc831\">Veneno</font> que não pode ser dispersado, a até 3 inimigos.",
+          "translation": "对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">定身</font>及不可免疫及驱散的<font color=\"#4dc831\">中毒</font>。"
+        }
+      },
+      "21209419": {
+        "name": {
+          "source": "Esquiva",
+          "translation": "闪避"
+        },
+        "desc": {
+          "source": "Habilidade com chance de Esquiva 0, não sendo exibida.",
+          "translation": "闪避率为零的闪避技能，不显示在UI上，只为有闪避动作而添加。"
+        }
+      },
+      "21309411": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um ninja aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机忍者并造成伤害，大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21309412": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um ninja aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机忍者并造成伤害，大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21309413": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um ninja aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causar <font color=\"#4dc831\">Lentidão</font>.",
+          "translation": "攻击随机忍者并造成伤害，大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并附带<font color=\"#4dc831\">减速</font>效果。"
+        }
+      },
+      "21309414": {
+        "name": {
+          "source": "Flutuação na Bolha",
+          "translation": "泡沫航行"
+        },
+        "desc": {
+          "source": "Persegue inimigo e causa dano aumentado em 30% e <font color=\"#4dc831\">Repelimento</font>. Também cria um Escudo de 20% de sua Resistência e ganha 1 ataque comum extra.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成提升30%的伤害并造成<font color=\"#4dc831\">击退</font>。之后为自己施加一个基于自身20%基础抗性的<font color=\"#4dc831\">护盾</font>，并获得1次额外的普攻次数。"
+        }
+      },
+      "21309415": {
+        "name": {
+          "source": "Jutsu de Bolhas",
+          "translation": "泡沫之术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano de Água à equipe, <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌随机小队造成水属性伤害和<font color=\"#4dc831\">5连击</font>，并附带<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21309416": {
+        "name": {
+          "source": "Chakra do Bijuu (Imunidade)",
+          "translation": "尾兽查克拉（免疫）"
+        },
+        "desc": {
+          "source": "O Chakra do Bijuu permite a este ninja ficar imune a qualquer <font color=\"#4dc831\">status negativo</font>.",
+          "translation": "尾兽查克拉使得此忍者免疫所有<font color=\"#4dc831\">不良状态</font>。"
+        }
+      },
+      "21309417": {
+        "name": {
+          "source": "Bolhas de Lótus",
+          "translation": "荷叶泡沫"
+        },
+        "desc": {
+          "source": "Causa dano de Água e <font color=\"#4dc831\">Lentidão</font>, <font color=\"#4dc831\">Veneno</font> e <font color=\"#4dc831\">Toxicidade</font> a até 3 inimigos e <font color=\"#4dc831\">Queda</font> ao alvo selecionado. Caso o alvo já esteja sob Lentidão, até 3 ninjas da equipe inimiga sofrerão dano de Água, <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Veneno</font> que não pode ser evitado ou dispersado.",
+          "translation": "对敌小队至多3体造成<font color=\"#4dc831\">水</font>属性伤害和<font color=\"#4dc831\">减速</font>、<font color=\"#4dc831\">中毒</font>及<font color=\"#4dc831\">剧毒</font>，选定目标造成<font color=\"#4dc831\">倒地</font>。当选定敌人为减速状态时，改为对敌小队至多3体造成<font color=\"#4dc831\">水</font>属性伤害、<font color=\"#4dc831\">定身</font>及不可免疫及驱散的<font color=\"#4dc831\">中毒</font>。"
+        }
+      },
+      "21309418": {
+        "name": {
+          "source": "Bolhas de Lótus",
+          "translation": "荷叶泡沫"
+        },
+        "desc": {
+          "source": "Causa dano de Água e <font color=\"#4dc831\">Imobilidade</font>, além de <font color=\"#4dc831\">Veneno</font> e <font color=\"#4dc831\">Toxicidade</font> que não podem ser dispersados, a até 3 inimigos.",
+          "translation": "对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">定身</font>、不可免疫及驱散的<font color=\"#4dc831\">中毒</font>及<font color=\"#4dc831\">剧毒</font>。"
+        }
+      },
+      "21309419": {
+        "name": {
+          "source": "Esquiva",
+          "translation": "闪避"
+        },
+        "desc": {
+          "source": "Habilidade com chance de Esquiva 0, não sendo exibida.",
+          "translation": "闪避率为零的闪避技能，不显示在UI上，只为有闪避动作而添加。"
+        }
+      },
+      "21409411": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um ninja aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e impede que obtenha <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font> até o fim da próxima rodada.",
+          "translation": "攻击随机忍者并造成伤害，较大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并使其无法获得<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>持续至下回合结束。"
+        }
+      },
+      "21409412": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um ninja aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e impede que obtenha <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font> até o fim da próxima rodada.",
+          "translation": "攻击随机忍者并造成伤害，较大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并使其无法获得<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>持续至下回合结束。"
+        }
+      },
+      "21409413": {
+        "name": {
+          "source": "Prisão de bolhas",
+          "translation": "泡沫束缚"
+        },
+        "desc": {
+          "source": "Causa dano a um ninja aleatório e tem grande chance de dispersar todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e impede que obtenha <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font> até o fim da próxima rodada.",
+          "translation": "攻击随机忍者并造成伤害，较大概率驱散全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并使其无法获得<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>持续至下回合结束。"
+        }
+      },
+      "21409414": {
+        "name": {
+          "source": "Jutsu de Despertar da Mente",
+          "translation": "瞬身之术"
+        },
+        "desc": {
+          "source": "A Esquiva aumenta em 30% e há chance de esquivar de ataques 1 vez por rodada. Além disso, lança 1 <font color=\"#4dc831\">Jutsu de Bolhas: Dispersar</font> extra no fim da primeira e segunda rodadas.",
+          "translation": "<font color=\"#4dc831\">闪避率</font>提升30%，一定概率闪避敌人的攻击，每回合至多触发1次。且第1、2回合结束时，将额外释放1次<font color=\"#4dc831\">泡沫之术·驱散</font>。"
+        }
+      },
+      "21409415": {
+        "name": {
+          "source": "Jutsu de Bolhas",
+          "translation": "泡沫之术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano de Água a 4 inimigos, <font color=\"#4dc831\">Combo de 5</font>, <font color=\"#4dc831\">Chamas</font> e reduz a <font color=\"#4dc831\">Resistência</font> em 7%.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌随机4体造成水属性伤害和<font color=\"#4dc831\">5连击</font>，附带<font color=\"#4dc831\">点燃</font>并降低7%的<font color=\"#4dc831\">抗性</font>。"
+        }
+      },
+      "21409416": {
+        "name": {
+          "source": "Chakra do Bijuu: Auto-cura",
+          "translation": "尾兽查克拉·自愈"
+        },
+        "desc": {
+          "source": "Recupera 15% de Ninjutsu e Vida e é imune a <font color=\"#4dc831\">status negativos</font>. Ao receber ataques Taijutsu tem 45% de chance de causar <font color=\"#4dc831\">Corrosão</font> por 1 rodada.",
+          "translation": "每回合首次行动前，恢复基于自身15%基础忍术的生命值，且羽高免疫所有<font color=\"#4dc831\">不良状态</font>，受到体术攻击时有45%概率对攻击者造成<font color=\"#4dc831\">腐蚀</font>，持续1回合。"
+        }
+      },
+      "21409417": {
+        "name": {
+          "source": "Bolhas de Lótus",
+          "translation": "荷叶泡沫"
+        },
+        "desc": {
+          "source": "Causa dano de Água, <font color=\"#4dc831\">Lentidão</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status Negativos</font> até o fim da rodada a até 3 inimigos e <font color=\"#4dc831\">Queda</font> ao alvo selecionado. Caso o alvo já esteja sob Lentidão, até 3 ninjas da equipe inimiga sofrerão dano de Água, <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> até o fim da rodada seguinte.",
+          "translation": "对敌小队至多3体造成水属性伤害及<font color=\"#4dc831\">减速</font>，并<font color=\"#4dc831\">压制不良状态免疫</font>持续至回合结束，选定目标造成<font color=\"#4dc831\">倒地</font>。当选定敌人为减速状态时，改为对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">定身</font>，并<font color=\"#4dc831\">压制不良状态免疫</font>持续至下回合结束。"
+        }
+      },
+      "21409418": {
+        "name": {
+          "source": "Bolhas de Lótus",
+          "translation": "荷叶泡沫"
+        },
+        "desc": {
+          "source": "Causa dano de Água, <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> até o fim rodada seguinte a até 3 inimigos.",
+          "translation": "对敌小队至多3体造成水属性伤害和<font color=\"#4dc831\">定身</font>，并<font color=\"#4dc831\">压制不良状态免疫</font>持续至下回合结束。"
+        }
+      },
+      "21409419": {
+        "name": {
+          "source": "Jutsu de Bolhas: Dispersar",
+          "translation": "泡沫之术·驱散"
+        },
+        "desc": {
+          "source": "Lançado no fim da primeira e segunda rodadas. Dissipa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> de 3 inimigos aleatórios. Esta habilidade sempre <font color=\"#4dc831\">acerta</font> e, ao lançá-la, o Resfriamento de Utakata é reduzido em 1 rodada.",
+          "translation": "第1、2回合结束时触发，驱散敌方小队随机3体敌人的全部<font color=\"#4dc831\">护盾</font>及时效增益。此技能<font color=\"#4dc831\">必中</font>，且触发时羽高将降低1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21509414": {
+        "name": {
+          "source": "Jutsu de Despertar da Mente",
+          "translation": "瞬身之术"
+        },
+        "desc": {
+          "source": "A Esquiva aumenta em 30% e há chance de esquivar de ataques 1 vez por rodada. Além disso, lança 1 <font color=\"#4dc831\">Jutsu de Bolhas: Dispersar</font> extra no fim da primeira, segunda e terceira rodadas.",
+          "translation": "<font color=\"#4dc831\">闪避率</font>提升30%，一定概率闪避敌人的攻击，每回合至多触发1次。且第1、2、3回合结束时，将额外释放1次<font color=\"#4dc831\">泡沫之术·驱散</font>。"
+        }
+      },
+      "21509416": {
+        "name": {
+          "source": "Chakra do Bijuu (Imunidade)",
+          "translation": "尾兽查克拉（免疫）"
+        },
+        "desc": {
+          "source": "O Chakra do Bijuu permite a este ninja ficar imune a qualquer <font color=\"#4dc831\">status negativo</font>. Ao receber ataques Taijutsu tem 45% de chance de causar <font color=\"#4dc831\">Corrosão</font> ao atacante.",
+          "translation": "尾兽查克拉使得此忍者免疫所有<font color=\"#4dc831\">不良状态</font>，受到体术攻击时有45%概率对攻击者造成<font color=\"#4dc831\">腐蚀</font>。"
+        }
+      },
+      "21509419": {
+        "name": {
+          "source": "Jutsu de Bolhas: Dispersar",
+          "translation": "泡沫之术·驱散"
+        },
+        "desc": {
+          "source": "Lançado no fim da primeira, segunda e terceira rodadas. Dissipa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> de 3 inimigos aleatórios. Esta habilidade sempre <font color=\"#4dc831\">acerta</font> e, ao lançá-la, o Resfriamento de Utakata é reduzido em 1 rodada.",
+          "translation": "第1、2、3回合结束时触发，驱散敌方小队随机3体敌人的全部<font color=\"#4dc831\">护盾</font>及时效增益。此技能<font color=\"#4dc831\">必中</font>，且触发时羽高将降低1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21609416": {
+        "name": {
+          "source": "Chakra do Bijuu: Auto-cura",
+          "translation": "尾兽查克拉·自愈"
+        },
+        "desc": {
+          "source": "Recupera 15% do Ninjutsu e Vida e é imune a <font color=\"#4dc831\">status negativos</font>. Pode lançar a Esotérica 2 vezes por rodada.",
+          "translation": "每回合首次行动前，恢复基于自身15%基础忍术的生命值。且羽高免疫所有<font color=\"#4dc831\">不良状态</font>，单回合内至多释放2次奥义。"
+        }
+      },
+      "21709416": {
+        "name": {
+          "source": "Chakra do Bijuu (Imunidade)",
+          "translation": "尾兽查克拉（免疫）"
+        },
+        "desc": {
+          "source": "O Chakra do Bijuu permite a este ninja ficar imune a qualquer <font color=\"#4dc831\">status negativo</font>. Pode lançar a Esotérica 2 vezes por rodada.",
+          "translation": "尾兽查克拉使得此忍者免疫所有<font color=\"#4dc831\">不良状态</font>，单回合内至多释放2次奥义。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      },
+      "23": {
+        "keys": {
+          "source": "Veneno",
+          "translation": "中毒"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano igual a 3% do limite de Vida máxima ao fim da rodada sob este status (acumulável até 4 níveis, limite de dano: 25000) por 3 rodadas.",
+          "translation": "不良状态，此状态下回合结束时受到最大生命上限3%的伤害（至多叠加4层，伤害上限为25000），持续3回合。"
+        }
+      },
+      "25": {
+        "keys": {
+          "source": "Veneno",
+          "translation": "中毒"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano igual a 3% do limite de Vida máxima ao fim da rodada sob este status (acumulável até 4 níveis, limite de dano: 25000) por 3 rodadas. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到最大生命上限3%的伤害（至多叠加4层，伤害上限为25000），持续3回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "43": {
+        "keys": {
+          "source": "Lentidão",
+          "translation": "减速"
+        },
+        "desc": {
+          "source": "Status negativo, o ninja só consegue realizar uma ação ao fim da rodada.",
+          "translation": "不良状态，此状态下忍者只能在回合结束时行动。"
+        }
+      },
+      "46": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至回合结束。"
+        }
+      },
+      "48": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada. O efeito dura até o final da próxima rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至下回合结束。"
+        }
+      },
+      "57": {
+        "keys": {
+          "source": "Toxicidade",
+          "translation": "剧毒"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano igual a 4% do limite de Vida máxima ao fim da rodada sob este status (acumulável até 4 níveis, limite de dano: 25000) por 3 rodadas.",
+          "translation": "不良状态，此状态下回合结束时受到最大生命上限4%的伤害（至多叠加4层，伤害上限为25000），持续3回合。"
+        }
+      },
+      "58": {
+        "keys": {
+          "source": "Toxicidade",
+          "translation": "剧毒"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano igual a 4% do limite de Vida máxima ao fim da rodada sob este status (acumulável até 4 níveis, limite de dano: 25000) por 3 rodadas. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到最大生命上限4%的伤害（至多叠加4层，伤害上限为25000），持续3回合。此状态无法被免疫及驱散。"
+        }
+      },
+      "166": {
+        "keys": {
+          "source": "Corrosão",
+          "translation": "腐蚀"
+        },
+        "desc": {
+          "source": "Status negativos: a cada ataque que causar dano, sua própria [Defesa] e [Resistência] serão reduzidas em 3% por 1 rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，每次进行攻击造成伤害时，将减少自身3%的[防御]及[抗性]，持续1回合。此状态无法被免疫及驱散。"
+        }
+      },
+      "169": {
+        "keys": {
+          "source": "Jutsu de Bolhas: Dispersar",
+          "translation": "泡沫之术·驱散"
+        },
+        "desc": {
+          "source": "Lançado no fim da primeira e segunda rodadas. Dissipa todos os [Escudos] e [Status positivos] de 3 inimigos aleatórios. Esta habilidade sempre [acerta] e, ao lançá-la, o Resfriamento de Utakata é reduzido em 1 rodada.",
+          "translation": "第1、2回合结束时触发，驱散敌方小队随机3体敌人的全部[护盾]及时效增益。此技能[必中]，触发时羽高降低1回合奥义冷却。"
+        }
+      },
+      "170": {
+        "keys": {
+          "source": "Jutsu de Bolhas: Dispersar",
+          "translation": "泡沫之术·驱散"
+        },
+        "desc": {
+          "source": "Lançado no fim da primeira, segunda e terceira rodadas. Dissipa todos os [Escudos] e [Status positivos] de 3 inimigos aleatórios. Esta habilidade sempre [acerta] e, ao lançá-la, o Resfriamento de Utakata é reduzido em 1 rodada.",
+          "translation": "第1、2、3回合结束时触发，驱散敌方小队随机3体敌人的全部[护盾]及时效增益。此技能[必中]，触发时羽高降低1回合奥义冷却。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "id": "naruto-ninja-target-27-zh-CN-v1",
+  "rootId": "11008581",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11008581": {
+        "name": {
+          "source": "Itachi Uchiha",
+          "translation": "宇智波鼬"
+        },
+        "title": {
+          "source": "[Road to Ninja]",
+          "translation": "[忍者之路]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21008581": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">2</font> a <font color=\"#4dc831\">3</font> inimigos aleatórios, causando <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Se os alvos tiverem estado sujeitos à <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>, causa adicionalmente <font color=\"#4dc831\">Confusão Grave</font>.",
+          "translation": "攻击随机敌小队<font color=\"#4dc831\">2</font>-<font color=\"#4dc831\">3</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，若目标已存在<font color=\"#4dc831\">压制不良状态免疫</font>，则额外造成<font color=\"#4dc831\">极度混乱</font>。"
+        }
+      },
+      "21008582": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">2</font> a <font color=\"#4dc831\">3</font> inimigos aleatórios, causando <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Se os alvos tiverem estado sujeitos à <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>, causa adicionalmente <font color=\"#4dc831\">Confusão Grave</font>.",
+          "translation": "攻击随机敌小队<font color=\"#4dc831\">2</font>-<font color=\"#4dc831\">3</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，若目标已存在<font color=\"#4dc831\">压制不良状态免疫</font>，则额外造成<font color=\"#4dc831\">极度混乱</font>。"
+        }
+      },
+      "21008583": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">2</font> a <font color=\"#4dc831\">3</font> inimigos aleatórios, causando <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>. Se os alvos tiverem estado sujeitos à <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>, causa adicionalmente <font color=\"#4dc831\">Confusão Grave</font>.",
+          "translation": "攻击随机敌小队<font color=\"#4dc831\">2</font>-<font color=\"#4dc831\">3</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，若目标已存在<font color=\"#4dc831\">压制不良状态免疫</font>，则额外造成<font color=\"#4dc831\">极度混乱</font>。"
+        }
+      },
+      "21008584": {
+        "name": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Deidara: Sasori",
+          "translation": "佣兵集团的默契·青·玉"
+        },
+        "desc": {
+          "source": "Reduz os <font color=\"#4dc831\">2</font> primeiros danos de <font color=\"#4dc831\">Esotérica</font> recebidos por Itachi em cada rodada em <font color=\"#4dc831\">50%</font> e ativa <font color=\"#4dc831\">Cooperação Tácita do Grupo de Mercenários: Deidara: Sasori</font>. Ademais, ao sofrer um ataque de habilidade de <font color=\"#4dc831\">Esotérica</font>, Itachi remove o próprio status de <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "鼬每回合前<font color=\"#4dc831\">2</font>次受到<font color=\"#4dc831\">奥义</font>类伤害将减免<font color=\"#4dc831\">50%</font>，并触发<font color=\"#4dc831\">佣兵集团的默契·青·玉</font>。此外，鼬受到<font color=\"#4dc831\">奥义</font>类技能攻击将取消自身<font color=\"#4dc831\">点燃</font>状态。"
+        }
+      },
+      "21008585": {
+        "name": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Pain: Konan",
+          "translation": "佣兵集团的默契·零·白"
+        },
+        "desc": {
+          "source": "Reduz os <font color=\"#4dc831\">2</font> primeiros danos de tipo <font color=\"#4dc831\">gatilho</font> recebidos por Itachi em cada rodada em <font color=\"#4dc831\">50%</font> e ativa <font color=\"#4dc831\">Cooperação Tácita do Grupo de Mercenários: Pain: Konan</font>. Ao sofrer um ataque de habilidade de tipo <font color=\"#4dc831\">gatilho</font>, Itachi remove os próprios status de <font color=\"#4dc831\">Decadência</font> e <font color=\"#4dc831\">Terror</font>. Além disso, ao sofrer <font color=\"#4dc831\">Status negativos</font>, Itachi remove-os e entra em <font color=\"#4dc831\">Ocultação</font>.",
+          "translation": "鼬每回合前<font color=\"#4dc831\">2</font>次受到<font color=\"#4dc831\">触发</font>类伤害将减免<font color=\"#4dc831\">50%</font>，并触发<font color=\"#4dc831\">佣兵集团的默契·零·白</font>。此外，鼬受到<font color=\"#4dc831\">触发</font>类技能攻击将取消自身<font color=\"#4dc831\">颓废</font>及<font color=\"#4dc831\">恐惧</font>状态，受到<font color=\"#4dc831\">不良状态</font>时则取消并使自身获得<font color=\"#4dc831\">隐匿</font>。"
+        }
+      },
+      "21008586": {
+        "name": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Hidan: Kakuzu",
+          "translation": "佣兵集团的默契·三·北"
+        },
+        "desc": {
+          "source": "Reduz os <font color=\"#4dc831\">2</font> primeiros danos de <font color=\"#4dc831\">Ataque Comum</font> recebidos por Itachi em cada rodada em <font color=\"#4dc831\">50%</font> e ativa <font color=\"#4dc831\">Cooperação Tácita do Grupo de Mercenários: Hidan: Kakuzu</font>. Ademais, ao causar os <font color=\"#4dc831\">5</font> primeiros <font color=\"#4dc831\">Crítico</font> em cada rodada, Itachi recupera <font color=\"#4dc831\">15%</font> de vida e ganha <font color=\"#4dc831\">8%</font> de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "鼬每回合前<font color=\"#4dc831\">2</font>次受到<font color=\"#4dc831\">普攻</font>类伤害将减免<font color=\"#4dc831\">50%</font>，并触发<font color=\"#4dc831\">佣兵集团的默契·三·北</font>。此外，鼬每回合前<font color=\"#4dc831\">5</font>次造成<font color=\"#4dc831\">暴击</font>时，恢复<font color=\"#4dc831\">15%</font>的血量并成长<font color=\"#4dc831\">8%</font>的<font color=\"#4dc831\">暴击</font>。"
+        }
+      },
+      "21008587": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo",
+          "translation": "鸦分身之术"
+        },
+        "desc": {
+          "source": "Itachi tem alta probabilidade de se esquivar de habilidades de <font color=\"#4dc831\">Perseguição</font> e, ao sofrer <font color=\"#4dc831\">Status negativos</font>, ele remove-os e entra em status de <font color=\"#4dc831\">Ocultação</font>. Ademais, ao sofrer dano de habilidade de <font color=\"#4dc831\">Perseguição</font>, ganha adicionalmente <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font> durante a rodada (até <font color=\"#4dc831\">100%</font>). <font color=\"#4dc831\">Sem efeito com mais de 4 passivas</font>",
+          "translation": "鼬大概率闪避<font color=\"#4dc831\">追打</font>类技能，受到<font color=\"#4dc831\">不良状态</font>将取消并使自身回合内进入<font color=\"#4dc831\">隐匿</font>状态。此外，受到<font color=\"#4dc831\">追打</font>类技能伤害时，回合内额外提升自身<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>（至多<font color=\"#4dc831\">100%</font>）。【被动超过四个，废弃】"
+        }
+      },
+      "21008588": {
+        "name": {
+          "source": "Grupo de Mercenários: Aliança de Guerra",
+          "translation": "佣兵集团·联合作战"
+        },
+        "desc": {
+          "source": "Itachi domina o <font color=\"#4dc831\">Jutsu de Clonagem do Corvo</font>. Enquanto vivo, quando unidades da <font color=\"#4dc831\">Akatsuki</font> na equipe aliada sofrerem dano de <font color=\"#4dc831\">Ninjutsu</font>, causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> ao atacante e, quando sofrerem dano de <font color=\"#4dc831\">Taijutsu</font>, causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font>. Ao esquivar, Itachi ganha <font color=\"#4dc831\">12%</font> de <font color=\"#4dc831\">Ninjutsu</font> (até <font color=\"#4dc831\">7</font> vezes por rodada).",
+          "translation": "鼬拥有<font color=\"#4dc831\">鸦分身之术</font>，且存活时，己方小队<font color=\"#4dc831\">晓</font>组织单位受到<font color=\"#4dc831\">忍术</font>伤害时对攻击方造成<font color=\"#4dc831\">压制不良状态免疫</font>，受到<font color=\"#4dc831\">体术</font>伤害时则造成<font color=\"#4dc831\">压制追打状态免疫</font>，闪避时鼬自身成长<font color=\"#4dc831\">12%</font>的<font color=\"#4dc831\">忍术</font>（每回合至多<font color=\"#4dc831\">7</font>次）。"
+        }
+      },
+      "21008589": {
+        "name": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Kisame Hoshigaki: Itachi Uchiha",
+          "translation": "佣兵集团的默契·南·朱"
+        },
+        "desc": {
+          "source": "Causa uma pequena quantidade de dano de <font color=\"#4dc831\">Água</font> que <font color=\"#4dc831\">sempre acerta</font> à equipe inimiga selecionada e absorve todo o Chakra, além de limitar o Chakra máximo da equipe a <font color=\"#4dc831\">10</font> pontos até o final da próxima rodada. Esta habilidade tem bônus extra de <font color=\"#4dc831\">Velocidade</font> e será trocada permanentemente por um <font color=\"#4dc831\">Novo Efeito</font> após o primeiro uso.",
+          "translation": "对选定目标敌小队造成<font color=\"#4dc831\">必中</font>的少量<font color=\"#4dc831\">水</font>属性伤害并吸取全部查克拉，同时压制小队查克拉上限为<font color=\"#4dc831\">10</font>点持续至下回合结束，此技能拥有额外<font color=\"#4dc831\">速度</font>加成。此技能首次使用后将永久替换为<font color=\"#4dc831\">新效果</font>。"
+        }
+      },
+      "21208581": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">2</font> a <font color=\"#4dc831\">3</font> inimigos aleatórios, causando <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> e <font color=\"#4dc831\">Confusão Grave</font>.",
+          "translation": "攻击随机敌小队<font color=\"#4dc831\">2</font>-<font color=\"#4dc831\">3</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，并造成<font color=\"#4dc831\">极度混乱</font>。"
+        }
+      },
+      "21208582": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">2</font> a <font color=\"#4dc831\">3</font> inimigos aleatórios, causando <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> e <font color=\"#4dc831\">Confusão Grave</font>.",
+          "translation": "攻击随机敌小队<font color=\"#4dc831\">2</font>-<font color=\"#4dc831\">3</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，并造成<font color=\"#4dc831\">极度混乱</font>。"
+        }
+      },
+      "21208583": {
+        "name": {
+          "source": "Genjutsu: Sharingan",
+          "translation": "幻术·写轮眼"
+        },
+        "desc": {
+          "source": "Ataca <font color=\"#4dc831\">2</font> a <font color=\"#4dc831\">3</font> inimigos aleatórios, causando <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> e <font color=\"#4dc831\">Confusão Grave</font>.",
+          "translation": "攻击随机敌小队<font color=\"#4dc831\">2</font>-<font color=\"#4dc831\">3</font>体敌人并<font color=\"#4dc831\">压制不良状态免疫</font>，并造成<font color=\"#4dc831\">极度混乱</font>。"
+        }
+      },
+      "21208584": {
+        "name": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Deidara: Sasori",
+          "translation": "佣兵集团的默契·青·玉"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Ataca <font color=\"#4dc831\">9</font> inimigos, causando dano de <font color=\"#4dc831\">Fogo</font>, <font color=\"#4dc831\">Vento</font> e <font color=\"#4dc831\">Terra</font> que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Chamas</font> que não podem ser imunizadas ou dispersadas (duraCooperação Tácita do Grupo de Mercenários: Deidara: Sasorição: 1 rodada) e <font color=\"#4dc831\">Paralisia</font> (duração: 1 rodada).",
+          "translation": "<font color=\"#4dc831\">附加技</font>--攻击敌阵营<font color=\"#4dc831\">9</font>体造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">火</font>、<font color=\"#4dc831\">风</font>、<font color=\"#4dc831\">土</font>属性伤害及不可免疫及驱散的<font color=\"#4dc831\">点燃</font>（持续1回合）及<font color=\"#4dc831\">麻痹</font>（持续1回合）。"
+        }
+      },
+      "21208585": {
+        "name": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Pain: Konan",
+          "translation": "佣兵集团的默契·零·白"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Ataca <font color=\"#4dc831\">9</font> inimigos, causando dano de <font color=\"#4dc831\">Fogo</font> e <font color=\"#4dc831\">Terra</font> que <font color=\"#4dc831\">sempre acerta</font>. Aumenta o consumo de Chakra dos inimigos em <font color=\"#4dc831\">20</font> (até <font color=\"#4dc831\">5</font> acúmulos) e causa <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> (durante 1 rodada). Inimigos derrotados por esta habilidade não podem ser ressuscitados.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--攻击敌阵营<font color=\"#4dc831\">9</font>体造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">火</font>、<font color=\"#4dc831\">土</font>属性伤害，提升目标<font color=\"#4dc831\">20</font>点查克拉消耗（至多叠加<font color=\"#4dc831\">5</font>层）并<font color=\"#4dc831\">压制不良状态免疫</font>（持续1回合)。此技能击败敌人将无法复活。"
+        }
+      },
+      "21208586": {
+        "name": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Hidan: Kakuzu",
+          "translation": "佣兵集团的默契·三·北"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Ataca até <font color=\"#4dc831\">3</font> inimigos da equipe do <font color=\"#4dc831\">Ninja</font> com a menor vida, causando dano de <font color=\"#4dc831\">Fogo</font>, <font color=\"#4dc831\">Vento</font> e <font color=\"#4dc831\">Relâmpago</font> que <font color=\"#4dc831\">sempre acerta</font>. Esta habilidade tem bônus extra de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--攻击血量最低<font color=\"#4dc831\">忍者</font>所在小队至多<font color=\"#4dc831\">3</font>体敌人造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">火</font>、<font color=\"#4dc831\">风</font>、<font color=\"#4dc831\">雷</font>属性伤害，此技能拥有额外<font color=\"#4dc831\">暴击</font>加成。"
+        }
+      },
+      "21208587": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo",
+          "translation": "鸦分身之术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: É ativada na primeira vez que um ninja da <font color=\"#4dc831\">Akatsuki</font> na equipe aliada usar habilidade. Tem alta probabilidade de se esquivar de habilidades de <font color=\"#4dc831\">Perseguição</font> durante a rodada e, ao sofrer um ataque de habilidade de <font color=\"#4dc831\">Perseguição</font>, ganha adicionalmente <font color=\"#4dc831\">20%</font> de <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font> (até <font color=\"#4dc831\">100%</font>).",
+          "translation": "<font color=\"#4dc831\">附加技</font>--己方小队<font color=\"#4dc831\">晓</font>组织忍者首次使用技能时触发，自身回合内大概率闪避<font color=\"#4dc831\">追打</font>类技能，在受到<font color=\"#4dc831\">追打</font>类技能攻击时，额外在回合内提升自身<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>（至多<font color=\"#4dc831\">100%</font>）。"
+        }
+      },
+      "21208589": {
+        "name": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Kisame Hoshigaki: Itachi Uchiha",
+          "translation": "佣兵集团的默契·南·朱"
+        },
+        "desc": {
+          "source": "Causa dano de <font color=\"#4dc831\">Água</font> à equipe inimiga selecionada e absorve todo o Chakra, limitando o Chakra máximo da equipe a <font color=\"#4dc831\">40</font> pontos até o final da próxima rodada e infligindo adicionalmente <font color=\"#4dc831\">Confusão Grave</font> e <font color=\"#4dc831\">Interrupção</font> no alvo selecionado.",
+          "translation": "对选定目标敌小队造成<font color=\"#4dc831\">水</font>属性伤害并吸取全部查克拉，同时压制小队查克拉上限为<font color=\"#4dc831\">40</font>点持续至下回合结束，选定目标额外造成<font color=\"#4dc831\">极度混乱</font>并<font color=\"#4dc831\">打断</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "7": {
+        "keys": {
+          "source": "Paralisia",
+          "translation": "麻痹"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Perseguição sob este status por 1 rodada. Este status não pode ser imunizado nem dispersado.",
+          "translation": "不良状态，此状态下无法使用追打类技能，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "13": {
+        "keys": {
+          "source": "Confusão Grave",
+          "translation": "极度混乱"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Esotérica, habilidades de Perseguição e habilidades de Ataque Comum de dano não único sob este status. Além disso, habilidades de Ataque Comum de dano único atacarão aleatoriamente seus companheiros por 2 rodadas. Quando Chakra cair abaixo de 30, não será possível remover este status através de habilidades de Dispersão.",
+          "translation": "不良状态，此状态下无法使用奥义、追打及非单体伤害性普攻类技能，且单体伤害性普攻技能将攻击己方随机友军，持续2回合。当查克拉低于30时无法通过驱散类技能解除此状态。"
+        }
+      },
+      "21": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 1 rodada. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。此状态无法被免疫以及驱散。"
+        }
+      },
+      "47": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续1回合。"
+        }
+      },
+      "635": {
+        "keys": {
+          "source": "Novo Efeito",
+          "translation": "新效果"
+        },
+        "desc": {
+          "source": "Novos efeitos da [Cooperação Tácita do Grupo de Mercenários: Kisame Hoshigaki: Itachi Uchiha] (Resfriamento Inicial: [0 rodada]/Resfriamento da Esotérica: [2 rodadas]/Chakra: [40]): Causa dano de [Água] à equipe inimiga do alvo selecionado e absorve todo o Chakra, limitando o Chakra máximo da equipe a [40] pontos até o final da próxima rodada e infligindo adicionalmente [Confusão Grave] e [Interrupção] no alvo selecionado.",
+          "translation": "[佣兵集团的默契·南·朱]新效果（进场冷却[0回合]/奥义冷却[2回合]/[40]查克拉）对选定目标敌小队造成[水]属性伤害并吸取全部查克拉，同时压制小队查克拉上限为[40]点持续至下回合结束，选定目标额外造成[极度混乱]并[打断]。"
+        }
+      },
+      "636": {
+        "keys": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Deidara: Sasori",
+          "translation": "佣兵集团的默契·青·玉"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Ataca [9] inimigos, causando dano de [Fogo], [Vento] e [Terra] que [sempre acerta] e [Chamas] que não podem ser imunizadas ou dispersadas (duraCooperação Tácita do Grupo de Mercenários: Deidara: Sasorição: 1 rodada) e [Paralisia] (duração: 1 rodada).",
+          "translation": "[附加技]--攻击敌阵营[9]体造成[必中]的[火]、[风]、[土]属性伤害及不可免疫及驱散的[点燃]（持续1回合）及[麻痹]（持续1回合）。"
+        }
+      },
+      "637": {
+        "keys": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Pain: Konan",
+          "translation": "佣兵集团的默契·零·白"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Ataca [9] inimigos, causando dano de [Fogo] e [Terra] que [sempre acerta]. Aumenta o consumo de Chakra dos inimigos em [20] (até [5] acúmulos) e causa [Supressão de Imunidade a Status negativos] (durante 1 rodada). Inimigos derrotados por esta habilidade não podem ser ressuscitados.",
+          "translation": "[附加技]--攻击敌阵营[9]体造成[必中]的[火]、[土]属性伤害，提升目标[20]点查克拉消耗（至多叠加[5]层）并[压制不良状态免疫]（持续1回合)。此技能击败敌人将无法复活。"
+        }
+      },
+      "638": {
+        "keys": {
+          "source": "Cooperação Tácita do Grupo de Mercenários: Hidan: Kakuzu",
+          "translation": "佣兵集团的默契·三·北"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Ataca até [3] inimigos da equipe do [Ninja] com a menor vida, causando dano de [Fogo], [Vento] e [Relâmpago] que [sempre acerta]. Esta habilidade tem bônus extra de [Crítico].",
+          "translation": "[附加技]--攻击血量最低[忍者]所在小队至多[3]体敌人造成[必中]的[火]、[风]、[雷]属性伤害，此技能拥有额外[暴击]加成。"
+        }
+      },
+      "639": {
+        "keys": {
+          "source": "Jutsu de Clonagem do Corvo",
+          "translation": "鸦分身之术"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: É ativada na primeira vez que um ninja da [Akatsuki] na equipe aliada usar habilidade. Tem alta probabilidade de se esquivar de habilidades de [Perseguição] durante a rodada e, ao sofrer um ataque de habilidade de [Perseguição], ganha adicionalmente [20%] de [Defesa] e [Resistência] (até [100%]).",
+          "translation": "[附加技]--己方小队[晓]组织忍者首次使用技能时触发，自身回合内大概率闪避[追打]类技能，在受到[追打]类技能攻击时，额外在回合内提升自身[20%]的[防御]及[抗性]（至多[100%]）。"
+        }
+      }
+    }
+  }
+}

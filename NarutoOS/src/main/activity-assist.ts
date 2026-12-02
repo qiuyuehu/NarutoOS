@@ -2,7 +2,8 @@ import { app } from 'electron';
 import path from 'path';
 import { BattleMemoryBridge } from './battle-memory-experiment';
 import type { AssistExtraResourceLoadResult } from './assist-manager';
-import { ACTIVITY_ASSIST_DIRECTORY, ACTIVITY_ASSIST_URL, activityVariant, readActivityAssistPack } from './activity-assist-pack';
+import { ACTIVITY_ASSIST_BUILD, ACTIVITY_ASSIST_DIRECTORY, ACTIVITY_ASSIST_URL, activityVariant, readActivityAssistPack } from './activity-assist-pack';
+import { localResourceError } from './resource-local-diagnostic';
 
 const ACTIVITY_MODULE_ID = 'naruto-activity-assist-v1';
 
@@ -23,14 +24,14 @@ export function loadActivityResources(project: string, localized = false, enable
     }
   }
 
-  const base = { moduleId: ACTIVITY_MODULE_ID, region: 'br' as const, variant, target: ACTIVITY_ASSIST_URL };
+  const base = { moduleId: ACTIVITY_MODULE_ID, region: 'br' as const, build: ACTIVITY_ASSIST_BUILD, variant, target: ACTIVITY_ASSIST_URL };
   try {
     const resource = readActivityAssistPack(
       path.join(project, packaged ? 'assets' : '.test-artifacts', ACTIVITY_ASSIST_DIRECTORY), variant,
     );
     return [{ ...base, resource }];
   } catch (error) {
-    return [{ ...base, failure: error instanceof Error ? error.message : String(error) }];
+    return [{ ...base, failure: error instanceof Error ? error.message : String(error), diagnosticReason: localResourceError(error) }];
   }
 }
 

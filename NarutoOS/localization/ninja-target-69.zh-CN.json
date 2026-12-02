@@ -1,0 +1,119 @@
+{
+  "id": "naruto-ninja-target-69-zh-CN-v1",
+  "rootId": "11006141",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006141": {
+        "name": {
+          "source": "Konan",
+          "translation": "小南"
+        },
+        "title": {
+          "source": "[Traje de Banho]",
+          "translation": "[泳装]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006141": {
+        "name": {
+          "source": "Dança Shikigami: Redemoinho",
+          "translation": "式纸之舞·龙卷"
+        },
+        "desc": {
+          "source": "Ataca 3 - 4 alvos e causa <font color=\"#4dc831\">Combo de 3</font>, com chance de causar <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Imobilidade</font> a um alvo",
+          "translation": "攻击敌方小队3-4个目标并造成<font color=\"#4dc831\">3连击</font>，一定概率对其中1个目标造成<font color=\"#4dc831\">大浮空</font>并且附带<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21006142": {
+        "name": {
+          "source": "Dança Shikigami: Redemoinho",
+          "translation": "式纸之舞·龙卷"
+        },
+        "desc": {
+          "source": "Ataca 3 - 4 alvos e causa <font color=\"#4dc831\">Combo de 3</font>, com chance de causar <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Imobilidade</font> a um alvo",
+          "translation": "攻击敌方小队3-4个目标并造成<font color=\"#4dc831\">3连击</font>，一定概率对其中1个目标造成<font color=\"#4dc831\">大浮空</font>并且附带<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21006143": {
+        "name": {
+          "source": "Dança Shikigami: Redemoinho",
+          "translation": "式纸之舞·龙卷"
+        },
+        "desc": {
+          "source": "Ataca 3 - 4 alvos e causa <font color=\"#4dc831\">Combo de 3</font>, com chance de causar <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Imobilidade</font> a um alvo",
+          "translation": "攻击敌方小队3-4个目标并造成<font color=\"#4dc831\">3连击</font>，一定概率对其中1个目标造成<font color=\"#4dc831\">大浮空</font>并且附带<font color=\"#4dc831\">定身</font>。"
+        }
+      },
+      "21006144": {
+        "name": {
+          "source": "Dança Shikigami: Giro",
+          "translation": "式纸之舞·旋"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 10</font>, causa dano na certa a até 5 inimigos e <font color=\"#4dc831\">Combo de 5</font>.",
+          "translation": "<font color=\"#4dc831\">至少10连击时触发</font>，对敌小队至多5体造成必中伤害和<font color=\"#4dc831\">5连击</font>。"
+        }
+      },
+      "21006145": {
+        "name": {
+          "source": "Jutsu Clone de Papel",
+          "translation": "纸分身术"
+        },
+        "desc": {
+          "source": "Alta chance de esquivar de ataques comuns, Perseguições e Esotéricas, podendo ser lançada até 2 vezes por rodada.",
+          "translation": "较大概率闪避普攻、奥义或追打，每回合至多触发2次。"
+        }
+      },
+      "21006146": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "Todos os companheiros da Akatsuki ganham 1 ataque comum extra no início da rodada e têm sua chance de Combo aumentada em 40% por 1 rodada.",
+          "translation": "每回合开始时，使己方小队所有晓组织忍者获得1次额外的普攻，并提升40%连击率，持续1回合。"
+        }
+      },
+      "21006147": {
+        "name": {
+          "source": "Anjo de Papel",
+          "translation": "神之纸者之术"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 5</font> a uma coluna inimiga aleatória e <font color=\"#4dc831\">Chamas</font> que não pode ser evitada ou dispersada por 2 rodadas. Também causa 50% de <font color=\"#4dc831\">Dano de choque</font> aos inimigos ao redor.",
+          "translation": "对敌方随机1竖排所有敌人造成伤害和<font color=\"#4dc831\">5连击</font>，并对目标造成无法被免疫或者驱散的<font color=\"#4dc831\">点燃</font>，持续2回合。同时对每个目标周围1格范围内造成50%的震伤。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "22": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada e não pode ser curado por 2 rodadas. Este status não pode ser imunizado ou dispersado.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续2回合。此状态无法被免疫以及驱散。"
+        }
+      }
+    }
+  }
+}

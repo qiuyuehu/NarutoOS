@@ -1,0 +1,109 @@
+{
+  "id": "naruto-ninja-target-68-zh-CN-v1",
+  "rootId": "11006131",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006131": {
+        "name": {
+          "source": "Konan",
+          "translation": "小南"
+        },
+        "title": {
+          "source": "[Jovem]",
+          "translation": "[青年]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006131": {
+        "name": {
+          "source": "Nevasca de Papel: Redemoinho",
+          "translation": "纸吹雪·漩涡"
+        },
+        "desc": {
+          "source": "Ataca o inimigo com menos Vida, com chance de causar <font color=\"#4dc831\">Voo</font>",
+          "translation": "攻击生命最低的敌人，有一定概率造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21006132": {
+        "name": {
+          "source": "Nevasca de Papel: Redemoinho",
+          "translation": "纸吹雪·漩涡"
+        },
+        "desc": {
+          "source": "Ataca o inimigo com menos Vida, com chance de causar <font color=\"#4dc831\">Voo</font>",
+          "translation": "攻击生命最低的敌人，大概率造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21006133": {
+        "name": {
+          "source": "Nevasca de Papel: Redemoinho",
+          "translation": "纸吹雪·漩涡"
+        },
+        "desc": {
+          "source": "Ataca o inimigo com menos Vida, com chance de causar <font color=\"#4dc831\">Voo</font>",
+          "translation": "攻击生命最低的敌人，大概率造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21006134": {
+        "name": {
+          "source": "Arma de Papel",
+          "translation": "纸枪"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Repelimento</font>, <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Combo de 10</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">击退</font>、<font color=\"#4dc831\">定身</font>和<font color=\"#4dc831\">10连击</font>。"
+        }
+      },
+      "21006135": {
+        "name": {
+          "source": "Ponte para a Paz",
+          "translation": "和平的桥梁"
+        },
+        "desc": {
+          "source": "No início do combate dá a sua equipe e demais ninjas na mesma linha vertical um aumento de 40% de Resistência e não pode ser morto por ataques comuns por 3 rodadas.",
+          "translation": "战斗开始时使己方小队及与小南同一竖排的其他忍者提升40%抗性，且无法被普攻类攻击杀死，持续3回合。"
+        }
+      },
+      "21006136": {
+        "name": {
+          "source": "Jutsu Clone de Papel",
+          "translation": "纸分身术"
+        },
+        "desc": {
+          "source": "Grande chance de se esquivar do 1° ataque Esotérico recebido na rodada.",
+          "translation": "小南极大概率闪躲每回合受到的第一次奥义类攻击。"
+        }
+      },
+      "21006137": {
+        "name": {
+          "source": "Dança das Lâminas de Papel",
+          "translation": "纸剑舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 3</font> a até 7 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对敌阵营至多7体造成伤害、<font color=\"#4dc831\">3连击</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      }
+    }
+  }
+}

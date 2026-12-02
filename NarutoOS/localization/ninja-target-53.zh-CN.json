@@ -1,0 +1,199 @@
+{
+  "id": "naruto-ninja-target-53-zh-CN-v1",
+  "rootId": "11009721",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009721": {
+        "name": {
+          "source": "Gengetsu Hozuki",
+          "translation": "鬼灯幻月"
+        },
+        "title": {
+          "source": "[Traje de Banho]",
+          "translation": "[泳装]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009721": {
+        "name": {
+          "source": "Jutsu do Revólver de Água",
+          "translation": "水铁炮之术"
+        },
+        "desc": {
+          "source": "Ataca 1 <font color=\"#4dc831\">Ninja</font> aleatório, causando dano de <font color=\"#4dc831\">Água</font> que <font color=\"#4dc831\">sempre acerta</font>; com certa chance, o ataque atinge toda a linha horizontal em vez de um único alvo. Esta habilidade ignora zoação e provocação. Ao atacar inimigos com menos de <font color=\"#4dc831\">50%</font> de vida, ganha <font color=\"#4dc831\">60%</font> de dano e causa <font color=\"#4dc831\">Repelimento</font> a 1 alvo aleatório.",
+          "translation": "攻击随机1体<font color=\"#4dc831\">忍者</font>造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">水</font>属性伤害，一定概率改为攻击一横行。此技能无视嘲讽和挑衅，命中敌人血量低于<font color=\"#4dc831\">50%</font>时，此技能提升<font color=\"#4dc831\">60%</font>的伤害并对随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009722": {
+        "name": {
+          "source": "Jutsu do Revólver de Água",
+          "translation": "水铁炮之术"
+        },
+        "desc": {
+          "source": "Ataca 1 <font color=\"#4dc831\">Ninja</font> aleatório, causando dano de <font color=\"#4dc831\">Água</font> que <font color=\"#4dc831\">sempre acerta</font>; com certa chance, o ataque atinge toda a linha horizontal em vez de um único alvo. Esta habilidade ignora zoação e provocação. Ao atacar inimigos com menos de <font color=\"#4dc831\">50%</font> de vida, ganha <font color=\"#4dc831\">60%</font> de dano e causa <font color=\"#4dc831\">Repelimento</font> a 1 alvo aleatório.",
+          "translation": "攻击随机1体<font color=\"#4dc831\">忍者</font>造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">水</font>属性伤害，一定概率改为攻击一横行。此技能无视嘲讽和挑衅，命中敌人血量低于<font color=\"#4dc831\">50%</font>时，此技能提升<font color=\"#4dc831\">60%</font>的伤害并对随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009723": {
+        "name": {
+          "source": "Jutsu do Revólver de Água",
+          "translation": "水铁炮之术"
+        },
+        "desc": {
+          "source": "Ataca 1 <font color=\"#4dc831\">Ninja</font> aleatório, causando dano de <font color=\"#4dc831\">Água</font> que <font color=\"#4dc831\">sempre acerta</font>; com certa chance, o ataque atinge toda a linha horizontal em vez de um único alvo. Esta habilidade ignora zoação e provocação. Ao atacar inimigos com menos de <font color=\"#4dc831\">50%</font> de vida, ganha <font color=\"#4dc831\">60%</font> de dano e causa <font color=\"#4dc831\">Repelimento</font> a 1 alvo aleatório.",
+          "translation": "攻击随机1体<font color=\"#4dc831\">忍者</font>造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">水</font>属性伤害，一定概率改为攻击一横行。此技能无视嘲讽和挑衅，命中敌人血量低于<font color=\"#4dc831\">50%</font>时，此技能提升<font color=\"#4dc831\">60%</font>的伤害并对随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21009724": {
+        "name": {
+          "source": "Jutsu do Balão de Água",
+          "translation": "水球术"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano de <font color=\"#4dc831\">Água</font> e aplica <font color=\"#4dc831\">Dissolução</font> aos 6 inimigos.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌阵营6体敌人造成<font color=\"#4dc831\">水</font>属性伤害并造成<font color=\"#4dc831\">溶解</font>。"
+        }
+      },
+      "21009725": {
+        "name": {
+          "source": "Fúria a Vapor",
+          "translation": "蒸危暴威"
+        },
+        "desc": {
+          "source": "Ataca a equipe à frente no final de cada rodada, causando dano de <font color=\"#4dc831\">Água</font> e <font color=\"#4dc831\">Fogo</font> que <font color=\"#4dc831\">sempre acerta</font> e dispersando todo o <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font>.",
+          "translation": "每回合结束时攻击正面小队，造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">水</font>、<font color=\"#4dc831\">火</font>属性伤害并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>。"
+        }
+      },
+      "21009726": {
+        "name": {
+          "source": "Sombra da Guerra",
+          "translation": "好战之影"
+        },
+        "desc": {
+          "source": "Gengetsu Hozuki recebe <font color=\"#4dc831\">Imunidade a Status negativos</font> e ganha <font color=\"#4dc831\">15%</font> de <font color=\"#4dc831\">Ninjutsu</font> ao causar dano. Ao usar habilidades, remove o próprio <font color=\"#4dc831\">Terror</font> e obtém 1 vez extra de ataque comum (até 5 vezes por rodada). Após usar <font color=\"#4dc831\">Verão: Ilusão Demoníaca: Torre do Vapor</font>, ativa a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Fúria a Vapor</font> 1 vez.",
+          "translation": "幻月<font color=\"#4dc831\">免疫不良状态</font>，造成伤害时成长自身<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">忍术</font>，使用技能时将取消自身<font color=\"#4dc831\">恐惧</font>并获得1次额外普攻次数（每回合至多5次）。使用<font color=\"#4dc831\">夏日·魔幻·气蒸楼阁</font>后额外触发1次<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">蒸危暴威</font>。"
+        }
+      },
+      "21009727": {
+        "name": {
+          "source": "Verão: Ilusão Demoníaca: Torre do Vapor",
+          "translation": "夏日·魔幻·气蒸楼阁"
+        },
+        "desc": {
+          "source": "Abre o plano <font color=\"#4dc831\">Verão: Ilusão Demoníaca: Torre do Vapor</font> e aumenta o dano de todas as habilidades dos ninjas aliados de <font color=\"#4dc831\">Traje de Banho</font> e <font color=\"#4dc831\">Roupa de Verão</font> em <font color=\"#4dc831\">10%</font> (até um máximo de 10 acúmulos).",
+          "translation": "展开结界<font color=\"#4dc831\">夏日·魔幻·气蒸楼阁</font>并提升己方阵营<font color=\"#4dc831\">泳装</font>及<font color=\"#4dc831\">夏装</font>忍者<font color=\"#4dc831\">10%</font>的全技能伤害（至多叠加10层）。"
+        }
+      },
+      "21209721": {
+        "name": {
+          "source": "Jutsu do Revólver de Água",
+          "translation": "水铁炮之术"
+        },
+        "desc": {
+          "source": "Ataca 1 <font color=\"#4dc831\">Ninja</font> aleatório, causando dano de <font color=\"#4dc831\">Água</font> aumentado em <font color=\"#4dc831\">80%</font> e aplicando <font color=\"#4dc831\">Repelimento</font>; com certa chance, o ataque atinge toda a linha horizontal em vez de um único alvo. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "攻击随机1体<font color=\"#4dc831\">忍者</font>造成提升<font color=\"#4dc831\">80%</font>的<font color=\"#4dc831\">水</font>属性伤害并<font color=\"#4dc831\">击退</font>，一定概率改为攻击一横行。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21209722": {
+        "name": {
+          "source": "Jutsu do Revólver de Água",
+          "translation": "水铁炮之术"
+        },
+        "desc": {
+          "source": "Ataca 1 <font color=\"#4dc831\">Ninja</font> aleatório, causando dano de <font color=\"#4dc831\">Água</font> aumentado em <font color=\"#4dc831\">80%</font> e aplicando <font color=\"#4dc831\">Repelimento</font>; com certa chance, o ataque atinge toda a linha horizontal em vez de um único alvo. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "攻击随机1体<font color=\"#4dc831\">忍者</font>造成提升<font color=\"#4dc831\">80%</font>的<font color=\"#4dc831\">水</font>属性伤害并<font color=\"#4dc831\">击退</font>，一定概率改为攻击一横行。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21209723": {
+        "name": {
+          "source": "Jutsu do Revólver de Água",
+          "translation": "水铁炮之术"
+        },
+        "desc": {
+          "source": "Ataca 1 <font color=\"#4dc831\">Ninja</font> aleatório, causando dano de <font color=\"#4dc831\">Água</font> aumentado em <font color=\"#4dc831\">80%</font> e aplicando <font color=\"#4dc831\">Repelimento</font>; com certa chance, o ataque atinge toda a linha horizontal em vez de um único alvo. Esta habilidade <font color=\"#4dc831\">sempre acerta</font>.",
+          "translation": "攻击随机1体<font color=\"#4dc831\">忍者</font>造成提升<font color=\"#4dc831\">80%</font>的<font color=\"#4dc831\">水</font>属性伤害并<font color=\"#4dc831\">击退</font>，一定概率改为攻击一横行。此技能<font color=\"#4dc831\">必中</font>。"
+        }
+      },
+      "21209725": {
+        "name": {
+          "source": "Fúria a Vapor",
+          "translation": "蒸危暴威"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: ataca a equipe do <font color=\"#4dc831\">ninjas</font> com menos vida. Causa dano de <font color=\"#4dc831\">Água</font> e <font color=\"#4dc831\">Fogo</font> que <font color=\"#4dc831\">sempre acerta</font> e dispersa todo o <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font> do alvo. Tem bônus adicional de <font color=\"#4dc831\">Dano Crítico</font>.",
+          "translation": "<font color=\"#4dc831\">附加技</font>--攻击血量最低<font color=\"#4dc831\">忍者</font>所在小队，造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">水</font>、<font color=\"#4dc831\">火</font>属性伤害并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>。此技能拥有额外<font color=\"#4dc831\">暴伤</font>加成。"
+        }
+      },
+      "21209727": {
+        "name": {
+          "source": "Verão: Ilusão Demoníaca: Torre do Vapor",
+          "translation": "夏日·魔幻·气蒸楼阁"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade para ativação do Plano</font> Aumenta o dano de todas as habilidades dos ninjas aliados de <font color=\"#4dc831\">Traje de Banho</font> e <font color=\"#4dc831\">Roupa de Verão</font> em 10% (até um máximo de 10 acúmulos). Gengetsu Hozuki tem grande chance de causar <font color=\"#4dc831\">Crítico</font> e esquivar ataques inimigos.",
+          "translation": "【结界触发技】使己方阵营所有<font color=\"#4dc831\">泳装</font>及<font color=\"#4dc831\">夏装</font>忍者提升<font color=\"#4dc831\">10%</font>的全技能伤害（至多叠加10层），幻月自身大概率造成<font color=\"#4dc831\">暴击</font>且大概率闪避敌人的攻击。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "78": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. O ninja não pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da rodada. Este status não pode ser evitado ou dispersado.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且本回合无法再进行普攻。此状态持续至回合末，且无法被免疫以及驱散。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "406": {
+        "keys": {
+          "source": "Dissolução",
+          "translation": "溶解"
+        },
+        "desc": {
+          "source": "Status negativos: neste status, o efeito [Obstinação] é removido e o ninja não pode recuperar Chakra adicional além do inicial. Ao ser atacado, aumenta em [30%] o [Crítico] do atacante (o efeito não acumula e dura até o final da rodada). Este status não pode ser dispersado nem imunizado e o efeito dura até o final da próxima rodada.",
+          "translation": "不良状态，此状态下取消[坚韧]状态，且忍者除初始查克拉外无法恢复额外的查克拉，受到攻击时提升攻击方[30%]的[暴击]（不可叠加，持续至回合结束），状态无法被驱散及免疫，持续至下回合结束。"
+        }
+      },
+      "463": {
+        "keys": {
+          "source": "Verão: Ilusão Demoníaca: Torre do Vapor",
+          "translation": "夏日·魔幻·气蒸楼阁"
+        },
+        "desc": {
+          "source": "Quando [Verão: Ilusão Demoníaca: Torre do Vapor] está ativada, o [Traje de Banho] de Gengetsu Hozuki tem grande chance de esquivar ataques dos inimigos e também há grande chance de ativar [Crítico] ao causar dano. O plano dura 3 rodadas.",
+          "translation": "[夏日·魔幻·气蒸楼阁]存在时，鬼灯幻月[泳装]大概率闪避敌人的攻击，造成伤害也将大概率[暴击]，结界存在3回合。"
+        }
+      },
+      "464": {
+        "keys": {
+          "source": "Fúria a Vapor",
+          "translation": "蒸危暴威"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: ataca a equipe do [ninjas] com menos vida. Causa dano de [Água] e [Fogo] que [sempre acerta] e dispersa todo o [Escudo] e [status positivos] do alvo. Tem bônus adicional de [Dano Crítico].",
+          "translation": "[附加技]--攻击血量最低[忍者]所在小队，造成[必中]的[水]、[火]属性伤害并驱散全部[护盾]及[时效增益]。此技能拥有额外[暴伤]加成。"
+        }
+      }
+    }
+  }
+}

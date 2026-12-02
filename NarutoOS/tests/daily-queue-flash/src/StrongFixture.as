@@ -1,6 +1,9 @@
 package
 {
+    import flash.display.DisplayObjectContainer;
     import flash.display.Sprite;
+    import flash.events.MouseEvent;
+    import flash.text.TextField;
     import flash.external.ExternalInterface;
     import fixture.StrongEvent;
     import fixture.StrongBlocker;
@@ -12,6 +15,7 @@ package
     import com.tencent.morefun.naruto.plugin.ui.layer.LayerManager;
     import hud.data.ActivityHubConfig;
     import narutoos.daily.DailyQueue;
+    import narutoos.daily.DailyAssistant;
     import narutoos.daily.IDailyTask;
     import narutoos.daily.BrStrongRun;
     import narutoos.daily.CnStrongRun;
@@ -62,6 +66,7 @@ package
         {
             current = this;
             ExternalInterface.addCallback("perform", perform);
+            ExternalInterface.addCallback("selectRole", selectRole);
             owner = new Sprite();
             addChild(owner);
             addChild(LayerManager.singleton.findLayerByName("GameTip"));
@@ -71,6 +76,41 @@ package
             HrefEventCommand.navigationTarget = this;
             var keepDefinitions:Array = [ApplicationData.singleton, ModelEvent.UPDATE, ModelDef.TEAM,
                 UserStateDef.ACTION_CAN_WALK_TO_DEST, TipsManager.singleton];
+        }
+
+        private function selectRole(action:String, region:String = "cn", role:int = 0):String
+        {
+            var assistant:DisplayObjectContainer = owner.getChildByName("narutoosDailyAssistant") as DisplayObjectContainer;
+            if (action == "rebuild")
+            {
+                owner.removeChild(assistant);
+                return "";
+            }
+            if (action == "open")
+            {
+                var player:Object = ApplicationData.singleton.selfInfo;
+                player.uin = role < 0 ? 0 : 761;
+                player.svrId = 31;
+                player.role = role;
+                if (region == "br") DailyAssistant.installBR(owner, 0, 0);
+                else DailyAssistant.install(owner, 0, 0);
+                assistant = owner.getChildByName("narutoosDailyAssistant") as DisplayObjectContainer;
+                var controls:DisplayObjectContainer = assistant.getChildByName("dailyControls") as DisplayObjectContainer;
+                controls.getChildByName("entry").dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
+            }
+            var modal:DisplayObjectContainer = stage.getChildByName("dailyAssistantModal") as DisplayObjectContainer;
+            var panel:DisplayObjectContainer = modal.getChildByName("panel") as DisplayObjectContainer;
+            if (action == "run")
+            {
+                if (panel.getChildByName("strong").accessibilityProperties.description == "未勾选")
+                    panel.getChildByName("strong").dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
+                if (panel.getChildByName("autoModeAfterDaily").accessibilityProperties.description == "已勾选")
+                    panel.getChildByName("autoModeAfterDaily").dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
+                panel.getChildByName("execute").dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
+            }
+            else if (action == "close")
+                panel.getChildByName("close").dispatchEvent(new MouseEvent(MouseEvent.CLICK, true));
+            return TextField(panel.getChildByName("status")).text;
         }
 
         private function perform(action:String, value:String = ""):Object
@@ -162,6 +202,7 @@ package
             else if (action == "lateAward") StrongEnvironment.showLateAward();
             else if (action == "requestAward") StrongEnvironment.requestAward();
             else if (action == "awardPanel") StrongEnvironment.showAwardPanel();
+            else if (action == "delayScore") StrongEnvironment.delayScorePanel = value == "on";
             else if (action == "scorePanel") StrongEnvironment.showScorePanel();
             else if (action == "coveredScorePanel")
             {
@@ -362,7 +403,8 @@ package
                         primary:buttonState(ui.defaultOkButton), alternate:buttonState(ui.okButton)};
                 }
             }
-            return {running:run != null && run.running, startClicks:startClicks,
+            return {running:run != null && run.running, assistantRunning:stage.getChildByName("narutoosDailyRuntimeControls") != null,
+                startClicks:startClicks,
                 resultExitClicks:resultExitClicks, awardClicks:awardClicks, scoreClicks:scoreClicks,
                 resultKind:resultKind,
                 difficulty:observedDifficulty,

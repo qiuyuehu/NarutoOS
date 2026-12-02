@@ -1,0 +1,119 @@
+{
+  "id": "naruto-ninja-target-67-zh-CN-v1",
+  "rootId": "11006121",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006121": {
+        "name": {
+          "source": "Konan",
+          "translation": "小南"
+        },
+        "title": {
+          "source": "[Kimono]",
+          "translation": "[和服]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006121": {
+        "name": {
+          "source": "Nevasca de Papel: Redemoinho",
+          "translation": "纸吹雪·漩涡"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 4</font> a 3 inimigos, com chance de causar <font color=\"#4dc831\">Flutuação</font> a 1 inimigo.",
+          "translation": "对敌小队3体造成伤害和<font color=\"#4dc831\">4连击</font>，一定概率对随机1体造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21006122": {
+        "name": {
+          "source": "Nevasca de Papel: Redemoinho",
+          "translation": "纸吹雪·漩涡"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 4</font> a 3 inimigos, com chance de causar <font color=\"#4dc831\">Flutuação</font> a 1 inimigo.",
+          "translation": "对敌小队3体造成伤害和<font color=\"#4dc831\">4连击</font>，一定概率对随机1体造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21006123": {
+        "name": {
+          "source": "Nevasca de Papel: Redemoinho",
+          "translation": "纸吹雪·漩涡"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 4</font> a 3 inimigos, com chance de causar <font color=\"#4dc831\">Flutuação</font> a 1 inimigo.",
+          "translation": "对敌小队3体造成伤害和<font color=\"#4dc831\">4连击</font>，一定概率对随机1体造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "21006124": {
+        "name": {
+          "source": "Arma de Papel",
+          "translation": "纸枪"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Repelimento</font>, <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Combo de 10</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">击退</font>、<font color=\"#4dc831\">定身</font>和<font color=\"#4dc831\">10连击</font>。"
+        }
+      },
+      "21006125": {
+        "name": {
+          "source": "Jutsu Clone de Papel",
+          "translation": "纸分身术"
+        },
+        "desc": {
+          "source": "Grande chance de evitar perseguições",
+          "translation": "此忍者大概率闪避追打类技能。"
+        }
+      },
+      "21006126": {
+        "name": {
+          "source": "Proteção Angelical",
+          "translation": "天使守护"
+        },
+        "desc": {
+          "source": "Enquanto está viva os companheiros da Akatsuki recuperam 40 de Chakra quando lançam Esotéricas",
+          "translation": "小南存活时己方小队内的晓组织忍者释放奥义时恢复40点查克拉。"
+        }
+      },
+      "21006127": {
+        "name": {
+          "source": "Anjo de Papel",
+          "translation": "神之纸者之术"
+        },
+        "desc": {
+          "source": "Causa dano de <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Chamas</font> à equipe inimiga e <font color=\"#4dc831\">Queda</font> ao inimigo selecionado. Caso o alvo seja um companheiro, lança um <font color=\"#4dc831\">Escudo</font> e dispersa todos os <font color=\"#4dc831\">Status negativos</font>, ficando imune a eles por 1 rodada.",
+          "translation": "对敌小队造成<font color=\"#4dc831\">5连击</font>的伤害和<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。选定目标为己方时，施加护盾并解除全部<font color=\"#4dc831\">不良状态</font>，之后免疫<font color=\"#4dc831\">不良状态</font>一回合。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      }
+    }
+  }
+}

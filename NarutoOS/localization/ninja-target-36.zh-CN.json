@@ -1,0 +1,139 @@
+{
+  "id": "naruto-ninja-target-36-zh-CN-v1",
+  "rootId": "19004701",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "19004701": {
+        "name": {
+          "source": "Kotohime",
+          "translation": "蛇姬"
+        },
+        "title": {
+          "source": "[Ágata]",
+          "translation": "[玛瑙]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21003006": {
+        "name": {
+          "source": "Marca da Maldição",
+          "translation": "咒印"
+        },
+        "desc": {
+          "source": "O Ninjutsu aumenta em 5% quando recebe um ataque.",
+          "translation": "每次受到攻击时提升5%的忍术。"
+        }
+      },
+      "29004701": {
+        "name": {
+          "source": "Som de Corrente",
+          "translation": "音锁"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e lança um Combo de 2 que causa <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，发动2连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "29004702": {
+        "name": {
+          "source": "Som de Corrente",
+          "translation": "音锁"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e lança um Combo de 2 que causa <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，发动2连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "29004703": {
+        "name": {
+          "source": "Som de Corrente",
+          "translation": "音锁"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e lança um Combo de 2 que causa <font color=\"#4dc831\">Voo</font>.",
+          "translation": "攻击正面敌人，发动2连击并造成<font color=\"#4dc831\">大浮空</font>。"
+        }
+      },
+      "29004704": {
+        "name": {
+          "source": "Correntes do Som Fantasma",
+          "translation": "魔幻音锁"
+        },
+        "desc": {
+          "source": "Causa dano Ninjutsu a até 2 inimigos e <font color=\"#4dc831\">Sono</font>.",
+          "translation": "对敌方小队至多2体造成忍术伤害并附带<font color=\"#4dc831\">睡眠</font>。"
+        }
+      },
+      "29004705": {
+        "name": {
+          "source": "Marca da Maldição",
+          "translation": "咒印"
+        },
+        "desc": {
+          "source": "O Ninjutsu aumenta quando recebe um ataque",
+          "translation": "受到攻击时提升忍术。"
+        }
+      },
+      "29004706": {
+        "name": {
+          "source": "Ilusão Sonora",
+          "translation": "幻音"
+        },
+        "desc": {
+          "source": "No início do combate, aumenta em 30% o Ninjutsu e o Ataque dos ninjas do Som em seu grupo.",
+          "translation": "战斗开始时，提升己方小队音隐忍者30%的忍术及30%的攻击。"
+        }
+      },
+      "29004707": {
+        "name": {
+          "source": "Corpo de Veneno",
+          "translation": "毒躯"
+        },
+        "desc": {
+          "source": "Os ninjas que causarem dano Taijutsu a este ninja recebem <font color=\"#4dc831\">Veneno</font>.",
+          "translation": "对此忍者造成体术伤害的敌人会受到<font color=\"#4dc831\">中毒</font>效果。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "2": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 2 rodadas.",
+          "translation": "不良状态，此状态下无法行动，持续2回合。"
+        }
+      },
+      "23": {
+        "keys": {
+          "source": "Veneno",
+          "translation": "中毒"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano igual a 3% do limite de Vida máxima ao fim da rodada sob este status (acumulável até 4 níveis, limite de dano: 25000) por 3 rodadas.",
+          "translation": "不良状态，此状态下回合结束时受到最大生命上限3%的伤害（至多叠加4层，伤害上限为25000），持续3回合。"
+        }
+      },
+      "26": {
+        "keys": {
+          "source": "Sono",
+          "translation": "睡眠"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada. O status será removido ao receber dano de Taijutsu.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。但受到体术伤害时解除。"
+        }
+      }
+    }
+  }
+}

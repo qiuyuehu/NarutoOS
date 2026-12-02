@@ -1,0 +1,129 @@
+{
+  "id": "naruto-ninja-target-70-zh-CN-v1",
+  "rootId": "11006161",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006161": {
+        "name": {
+          "source": "Konan",
+          "translation": "小南"
+        },
+        "title": {
+          "source": "[Dia de Inverno]",
+          "translation": "[冬日]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006161": {
+        "name": {
+          "source": "Nevasca de Papel",
+          "translation": "纸吹雪"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo aleatório; há uma certa chance reduzir o número de ataques comuns do alvo, causa <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击随机1体敌人造成伤害，一定概率夺取目标普攻次数造成<font color=\"#4dc831\">4连击</font>并造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21006162": {
+        "name": {
+          "source": "Nevasca de Papel",
+          "translation": "纸吹雪"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo aleatório; há uma certa chance reduzir o número de ataques comuns do alvo, causa <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击随机1体敌人造成伤害，一定概率夺取目标普攻次数造成<font color=\"#4dc831\">4连击</font>并造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21006163": {
+        "name": {
+          "source": "Nevasca de Papel",
+          "translation": "纸吹雪"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo aleatório; há uma certa chance reduzir o número de ataques comuns do alvo, causa <font color=\"#4dc831\">Combo de 4</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击随机1体敌人造成伤害，一定概率夺取目标普攻次数造成<font color=\"#4dc831\">4连击</font>并造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21006164": {
+        "name": {
+          "source": "Nevasca de Papel: Redemoinho",
+          "translation": "纸吹雪·漩涡"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 15</font>, causa dano de <font color=\"#4dc831\">Combo de 5</font> a 6 inimigos <font color=\"#4dc831\">Na Certa</font>.",
+          "translation": "<font color=\"#4dc831\">至少15连击时触发</font>，对敌阵营随机6体造成<font color=\"#4dc831\">5连击</font>的<font color=\"#4dc831\">必中</font>伤害。"
+        }
+      },
+      "21006165": {
+        "name": {
+          "source": "Caixinha de Inverno",
+          "translation": "冬日礼盒"
+        },
+        "desc": {
+          "source": "No início da 1ª rodada, aumenta <font color=\"#4dc831\">Defesa</font> e a <font color=\"#4dc831\">Resistência</font> de todos os ninjas da equipe aliada em <font color=\"#4dc831\">60%</font>. Depois disso, no início de cada rodada, reduz <font color=\"#4dc831\">15%</font> de <font color=\"#4dc831\">Defesa</font> e de <font color=\"#4dc831\">Resistência</font> (até 5 reduções). Além disso, quando acionado, Konan, Nagato e Yahiko recuperaram <font color=\"#4dc831\">20</font> de Chakra extra.",
+          "translation": "第1回合开始时，提升己方小队所有忍者<font color=\"#4dc831\">60%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>。之后每回合开始时，将降低<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>（至多降低5次）。此外，触发时，小南自身及长门、弥彦额外恢复<font color=\"#4dc831\">20</font>点查克拉。"
+        }
+      },
+      "21006166": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "Konan ganha <font color=\"#4dc831\">Imunidade a Status negativos</font>, e se houver unidades <font color=\"#4dc831\">não-ninja</font> em sua equipe, após usar a <font color=\"#4dc831\">Caixinha de Inverno</font>, ele ativará 1 vez a <font color=\"#4dc831\">Dança Shikigami: Cajado</font> com efeito diferente. Enquanto Konan estiver vivo, cada vez que ele, Nagato e Yahiko receberem dano, a <font color=\"#4dc831\">Defesa</font> e a <font color=\"#4dc831\">Resistência</font> aumentam em <font color=\"#4dc831\">5%</font>; para cada <font color=\"#4dc831\">10</font> pontos de Chakra usados, o <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> aumentam em <font color=\"#4dc831\">5%</font>.",
+          "translation": "小南<font color=\"#4dc831\">免疫不良状态</font>，且若己方小队存在<font color=\"#4dc831\">非忍者</font>单位，使用<font color=\"#4dc831\">冬日礼盒</font>后将触发1次<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">式纸之舞·杖</font>。小南存活时，自身及小队长门、弥彦每次受到伤害时提升<font color=\"#4dc831\">5%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>，每使用<font color=\"#4dc831\">10</font>点查克拉，提升自身<font color=\"#4dc831\">5%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21006167": {
+        "name": {
+          "source": "Dança Shikigami: Cajado",
+          "translation": "式纸之舞·杖"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Combo de 5</font> a 5 inimigos e <font color=\"#4dc831\">Interrupção</font> ao inimigo escolhido, além de, aumentar o consumo do Chakra da Esotérica em <font color=\"#4dc831\">20</font> pontos (acumula até 3 níveis, dura 3 rodadas) e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "对敌小队随机<font color=\"#4dc831\">5</font>体造成伤害及<font color=\"#4dc831\">5连击</font>，选定敌人额外造成<font color=\"#4dc831\">打断</font>、提升<font color=\"#4dc831\">20</font>点奥义查克拉消耗（可叠加3层，持续3回合）并<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21006169": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "Enquanto Konan estiver vivo, cada vez que ele, Nagato e Yahiko receberem dano, a <font color=\"#4dc831\">Defesa</font> e a <font color=\"#4dc831\">Resistência</font> aumentam em <font color=\"#4dc831\">5%</font>; para cada <font color=\"#4dc831\">10</font> pontos de Chakra usados, o <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font> aumentam em <font color=\"#4dc831\">5%</font>.",
+          "translation": "小南存活时自身及小队长门、弥彦每次受到伤害时提升<font color=\"#4dc831\">5%</font>的<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>，每使用<font color=\"#4dc831\">10</font>点查克拉，提升自身<font color=\"#4dc831\">5%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21206167": {
+        "name": {
+          "source": "Dança Shikigami: Cajado",
+          "translation": "式纸之舞·杖"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: Limpa o status de todas as unidades <font color=\"#4dc831\">não-ninja</font> da equipe.",
+          "translation": "【附加技】清除己方小队所有<font color=\"#4dc831\">非忍者</font>单位。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "336": {
+        "keys": {
+          "source": "Dança Shikigami: Cajado",
+          "translation": "式纸之舞·杖"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: Limpa o status de todas as unidades [Não-Ninja] da equipe.",
+          "translation": "[附加技]：清除己方小队所有[非忍者]单位。"
+        }
+      }
+    }
+  }
+}

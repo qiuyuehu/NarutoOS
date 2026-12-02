@@ -1,0 +1,175 @@
+{
+  "id": "naruto-ninja-target-65-zh-CN-v1",
+  "rootId": "11006101",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11006101": {
+        "name": {
+          "source": "Konan",
+          "translation": "小南"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21006101": {
+        "name": {
+          "source": "Nevasca de Papel",
+          "translation": "纸吹雪"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e causa <font color=\"#4dc831\">Marca</font>, há chance de lançar um Combo de 3 e causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">标记</font>，一定概率发动3连击并造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21006102": {
+        "name": {
+          "source": "Nevasca de Papel",
+          "translation": "纸吹雪"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e causa <font color=\"#4dc831\">Marca</font>, há chance de lançar um Combo de 3 e causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">标记</font>，一定概率发动3连击并造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21006103": {
+        "name": {
+          "source": "Nevasca de Papel",
+          "translation": "纸吹雪"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e causa <font color=\"#4dc831\">Marca</font>, há chance de lançar um Combo de 3 e causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">标记</font>，一定概率发动3连击并造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21006104": {
+        "name": {
+          "source": "Jutsu Clone de Papel",
+          "translation": "纸分身术"
+        },
+        "desc": {
+          "source": "Grande chance de se esquivar do 1° ataque comum recebido na rodada.",
+          "translation": "极大概率闪躲每回合受到的第一次普通攻击。"
+        }
+      },
+      "21006105": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "No início do combate dá a até 9 companheiros da Akatsuki um escudo de 40% de sua Resistência e aumenta de Ninjutsu e Ataque em 30% por 3 rodadas.",
+          "translation": "战斗开始时，为己方阵营至多9体晓组织忍者增加一个基于自身40%基础抗性的<font color=\"#4dc831\">护盾</font>，并增加30%忍术和攻击，持续3回合。"
+        }
+      },
+      "21006106": {
+        "name": {
+          "source": "Advento Angelical",
+          "translation": "天使降临"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Queda</font>, <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Marca</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">倒地</font>与<font color=\"#4dc831\">10连击</font>，并<font color=\"#4dc831\">标记</font>目标。"
+        }
+      },
+      "21006107": {
+        "name": {
+          "source": "Dança Shikigami: Punição",
+          "translation": "式纸之舞·罚"
+        },
+        "desc": {
+          "source": "Causa grande dano Ninjutsu a até 9 inimigos com <font color=\"#4dc831\">Marca</font> e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对选定敌人和敌方阵营至多9体<font color=\"#4dc831\">标记</font>状态的敌人造成大量忍术伤害，选中敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21016104": {
+        "name": {
+          "source": "Jutsu Clone de Papel",
+          "translation": "纸分身术"
+        },
+        "desc": {
+          "source": "Extremamente provável se esquivar dos primeiros dois ataques comuns recebidos na rodada.",
+          "translation": "极大概率闪躲每回合受到的前2次普通攻击。"
+        }
+      },
+      "21016106": {
+        "name": {
+          "source": "Advento Angelical",
+          "translation": "天使降临"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Queda</font>, <font color=\"#4dc831\">Combo de 14</font> e <font color=\"#4dc831\">Marca</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">倒地</font>与<font color=\"#4dc831\">14连击</font>，并<font color=\"#4dc831\">标记</font>目标。"
+        }
+      },
+      "21016107": {
+        "name": {
+          "source": "Dança Shikigami: Punição",
+          "translation": "式纸之舞·罚"
+        },
+        "desc": {
+          "source": "Causa grande dano Ninjutsu e <font color=\"#4dc831\">Chamas</font> ao inimigo escolhido e a até 9 inimigos com <font color=\"#4dc831\">Marca</font>. Também causa <font color=\"#4dc831\">Queda</font> ao inimigo escolhido.",
+          "translation": "对选定敌人和敌方阵营至多9体<font color=\"#4dc831\">标记</font>状态的敌人造成大量忍术伤害和<font color=\"#4dc831\">点燃</font>，选中敌人附带<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21026106": {
+        "name": {
+          "source": "Advento Angelical",
+          "translation": "天使降临"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font> e causa <font color=\"#4dc831\">Queda</font>, <font color=\"#4dc831\">Combo de 14</font> e <font color=\"#4dc831\">Marca</font>.Depois, o resfriamento de sua Esotérica diminui em 1.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">倒地</font>与<font color=\"#4dc831\">14连击</font>，并<font color=\"#4dc831\">标记</font>目标。之后奥义冷却减少1回合。"
+        }
+      },
+      "21106105": {
+        "name": {
+          "source": "Anjo de Deus",
+          "translation": "神之天使"
+        },
+        "desc": {
+          "source": "No início do combate dá a até 9 companheiros da Akatsuki um escudo de 40% de sua Resistência e aumenta de Ninjutsu e Ataque em 30% por 3 rodadas.",
+          "translation": "战斗开始时，为己方阵营至多9体晓组织忍者增加一个基于自身40%基础抗性的<font color=\"#4dc831\">护盾</font>，并增加30%忍术和攻击，持续3回合。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      },
+      "29": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      },
+      "31": {
+        "keys": {
+          "source": "Marca",
+          "translation": "标记"
+        },
+        "desc": {
+          "source": "Status negativo. A Resistência e Defesa são diminuídas em 30% por 2 rodadas.",
+          "translation": "不良状态，降低30%的抗性与防御，持续2回合。"
+        }
+      }
+    }
+  }
+}

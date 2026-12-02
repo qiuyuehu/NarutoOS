@@ -533,7 +533,7 @@ package narutoos.daily
                 finish(DailyQueue.ABORT, "无法读取当前剩余题数。");
                 return;
             }
-            var number:int = readQuestionNumber(view);
+            var number:int = QuizBox.readQuestionNumber(view);
             if (number < 1 || number > TOTAL_QUESTIONS)
             {
                 if (IS_BR && !panelWait.expired(questionTimeout)) return;
@@ -541,7 +541,7 @@ package narutoos.daily
                 return;
             }
 
-            var key:String = questionKey(view, number);
+            var key:String = QuizBox.questionKey(view, number);
             if (key == "" )
             {
                 if (panelWait.expired(questionTimeout))
@@ -613,7 +613,7 @@ package narutoos.daily
             {
                 return;
             }
-            if (questionKey(view, number) != activeKey || !running || runId != generation)
+            if (QuizBox.questionKey(view, number) != activeKey || !running || runId != generation)
             {
                 return;
             }
@@ -654,34 +654,6 @@ package narutoos.daily
                     finish(DailyQueue.ABORT, "无法提交当前测验答案。");
                 }
             }
-        }
-
-        private static function questionKey(view:Object, number:int):String
-        {
-            var question:Object = view != null ? view.questionArea : null;
-            if (question == null || question.questionText == null)
-            {
-                return "";
-            }
-            var prompt:String = String(question.questionText.htmlText).replace(/<[^>]*>/g, "");
-            prompt = prompt.replace(/\s+/g, " ");
-            if (prompt.length == 0)
-            {
-                return "";
-            }
-            return String(number) + "|" + prompt;
-        }
-
-        private static function readQuestionNumber(view:Object):int
-        {
-            var question:Object = view != null ? view.questionArea : null;
-            if (question == null || question.questionText == null)
-            {
-                return -1;
-            }
-            var prompt:String = String(question.questionText.htmlText).replace(/<[^>]*>/g, "");
-            var match:Object = /^\s*(\d+)\s*[.．]/.exec(prompt);
-            return match != null ? int(match[1]) : -1;
         }
 
         private static function findAnswerTabBar(question:Object):Object
@@ -894,7 +866,7 @@ package narutoos.daily
             }
             if (getQualifiedClassName(command) != QUIZ_ANSWER_COMMAND) return;
             var view:Object = quizPanel.content;
-            var questionNumber:int = readQuestionNumber(view);
+            var questionNumber:int = QuizBox.readQuestionNumber(view);
             if (questionNumber >= 1 && questionNumber <= TOTAL_QUESTIONS &&
                 int(command.questionIndex) == questionNumber - 1)
             {

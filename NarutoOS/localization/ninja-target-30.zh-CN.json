@@ -1,0 +1,235 @@
+{
+  "id": "naruto-ninja-target-30-zh-CN-v1",
+  "rootId": "11015511",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11015511": {
+        "name": {
+          "source": "Tobi",
+          "translation": "圈圈脸"
+        },
+        "title": {
+          "source": "[Grande Guerra Ninja]",
+          "translation": "[忍界大战]"
+        }
+      },
+      "11015512": {
+        "name": {
+          "source": "Zetsu Branco",
+          "translation": "白绝"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21015511": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo aleatório e causa dano de <font color=\"#4dc831\">Terra</font> e <font color=\"#4dc831\">Água</font> bem como <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>, com chance de alterar para atacar inimigos em uma linha aleatória, causando <font color=\"#4dc831\">Repelimento</font> a 1 inimigo aleatório.",
+          "translation": "攻击随机1体敌人造成<font color=\"#4dc831\">土</font>及<font color=\"#4dc831\">水</font>属性伤害并<font color=\"#4dc831\">压制不良状态免疫</font>，一定概率改为攻击随机1横行敌人，随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21015512": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo aleatório e causa dano de <font color=\"#4dc831\">Terra</font> e <font color=\"#4dc831\">Água</font> bem como <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>, com chance de alterar para atacar inimigos em uma linha aleatória, causando <font color=\"#4dc831\">Repelimento</font> a 1 inimigo aleatório.",
+          "translation": "攻击随机1体敌人造成<font color=\"#4dc831\">土</font>及<font color=\"#4dc831\">水</font>属性伤害并<font color=\"#4dc831\">压制不良状态免疫</font>，一定概率改为攻击随机1横行敌人，随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21015513": {
+        "name": {
+          "source": "Ataque Taijutsu",
+          "translation": "体术攻击"
+        },
+        "desc": {
+          "source": "Ataca 1 inimigo aleatório e causa dano de <font color=\"#4dc831\">Terra</font> e <font color=\"#4dc831\">Água</font> bem como <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font>, com chance de alterar para atacar inimigos em uma linha aleatória, causando <font color=\"#4dc831\">Repelimento</font> a 1 inimigo aleatório.",
+          "translation": "攻击随机1体敌人造成<font color=\"#4dc831\">土</font>及<font color=\"#4dc831\">水</font>属性伤害并<font color=\"#4dc831\">压制不良状态免疫</font>，一定概率改为攻击随机1横行敌人，随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21015514": {
+        "name": {
+          "source": "Estilo Madeira: Jutsu Cortante",
+          "translation": "木遁·扦插之术"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">Imobilidade</font>, absorvendo até <font color=\"#4dc831\">40</font> de Chakra e causando dano de <font color=\"#4dc831\">Terra</font> e <font color=\"#4dc831\">Água</font> nas equipes deles.",
+          "translation": "追打<font color=\"#4dc831\">小浮空</font>的敌人造成<font color=\"#4dc831\">倒地</font>及<font color=\"#4dc831\">定身</font>，吸取至多<font color=\"#4dc831\">40</font>点查克拉，并对其所在小队造成<font color=\"#4dc831\">土</font>及<font color=\"#4dc831\">水</font>属性伤害。"
+        }
+      },
+      "21015515": {
+        "name": {
+          "source": "Estilo Madeira: Deusa da Compaixão das Mil Mãos: Punho",
+          "translation": "木遁·千手观音·拳"
+        },
+        "desc": {
+          "source": "Ativa-se na próxima rodada após o uso de <font color=\"#4dc831\">Estilo Madeira: Deusa da Compaixão das Mil Mãos</font>. Ataca 7 inimigos e causa dano que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Interrupção</font>, além de <font color=\"#4dc831\">Flutuação</font> no alvo com a vida mais baixa. Recebe <font color=\"#4dc831\">Imunidade a Perseguição Nv.2</font> até o fim da rodada e reduz o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada.",
+          "translation": "使用过<font color=\"#4dc831\">木遁·千手观音</font>的下回合开始时触发，攻击敌阵营7体敌人造成<font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">打断</font>，血量最低的目标造成<font color=\"#4dc831\">小浮空</font>，自身获得<font color=\"#4dc831\">2级免疫追打状态</font>持续至回合结束，并降低1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21015516": {
+        "name": {
+          "source": "Chamado de Zetsu Branco",
+          "translation": "白绝呼唤"
+        },
+        "desc": {
+          "source": "Tobi possui a habilidade <font color=\"#4dc831\">Chakra Estilo Madeira</font> e toda vez que usar <font color=\"#4dc831\">Estilo Madeira: Deusa da Compaixão das Mil Mãos</font>, invocará 2 unidades de Zetsu Branco com base em <font color=\"#4dc831\">60%</font> da própria vida máxima, que possuem a habilidade <font color=\"#4dc831\">Jutsu dos Esporos</font>. Além disso, quando este ninja derrota um inimigo com habilidades de tipo <font color=\"#4dc831\">Esotérico</font>, ganha <font color=\"#4dc831\">40%</font> de <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Ninjutsu</font>.",
+          "translation": "圈圈脸拥有技能<font color=\"#4dc831\">木遁查克拉</font>，且每次使用<font color=\"#4dc831\">木遁·千手观音</font>后将呼唤2体基于自身最大生命上限<font color=\"#4dc831\">60%</font>的白绝入场，白绝拥有技能<font color=\"#4dc831\">孢子之术</font>。此外，此忍者<font color=\"#4dc831\">奥义</font>类技能击败敌人时，将成长<font color=\"#4dc831\">40%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">忍术</font>。"
+        }
+      },
+      "21015517": {
+        "name": {
+          "source": "Chakra Estilo Madeira",
+          "translation": "木遁查克拉"
+        },
+        "desc": {
+          "source": "Este ninja tem o efeito de <font color=\"#4dc831\">Imunidade a Status negativos</font>, a cada uso de uma habilidade de tipo <font color=\"#4dc831\">gatilho</font>, recupera <font color=\"#4dc831\">20</font> pontos de Chakra. Quando sofrer dano letal, o Zetsu Branco com menor quantidade de vida na equipe aliada se sacrifica para ressuscitar Tobi com <font color=\"#4dc831\">40%</font> de sua vida máxima. Após o uso de <font color=\"#4dc831\">Estilo Madeira: Deusa da Compaixão das Mil Mãos</font>, será ativada a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Chamado de Zetsu Branco</font>.",
+          "translation": "此忍者<font color=\"#4dc831\">免疫不良状态</font>，每次使用<font color=\"#4dc831\">触发</font>类技能将恢复自身<font color=\"#4dc831\">20</font>点查克拉，受到致命伤害时，小队血量最低白绝牺牲自身令圈圈脸复活拥有<font color=\"#4dc831\">40%</font>的血量。使用<font color=\"#4dc831\">木遁·千手观音</font>后，将触发<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">白绝呼唤</font>。"
+        }
+      },
+      "21015518": {
+        "name": {
+          "source": "Estilo Madeira: Deusa da Compaixão das Mil Mãos",
+          "translation": "木遁·千手观音"
+        },
+        "desc": {
+          "source": "Causa em até 9 inimigos dano que <font color=\"#4dc831\">sempre acerta</font> de <font color=\"#4dc831\">Água</font>, <font color=\"#4dc831\">Fogo</font>, <font color=\"#4dc831\">Vento</font>, <font color=\"#4dc831\">Relâmpago</font> e <font color=\"#4dc831\">Terra</font> e dispersa todos os <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font>. Causa mais <font color=\"#4dc831\">40%</font> de dano em <font color=\"#4dc831\">Clone</font>, <font color=\"#4dc831\">Marionete</font> e <font color=\"#4dc831\">Invocação</font>. Ao derrotar um inimigo, ativa adicionalmente uma vez a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Estilo Madeira: Deusa da Compaixão das Mil Mãos: Punho</font>.",
+          "translation": "对敌阵营至多9体造成<font color=\"#4dc831\">水</font>、<font color=\"#4dc831\">火</font>、<font color=\"#4dc831\">风</font>、<font color=\"#4dc831\">雷</font>、<font color=\"#4dc831\">土</font>属性的<font color=\"#4dc831\">必中</font>伤害并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>。对<font color=\"#4dc831\">分身</font>、<font color=\"#4dc831\">傀儡</font>、<font color=\"#4dc831\">召唤物</font>造成的伤害提升<font color=\"#4dc831\">40%</font>。若击败敌人，则额外触发1次<font color=\"#4dc831\">附加技</font>--<font color=\"#4dc831\">木遁·千手观音·拳</font>。"
+        }
+      },
+      "21215515": {
+        "name": {
+          "source": "Estilo Madeira: Deusa da Compaixão das Mil Mãos: Punho",
+          "translation": "木遁·千手观音·拳"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: ativada após eliminar um inimigo com <font color=\"#4dc831\">Estilo Madeira: Deusa da Compaixão das Mil Mãos</font>. Ataca 7 inimigos e causa dano que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Interrupção</font>, além de <font color=\"#4dc831\">Flutuação</font> no alvo com a vida mais baixa. Recebe <font color=\"#4dc831\">Imunidade a Perseguição Nv.2</font> até o fim da rodada e reduz o <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada.",
+          "translation": "<font color=\"#4dc831\">附加技</font>---<font color=\"#4dc831\">木遁·千手观音</font>击杀敌人后触发，攻击敌阵营7体敌人造成<font color=\"#4dc831\">必中</font>伤害及<font color=\"#4dc831\">打断</font>，血量最低的目标造成<font color=\"#4dc831\">小浮空</font>，自身获得<font color=\"#4dc831\">2级免疫追打状态</font>持续至回合结束，并降低1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21215516": {
+        "name": {
+          "source": "Chamado de Zetsu Branco",
+          "translation": "白绝呼唤"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: ativada após usar <font color=\"#4dc831\">Estilo Madeira: Deusa da Compaixão das Mil Mãos</font>, invocando 2 unidades de Zetsu Branco com base em <font color=\"#4dc831\">60%</font> da própria vida máxima, que possuem a habilidade <font color=\"#4dc831\">Jutsu dos Esporos</font>. (Esse ninja não pode ser derrotado por habilidades de tipo <font color=\"#4dc831\">Esotérico</font>. Quando a equipe aliada sofrer o primeiro ataque, reduz em <font color=\"#4dc831\">10</font> pontos o consumo de Chakra da equipe aliada. Se o dano for causado por uma habilidade de <font color=\"#4dc831\">Esotérica</font>, o consumo será reduzido em mais <font color=\"#4dc831\">10 pontos</font>. Recupera <font color=\"#4dc831\">50%</font> de vida no final de cada rodada.)",
+          "translation": "<font color=\"#4dc831\">附加技</font>---<font color=\"#4dc831\">木遁·千手观音</font>后触发，呼唤2体基于自身最大生命上限<font color=\"#4dc831\">60%</font>的白绝入场，白绝拥有技能<font color=\"#4dc831\">孢子之术</font>（不会被<font color=\"#4dc831\">奥义</font>类技能击败，己方小队受到首次攻击时，降低己方小队<font color=\"#4dc831\">10</font>点查克拉消耗，如果该伤害为<font color=\"#4dc831\">奥义</font>类技能，则额外再降低<font color=\"#4dc831\">10点</font>。每回合结束恢复自身<font color=\"#4dc831\">50%</font>的血量）。"
+        }
+      },
+      "29019404": {
+        "name": {
+          "source": "Jutsu dos Esporos",
+          "translation": "孢子之术"
+        },
+        "desc": {
+          "source": "Este ninja não pode ser derrotado com habilidades de tipo <font color=\"#4dc831\">Esotérico</font>.",
+          "translation": "此忍者不会被<font color=\"#4dc831\">奥义</font>类技能击败。"
+        }
+      },
+      "29019405": {
+        "name": {
+          "source": "Jutsu dos Esporos",
+          "translation": "孢子之术"
+        },
+        "desc": {
+          "source": "Quando a equipe aliada sofrer o primeiro ataque, reduz em <font color=\"#4dc831\">10</font> pontos o consumo de Chakra do alvo atingido. Se o dano for causado por uma habilidade de <font color=\"#4dc831\">Esotérica</font>, o consumo será reduzido em mais <font color=\"#4dc831\">10 pontos</font>, com uma redução máxima de <font color=\"#4dc831\">40</font> pontos até o final da rodada.",
+          "translation": "己方小队受到首次攻击时，降低受击者<font color=\"#4dc831\">10</font>点查克拉消耗，如果该伤害为<font color=\"#4dc831\">奥义</font>类技能，则额外再降低<font color=\"#4dc831\">10点</font>，至多降低<font color=\"#4dc831\">40</font>点，持续至回合结束。"
+        }
+      },
+      "29019406": {
+        "name": {
+          "source": "Jutsu dos Esporos",
+          "translation": "孢子之术"
+        },
+        "desc": {
+          "source": "Zetsu Branco recupera <font color=\"#4dc831\">50%</font> de vida no fim de cada rodada.",
+          "translation": "每回合结束时，白绝恢复自身<font color=\"#4dc831\">50%</font>的血量。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "45": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] é desativada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力。"
+        }
+      },
+      "47": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura 1 rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续1回合。"
+        }
+      },
+      "55": {
+        "keys": {
+          "source": "Imunidade a Perseguição Nv.2",
+          "translation": "2级免疫追打状态"
+        },
+        "desc": {
+          "source": "Neste status, não poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. Além disso, não pode sofrer [Supressão de Imunidade a Perseguição] (exceto versões de nível mais alto de [Supressão de Imunidade a Perseguição]), durando até o final da rodada.",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。且不会被[压制追打状态免疫]（更高等级的[压制追打状态免疫]除外），持续至回合末。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "442": {
+        "keys": {
+          "source": "Chakra Estilo Madeira",
+          "translation": "木遁查克拉"
+        },
+        "desc": {
+          "source": "Este ninja tem o efeito de [Imunidade a Status negativos], a cada uso de uma habilidade de tipo [gatilho], recupera [20] pontos de Chakra. Quando sofrer dano letal, o Zetsu Branco com menor quantidade de vida na equipe aliada se sacrifica para ressuscitar Tobi com [40%] de sua vida máxima.",
+          "translation": "此忍者[免疫不良状态]，每次使用[触发]类技能将恢复自身[20]点查克拉，受到致命伤害时，小队血量最低白绝牺牲自身令圈圈脸复活拥有[40%]的血量。"
+        }
+      },
+      "443": {
+        "keys": {
+          "source": "Jutsu dos Esporos",
+          "translation": "孢子之术"
+        },
+        "desc": {
+          "source": "Este ninja não pode ser derrotado por habilidades de tipo [Esotérico]. No final de cada rodada, ele recupera [50%] de sua vida máxima. Além disso, quando a equipe aliada sofrer o primeiro ataque, reduz em [10] pontos o consumo de Chakra do alvo atingido. Se o dano for causado por uma habilidade de tipo de [Esotérico], o consumo será reduzido em mais [10 pontos], com uma redução máxima de [40] pontos até o final da rodada.",
+          "translation": "此忍者不会被[奥义]类技能击败，每回合结束时，将恢复自身[50%]的血量。此外，己方小队受到首次攻击时，降低受击者[10]点查克拉消耗，如果该伤害为[奥义]类技能，则额外再降低[10点]，至多降低[40]点，持续至回合结束。"
+        }
+      }
+    }
+  }
+}

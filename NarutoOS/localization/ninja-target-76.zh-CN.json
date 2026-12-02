@@ -1,0 +1,589 @@
+{
+  "id": "naruto-ninja-target-76-zh-CN-v1",
+  "rootId": "11003211",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11003211": {
+        "name": {
+          "source": "Kisame Hoshigaki",
+          "translation": "干柿鬼鲛"
+        },
+        "title": {
+          "source": "[Síntese Pele de Tubarão]",
+          "translation": "[鲛肌融合]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21003207": {
+        "name": {
+          "source": "Explosão da Pele de Tubarão",
+          "translation": "鲛肌暴涨"
+        },
+        "desc": {
+          "source": "Quando se possui pelo menos 40 de Chakra, a cada ponto extra ganha-se 3% de Ataque e Combo.",
+          "translation": "至少拥有<font color=\"#4dc831\">40</font>点查克拉时，每超出<font color=\"#4dc831\">1</font>点查克拉，提升鬼鲛<font color=\"#4dc831\">3%</font>的<font color=\"#4dc831\">攻击</font>与<font color=\"#4dc831\">连击率</font>。"
+        }
+      },
+      "21003211": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com grande chance de lançar um <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，大概率造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21003212": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com grande chance de lançar um <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，大概率造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21003213": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, com grande chance de lançar um <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，大概率造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21003214": {
+        "name": {
+          "source": "Estilo Água: Cinco Tubarões Famintos",
+          "translation": "水遁·五食鲛"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Ativado com combos de 20 golpes ou mais</font>, causa dano a até 4 inimigos e absorve até 20 pontos de Chakra.",
+          "translation": "<font color=\"#4dc831\">20连击及以上时触发</font>，对敌小队至多4体造成伤害并吸收至多20点查克拉。"
+        }
+      },
+      "21003215": {
+        "name": {
+          "source": "Transformação Síntese Pele de Tubarão",
+          "translation": "鲛肌融合形态"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>. A cada ponto de Chakra possuído ganha 1% de Ataque e Ninjutsu.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。每拥有1点查克拉，提升自身1%的攻击和忍术。"
+        }
+      },
+      "21003216": {
+        "name": {
+          "source": "Caça",
+          "translation": "捕食"
+        },
+        "desc": {
+          "source": "Cada vez que um companheiro morre recupera 20 pontos de Chakra e 10% de Vida, até um máximo de 3 vezes por rodada.",
+          "translation": "每当有己方单位战败时，恢复20点查克拉和10%生命值，每回合至多触发3次。"
+        }
+      },
+      "21003217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante",
+          "translation": "水遁·鲛舞之术"
+        },
+        "desc": {
+          "source": "Invoca o plano Prisão de Água do Tubarão Dançante e 3 tubarões com 30% de sua Vida que podem executar um ataque comum. Enquanto o plano se mantiver causa <font color=\"#4dc831\">Interrupção</font> e nenhum ninja pode executar o ataque esotérico. Tem a duração de 1 rodada.",
+          "translation": "发动结界水牢鲛舞并召唤3条基于自身30%血量，且可以普攻的鲨鱼，结界存在时<font color=\"#4dc831\">打断</font>并使全场忍者不能释放奥义，持续1回合。"
+        }
+      },
+      "21003218": {
+        "name": {
+          "source": "Ataque Normal",
+          "translation": "普通攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente.",
+          "translation": "攻击正面敌人。"
+        }
+      },
+      "21003219": {
+        "name": {
+          "source": "Ataque Normal",
+          "translation": "普通攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente.",
+          "translation": "攻击正面敌人。"
+        }
+      },
+      "21003220": {
+        "name": {
+          "source": "Ataque Normal",
+          "translation": "普通攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente.",
+          "translation": "攻击正面敌人。"
+        }
+      },
+      "21003221": {
+        "name": {
+          "source": "Esquiva",
+          "translation": "闪避"
+        },
+        "desc": {
+          "source": "Habilidade com chance de Esquiva 0, não sendo exibida.",
+          "translation": "闪避率为零的闪避技能，不显示在UI上，只为有闪避动作而添加。"
+        }
+      },
+      "21103217": {
+        "name": {
+          "source": "Estilo Água: Prisão de Água do Tubarão Dançante",
+          "translation": "水遁·水牢鲛舞"
+        },
+        "desc": {
+          "source": "Invoca 3 tubarões.",
+          "translation": "召唤3条鲨鱼"
+        }
+      },
+      "21203211": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, e lança na certa <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21203212": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, e lança na certa <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21203213": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, e lança na certa <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21203214": {
+        "name": {
+          "source": "Estilo Água: Cinco Tubarões Famintos",
+          "translation": "水遁·五食鲛"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Ativado com combos de 20 golpes ou mais</font>, causa dano aumentado em 20% a até 4 inimigos e absorve até 20 pontos de Chakra.",
+          "translation": "<font color=\"#4dc831\">20连击及以上时触发</font>，对敌小队至多4体造成提升20%的伤害并吸收至多20点查克拉。"
+        }
+      },
+      "21203215": {
+        "name": {
+          "source": "Transformação Síntese Pele de Tubarão",
+          "translation": "鲛肌融合形态"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>. A cada ponto de Chakra possuído ganha 1% de Ataque e Ninjutsu. Ao mesmo tempo absorve até 15 de Chakra do inimigo quando recebe um ataque Taijutsu.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。每拥有1点查克拉，提升自身1%的攻击和忍术。且此忍者每次受到体术攻击时吸收敌方至多15点查克拉。"
+        }
+      },
+      "21203216": {
+        "name": {
+          "source": "Caça",
+          "translation": "捕食"
+        },
+        "desc": {
+          "source": "Cada vez que um companheiro morre recupera 20 pontos de Chakra e 15% de Vida, até um máximo de 3 vezes por rodada.",
+          "translation": "每当有己方单位战败时，恢复20点查克拉和15%生命值，每回合至多触发3次。"
+        }
+      },
+      "21203217": {
+        "name": {
+          "source": "Estilo Água: Prisão de Água do Tubarão Dançante (Passivo)",
+          "translation": "水遁·水牢鲛舞被动"
+        },
+        "desc": {
+          "source": "Nem companheiros nem adversários podem executar o seu ataque esotérico sob o plano Prisão de Água do Tubarão Dançante.",
+          "translation": "水牢鲛舞结界内双方所有忍者不能释放奥义技能。"
+        }
+      },
+      "21203218": {
+        "name": {
+          "source": "Ataque Normal",
+          "translation": "普通攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e causa <font color=\"#4dc831\">Selamento</font>",
+          "translation": "攻击正面敌人，并且造成<font color=\"#4dc831\">封穴</font>。"
+        }
+      },
+      "21203219": {
+        "name": {
+          "source": "Ataque Normal",
+          "translation": "普通攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e causa <font color=\"#4dc831\">Selamento</font>",
+          "translation": "攻击正面敌人，并且造成<font color=\"#4dc831\">封穴</font>。"
+        }
+      },
+      "21203220": {
+        "name": {
+          "source": "Ataque Normal",
+          "translation": "普通攻击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente e causa <font color=\"#4dc831\">Selamento</font>",
+          "translation": "攻击正面敌人，并且造成<font color=\"#4dc831\">封穴</font>。"
+        }
+      },
+      "21303211": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, lança na certa <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font> e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> ao alvo até o fim da rodada.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>，并且对目标<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束。"
+        }
+      },
+      "21303212": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, lança na certa <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font> e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> ao alvo até o fim da rodada.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>，并且对目标<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束。"
+        }
+      },
+      "21303213": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca o inimigo à frente, lança na certa <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Repelimento</font> e causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> ao alvo até o fim da rodada.",
+          "translation": "攻击正面敌人，必定造成<font color=\"#4dc831\">10连击</font>和<font color=\"#4dc831\">击退</font>，并且对目标<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束。"
+        }
+      },
+      "21303214": {
+        "name": {
+          "source": "Estilo Água: Cinco Tubarões Famintos",
+          "translation": "水遁·五食鲛"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Ativado com combos de 20 golpes ou mais</font>, causa dano aumentado em 20% à equipe inimiga e absorve até 20 pontos de Chakra.",
+          "translation": "<font color=\"#4dc831\">20连击及以上时触发</font>，对敌小队造成提升20%的伤害并吸收至多20点查克拉。"
+        }
+      },
+      "21303215": {
+        "name": {
+          "source": "Transformação Síntese Pele de Tubarão",
+          "translation": "鲛肌融合形态"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>. A cada ponto de Chakra possuído ganha 1% de Ataque e Ninjutsu. Ao mesmo tempo absorve até 30 de Chakra do inimigo quando recebe um ataque Taijutsu.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。每拥有1点查克拉，提升自身1%的攻击和忍术。且此忍者每次受到体术攻击时吸收敌方至多30点查克拉。"
+        }
+      },
+      "21303216": {
+        "name": {
+          "source": "Caça",
+          "translation": "捕食"
+        },
+        "desc": {
+          "source": "Cada vez que um companheiro morre recupera 20 pontos de Chakra e 15% de Vida, até um máximo de 4 vezes por rodada.",
+          "translation": "每当有己方单位战败时，恢复20点查克拉和15%生命值，每回合至多触发4次。"
+        }
+      },
+      "21403211": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, com chance de lançar um <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面一横行敌人，一定概率造成<font color=\"#4dc831\">5连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21403212": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, com chance de lançar um <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面一横行敌人，一定概率造成<font color=\"#4dc831\">5连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21403213": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, com chance de lançar um <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面一横行敌人，一定概率造成<font color=\"#4dc831\">5连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21403214": {
+        "name": {
+          "source": "Estilo Água: Cinco Tubarões Famintos",
+          "translation": "水遁·五食鲛"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Ativado com combos de 20 golpes ou mais</font>, causa dano a até 3 inimigos e absorve até 20 pontos de Chakra.",
+          "translation": "<font color=\"#4dc831\">20连击及以上时触发</font>，对敌阵营至多3体造成伤害并吸收至多20点查克拉。"
+        }
+      },
+      "21403215": {
+        "name": {
+          "source": "Transformação Síntese Pele de Tubarão",
+          "translation": "鲛肌融合形态"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>. Quando seu Chakra estiver acima de 40, para cada ponto de Chakra possuído ganha 2% de Ataque e Ninjutsu.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。且当查克拉高于40时，每拥有1点查克拉，提升自身2%的攻击和忍术。"
+        }
+      },
+      "21403216": {
+        "name": {
+          "source": "Caça",
+          "translation": "捕食"
+        },
+        "desc": {
+          "source": "A cada ninja morto, aumenta seu Ataque e Ninjutsu em 10% (pode ser lançado 2 vezes por rodada).",
+          "translation": "每当有忍者战败时，提升自身10%的攻击和忍术，每回合至多触发2次。"
+        }
+      },
+      "21503211": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, com grande chance de lançar um <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面一横行敌人，大概率造成<font color=\"#4dc831\">5连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21503212": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, com grande chance de lançar um <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面一横行敌人，大概率造成<font color=\"#4dc831\">5连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21503213": {
+        "name": {
+          "source": "Ataque Surpresa com Presa",
+          "translation": "牙突击"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, com grande chance de lançar um <font color=\"#4dc831\">Combo de 5</font> e <font color=\"#4dc831\">Repelimento</font>.",
+          "translation": "攻击正面一横行敌人，大概率造成<font color=\"#4dc831\">5连击</font>和<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21503214": {
+        "name": {
+          "source": "Estilo Água: Cinco Tubarões Famintos",
+          "translation": "水遁·五食鲛"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Ativado com combos de 20 golpes ou mais</font>, causa dano a até 5 inimigos e absorve até 20 pontos de Chakra.",
+          "translation": "<font color=\"#4dc831\">20连击及以上时触发</font>，对敌阵营至多5体造成伤害并吸收至多20点查克拉。"
+        }
+      },
+      "21503215": {
+        "name": {
+          "source": "Transformação Síntese Pele de Tubarão",
+          "translation": "鲛肌融合形态"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>. Quando seu Chakra estiver acima de 20, para cada ponto de Chakra possuído ganha 2% de Ataque e Ninjutsu.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>。且当查克拉高于20时，每拥有1点查克拉，提升自身2%的攻击和忍术。"
+        }
+      },
+      "21503216": {
+        "name": {
+          "source": "Caça",
+          "translation": "捕食"
+        },
+        "desc": {
+          "source": "A cada ninja morto, aumenta seu Ataque e Ninjutsu em 10% (pode ser lançado 3 vezes por rodada).",
+          "translation": "每当有忍者战败时，提升自身10%的攻击和忍术，每回合至多触发3次。"
+        }
+      },
+      "22003217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante",
+          "translation": "水遁·鲛舞之术"
+        },
+        "desc": {
+          "source": "Invoca o plano Prisão de Água do Tubarão Dançante e 4 tubarões com 20% de sua Vida que podem executar um ataque comum. Enquanto o plano se mantiver causa <font color=\"#4dc831\">Interrupção</font> e nenhum ninja pode executar o ataque esotérico. Tem a duração de 1 rodada.",
+          "translation": "发动结界水牢鲛舞并召唤4条基于自身20%血量，且可以普攻的鲨鱼，结界存在时<font color=\"#4dc831\">打断</font>并使全场忍者不能释放奥义，持续1回合。"
+        }
+      },
+      "22103217": {
+        "name": {
+          "source": "Estilo Água: Prisão de Água do Tubarão Dançante",
+          "translation": "水遁·水牢鲛舞"
+        },
+        "desc": {
+          "source": "Invoca 4 tubarões.",
+          "translation": "召唤4条鲨鱼"
+        }
+      },
+      "22203217": {
+        "name": {
+          "source": "Estilo Água: Prisão de Água do Tubarão Dançante (Passivo)",
+          "translation": "水遁·水牢鲛舞被动"
+        },
+        "desc": {
+          "source": "Nem companheiros nem adversários podem executar o seu ataque esotérico sob o plano Prisão de Água do Tubarão Dançante.",
+          "translation": "水牢鲛舞结界内双方所有忍者不能释放奥义技能。"
+        }
+      },
+      "23103217": {
+        "name": {
+          "source": "Estilo Água: Prisão de Água do Tubarão Dançante",
+          "translation": "水遁·水牢鲛舞"
+        },
+        "desc": {
+          "source": "Invoca 5 tubarões.",
+          "translation": "召唤5条鲨鱼"
+        }
+      },
+      "23203217": {
+        "name": {
+          "source": "Estilo Água: Prisão de Água do Tubarão Dançante (Passivo)",
+          "translation": "水遁·水牢鲛舞被动"
+        },
+        "desc": {
+          "source": "Nem companheiros nem adversários podem executar o seu ataque esotérico sob o plano Prisão de Água do Tubarão Dançante.",
+          "translation": "水牢鲛舞结界内双方所有忍者不能释放奥义技能。"
+        }
+      },
+      "24003217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante",
+          "translation": "水遁·鲛舞之术"
+        },
+        "desc": {
+          "source": "Quebra o <font color=\"#4dc831\">Plano</font> e <font color=\"#4dc831\">Campo</font> existentes e causa dano a todos os inimigos, além de <font color=\"#4dc831\">Interrupção</font> ao inimigo selecionado. Cada vez que este ninja é atacado, seu Resfriamento é reduzido em 1 rodada.",
+          "translation": "破坏现有<font color=\"#4dc831\">结界</font>及<font color=\"#4dc831\">场地</font>，之后对敌方阵营造成伤害，选定目标附带<font color=\"#4dc831\">打断</font>。此忍者每次受到攻击时奥义冷却-1。"
+        }
+      },
+      "24103217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante",
+          "translation": "水遁·鲛舞之术"
+        },
+        "desc": {
+          "source": "Causa grande dano Ninjutsu e Taijutsu a todos os inimigos. Dano parcial",
+          "translation": "对敌方全阵营造成大量忍术和体术伤害。伤害部分"
+        }
+      },
+      "24203217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante passivo",
+          "translation": "水遁·鲛舞之术被动"
+        },
+        "desc": {
+          "source": "Cada vez que sofre um ataque o resfriamento da Esotérica diminui em 1.",
+          "translation": "此忍者每次受到攻击时，奥义立即减少1冷却。"
+        }
+      },
+      "25003217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante",
+          "translation": "水遁·鲛舞之术"
+        },
+        "desc": {
+          "source": "Quebra o <font color=\"#4dc831\">Plano</font> e <font color=\"#4dc831\">Campo</font> existentes e causa dano a todos os inimigos, além de <font color=\"#4dc831\">Interrupção</font> e aumento de 20 de consumo de Chakra ao inimigo selecionado por 2 rodadas (não pode acumular). Cada vez que este ninja é atacado, seu Resfriamento é reduzido em 1 rodada.",
+          "translation": "破坏现有<font color=\"#4dc831\">结界</font>及<font color=\"#4dc831\">场地</font>，之后对敌方阵营造成伤害，选定目标附带<font color=\"#4dc831\">打断</font>并且奥义增加20点查克拉消耗（不可叠加），持续2回合。此忍者每次受到攻击时奥义冷却-1。"
+        }
+      },
+      "25103217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante",
+          "translation": "水遁·鲛舞之术"
+        },
+        "desc": {
+          "source": "Causa grande dano Ninjutsu e Taijutsu a todos os inimigos. Dano parcial",
+          "translation": "对敌方全阵营造成大量忍术和体术伤害。伤害部分"
+        }
+      },
+      "25203217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante passivo",
+          "translation": "水遁·鲛舞之术被动"
+        },
+        "desc": {
+          "source": "Cada vez que sofre um ataque o resfriamento da Esotérica diminui em 1.",
+          "translation": "此忍者每次受到攻击时，奥义立即减少1冷却。"
+        }
+      },
+      "26003217": {
+        "name": {
+          "source": "Estilo Água: Jutsu do Tubarão Dançante",
+          "translation": "水遁·鲛舞之术"
+        },
+        "desc": {
+          "source": "Invoca o plano Prisão de Água do Tubarão Dançante e 5 tubarões com 20% de sua Vida que podem executar um ataque comum. Enquanto o plano se mantiver causa <font color=\"#4dc831\">Interrupção</font> e nenhum ninja pode executar o ataque esotérico. Tem a duração de 1 rodada. O ataque comum dos tubarões causa <font color=\"#4dc831\">Selamento</font>",
+          "translation": "发动结界水牢鲛舞并召唤5条基于自身20%血量，且可以普攻的鲨鱼，结界存在时<font color=\"#4dc831\">打断</font>并使全场忍者不能释放奥义，持续1回合。鲨鱼普攻时对目标造成<font color=\"#4dc831\">封穴</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "14": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status por 3 rodadas.",
+          "translation": "不良状态，此状态下无法释放奥义，持续3回合。"
+        }
+      },
+      "34": {
+        "keys": {
+          "source": "Selamento",
+          "translation": "封穴"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode lançar a Esotérica sob este status por 3 rodadas.",
+          "translation": "不良状态，此状态下无法释放奥义，持续3回合。"
+        }
+      },
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      }
+    }
+  }
+}

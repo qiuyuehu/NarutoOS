@@ -1,0 +1,469 @@
+{
+  "id": "naruto-ninja-target-44-zh-CN-v1",
+  "rootId": "11009311",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11009311": {
+        "name": {
+          "source": "Han",
+          "translation": "汉"
+        },
+        "title": {
+          "source": "[Reanimação]",
+          "translation": "[秽土转生]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21009311": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21009312": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21009313": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21009314": {
+        "name": {
+          "source": "Pontapé Espiral Furioso",
+          "translation": "喷旋脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font> e causa <font color=\"#4dc831\">Queda</font>, reduzindo o <font color=\"#4dc831\">Resfriamento da Esotérica</font> por 1 rodada.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>，并降低自身<font color=\"#4dc831\">奥义冷却</font>1回合。"
+        }
+      },
+      "21009315": {
+        "name": {
+          "source": "Indestrutível",
+          "translation": "喷阵身"
+        },
+        "desc": {
+          "source": "Ao receber dano Taijutsu, seu <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Defesa</font> aumentam <font color=\"#4dc831\">7%</font> e o atacante recebe <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "每次受到体术伤害时，对攻击者造成<font color=\"#4dc831\">点燃</font>，并提升自身<font color=\"#4dc831\">7%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21009316": {
+        "name": {
+          "source": "Chakra da Bijuu: Armadura",
+          "translation": "尾兽查克拉·重甲"
+        },
+        "desc": {
+          "source": "Antes da primeira ação na rodada, recupera <font color=\"#4dc831\">10%</font> de Vida e ganha <font color=\"#4dc831\">Imunidade a Perseguição</font>.",
+          "translation": "每回合首次行动前，恢复基于自身基础<font color=\"#4dc831\">忍术</font>值<font color=\"#4dc831\">10%</font>的生命，且<font color=\"#4dc831\">免疫追打状态</font>。"
+        }
+      },
+      "21009317": {
+        "name": {
+          "source": "Força Inigualável",
+          "translation": "怪力无双"
+        },
+        "desc": {
+          "source": "Ganha 2 Ataques Comuns na hora e seu <font color=\"#4dc831\">Crítico</font> aumenta <font color=\"#4dc831\">15%</font> até o final da rodada, não podendo acumular. Também dispersa todos os seus próprios <font color=\"#4dc831\">Status negativos</font> e fica imune a eles até o fim da rodada.",
+          "translation": "立即获得2次额外普攻次数并提升<font color=\"#4dc831\">15%</font>的<font color=\"#4dc831\">暴击</font>（不可叠加，持续至回合结束），同时驱散自身全部<font color=\"#4dc831\">不良状态</font>且免疫<font color=\"#4dc831\">不良状态</font>（持续至回合结束）。"
+        }
+      },
+      "21019315": {
+        "name": {
+          "source": "Indestrutível",
+          "translation": "喷阵身"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能，占位用。【此技能ID不可更改，可能涉及副本怪物技能配置！】"
+        }
+      },
+      "21019316": {
+        "name": {
+          "source": "Chakra da Bijuu: Armadura",
+          "translation": "尾兽查克拉·重甲"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font>.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>，【此技能ID不可更改，可能涉及副本怪物技能配置！】"
+        }
+      },
+      "21209311": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga aleatória, causando dano aumentado em <font color=\"#4dc831\">30%</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的伤害，并<font color=\"#4dc831\">压制追打状态免疫</font>持续至回合结束，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21209312": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga aleatória, causando dano aumentado em <font color=\"#4dc831\">30%</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的伤害，并<font color=\"#4dc831\">压制追打状态免疫</font>持续至回合结束，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21209313": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga aleatória, causando dano aumentado em <font color=\"#4dc831\">30%</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的伤害，并<font color=\"#4dc831\">压制追打状态免疫</font>持续至回合结束，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21209314": {
+        "name": {
+          "source": "Pontapé Espiral Furioso",
+          "translation": "喷旋脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causa <font color=\"#4dc831\">Queda</font>, ganha 1 Ataque Comum extra e reduz seu próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>，使自身获得1次额外的普攻次数，并降低<font color=\"#4dc831\">奥义冷却</font>1回合。"
+        }
+      },
+      "21209315": {
+        "name": {
+          "source": "Indestrutível",
+          "translation": "喷阵身"
+        },
+        "desc": {
+          "source": "Ao receber dano Taijutsu, seu <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Defesa</font> aumentam <font color=\"#4dc831\">7%</font> e o atacante recebe <font color=\"#4dc831\">Chamas</font> e tem sua <font color=\"#4dc831\">Defesa</font> reduzida em <font color=\"#4dc831\">10%</font>.",
+          "translation": "每次受到体术伤害时，对攻击者造成<font color=\"#4dc831\">点燃</font>并降低<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">防御</font>，同时提升自身<font color=\"#4dc831\">7%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21209316": {
+        "name": {
+          "source": "Chakra da Bijuu: Armadura",
+          "translation": "尾兽查克拉·重甲"
+        },
+        "desc": {
+          "source": "Antes da primeira ação na rodada, recupera <font color=\"#4dc831\">18%</font> de Vida e ganha <font color=\"#4dc831\">Imunidade a Perseguição</font>.",
+          "translation": "每回合首次行动前，恢复基于自身基础<font color=\"#4dc831\">忍术</font>值<font color=\"#4dc831\">18%</font>的生命，且<font color=\"#4dc831\">免疫追打状态</font>。"
+        }
+      },
+      "21209317": {
+        "name": {
+          "source": "Força Inigualável",
+          "translation": "怪力无双"
+        },
+        "desc": {
+          "source": "Ganha 2 Ataques Comuns na hora e seu <font color=\"#4dc831\">Crítico</font> aumenta <font color=\"#4dc831\">20%</font> até o final da rodada, não podendo acumular. Também dispersa todos os seus próprios <font color=\"#4dc831\">Status negativos</font> e fica imune a eles até o fim da rodada.",
+          "translation": "立即获得2次额外普攻次数并提升<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">暴击</font>（不可叠加，持续至回合结束），同时驱散自身全部<font color=\"#4dc831\">不良状态</font>且免疫<font color=\"#4dc831\">不良状态</font>（持续至回合结束）。"
+        }
+      },
+      "21209318": {
+        "name": {
+          "source": "Indestrutível",
+          "translation": "喷阵身"
+        },
+        "desc": {
+          "source": "Usado para ocupar habilidade vazia",
+          "translation": "空技能，占位用。"
+        }
+      },
+      "21209319": {
+        "name": {
+          "source": "Chakra da Bijuu: Armadura",
+          "translation": "尾兽查克拉·重甲"
+        },
+        "desc": {
+          "source": "Han tem <font color=\"#4dc831\">Imunidade a Perseguição</font>",
+          "translation": "汉<font color=\"#4dc831\">免疫追打状态</font>。"
+        }
+      },
+      "21309311": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga aleatória, causando dano aumentado em <font color=\"#4dc831\">30%</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的伤害，并<font color=\"#4dc831\">压制追打状态免疫</font>持续至回合结束，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21309312": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga aleatória, causando dano aumentado em <font color=\"#4dc831\">30%</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的伤害，并<font color=\"#4dc831\">压制追打状态免疫</font>持续至回合结束，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21309313": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga aleatória, causando dano aumentado em <font color=\"#4dc831\">30%</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Chamas</font>.",
+          "translation": "攻击随机一横行的敌人造成提升<font color=\"#4dc831\">30%</font>的伤害，并<font color=\"#4dc831\">压制追打状态免疫</font>持续至回合结束，大概率造成<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21309314": {
+        "name": {
+          "source": "Pontapé Espiral Furioso",
+          "translation": "喷旋脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causa <font color=\"#4dc831\">Queda</font>, ganha 1 Ataque Comum extra e reduz seu próprio <font color=\"#4dc831\">Resfriamento da Esotérica</font> em 1 rodada. Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>，使自身获得1次额外的普攻次数，并降低<font color=\"#4dc831\">奥义冷却</font>1回合。每回合至多触发2次。"
+        }
+      },
+      "21309315": {
+        "name": {
+          "source": "Indestrutível",
+          "translation": "喷阵身"
+        },
+        "desc": {
+          "source": "Sempre que recebe dano Taijutsu, seu <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Defesa</font> aumentam <font color=\"#4dc831\">10%</font> e o atacante recebe <font color=\"#4dc831\">Chamas</font> e tem sua <font color=\"#4dc831\">Defesa</font> reduzida em <font color=\"#4dc831\">7%</font>. Além disso, enquanto estiver vivo, na primeira vez em que um companheiro <font color=\"#4dc831\">Jinchuuriki</font> recebe dano na rodada, seu <font color=\"#4dc831\">Crítico</font> aumenta <font color=\"#4dc831\">50%</font> até o fim da rodada.",
+          "translation": "每次受到<font color=\"#4dc831\">体术</font>伤害时，对攻击者造成<font color=\"#4dc831\">点燃</font>并降低<font color=\"#4dc831\">7%</font>的<font color=\"#4dc831\">防御</font>，同时提升自身<font color=\"#4dc831\">10%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">防御</font>。此外，汉存活时，己方小队<font color=\"#4dc831\">人柱力</font>忍者每回合首次受到伤害将提升自身<font color=\"#4dc831\">50%</font>的<font color=\"#4dc831\">暴击</font>，持续至回合结束。"
+        }
+      },
+      "21309316": {
+        "name": {
+          "source": "Chakra da Bijuu: Armadura",
+          "translation": "尾兽查克拉·重甲"
+        },
+        "desc": {
+          "source": "Antes da primeira ação na rodada, recupera <font color=\"#4dc831\">18%</font> de Vida e ganha <font color=\"#4dc831\">Imunidade a Perseguição</font>. Na primeira vez que recebe dano em cada rodada, sua Velocidade aumenta <font color=\"#4dc831\">2%</font> (máx. 5 vezes).",
+          "translation": "每回合首次行动前，恢复基于自身基础<font color=\"#4dc831\">忍术</font>值<font color=\"#4dc831\">18%</font>的生命，且<font color=\"#4dc831\">免疫追打状态</font>。每回合首次受到伤害时，提升自身<font color=\"#4dc831\">2%</font>的<font color=\"#4dc831\">速度</font>（至多叠加5层）。"
+        }
+      },
+      "21309317": {
+        "name": {
+          "source": "Força Inigualável",
+          "translation": "怪力无双"
+        },
+        "desc": {
+          "source": "Ganha 2 Ataques Comuns na hora e seu <font color=\"#4dc831\">Crítico</font> aumenta <font color=\"#4dc831\">20%</font> até o final da rodada, não podendo acumular. Também dispersa todos os seus próprios <font color=\"#4dc831\">Status negativos</font> e fica imune a eles até o fim da rodada. Caso tenha pelo menos <font color=\"#4dc831\">60%</font> de Vida ao lançar, todo a sua equipe ganha aumento de <font color=\"#4dc831\">Crítico</font>.",
+          "translation": "立即获得2次额外普攻次数并提升<font color=\"#4dc831\">20%</font>的<font color=\"#4dc831\">暴击</font>（不可叠加，持续至回合结束），同时驱散自身全部<font color=\"#4dc831\">不良状态</font>且免疫<font color=\"#4dc831\">不良状态</font>（持续至回合结束）。若使用时自身血量不低于<font color=\"#4dc831\">60%</font>，则<font color=\"#4dc831\">暴击</font>提升范围扩大为己方小队所有目标。"
+        }
+      },
+      "21309318": {
+        "name": {
+          "source": "Indestrutível",
+          "translation": "喷阵身"
+        },
+        "desc": {
+          "source": "Enquanto estiver vivo, cada vez que um companheiro <font color=\"#4dc831\">Jinchuuriki</font> recebe dano, seu <font color=\"#4dc831\">Crítico</font> aumenta <font color=\"#4dc831\">50%</font> até o fim da rodada.",
+          "translation": "此忍者存活时，己方小队<font color=\"#4dc831\">人柱力</font>忍者每次受到伤害将提升自身<font color=\"#4dc831\">50%</font>的<font color=\"#4dc831\">暴击</font>，持续至回合结束。"
+        }
+      },
+      "21309319": {
+        "name": {
+          "source": "Chakra da Bijuu: Armadura",
+          "translation": "尾兽查克拉·重甲"
+        },
+        "desc": {
+          "source": "Han tem <font color=\"#4dc831\">Imunidade a Perseguição</font> e, na primeira vez que recebe dano em cada rodada, sua Velocidade aumenta <font color=\"#4dc831\">2%</font> (máx. 5 vezes).",
+          "translation": "汉<font color=\"#4dc831\">免疫追打状态</font>。每回合首次受到伤害时，提升自身<font color=\"#4dc831\">2%</font>的<font color=\"#4dc831\">速度</font>（至多叠加5层）。"
+        }
+      },
+      "21409311": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e ignorando parte da <font color=\"#4dc831\">Defesa</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">击退</font>，此技能无视一定<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21409312": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e ignorando parte da <font color=\"#4dc831\">Defesa</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">击退</font>，此技能无视一定<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21409313": {
+        "name": {
+          "source": "Spray violento",
+          "translation": "喷猛进"
+        },
+        "desc": {
+          "source": "Ataca uma linha de inimigos aleatória, com grande chance de causar <font color=\"#4dc831\">Repelimento</font> e ignorando parte da <font color=\"#4dc831\">Defesa</font>.",
+          "translation": "攻击随机一横行的敌人，大概率造成<font color=\"#4dc831\">击退</font>，此技能无视一定<font color=\"#4dc831\">防御</font>。"
+        }
+      },
+      "21409314": {
+        "name": {
+          "source": "Pontapé Espiral Furioso",
+          "translation": "喷旋脚"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Flutuação</font>, causando <font color=\"#4dc831\">Queda</font> e <font color=\"#4dc831\">150%</font> de dano de Choque aos demais inimigos a até 1 espaço de distância. Esta habilidade ignora parte da <font color=\"#4dc831\">Defesa</font> e <font color=\"#4dc831\">Resistência</font> e só pode ser lançada 1 vez por rodada.",
+          "translation": "<font color=\"#4dc831\">追打小浮空</font>的敌人，造成<font color=\"#4dc831\">倒地</font>，并对周围1格敌人造成<font color=\"#4dc831\">150%</font>的震伤。（此技能无视一定<font color=\"#4dc831\">防御</font>及<font color=\"#4dc831\">抗性</font>，每回合只能使用1次）"
+        }
+      },
+      "21409315": {
+        "name": {
+          "source": "Indestrutível",
+          "translation": "喷阵身"
+        },
+        "desc": {
+          "source": "Sempre que recebe dano Taijutsu, seu <font color=\"#4dc831\">Ataque</font> e <font color=\"#4dc831\">Defesa</font> aumentam <font color=\"#4dc831\">7%</font>. Além disso, caso esteja vivo, nas primeiras 3 vezes em que um companheiro <font color=\"#4dc831\">Jinchuuriki</font> recebe dano na rodada, sua própria <font color=\"#4dc831\">Esotérica</font>, <font color=\"#4dc831\">Perseguição</font> e <font color=\"#4dc831\">Ataque Comum</font>, respectivamente, passarão a <font color=\"#4dc831\">sempre acertar</font> até o fim da rodada.",
+          "translation": "每次受到体术伤害时，提升自身<font color=\"#4dc831\">7%</font>的<font color=\"#4dc831\">攻击</font>及<font color=\"#4dc831\">防御</font>。此外，此忍者存活时，己方小队<font color=\"#4dc831\">人柱力</font>忍者每回合前3次受到攻击时，将依次使自身<font color=\"#4dc831\">奥义</font>类技能、<font color=\"#4dc831\">追打</font>类、<font color=\"#4dc831\">普攻</font>类技能<font color=\"#4dc831\">必中</font>，持续至回合结束。"
+        }
+      },
+      "21409316": {
+        "name": {
+          "source": "Chakra da Bijuu: Armadura",
+          "translation": "尾兽查克拉·重甲"
+        },
+        "desc": {
+          "source": "Han tem <font color=\"#4dc831\">Imunidade a Perseguição</font> e, sempre que o inimigo usa a <font color=\"#4dc831\">Esotérica</font>, ele ganha 1 Ataque Comum extra.",
+          "translation": "汉<font color=\"#4dc831\">免疫追打状态</font>，此外，敌阵营每使用1次<font color=\"#4dc831\">奥义</font>类技能，汉将获得1次额外普攻次数。"
+        }
+      },
+      "21409317": {
+        "name": {
+          "source": "Força Inigualável",
+          "translation": "怪力无双"
+        },
+        "desc": {
+          "source": "Esta habilidade concede o bônus adicional de 1° ataque, e concede a si mesmo <font color=\"#4dc831\">Imunidade a Perseguição Nv.2</font> (até o final da rodada). Além disso, os ninjas <font color=\"#4dc831\">Jinchuuriki</font> da equipe aliada recebem <font color=\"#4dc831\">Imunidade a Perseguição</font> (até o final da rodada). Se a vida for de pelo menos <font color=\"#4dc831\">60%</font> ao usar a habilidade, o <font color=\"#4dc831\">Efeito da Habilidade</font> será substituído.",
+          "translation": "此技能拥有额外先攻加成，使自身获得<font color=\"#4dc831\">2级免疫追打状态</font>（持续至回合结束），己方小队<font color=\"#4dc831\">人柱力</font>忍者获得<font color=\"#4dc831\">免疫追打状态</font>（持续至回合结束）。使用时自身血量不低于<font color=\"#4dc831\">60%</font>，则替换<font color=\"#4dc831\">技能效果</font>。"
+        }
+      },
+      "21409318": {
+        "name": {
+          "source": "Indestrutível",
+          "translation": "喷阵身"
+        },
+        "desc": {
+          "source": "Caso esteja vivo, nas primeiras 3 vezes em que um companheiro <font color=\"#4dc831\">Jinchuuriki</font> recebe dano na rodada, sua própria <font color=\"#4dc831\">Esotérica</font>, <font color=\"#4dc831\">Perseguição</font> e <font color=\"#4dc831\">Ataque Comum</font>, respectivamente, passarão a <font color=\"#4dc831\">sempre acertar</font> até o fim da rodada.",
+          "translation": "此忍者存活时，己方小队<font color=\"#4dc831\">人柱力</font>忍者每回合前3次受到攻击时，将依次使自身<font color=\"#4dc831\">奥义</font>类技能、<font color=\"#4dc831\">追打</font>类、<font color=\"#4dc831\">普攻</font>类技能<font color=\"#4dc831\">必中</font>，持续至回合结束。"
+        }
+      },
+      "21409319": {
+        "name": {
+          "source": "Chakra da Bijuu: Armadura",
+          "translation": "尾兽查克拉·重甲"
+        },
+        "desc": {
+          "source": "Sempre que o inimigo usa a <font color=\"#4dc831\">Esotérica</font>, Han ganha 1 Ataque Comum extra.",
+          "translation": "敌阵营每使用1次<font color=\"#4dc831\">奥义</font>类技能，汉将获得1次额外普攻次数。"
+        }
+      },
+      "21509317": {
+        "name": {
+          "source": "Força Inigualável",
+          "translation": "怪力无双"
+        },
+        "desc": {
+          "source": "Ganha 2 Ataques Comuns na hora e dispersa todos os seus próprios <font color=\"#4dc831\">Status negativos</font>, ficando imune a eles até o fim da rodada. Também aumenta o <font color=\"#4dc831\">Crítico</font> de toda a sua equipe em <font color=\"#4dc831\">20%</font>.",
+          "translation": "立即获得2次额外普攻次数，同时驱散自身全部<font color=\"#4dc831\">不良状态</font>且免疫<font color=\"#4dc831\">不良状态</font>（持续至回合结束）。并为己方小队提升<font color=\"#4dc831\">20%</font>的暴击。"
+        }
+      },
+      "21609317": {
+        "name": {
+          "source": "Força Inigualável",
+          "translation": "怪力无双"
+        },
+        "desc": {
+          "source": "Esta habilidade concede o bônus adicional de 1° ataque, e concede a si mesmo <font color=\"#4dc831\">Imunidade a Perseguição Nv.2</font> (até o final da rodada). Além disso, os ninjas <font color=\"#4dc831\">Jinchuuriki</font> e <font color=\"#4dc831\">Rinnegan</font> da equipe aliada recebem <font color=\"#4dc831\">Imunidade a Perseguição</font> (até o final da rodada).",
+          "translation": "此技能拥有额外先攻加成，使自身获得<font color=\"#4dc831\">2级免疫追打状态</font>（持续至回合结束），己方阵营<font color=\"#4dc831\">人柱力</font>及<font color=\"#4dc831\">轮回眼</font>忍者获得<font color=\"#4dc831\">免疫追打状态</font>（持续至回合结束）。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      },
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      },
+      "53": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da próxima rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至下回合结束。"
+        }
+      },
+      "54": {
+        "keys": {
+          "source": "Imunidade a Perseguição",
+          "translation": "免疫追打状态"
+        },
+        "desc": {
+          "source": "Sob este status, você não receberá o status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "55": {
+        "keys": {
+          "source": "Imunidade a Perseguição Nv.2",
+          "translation": "2级免疫追打状态"
+        },
+        "desc": {
+          "source": "Neste status, não poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. Além disso, não pode sofrer [Supressão de Imunidade a Perseguição] (exceto versões de nível mais alto de [Supressão de Imunidade a Perseguição]), durando até o final da rodada.",
+          "translation": "此状态下将不会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。且不会被[压制追打状态免疫]（更高等级的[压制追打状态免疫]除外），持续至回合末。"
+        }
+      },
+      "355": {
+        "keys": {
+          "source": "Efeito da Habilidade",
+          "translation": "技能效果"
+        },
+        "desc": {
+          "source": "[Novo efeito da Força Inigualável] (Resfriamento inicial: [0 rodada]/Resfriamento da Esotérica: [3 rodadas]/Chakra: [20]) Esta habilidade tem bônus de 1° ataque, você ganha [Imunidade a Perseguição nv. 2] até o fim da rodada e os ninjas [Jinchuuriki] e com [Rinnegan] de seu lado ganham [Imunidade a Perseguição] até o fim da rodada.",
+          "translation": "[怪力无双新效果]（进场冷却[0回合]/奥义冷却[3回合]/[20]查克拉）此技能拥有额外先攻加成，使自身获得[2级免疫追打状态]（持续至回合结束），己方阵营[人柱力]及[轮回眼]忍者获得[免疫追打状态]（持续至回合结束）。"
+        }
+      }
+    }
+  }
+}

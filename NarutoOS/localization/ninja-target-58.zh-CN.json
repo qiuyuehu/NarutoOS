@@ -1,0 +1,429 @@
+{
+  "id": "naruto-ninja-target-58-zh-CN-v1",
+  "rootId": "11008521",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11008521": {
+        "name": {
+          "source": "Itachi Uchiha",
+          "translation": "宇智波鼬"
+        },
+        "title": {
+          "source": "[Reanimação]",
+          "translation": "[秽土转生]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21008521": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成<font color=\"#4dc831\">必中</font>伤害，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21008522": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成<font color=\"#4dc831\">必中</font>伤害，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21008523": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成<font color=\"#4dc831\">必中</font>伤害，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21008524": {
+        "name": {
+          "source": "Amaterasu",
+          "translation": "天照"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Voo</font> e causa <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Chamas</font> por 3 rodadas.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>的敌人造成<font color=\"#4dc831\">10连击</font>伤害，并造成<font color=\"#4dc831\">小浮空</font>及持续3回合的<font color=\"#4dc831\">点燃</font>。"
+        }
+      },
+      "21008525": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo",
+          "translation": "鸦分身术"
+        },
+        "desc": {
+          "source": "Grande chance de evitar perseguições",
+          "translation": "此忍者大概率闪避<font color=\"#4dc831\">追打类</font>技能。"
+        }
+      },
+      "21008526": {
+        "name": {
+          "source": "Ilusão Demoníaca: Mudança do Espelho do Céu e da Terra",
+          "translation": "魔幻·镜天地转"
+        },
+        "desc": {
+          "source": "Na primeira vez que sua equipe recebe um <font color=\"#4dc831\">status negativo</font> na rodada, ele é transferido para um inimigo. Além disso, quando Itachi está vivo os 2 primeiros ataques puramente Ninjutsu recebidos pela equipe em cada rodada têm o dano reduzido em 50%.",
+          "translation": "己方单位每回合首次受到<font color=\"#4dc831\">不良状态</font>时，将该状态移到敌人身上。且鼬存活时，己方小队<font color=\"#4dc831\">忍者</font>及<font color=\"#4dc831\">非忍者</font>单位每回合受到的前2次<font color=\"#4dc831\">纯忍术</font>类伤害减免50%。"
+        }
+      },
+      "21008527": {
+        "name": {
+          "source": "Izanami",
+          "translation": "伊邪那美"
+        },
+        "desc": {
+          "source": "Causa dano ao alvo, dispersa todos os seus <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causa <font color=\"#4dc831\">Sonho</font> por 2 rodadas.",
+          "translation": "对目标造成伤害，驱散其身上全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并使目标陷入持续2回合的<font color=\"#4dc831\">梦境</font>状态。"
+        }
+      },
+      "21018526": {
+        "name": {
+          "source": "Ilusão Demoníaca: Mudança do Espelho do Céu e da Terra",
+          "translation": "魔幻·镜天地转"
+        },
+        "desc": {
+          "source": "Quando Itachi está vivo os 2 primeiros ataques puramente Ninjutsu recebidos pelos ninjas da equipe têm o dano reduzido em 50%.",
+          "translation": "鼬存活时，己方小队忍者每回合受到的前2次<font color=\"#4dc831\">纯忍术</font>类攻击伤害减免50%。"
+        }
+      },
+      "21208521": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +30% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成提升30%的<font color=\"#4dc831\">必中</font>伤害，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21208522": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +30% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成提升30%的<font color=\"#4dc831\">必中</font>伤害，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21208523": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +30% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成提升30%的<font color=\"#4dc831\">必中</font>伤害，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21208524": {
+        "name": {
+          "source": "Amaterasu",
+          "translation": "天照"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Voo</font> e causa <font color=\"#4dc831\">Combo de 10</font> na certa, <font color=\"#4dc831\">Voo</font> e <font color=\"#4dc831\">Chamas</font> por 3 rodadas. Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>的敌人造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">10连击</font>伤害，且造成<font color=\"#4dc831\">小浮空</font>及持续3回合的<font color=\"#4dc831\">点燃</font>。每回合至多触发2次。"
+        }
+      },
+      "21208525": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo",
+          "translation": "鸦分身术"
+        },
+        "desc": {
+          "source": "Pode lançar até 2 <font color=\"#4dc831\">Esotéricas</font> por rodada e tem altíssima chance de se equivar de 1 <font color=\"#4dc831\">Esotérica</font> e <font color=\"#4dc831\">Perseguições</font>.",
+          "translation": "此忍者每回合至多可使用2次<font color=\"#4dc831\">奥义</font>，极大概率闪避1次<font color=\"#4dc831\">奥义类</font>技能，大概率闪避<font color=\"#4dc831\">追打类</font>技能。"
+        }
+      },
+      "21208526": {
+        "name": {
+          "source": "Ilusão Demoníaca: Mudança do Espelho do Céu e da Terra",
+          "translation": "魔幻·镜天地转"
+        },
+        "desc": {
+          "source": "Na primeira vez que sua equipe recebe um <font color=\"#4dc831\">status negativo</font> na rodada, ele é transferido para um inimigo (vale para cada ninja). Além disso, quando Itachi está vivo os 2 primeiros ataques puramente Ninjutsu recebidos pela equipe em cada rodada têm o dano reduzido em 50%.",
+          "translation": "己方单位每回合首次受到<font color=\"#4dc831\">不良状态</font>时，将该状态移到敌人身上（每名忍者次数独立计算）。且鼬存活时，己方小队<font color=\"#4dc831\">忍者</font>及<font color=\"#4dc831\">非忍者</font>单位每回合受到的前2次<font color=\"#4dc831\">纯忍术</font>类伤害减免50%。"
+        }
+      },
+      "21208527": {
+        "name": {
+          "source": "Izanami",
+          "translation": "伊邪那美"
+        },
+        "desc": {
+          "source": "Causa dano ao alvo <font color=\"#4dc831\">na certa</font>, dispersa todos os seus <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e causa <font color=\"#4dc831\">Sonho</font> por 2 rodadas.",
+          "translation": "对目标造成<font color=\"#4dc831\">必中</font>伤害，驱散其身上全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并使目标陷入持续2回合的<font color=\"#4dc831\">梦境</font>状态。"
+        }
+      },
+      "21218526": {
+        "name": {
+          "source": "Ilusão Demoníaca: Mudança do Espelho do Céu e da Terra",
+          "translation": "魔幻·镜天地转"
+        },
+        "desc": {
+          "source": "Quando Itachi está vivo os 2 primeiros ataques puramente Ninjutsu recebidos pela equipe têm o dano reduzido em 50%.",
+          "translation": "鼬存活时，己方小队忍者及非忍者每回合受到的前2次<font color=\"#4dc831\">纯忍术</font>类攻击伤害减免50%。"
+        }
+      },
+      "21308521": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano aumentado em 30% <font color=\"#4dc831\">na certa</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da próxima rodada na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成提升30%的<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">压制追打状态免疫</font>持续至下回合结束，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21308522": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano aumentado em 30% <font color=\"#4dc831\">na certa</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da próxima rodada na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成提升30%的<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">压制追打状态免疫</font>持续至下回合结束，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21308523": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano aumentado em 30% <font color=\"#4dc831\">na certa</font> e <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da próxima rodada na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人造成提升30%的<font color=\"#4dc831\">必中</font>伤害并<font color=\"#4dc831\">压制追打状态免疫</font>持续至下回合结束，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21308524": {
+        "name": {
+          "source": "Amaterasu",
+          "translation": "天照"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Voo</font> e causa <font color=\"#4dc831\">Combo de 10</font> <font color=\"#4dc831\">na certa</font>, reduz sua Resistência em <font color=\"#4dc831\">10%</font>, causa <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Confusão</font> na certa e <font color=\"#4dc831\">Chamas</font> por 3 rodadas. Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>的敌人造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">10连击</font>伤害，降低受击者<font color=\"#4dc831\">10%</font>的抗性且造成<font color=\"#4dc831\">小浮空</font>、造成必定成功的<font color=\"#4dc831\">混乱</font>及持续3回合的<font color=\"#4dc831\">点燃</font>。每回合至多触发2次。"
+        }
+      },
+      "21308525": {
+        "name": {
+          "source": "Força da Terra Impura",
+          "translation": "秽土之力"
+        },
+        "desc": {
+          "source": "Ressuscita na rodada após sua morte com <font color=\"#4dc831\">30%</font> de Vida e o <font color=\"#4dc831\">Resfriamento</font> reduzido em 1.",
+          "translation": "此忍者从战败的回合起，第2个回合开始时将复活，拥有<font color=\"#4dc831\">30%</font>的血量，且<font color=\"#4dc831\">奥义冷却</font>将降低1回合。"
+        }
+      },
+      "21308526": {
+        "name": {
+          "source": "Ilusão Demoníaca: Mudança do Espelho do Céu e da Terra",
+          "translation": "魔幻·镜天地转"
+        },
+        "desc": {
+          "source": "Na primeira vez que sua equipe recebe um <font color=\"#4dc831\">status negativo</font> na rodada, ele é transferido para um inimigo (vale para cada ninja). Além disso, quando Itachi está vivo os 3 primeiros ataques puramente Ninjutsu recebidos pela equipe em cada rodada têm o dano reduzido em 50%.",
+          "translation": "己方单位每回合首次受到<font color=\"#4dc831\">不良状态</font>时，将该状态移到敌人身上（每名忍者次数独立计算）。且鼬存活时，己方小队<font color=\"#4dc831\">忍者</font>及<font color=\"#4dc831\">非忍者</font>单位每回合受到的前3次<font color=\"#4dc831\">纯忍术</font>类伤害减免50%。"
+        }
+      },
+      "21308527": {
+        "name": {
+          "source": "Izanami",
+          "translation": "伊邪那美"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">na certa</font>, dispersa <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> e faz o alvo entrar em <font color=\"#4dc831\">Sonho</font> e <font color=\"#4dc831\">Cegueira</font> por 2 rodadas. A cada uso o gasto em Chakra da habilidade aumenta em 20.",
+          "translation": "对目标造成<font color=\"#4dc831\">必中</font>伤害，驱散其身上全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>，并使目标陷入持续2回合的<font color=\"#4dc831\">梦境</font>及<font color=\"#4dc831\">目盲</font>状态。此技能每次使用将增加20查克拉的消耗。"
+        }
+      },
+      "21318526": {
+        "name": {
+          "source": "Ilusão Demoníaca: Mudança do Espelho do Céu e da Terra",
+          "translation": "魔幻·镜天地转"
+        },
+        "desc": {
+          "source": "Quando Itachi está vivo os 2 primeiros ataques puramente Ninjutsu recebidos pela equipe têm o dano reduzido em 50%.",
+          "translation": "鼬存活时，己方小队<font color=\"#4dc831\">忍者</font>及<font color=\"#4dc831\">非忍者</font>每回合受到的前2次<font color=\"#4dc831\">纯忍术</font>类攻击伤害减免50%。"
+        }
+      },
+      "21408521": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano <font color=\"#4dc831\">na certa</font> e fazendo com que o alvo não possa obter <font color=\"#4dc831\">Status positivos</font> ou <font color=\"#4dc831\">Escudos</font> (dura até o fim da próxima rodada ou até que o alvo lance sua Esotérica) e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成<font color=\"#4dc831\">必中</font>伤害并使其无法获得<font color=\"#4dc831\">时效增益</font>或<font color=\"#4dc831\">护盾</font>（持续至下回合结束，若目标使用奥义则提前解除），大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21408522": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano <font color=\"#4dc831\">na certa</font> e fazendo com que o alvo não possa obter <font color=\"#4dc831\">Status positivos</font> ou <font color=\"#4dc831\">Escudos</font> (dura até o fim da próxima rodada ou até que o alvo lance sua Esotérica) e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成<font color=\"#4dc831\">必中</font>伤害并使其无法获得<font color=\"#4dc831\">时效增益</font>或<font color=\"#4dc831\">护盾</font>（持续至下回合结束，若目标使用奥义则提前解除），大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21408523": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Ataca 1 linha inimiga à frente, causando dano <font color=\"#4dc831\">na certa</font> e fazendo com que o alvo não possa obter <font color=\"#4dc831\">Status positivos</font> ou <font color=\"#4dc831\">Escudos</font> (dura até o fim da próxima rodada ou até que o alvo lance sua Esotérica) e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成<font color=\"#4dc831\">必中</font>伤害并使其无法获得<font color=\"#4dc831\">时效增益</font>或<font color=\"#4dc831\">护盾</font>（持续至下回合结束，若目标使用奥义则提前解除），大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21408524": {
+        "name": {
+          "source": "Amaterasu",
+          "translation": "天照"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Voo</font> e causa dano na certa, <font color=\"#4dc831\">Voo</font>,<font color=\"#4dc831\">Combo de 10</font> e <font color=\"#4dc831\">Chamas</font> por 3 rodadas. Cada vez que é lançada o <font color=\"#4dc831\">Resfriamento</font> diminui em 1.",
+          "translation": "<font color=\"#4dc831\">追打大浮空</font>的敌人造成<font color=\"#4dc831\">必中</font>伤害，造成<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">10连击</font>及持续3回合的<font color=\"#4dc831\">点燃</font>。每次触发此技能时将降低鼬1回合的<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21408525": {
+        "name": {
+          "source": "Força da Terra Impura",
+          "translation": "秽土之力"
+        },
+        "desc": {
+          "source": "Pode lançar a <font color=\"#4dc831\">Esotérica</font> até 2 vezes por rodada. Além disso, ressuscita na rodada após sua morte com <font color=\"#4dc831\">50%</font> de Vida e o <font color=\"#4dc831\">Resfriamento</font> reduzido em 2.",
+          "translation": "此忍者每回合至多可使用2次<font color=\"#4dc831\">奥义</font>，且从战败的回合起，第2个回合开始时将复活，拥有<font color=\"#4dc831\">50%</font>的血量，且<font color=\"#4dc831\">奥义冷却</font>将降低2回合。"
+        }
+      },
+      "21408526": {
+        "name": {
+          "source": "Ilusão Demoníaca: Mudança do Espelho do Céu e da Terra",
+          "translation": "魔幻·镜天地转"
+        },
+        "desc": {
+          "source": "O primeiro <font color=\"#4dc831\">status negativo</font> recebido por rodada é cancelado e sua Velocidade aumenta <font color=\"#4dc831\">2%</font> (até 10%). Além disso, quando está vivo, o dano que sua equipe causa a alvos com <font color=\"#4dc831\">Sonho</font>, <font color=\"#4dc831\">Confusão</font> ou <font color=\"#4dc831\">Confusão Grave</font> aumenta 40%.",
+          "translation": "此忍者存活时，己方小队<font color=\"#4dc831\">忍者</font>及<font color=\"#4dc831\">非忍者</font>单位每回合首次受到<font color=\"#4dc831\">不良状态</font>时将取消（每名忍者次数独立计算），并提升自身<font color=\"#4dc831\">2%</font>的速度值（至多叠加10%），且对<font color=\"#4dc831\">梦境</font>、<font color=\"#4dc831\">混乱</font>或<font color=\"#4dc831\">极度混乱</font>状态下的目标提升<font color=\"#4dc831\">40%</font>的伤害。"
+        }
+      },
+      "21408527": {
+        "name": {
+          "source": "Izanami",
+          "translation": "伊邪那美"
+        },
+        "desc": {
+          "source": "Causa dano <font color=\"#4dc831\">na certa</font>, dispersa <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font>, aumenta o gasto em Chakra da Esotérica do alvo em 20 pontos e faz com que entre em <font color=\"#4dc831\">Sonho</font> por 2 rodadas. A cada uso o gasto em Chakra da habilidade aumenta em 20.",
+          "translation": "对目标造成<font color=\"#4dc831\">必中</font>伤害，驱散其身上全部<font color=\"#4dc831\">护盾</font>和<font color=\"#4dc831\">时效增益</font>并增加目标20点<font color=\"#4dc831\">奥义查克拉</font>消耗，同时使目标陷入持续2回合的<font color=\"#4dc831\">梦境</font>状态。此技能每次使用将增加20查克拉的消耗。"
+        }
+      },
+      "21418526": {
+        "name": {
+          "source": "Ilusão Demoníaca: Mudança do Espelho do Céu e da Terra",
+          "translation": "魔幻·镜天地转"
+        },
+        "desc": {
+          "source": "O dano que sua equipe causa a alvos com <font color=\"#4dc831\">Sonho</font>, <font color=\"#4dc831\">Confusão</font> ou <font color=\"#4dc831\">Confusão Grave</font> aumenta 40%.",
+          "translation": "己方小队对<font color=\"#4dc831\">梦境</font>、<font color=\"#4dc831\">混乱</font>或<font color=\"#4dc831\">极度混乱</font>的目标提升<font color=\"#4dc831\">40%</font>的伤害。"
+        }
+      },
+      "21508525": {
+        "name": {
+          "source": "Jutsu de Clonagem do Corvo",
+          "translation": "鸦分身术"
+        },
+        "desc": {
+          "source": "Altíssima chance de se equivar de 1 <font color=\"#4dc831\">Esotérica</font> e <font color=\"#4dc831\">Perseguições</font>.",
+          "translation": "此忍者每回合极大概率闪避1次<font color=\"#4dc831\">奥义类</font>技能，且大概率闪避<font color=\"#4dc831\">追打类</font>技能。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "10": {
+        "keys": {
+          "source": "Confusão",
+          "translation": "混乱"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Esotérica, habilidades de Perseguição e habilidades de Ataque Comum de dano não único sob este status. Além disso, habilidades de Ataque Comum de dano único atacarão aleatoriamente seus companheiros por 1 rodada.",
+          "translation": "不良状态，此状态下无法使用奥义、追打及非单体伤害性普攻类技能，且单体伤害性普攻技能将攻击己方随机友军，持续1回合。"
+        }
+      },
+      "13": {
+        "keys": {
+          "source": "Confusão Grave",
+          "translation": "极度混乱"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode usar habilidades de Esotérica, habilidades de Perseguição e habilidades de Ataque Comum de dano não único sob este status. Além disso, habilidades de Ataque Comum de dano único atacarão aleatoriamente seus companheiros por 2 rodadas. Quando Chakra cair abaixo de 30, não será possível remover este status através de habilidades de Dispersão.",
+          "translation": "不良状态，此状态下无法使用奥义、追打及非单体伤害性普攻类技能，且单体伤害性普攻技能将攻击己方随机友军，持续2回合。当查克拉低于30时无法通过驱散类技能解除此状态。"
+        }
+      },
+      "20": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 3 rodadas.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续3回合。"
+        }
+      },
+      "40": {
+        "keys": {
+          "source": "Cegueira",
+          "translation": "目盲"
+        },
+        "desc": {
+          "source": "Status negativos: neste status, o ninja não pode realizar ataques comuns, e o efeito dura 2 rodadas.",
+          "translation": "不良状态，此状态下无法普攻，持续2回合。"
+        }
+      },
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      },
+      "60": {
+        "keys": {
+          "source": "Sonho",
+          "translation": "梦境"
+        },
+        "desc": {
+          "source": "Status negativo. O ninja não pode realizar nenhuma ação ou receber cura. Caso seu Chakra esteja abaixo de 30, não pode usar habilidades para dispersar este status.",
+          "translation": "不良状态，此状态下无法行动，且无法被治疗。当查克拉低于30时无法通过驱散类技能解除梦境状态。"
+        }
+      },
+      "193": {
+        "keys": {
+          "source": "Decadência",
+          "translation": "颓废"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber [status positivos] e [Escudo]. Este status não pode ser imunizado nem dispersado, e dura até o fim da próxima rodada. Caso o portador libere a Esotérica, o status será removido antecipadamente.",
+          "translation": "不良状态，无法获得[时效增益]及[护盾]。此状态无法被免疫及驱散，持续至下回合结束，但若携带者释放奥义，状态将提前解除。"
+        }
+      }
+    }
+  }
+}

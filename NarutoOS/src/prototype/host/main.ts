@@ -11,6 +11,8 @@ import { Navigation } from '../../main/navigation';
 import { HostLogin } from './host-login';
 import { findFlash } from '../../main/flash';
 import { loadGameResources } from './game-resources';
+import { writeHostEvent } from './host-events';
+import { createResourceDiagnostics } from './resource-diagnostics';
 import { ResourceProbe } from '../../main/resource-probe';
 import { speedSignal } from '../../main/game-speed';
 import { validCnEntry } from '../../shared/model';
@@ -23,14 +25,7 @@ import { buildToolbarState, toolbarRefreshState, toolbarTabs } from './toolbar-s
 import { redactURL } from './safe-url';
 import { attachTrafficLights } from '../../main/traffic-lights';
 import { startHostFixture } from './host-fixture';
-function hostEvent(kind: string, detail: Record<string, unknown> = {}) {
-  try {
-    const file = path.join(root, 'host', 'events.log');
-    fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
-    if (fs.existsSync(file) && fs.statSync(file).size > 512 * 1024) fs.writeFileSync(file, '');
-    fs.appendFileSync(file, JSON.stringify({ time: new Date().toISOString(), kind, pid: process.pid, ...detail }) + '\n', { mode: 0o600 });
-  } catch {}
-}
+const hostEvent = (kind: string, detail: Record<string, unknown> = {}) => writeHostEvent(root, kind, detail);
 app.on('child-process-gone', (_event, details: any) => hostEvent('child-process-gone', { type: details.type, reason: details.reason, exitCode: details.exitCode, name: details.name, serviceName: details.serviceName }));
 app.on('render-process-gone', (_event, contents: any, details: any) => hostEvent('render-process-gone', { reason: details.reason, exitCode: details.exitCode, url: redactURL(contents?.getURL?.()) }));
 
@@ -192,13 +187,9 @@ async function start() {
         enabled: rate === 1 || allowRaise, click: () => { void speed.setSpeed(rate); } };
     })).popup({ window: win });
   }
-  const resources = loadGameResources(project, {
-    localization: localizationEnabled, assists: assistsEnabled, speed: speedEnabled,
-  }, speed.applySpeed);
+  const requestedResources = { localization: localizationEnabled, assists: assistsEnabled, speed: speedEnabled };
+  const resources = loadGameResources(project, requestedResources, speed.applySpeed);
   if (speedEnabled && !resources.speedOverrides.size) hostEvent('speed-patches-unavailable');
-  for (const item of resources.status?.extraResources ?? []) {
-    if (item.state !== 'accepted') hostEvent('local-resource-rejected', item);
-  }
   let noticeTimer: ReturnType<typeof setTimeout> | undefined;
   let noticeKind: 'info' | 'error' = 'info', noticeScope = '';
   function clearNotice(scope?: string) {
@@ -281,12 +272,7 @@ async function start() {
   const directGameSession = true;
   const resourceProbe = process.env.NARUTO_RESOURCE_PROBE === '1' ? new ResourceProbe(path.join(root, 'host', 'resource-probe')) : undefined;
   const gameBridge = resourceProbe ? undefined : resources.bridge;
-  const prepareGame = resourceProbe ? (wc: Electron.WebContents) => resourceProbe.attach(wc)
-    : gameBridge ? (wc: Electron.WebContents) => {
-      const tab = games.fromSender(wc.id);
-      return gameBridge.attach(wc, tab?.region && resources.speedOverrides.get(tab.region));
-    }
-    : undefined;
+  const prepareGame = createResourceDiagnostics(instance, requestedResources, resources, resourceProbe, hostEvent);
   games = new GameSessions(win, runtimeChanged, report, undefined, directGameSession, sessions, () => {}, prepareGame);
   if (speedEnabled) {
     games.lifecycle.on('opened', speed.applySpeed);

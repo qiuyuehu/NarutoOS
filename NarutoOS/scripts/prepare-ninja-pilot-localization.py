@@ -1,76 +1,73 @@
-"""Patch the Madara (Final Valley) pilot by exact config row IDs."""
+"""Generate the weekly ninja localization rules and optionally rebuild the old sample."""
+import argparse
 import hashlib
 import json
 import copy
 import struct
+import tempfile
 import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / '.test-artifacts/localization-2026-11-03'
 SOURCE_DIR = BASE / 'ninja-research'
-# Production pack. Only the two generated resources and their manifest entries are
-# rewritten here; the rest of the manifest is edited in place on purpose.
 OUT = ROOT / 'assets/localization/pack'
-SPEC = json.loads((ROOT / 'localization/ninja-madara-final-valley.zh-CN.json').read_text())
-# All requested ninja catalogs share the same two confirmed runtime resources.
-# Merge before patching so each resource is rebuilt once for the whole batch.
-# Assist-pool ninja names live in the same NinjaInfoCFG archive.
-ASSIST = json.loads((ROOT / 'localization/ninja-assist.zh-CN.json').read_text())
-for row_id, fields in ASSIST['ninjaInfo']['rows'].items():
-    target = SPEC['ninjaInfo']['rows'].setdefault(row_id, {})
-    for field, entry in fields.items():
-        if field in target and target[field] != entry:
-            raise ValueError(f'Conflicting assist translation: {row_id} {field}')
-        target[field] = entry
+CATALOGS = ROOT / 'localization'
+ARCHIVE_SECTIONS = {
+    'config/skill/SkillCFG.cfg': 'skills',
+    'config/user/NinjaInfoCFG.cfg': 'ninjaInfo',
+}
+RULES_VERSION = 1
 
 
-for catalog in sorted((ROOT / 'localization').glob('ninja-target-*.zh-CN.json')):
-    extra = json.loads(catalog.read_text())
-    for section in ('ninjaInfo', 'skills', 'skillDetails'):
-        for row_id, fields in extra[section]['rows'].items():
-            target = SPEC[section]['rows'].setdefault(row_id, {})
-            for field, entry in fields.items():
-                if entry['source'] and not entry['translation']:
-                    raise ValueError(f'Untranslated field: {catalog.name} {row_id} {field}')
-                if field in target and target[field] != entry:
-                    raise ValueError(f'Conflicting translation: {catalog.name} {row_id} {field}')
-                target[field] = entry
+def read_catalog(catalog):
+    def unique_object(items):
+        result = {}
+        for key, value in items:
+            if key in result and result[key] != value:
+                raise ValueError(f'Conflicting key {key!r} in {catalog.name}')
+            result[key] = value
+        return result
+
+    return json.loads(catalog.read_text(encoding='utf8'), object_pairs_hook=unique_object)
 
 
-# Talent rows live in the same SkillCFG archive as ninja skills.
-TALENT = json.loads((ROOT / 'localization/talent-skills.zh-CN.json').read_text())
-for row_id, fields in TALENT['rows'].items():
-    target = SPEC['skills']['rows'].setdefault(row_id, {})
-    for field, entry in fields.items():
-        if entry['source'] and not entry['translation']:
-            raise ValueError(f'Untranslated talent field: {row_id} {field}')
-        if field in target and target[field] != entry:
-            raise ValueError(f'Conflicting talent translation: {row_id} {field}')
-        target[field] = entry
+def merge_rows(spec, section, config, source_name):
+    target_config = spec[section]
+    if config['class'] != target_config['class']:
+        raise ValueError(f'Config class mismatch: {source_name} {section}')
+    for row_id, fields in config['rows'].items():
+        target = target_config['rows'].setdefault(row_id, {})
+        for field, entry in fields.items():
+            source, translation = entry['source'], entry['translation']
+            if not isinstance(source, str) or not isinstance(translation, str) or (source and not translation):
+                raise ValueError(f'Invalid translation: {source_name} {section} {row_id} {field}')
+            value = {'source': source, 'translation': translation}
+            if field in target and target[field] != value:
+                raise ValueError(f'Conflicting translation: {source_name} {section} {row_id} {field}')
+            target[field] = value
 
 
-# Player-character skill names share the same archive and cover the talent page.
-ROLE = json.loads((ROOT / 'localization/role-skills.zh-CN.json').read_text())
-for row_id, fields in ROLE['rows'].items():
-    target = SPEC['skills']['rows'].setdefault(row_id, {})
-    for field, entry in fields.items():
-        if entry['source'] and not entry['translation']:
-            raise ValueError(f'Untranslated role field: {row_id} {field}')
-        if field in target and target[field] != entry:
-            raise ValueError(f'Conflicting role translation: {row_id} {field}')
-        target[field] = entry
+def load_spec():
+    base = CATALOGS / 'ninja-madara-final-valley.zh-CN.json'
+    pilot = read_catalog(base)
+    sections = ('ninjaInfo', 'skills', 'skillDetails')
+    spec = {section: {'class': pilot[section]['class'], 'rows': {}} for section in sections}
+    for section in sections:
+        merge_rows(spec, section, pilot[section], base.name)
 
-# Assist detail titles use SkillCFG rows such as 40004908.name, not NinjaInfo title.
-AID_SKILL_TITLES = json.loads((ROOT / 'localization/ninja-aid-skill-titles.zh-CN.json').read_text())
-for row_id, fields in AID_SKILL_TITLES['rows'].items():
-    target = SPEC['skills']['rows'].setdefault(row_id, {})
-    for field, entry in fields.items():
-        if entry['source'] and not entry['translation']:
-            raise ValueError(f'Untranslated assist skill title: {row_id} {field}')
-        if field in target and target[field] != entry:
-            raise ValueError(f'Conflicting assist skill title: {row_id} {field}')
-        target[field] = entry
+    assist = CATALOGS / 'ninja-assist.zh-CN.json'
+    merge_rows(spec, 'ninjaInfo', read_catalog(assist)['ninjaInfo'], assist.name)
+    for catalog in sorted(CATALOGS.glob('ninja-target-*.zh-CN.json')):
+        extra = read_catalog(catalog)
+        for section in sections:
+            merge_rows(spec, section, extra[section], catalog.name)
+
+    # Talent, player and assist detail titles also use the archive's SkillCFG.
+    for name in ('talent-skills', 'role-skills', 'ninja-aid-skill-titles'):
+        catalog = CATALOGS / f'{name}.zh-CN.json'
+        merge_rows(spec, 'skills', read_catalog(catalog), catalog.name)
+    return spec
 
 
 def u29_bytes(value):
@@ -268,25 +265,35 @@ def patch_rows(raw, config):
     return patched, entries
 
 
-def override(config, original, patched, entries):
-    (OUT / config['file']).write_bytes(patched)
-    return {
-        'id': config['id'], 'resourceURL': config['resourceURL'], 'file': config['file'],
-        'contentType': 'application/octet-stream',
-        'originalSha256': hashlib.sha256(original).hexdigest(),
-        'patchedSha256': hashlib.sha256(patched).hexdigest(),
-        'originalBytes': len(original), 'patchedBytes': len(patched), 'entries': entries,
-    }
+def row_entries(config):
+    for row_id, fields in config['rows'].items():
+        for field, entry in fields.items():
+            yield {'rowId': row_id, 'field': field, **entry}
 
 
-def main():
+def rules_payloads(spec):
+    archive = [{'member': member, **entry} for member, section in ARCHIVE_SECTIONS.items()
+               for entry in row_entries(spec[section])]
+    return {'archive': archive, 'detail': list(row_entries(spec['skillDetails']))}
+
+
+def compact_json(value):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+
+
+def rules_document(kind, entries):
+    # The TypeScript reader hashes JSON.stringify([version, kind, entries]).
+    digest = hashlib.sha256(compact_json([RULES_VERSION, kind, entries]).encode('utf8')).hexdigest()
+    header = compact_json({'version': RULES_VERSION, 'kind': kind, 'digest': digest})
+    lines = ',\n'.join('    ' + compact_json(entry) for entry in entries)
+    return (header[:-1] + ',\n  "entries": [\n' + lines + '\n  ]\n}\n').encode('utf8')
+
+
+def reference_archive(spec):
     original = (SOURCE_DIR / 'item1-9.40Build300.pkg').read_bytes()
     raw = zlib.decompress(original)
     cursor = 0
     pieces = []
-    entries = []
-    configs = {'config/skill/SkillCFG.cfg': SPEC['skills'],
-               'config/user/NinjaInfoCFG.cfg': SPEC['ninjaInfo']}
     seen = set()
     while cursor < len(raw):
         start = cursor
@@ -299,31 +306,54 @@ def main():
         data = raw[cursor:cursor + size]
         if len(data) != size:
             raise ValueError('Truncated archive member')
-        if name in configs:
-            data, changes = patch_rows(data, configs[name])
-            entries.extend({'member': name, **entry} for entry in changes)
+        if name in ARCHIVE_SECTIONS:
+            if name in seen:
+                raise ValueError(f'Duplicate archive member: {name}')
+            data, _ = patch_rows(data, spec[ARCHIVE_SECTIONS[name]])
             seen.add(name)
         pieces.extend((raw[start:cursor - 4], struct.pack('>I', len(data)), data))
         cursor += size
-    if seen != set(configs):
+    if seen != set(ARCHIVE_SECTIONS):
         raise ValueError('Missing archive member')
-    archive = {
-        'id': SPEC['id'] + '-archive', 'file': 'item1.madara-zh-CN.pkg',
-        'resourceURL': 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.40Build300/config/archives/item1.pkg',
-    }
-    overrides = [override(archive, original, zlib.compress(b''.join(pieces), 9), entries)]
-    config = {**SPEC['skillDetails'], 'id': SPEC['id'] + '-skill-details'}
+    return zlib.compress(b''.join(pieces), 9)
+
+
+def write_reference(directory, spec):
+    archive = reference_archive(spec)
     original = (SOURCE_DIR / 'SkillKeyDescCFG.cfg').read_bytes()
-    patched, entries = patch_rows(zlib.decompress(original), config)
-    overrides.append(override(config, original, zlib.compress(patched, 9), entries))
-    manifest_path = OUT / 'manifest.json'
-    manifest = json.loads(manifest_path.read_text())
-    manifest['resourceOverrides'] = [item for item in manifest.get('resourceOverrides', [])
-        if not item.get('id', '').startswith(SPEC['id'])] + overrides
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
-    print(json.dumps({'pilot': SPEC['id'], 'resources': [
-        {'file': item['file'], 'fields': len(item['entries']), 'bytes': item['patchedBytes']}
-        for item in overrides]}, ensure_ascii=False, indent=2))
+    detail, _ = patch_rows(zlib.decompress(original), spec['skillDetails'])
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / 'item1.madara-zh-CN.pkg').write_bytes(archive)
+    (directory / 'SkillKeyDescCFG.madara-zh-CN.cfg').write_bytes(zlib.compress(detail, 9))
+
+
+def write_rule(target, document):
+    with tempfile.TemporaryDirectory(dir=target.parent, prefix='.ninja-rules-') as directory:
+        staged = Path(directory) / target.name
+        staged.write_bytes(document)
+        staged.replace(target)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, default=OUT)
+    parser.add_argument('--check', action='store_true', help='Verify the rules match the catalogs.')
+    parser.add_argument('--reference-dir', type=Path, help='Write patched copies of the two old offline samples.')
+    options = parser.parse_args()
+    spec = load_spec()
+    if not options.check:
+        options.output_dir.mkdir(parents=True, exist_ok=True)
+    for kind, entries in rules_payloads(spec).items():
+        target = options.output_dir / f'ninja-{kind}.zh-CN.json'
+        document = rules_document(kind, entries)
+        if options.check:
+            if not target.is_file() or target.read_bytes() != document:
+                raise SystemExit(f'Outdated ninja localization rules: {target.name}. Regenerate with {Path(__file__).name}.')
+        else:
+            write_rule(target, document)
+            print(f'{target.name}: {len(entries)} fields')
+    if options.reference_dir is not None:
+        write_reference(options.reference_dir, spec)
 
 
 if __name__ == '__main__':

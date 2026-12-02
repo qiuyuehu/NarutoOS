@@ -1,0 +1,319 @@
+{
+  "id": "naruto-ninja-target-31-zh-CN-v1",
+  "rootId": "11015811",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11015811": {
+        "name": {
+          "source": "Chino",
+          "translation": "千乃"
+        },
+        "title": {
+          "source": "[Sasuke Shinden]",
+          "translation": "[佐助真传]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21015811": {
+        "name": {
+          "source": "Estilo Água: Parede de Água",
+          "translation": "水遁·水阵壁"
+        },
+        "desc": {
+          "source": "Remove a <font color=\"#4dc831\">Decadência</font> da equipe aliada e aplica um <font color=\"#4dc831\">Escudo</font> equivalente a <font color=\"#4dc831\">8%</font> da própria <font color=\"#4dc831\">Resistência</font> básica. Caso o plano <font color=\"#4dc831\">Vale do Inferno</font> tenha sido ativado na rodada, esta habilidade será trocada por <font color=\"#4dc831\">Estilo Água: Barreira de Água: Vermelha</font>.",
+          "translation": "取消己方小队<font color=\"#4dc831\">颓废</font>，并施加基于自身基础<font color=\"#4dc831\">抗性</font>值<font color=\"#4dc831\">8%</font>的<font color=\"#4dc831\">护盾</font>，如回合内开启过结界<font color=\"#4dc831\">地狱谷</font>，则此技能替换为<font color=\"#4dc831\">水遁·水阵壁·赤</font>。"
+        }
+      },
+      "21015812": {
+        "name": {
+          "source": "Estilo Água: Parede de Água",
+          "translation": "水遁·水阵壁"
+        },
+        "desc": {
+          "source": "Remove a <font color=\"#4dc831\">Decadência</font> da equipe aliada e aplica um <font color=\"#4dc831\">Escudo</font> equivalente a <font color=\"#4dc831\">8%</font> da própria <font color=\"#4dc831\">Resistência</font> básica. Caso o plano <font color=\"#4dc831\">Vale do Inferno</font> tenha sido ativado na rodada, esta habilidade será trocada por <font color=\"#4dc831\">Estilo Água: Barreira de Água: Vermelha</font>.",
+          "translation": "取消己方小队<font color=\"#4dc831\">颓废</font>，并施加基于自身基础<font color=\"#4dc831\">抗性</font>值<font color=\"#4dc831\">8%</font>的<font color=\"#4dc831\">护盾</font>，如回合内开启过结界<font color=\"#4dc831\">地狱谷</font>，则此技能替换为<font color=\"#4dc831\">水遁·水阵壁·赤</font>。"
+        }
+      },
+      "21015813": {
+        "name": {
+          "source": "Estilo Água: Parede de Água",
+          "translation": "水遁·水阵壁"
+        },
+        "desc": {
+          "source": "Remove a <font color=\"#4dc831\">Decadência</font> da equipe aliada e aplica um <font color=\"#4dc831\">Escudo</font> equivalente a <font color=\"#4dc831\">8%</font> da própria <font color=\"#4dc831\">Resistência</font> básica. Caso o plano <font color=\"#4dc831\">Vale do Inferno</font> tenha sido ativado na rodada, esta habilidade será trocada por <font color=\"#4dc831\">Estilo Água: Barreira de Água: Vermelha</font>.",
+          "translation": "取消己方小队<font color=\"#4dc831\">颓废</font>，并施加基于自身基础<font color=\"#4dc831\">抗性</font>值<font color=\"#4dc831\">8%</font>的<font color=\"#4dc831\">护盾</font>，如回合内开启过结界<font color=\"#4dc831\">地狱谷</font>，则此技能替换为<font color=\"#4dc831\">水遁·水阵壁·赤</font>。"
+        }
+      },
+      "21015814": {
+        "name": {
+          "source": "Genjutsu: Ketsuryugan",
+          "translation": "幻术·血龙眼"
+        },
+        "desc": {
+          "source": "Enquanto o <font color=\"#4dc831\">Vale do Inferno</font> está ativo, esta habilidade é lançada antes de realizar a primeira ação em cada rodada. Ataca 1 inimigo aleatório, causando <font color=\"#4dc831\">dano</font> que sempre acerta, remove o status de <font color=\"#4dc831\">Terror</font> e aplica ao mesmo tempo <font color=\"#4dc831\">Ferimento</font>.",
+          "translation": "<font color=\"#4dc831\">地狱谷</font>存在时，每回合首次行动前触发，攻击敌小队随机1体敌人造成必中<font color=\"#4dc831\">伤害</font>并取消<font color=\"#4dc831\">恐惧</font>状态，同时施加<font color=\"#4dc831\">创伤</font>。"
+        }
+      },
+      "21015815": {
+        "name": {
+          "source": "Estilo Água: Chuva de Granizo",
+          "translation": "水遁·雨霰"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano de <font color=\"#4dc831\">Água</font> em até <font color=\"#4dc831\">4</font> inimigos aleatórios e ganha 1 chance extra de ataque comum. Caso o plano <font color=\"#4dc831\">Vale do Inferno</font> tenha sido ativado na rodada, esta habilidade será trocada por <font color=\"#4dc831\">Estilo Água: Chuva de Granizo: Vermelha</font>.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌小队随机<font color=\"#4dc831\">4</font>体造成<font color=\"#4dc831\">水</font>属性伤害并增加1次额外普攻次数。如回合内开启过结界<font color=\"#4dc831\">地狱谷</font>，则此技能替换为<font color=\"#4dc831\">水遁·雨霰·赤</font>。"
+        }
+      },
+      "21015816": {
+        "name": {
+          "source": "Clã Chinoike",
+          "translation": "血之池一族"
+        },
+        "desc": {
+          "source": "Sempre que os <font color=\"#4dc831\">ninjas</font> inimigos liberam habilidades de <font color=\"#4dc831\">Ataque Comum</font>, eles ganham <font color=\"#4dc831\">15%</font> de Ninjutsu (até 8 vezes por rodada)",
+          "translation": "敌阵营<font color=\"#4dc831\">忍者</font>每次使用<font color=\"#4dc831\">普攻</font>类技能时，使用该技能的忍者成长<font color=\"#4dc831\">15%</font>的忍术（每回合至多8次）。"
+        }
+      },
+      "21015817": {
+        "name": {
+          "source": "Genjutsu: Ketsuryugan",
+          "translation": "幻术·血龙眼"
+        },
+        "desc": {
+          "source": "Ativa o plano <font color=\"#4dc831\">Vale do Inferno</font>, seleciona um alvo e causa <font color=\"#4dc831\">Interrupção</font> que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Ferimento</font>. A equipe aliada não pode ser derrotada por habilidades de <font color=\"#4dc831\">Ataque Comum</font> durante a rodada.",
+          "translation": "开启结界<font color=\"#4dc831\">地狱谷</font>，并选定目标造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">打断</font>及<font color=\"#4dc831\">创伤</font>，己方小队回合内将不会被<font color=\"#4dc831\">普攻</font>类技能击败。"
+        }
+      },
+      "21015818": {
+        "name": {
+          "source": "Dragão Carmesim do Lago Sangrento",
+          "translation": "赤池血龙"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Habilidade adicional</font>: ataca <font color=\"#4dc831\">9</font> inimigos, causando dano de <font color=\"#4dc831\">Água</font>, dispersando todo o <font color=\"#4dc831\">Escudo</font> e <font color=\"#4dc831\">status positivos</font>, além de reduzir até <font color=\"#4dc831\">60</font> pontos de Chakra.",
+          "translation": "<font color=\"#4dc831\">附加技</font>---攻击敌阵营<font color=\"#4dc831\">9</font>体敌人造成<font color=\"#4dc831\">水</font>属性伤害，驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>并消除至多<font color=\"#4dc831\">60</font>点查克拉。"
+        }
+      },
+      "21215811": {
+        "name": {
+          "source": "Estilo Água: Barreira de Água: Vermelha",
+          "translation": "水遁·水阵壁·赤"
+        },
+        "desc": {
+          "source": "Remove o status de <font color=\"#4dc831\">Decadência</font> da equipe aliada e concede um <font color=\"#4dc831\">Escudo</font> equivalente a <font color=\"#4dc831\">12%</font> do valor base de <font color=\"#4dc831\">Resistência</font>. Além disso, enquanto <font color=\"#4dc831\">Vale do Inferno</font>, ativado por uma habilidade <font color=\"#4dc831\">Esotérica</font>, estiver ativo, Chino realizará um ataque adicional antes de sua primeira ação a cada rodada, atingindo um inimigo aleatório com <font color=\"#4dc831\">dano</font> que sempre acerta, removendo o status de <font color=\"#4dc831\">Terror</font> e aplicando <font color=\"#4dc831\">Ferimento</font>.",
+          "translation": "取消己方小队<font color=\"#4dc831\">颓废</font>，并使其获得基于自身基础<font color=\"#4dc831\">抗性</font>值<font color=\"#4dc831\">12%</font>的<font color=\"#4dc831\">护盾</font>。且由<font color=\"#4dc831\">奥义</font>开启的<font color=\"#4dc831\">地狱谷</font>存在时，千乃每回合首次行动前将额外攻击随机1体敌人造成必中<font color=\"#4dc831\">伤害</font>并取消<font color=\"#4dc831\">恐惧</font>状态，同时施加<font color=\"#4dc831\">创伤</font>。"
+        }
+      },
+      "21215815": {
+        "name": {
+          "source": "Estilo Água: Chuva de Granizo: Vermelha",
+          "translation": "水遁·雨霰·赤"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com combo de 20</font>, causa dano de <font color=\"#4dc831\">Água</font> em até <font color=\"#4dc831\">7</font> inimigos aleatórios na formação inimiga e adiciona 1 ataque comum adicional.",
+          "translation": "<font color=\"#4dc831\">至少20连击时触发</font>，对敌阵营随机<font color=\"#4dc831\">7</font>体造成<font color=\"#4dc831\">水</font>属性伤害并增加1次额外普攻次数。"
+        }
+      },
+      "21215817": {
+        "name": {
+          "source": "Genjutsu: Ketsuryugan",
+          "translation": "幻术·血龙眼"
+        },
+        "desc": {
+          "source": "Habilidade Esotérica de Plano. Seleciona um alvo e causa <font color=\"#4dc831\">Interrupção</font> que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Ferimento</font>. A equipe aliada não pode ser derrotada por habilidades de <font color=\"#4dc831\">Ataque Comum</font> durante a rodada.",
+          "translation": "结界奥义技，选定目标造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">打断</font>及<font color=\"#4dc831\">创伤</font>，己方小队回合内将不会被<font color=\"#4dc831\">普攻</font>类技能击败。"
+        }
+      },
+      "21215818": {
+        "name": {
+          "source": "Dragão Carmesim do Lago Sangrento",
+          "translation": "赤池血龙"
+        },
+        "desc": {
+          "source": "Este ninja possui <font color=\"#4dc831\">Imunidade a Status negativos</font>. Após receber dano 6 vezes numa rodada, o plano <font color=\"#4dc831\">Vale do Inferno</font> será ativado de novo (o alvo de <font color=\"#4dc831\">Interrupção</font> será aleatório, até 1 vez por rodada). Após a ativação do plano <font color=\"#4dc831\">Vale do Inferno</font>, será ativada adicionalmente a <font color=\"#4dc831\">Habilidade adicional</font>: <font color=\"#4dc831\">Dragão Carmesim do Lago Sangrento</font>.",
+          "translation": "此忍者<font color=\"#4dc831\">免疫不良状态</font>，每回合受到伤害达到6次后将重新开启结界<font color=\"#4dc831\">地狱谷</font>（<font color=\"#4dc831\">打断</font>目标将随机，每回合至多1次），开启结界<font color=\"#4dc831\">地狱谷</font>后将额外触发<font color=\"#4dc831\">附加技</font>---<font color=\"#4dc831\">赤池血龙</font>。"
+        }
+      },
+      "21315812": {
+        "name": {
+          "source": "Estilo Água: Barreira de Água: Vermelha",
+          "translation": "水遁·水阵壁·赤"
+        },
+        "desc": {
+          "source": "Remove o status de <font color=\"#4dc831\">Decadência</font> da equipe aliada e concede um <font color=\"#4dc831\">Escudo</font> equivalente a <font color=\"#4dc831\">12%</font> do valor base de <font color=\"#4dc831\">Resistência</font>. Além disso, enquanto <font color=\"#4dc831\">Vale do Inferno</font>, ativado por uma habilidade <font color=\"#4dc831\">Esotérica</font>, estiver ativo, Chino realizará um ataque adicional antes de sua primeira ação a cada rodada, atingindo um inimigo aleatório com <font color=\"#4dc831\">dano</font> que sempre acerta, removendo o status de <font color=\"#4dc831\">Terror</font> e aplicando <font color=\"#4dc831\">Ferimento</font>.",
+          "translation": "取消己方小队<font color=\"#4dc831\">颓废</font>，并使其获得基于自身基础<font color=\"#4dc831\">抗性</font>值<font color=\"#4dc831\">12%</font>的<font color=\"#4dc831\">护盾</font>。且由<font color=\"#4dc831\">奥义</font>开启的<font color=\"#4dc831\">地狱谷</font>存在时，千乃每回合首次行动前将额外攻击随机1体敌人造成必中<font color=\"#4dc831\">伤害</font>并取消<font color=\"#4dc831\">恐惧</font>状态，同时施加<font color=\"#4dc831\">创伤</font>。"
+        }
+      },
+      "21315817": {
+        "name": {
+          "source": "Genjutsu: Ketsuryugan",
+          "translation": "幻术·血龙眼"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado ao sofrer ataque</font>, ativa o plano <font color=\"#4dc831\">Vale do Inferno</font>, seleciona um alvo e causa <font color=\"#4dc831\">Interrupção</font> e <font color=\"#4dc831\">Ferimento</font> que <font color=\"#4dc831\">sempre acerta</font>. A equipe aliada não pode ser derrotada por habilidades de <font color=\"#4dc831\">Ataque Comum</font> durante a rodada.",
+          "translation": "【挨打触发用】开启结界<font color=\"#4dc831\">地狱谷</font>，并选定目标造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">打断</font>及<font color=\"#4dc831\">创伤</font>，己方小队回合内将不会被<font color=\"#4dc831\">普攻</font>类技能击败。"
+        }
+      },
+      "21415813": {
+        "name": {
+          "source": "Estilo Água: Barreira de Água: Vermelha",
+          "translation": "水遁·水阵壁·赤"
+        },
+        "desc": {
+          "source": "Remove o status de <font color=\"#4dc831\">Decadência</font> da equipe aliada e concede um <font color=\"#4dc831\">Escudo</font> equivalente a <font color=\"#4dc831\">12%</font> do valor base de <font color=\"#4dc831\">Resistência</font>. Além disso, enquanto <font color=\"#4dc831\">Vale do Inferno</font>, ativado por uma habilidade <font color=\"#4dc831\">Esotérica</font>, estiver ativo, Chino realizará um ataque adicional antes de sua primeira ação a cada rodada, atingindo um inimigo aleatório com <font color=\"#4dc831\">dano</font> que sempre acerta, removendo o status de <font color=\"#4dc831\">Terror</font> e aplicando <font color=\"#4dc831\">Ferimento</font>.",
+          "translation": "取消己方小队<font color=\"#4dc831\">颓废</font>，并使其获得基于自身基础<font color=\"#4dc831\">抗性</font>值<font color=\"#4dc831\">12%</font>的<font color=\"#4dc831\">护盾</font>。且由<font color=\"#4dc831\">奥义</font>开启的<font color=\"#4dc831\">地狱谷</font>存在时，千乃每回合首次行动前将额外攻击随机1体敌人造成必中<font color=\"#4dc831\">伤害</font>并取消<font color=\"#4dc831\">恐惧</font>状态，同时施加<font color=\"#4dc831\">创伤</font>。"
+        }
+      },
+      "21415817": {
+        "name": {
+          "source": "Genjutsu: Ketsuryugan",
+          "translation": "幻术·血龙眼"
+        },
+        "desc": {
+          "source": "Habilidade Desencadeada de Plano. Causa a um alvo aleatório <font color=\"#4dc831\">Interrupção</font> que <font color=\"#4dc831\">sempre acerta</font> e <font color=\"#4dc831\">Ferimento</font>. A equipe aliada não pode ser derrotada por habilidades de <font color=\"#4dc831\">Ataque Comum</font> durante a rodada.",
+          "translation": "结界触发技，对随机目标造成<font color=\"#4dc831\">必中</font>的<font color=\"#4dc831\">打断</font>及<font color=\"#4dc831\">创伤</font>，己方小队回合内将不会被<font color=\"#4dc831\">普攻</font>类技能击败。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "78": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. O ninja não pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da rodada. Este status não pode ser evitado ou dispersado.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且本回合无法再进行普攻。此状态持续至回合末，且无法被免疫以及驱散。"
+        }
+      },
+      "80": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. O ninja não pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da rodada. Caso seu Chakra esteja acima de 40, este status não pode ser dispersado com habilidade.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且本回合无法再进行普攻。此状态持续至回合末，查克拉高于40时无法通过驱散类技能解除此状态。"
+        }
+      },
+      "81": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da próxima rodada. Este status não pode ser imunizado ou dispersado, mas se o portador usar habilidades de [Esotérica], o status será removido antecipadamente.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且无法再进行普攻。此状态持续至下回合结束，无法被免疫以及驱散，但若携带者使用[奥义]类技能，此状态将提前解除。"
+        }
+      },
+      "82": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da próxima rodada. Este status não pode ser imunizado ou dispersado, mas se o portador usar habilidades de [Esotérica], o status será removido antecipadamente.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且无法再进行普攻。此状态持续至下回合结束，无法被免疫以及驱散，但若携带者使用[奥义]类技能，此状态将提前解除。"
+        }
+      },
+      "83": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da próxima rodada. Este status não pode ser imunizado ou dispersado, mas se o portador usar habilidades de [Esotérica], o status será removido antecipadamente.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且无法再进行普攻。此状态持续至下回合结束，无法被免疫以及驱散，但若携带者使用[奥义]类技能，此状态将提前解除。"
+        }
+      },
+      "84": {
+        "keys": {
+          "source": "Terror",
+          "translation": "恐惧"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber novos status positivos ou Escudos e realizar ataques comuns até o fim da próxima rodada. Este status não pode ser imunizado ou dispersado, mas se o portador usar habilidades de [Esotérica], o status será removido antecipadamente.",
+          "translation": "不良状态，此状态下无法获得新的增益加成以及护盾，且无法再进行普攻。此状态持续至下回合结束，无法被免疫以及驱散，但若携带者使用[奥义]类技能，此状态将提前解除。"
+        }
+      },
+      "111": {
+        "keys": {
+          "source": "Habilidade adicional",
+          "translation": "附加技"
+        },
+        "desc": {
+          "source": "A habilidade B ativada tendo como pré-requisito o uso da habilidade A é uma [Habilidade Adicional].",
+          "translation": "以使用技能甲为前提，触发的技能乙，为[附加技]。"
+        }
+      },
+      "193": {
+        "keys": {
+          "source": "Decadência",
+          "translation": "颓废"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode receber [status positivos] e [Escudo]. Este status não pode ser imunizado nem dispersado, e dura até o fim da próxima rodada. Caso o portador libere a Esotérica, o status será removido antecipadamente.",
+          "translation": "不良状态，无法获得[时效增益]及[护盾]。此状态无法被免疫及驱散，持续至下回合结束，但若携带者释放奥义，状态将提前解除。"
+        }
+      },
+      "530": {
+        "keys": {
+          "source": "Vale do Inferno",
+          "translation": "地狱谷"
+        },
+        "desc": {
+          "source": "Enquanto [Vale do Inferno] estiver ativo, o dano de habilidades de [Ataque Comum] da formação inimiga será reduzido em [90%]. O plano dura 1 rodada.",
+          "translation": "[地狱谷]存在时，敌阵营[普攻]类技能伤害将降低[90%]。结界持续1回合。"
+        }
+      },
+      "531": {
+        "keys": {
+          "source": "Ferimento",
+          "translation": "创伤"
+        },
+        "desc": {
+          "source": "Neste status, cada uso de uma habilidade de [Ataque Comum], perde [3%] da vida máxima restante. Além disso, no final da rodada, a cada ataque comum realizado, o portador perde adicionalmente [5%] da vida máxima restante (máximo de 25.000). Este status não pode ser imunizado nem dispersado e o efeito dura 10 rodadas.",
+          "translation": "此状态每次使用[普攻]类技能扣除自身剩余血量上限[3%]的生命值，且回合结束时，每普攻1次，额外扣除携带者自身剩余血量上限[5%]的生命值（至多25000）。此状态无法被免疫及驱散，持续10回合。"
+        }
+      },
+      "532": {
+        "keys": {
+          "source": "Estilo Água: Barreira de Água: Vermelha",
+          "translation": "水遁·水阵壁·赤"
+        },
+        "desc": {
+          "source": "Remove o status de [Decadência] da equipe aliada e concede um [Escudo] equivalente a [12%] do valor base de [Resistência]. Além disso, enquanto [Vale do Inferno], ativado por uma habilidade [Esotérica], estiver ativo, Chino realizará um ataque adicional antes de sua primeira ação a cada rodada, atingindo um inimigo aleatório com [dano] que sempre acerta, removendo o status de [Terror] e aplicando [Ferimento].",
+          "translation": "取消己方小队[颓废]，并使其获得基于自身基础[抗性]值[12%]的[护盾]。且由[奥义]开启的[地狱谷]存在时，千乃每回合首次行动前将额外攻击随机1体敌人造成必中[伤害]并取消[恐惧]状态，同时施加[创伤]。"
+        }
+      },
+      "533": {
+        "keys": {
+          "source": "Estilo Água: Chuva de Granizo: Vermelha",
+          "translation": "水遁·雨霰·赤"
+        },
+        "desc": {
+          "source": "[Lançado com combo de 20], causa dano de [Água] em até [7] inimigos aleatórios na formação inimiga e adiciona 1 ataque comum adicional.",
+          "translation": "[至少20连击时触发]，对敌阵营随机[7]体造成[水]属性伤害并增加1次额外普攻次数。"
+        }
+      },
+      "534": {
+        "keys": {
+          "source": "Dragão Carmesim do Lago Sangrento",
+          "translation": "赤池血龙"
+        },
+        "desc": {
+          "source": "[Habilidade adicional]: ativado após ativar o plano [Vale do Inferno], ataca [9] inimigos na formação inimiga, causando dano do atributo [Água], removendo todos os [Escudo] e [status positivos], além de eliminar até [60] pontos de Chakra.",
+          "translation": "[附加技]--开启结界[地狱谷]后触发，攻击敌阵营[9]体敌人造成[水]属性伤害，驱散全部[护盾]及[时效增益]并消除至多[60]点查克拉。"
+        }
+      }
+    }
+  }
+}

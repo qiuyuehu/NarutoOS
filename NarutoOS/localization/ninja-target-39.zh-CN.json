@@ -1,0 +1,459 @@
+{
+  "id": "naruto-ninja-target-39-zh-CN-v1",
+  "rootId": "11011701",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11011701": {
+        "name": {
+          "source": "Madara Uchiha",
+          "translation": "宇智波斑"
+        },
+        "title": {
+          "source": "[Fundador da Aldeia da Folha]",
+          "translation": "[木叶创立]"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21011701": {
+        "name": {
+          "source": "Susano'o: Lâmina Curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente com dano garantido. Tem grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，必中且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21011702": {
+        "name": {
+          "source": "Susano'o: Lâmina Curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente com dano garantido. Tem grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，必中且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21011703": {
+        "name": {
+          "source": "Susano'o: Lâmina Curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente com dano garantido. Tem grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，必中且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21011704": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causa <font color=\"#4dc831\">Chamas</font> por 3 rodadas e <font color=\"#4dc831\">Voo</font>. Crítico garantido.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成<font color=\"#4dc831\">大浮空</font>和持续3回合的<font color=\"#4dc831\">点燃</font>，必定暴击。"
+        }
+      },
+      "21011705": {
+        "name": {
+          "source": "Aliança da Folha",
+          "translation": "木叶联合"
+        },
+        "desc": {
+          "source": "O ataque e o ninjutsu dos ninjas da Aldeia da Folha do grupo aumentam em 20% e, quando realiza o ataque exotérico, recupera 40 pontos de Chakra.",
+          "translation": "己方小队木叶忍者的攻击及忍术提升20%，且释放奥义时回复40点查克拉。"
+        }
+      },
+      "21011706": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font> e a danos puramente Taijutsu.",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>，并免疫纯体术伤害。"
+        }
+      },
+      "21011707": {
+        "name": {
+          "source": "Susano'o: Dança das Espadas Ardentes",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 9 inimigos, causando <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Quando há outros ninjas do Clã Uchiha obtém mais 1 ataque comum.",
+          "translation": "对敌阵营至多9体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。小队内存在其他宇智波一族忍者时，再获得1次额外普攻。"
+        }
+      },
+      "21011708": {
+        "name": {
+          "source": "Susano'o: Dança das Espadas Ardentes",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 9 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Também ganha 1 ataque comum extra.",
+          "translation": "对敌阵营至多9体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。额外获得1次普攻。"
+        }
+      },
+      "21021701": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +10% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成提升10%的必中伤害，且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21021702": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +10% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成提升10%的必中伤害，且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21021703": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +10% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成提升10%的必中伤害，且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21021704": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causando dano +10%, <font color=\"#4dc831\">Voo</font> e 3 rodadas de <font color=\"#4dc831\">Chamas</font>, com Crítico na certa.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成提升10%的伤害和<font color=\"#4dc831\">大浮空</font>，以及持续3回合的<font color=\"#4dc831\">点燃</font>，必定暴击。"
+        }
+      },
+      "21021705": {
+        "name": {
+          "source": "Aliança da Folha",
+          "translation": "木叶联合"
+        },
+        "desc": {
+          "source": "Companheiros da folha ganham 25% de Ataque e Ninjutsu e recuperam 40 de Chakra ao lançar a Esotérica.",
+          "translation": "己方小队内的木叶<font color=\"#4dc831\">忍者及非忍者单位</font>提升25%攻击和忍术，且释放奥义时恢复40点查克拉。"
+        }
+      },
+      "21021706": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font> e a danos puramente Taijutsu. Além disso, quando sofre um ataque o Crítico do atacante diminui em 30% até o fim da rodada (não acumula).",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>，并免疫纯体术伤害。且自身受到攻击时降低攻击方30%暴击，持续至回合末（不可叠加）。"
+        }
+      },
+      "21021707": {
+        "name": {
+          "source": "Susano'o: Dança das Espadas Ardentes",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 10 inimigos, causando <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Caso haja outros ninjas Uchiha na equipe, ganha 1 ataque comum a mais.",
+          "translation": "对敌阵营至多10体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。小队内存在其他宇智波一族忍者时，再获得1次额外普攻。"
+        }
+      },
+      "21021708": {
+        "name": {
+          "source": "Arte Ninja: Ataques",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 10 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Também ganha 1 ataque comum extra.",
+          "translation": "对敌阵营至多10体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。额外获得1次普攻。"
+        }
+      },
+      "21031701": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +30% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成提升30%的必中伤害，且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21031702": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +30% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成提升30%的必中伤害，且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21031703": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano +30% na certa e com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成提升30%的必中伤害，且大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21031704": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causando dano +10%, <font color=\"#4dc831\">Voo</font> e 3 rodadas de <font color=\"#4dc831\">Chamas</font>, com Crítico na certa. Pode ser lançado até 2 vezes por rodada.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成提升10%的伤害和<font color=\"#4dc831\">大浮空</font>，以及持续3回合的<font color=\"#4dc831\">点燃</font>，必定暴击。每回合至多触发2次。"
+        }
+      },
+      "21031705": {
+        "name": {
+          "source": "Aliança da Folha",
+          "translation": "木叶联合"
+        },
+        "desc": {
+          "source": "Companheiros da folha ganham 25% de Ataque e Ninjutsu e recuperam 40 de Chakra ao lançar a Esotérica, você recupera 20% da Vida.",
+          "translation": "己方小队内的木叶<font color=\"#4dc831\">忍者及非忍者单位</font>提升25%攻击和忍术，且释放奥义时恢复40点查克拉并回复自身20%的最大生命。"
+        }
+      },
+      "21031706": {
+        "name": {
+          "source": "Susano'o: Armadura",
+          "translation": "须佐能乎·霸体"
+        },
+        "desc": {
+          "source": "Imunidade a <font color=\"#4dc831\">Flutuação</font>, <font color=\"#4dc831\">Voo</font>, <font color=\"#4dc831\">Repelimento</font> e <font color=\"#4dc831\">Queda</font> e a danos puramente Taijutsu. Além disso, quando sofre um ataque o Crítico do atacante diminui em 50% até o fim da rodada (não acumula).",
+          "translation": "免疫<font color=\"#4dc831\">小浮空</font>、<font color=\"#4dc831\">大浮空</font>、<font color=\"#4dc831\">击退</font>和<font color=\"#4dc831\">倒地</font>，并免疫纯体术伤害。且自身受到攻击时降低攻击方50%暴击，持续至回合末（不可叠加）。"
+        }
+      },
+      "21031707": {
+        "name": {
+          "source": "Susano'o: Dança das Espadas Ardentes",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 12 inimigos, causando <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Caso haja outros ninjas Uchiha na equipe, ganha 2 ataque comum a mais.",
+          "translation": "对敌阵营至多12体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。小队内存在其他宇智波一族忍者时，再获得2次额外普攻。"
+        }
+      },
+      "21031708": {
+        "name": {
+          "source": "Arte Ninja: Ataques",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 12 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Também ganha 2 ataques comuns extra.",
+          "translation": "对敌阵营至多12体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。额外获得2次普攻。"
+        }
+      },
+      "21041701": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano -30%, também causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> a 1 inimigo até o fim da rodada e tem chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成降低30%的伤害，并对其中1个目标<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21041702": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano -30%, também causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> a 1 inimigo até o fim da rodada e tem chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成降低30%的伤害，并对其中1个目标<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21041703": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano -30%, também causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> a 1 inimigo até o fim da rodada e tem chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成降低30%的伤害，并对其中1个目标<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21041704": {
+        "name": {
+          "source": "Yasaka Magatama",
+          "translation": "八尺琼勾玉"
+        },
+        "desc": {
+          "source": "Persegue inimigos com <font color=\"#4dc831\">Queda</font>, causando dano -30%, <font color=\"#4dc831\">Fraqueza</font> até o fim da rodada e <font color=\"#4dc831\">Voo</font>.",
+          "translation": "<font color=\"#4dc831\">追打倒地</font>的敌人，造成降低30%的伤害、<font color=\"#4dc831\">大浮空</font>和持续至回合末的<font color=\"#4dc831\">虚弱</font>。"
+        }
+      },
+      "21041705": {
+        "name": {
+          "source": "Aliança da Folha",
+          "translation": "木叶联合"
+        },
+        "desc": {
+          "source": "Companheiros da folha ganham 25% de Ataque e Ninjutsu e recuperam 10 de Chakra ao lançar Perseguições.",
+          "translation": "己方小队内的木叶<font color=\"#4dc831\">忍者及非忍者单位</font>提升25%攻击和忍术，且使用追打时恢复10点查克拉。"
+        }
+      },
+      "21041707": {
+        "name": {
+          "source": "Susano'o: Dança das Espadas Ardentes",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 7 inimigos, causando <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Caso haja outros ninjas Uchiha na equipe, ganha 1 ataque comum a mais.",
+          "translation": "对敌阵营至多7体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。小队内存在其他宇智波一族忍者时，再获得1次额外普攻。"
+        }
+      },
+      "21041708": {
+        "name": {
+          "source": "Arte Ninja: Ataques",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 7 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Também ganha 1 ataque comum extra.",
+          "translation": "对敌阵营至多7体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。额外获得1次普攻。"
+        }
+      },
+      "21051701": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano -30%, também causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e tem chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成降低30%的伤害，并造成<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21051702": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano -30%, também causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e tem chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成降低30%的伤害，并造成<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21051703": {
+        "name": {
+          "source": "Susano'o: Lâmina curva",
+          "translation": "须佐能乎·曲刃"
+        },
+        "desc": {
+          "source": "Ataca a linha de inimigos à frente, causando dano -30%, também causa <font color=\"#4dc831\">Supressão de Imunidade a Perseguição</font> até o fim da rodada e tem chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击正面一横行的敌人，造成降低30%的伤害，并造成<font color=\"#4dc831\">压制追打状态免疫</font>至回合结束，一定概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21051705": {
+        "name": {
+          "source": "Aliança da Folha",
+          "translation": "木叶联合"
+        },
+        "desc": {
+          "source": "Companheiros da folha ganham 25% de Ataque e Ninjutsu e recuperam 10 de Chakra ao lançar Perseguições, você recupera 10% da Vida.",
+          "translation": "己方小队内的木叶<font color=\"#4dc831\">忍者及非忍者单位</font>提升25%攻击和忍术，且使用追打时恢复10点查克拉并回复自身10%的最大生命。"
+        }
+      },
+      "21051707": {
+        "name": {
+          "source": "Susano'o: Dança das Espadas Ardentes",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 9 inimigos, causando <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Caso haja outros ninjas Uchiha na equipe, ganha 1 ataque comum a mais.",
+          "translation": "对敌阵营至多9体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。小队内存在其他宇智波一族忍者时，再获得1次额外普攻。"
+        }
+      },
+      "21051708": {
+        "name": {
+          "source": "Arte Ninja: Ataques",
+          "translation": "须佐能乎·二刀炎舞"
+        },
+        "desc": {
+          "source": "Causa dano e <font color=\"#4dc831\">Chamas</font> a até 9 inimigos e <font color=\"#4dc831\">Queda</font> ao inimigo escolhido. Também ganha 1 ataque comum extra.",
+          "translation": "对敌阵营至多9体造成伤害并附带<font color=\"#4dc831\">点燃</font>，选定敌人附带<font color=\"#4dc831\">倒地</font>。额外获得1次普攻。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "18": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 1 rodada.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续1回合。"
+        }
+      },
+      "20": {
+        "keys": {
+          "source": "Chamas",
+          "translation": "点燃"
+        },
+        "desc": {
+          "source": "Status negativo. Recebe dano ao fim da rodada sob este status e não pode ser curado por 3 rodadas.",
+          "translation": "不良状态，此状态下回合结束时受到伤害，且无法被治疗，持续3回合。"
+        }
+      },
+      "50": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda].",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态。"
+        }
+      },
+      "51": {
+        "keys": {
+          "source": "Supressão de Imunidade a Perseguição",
+          "translation": "压制追打状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Perseguição] será desativada, e o personagem poderá sofrer os status de [Flutuação], [Voo], [Repelimento] e [Queda]. O efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫追打状态]的能力，会被造成[小浮空]、[大浮空]、[击退]及[倒地]状态，持续至回合结束。"
+        }
+      },
+      "56": {
+        "keys": {
+          "source": "Prisão Celestial",
+          "translation": "天牢"
+        },
+        "desc": {
+          "source": "Status negativo, o ninja recebe dano ao lançar Esotérica por 3 rodadas.",
+          "translation": "不良状态，此状态下使用奥义时会扣除一定生命，持续3回合。"
+        }
+      },
+      "65": {
+        "keys": {
+          "source": "Fraqueza",
+          "translation": "虚弱"
+        },
+        "desc": {
+          "source": "Status negativo. O Ataque e Ninjutsu do ninja serão reduzidos a [75%] do valor original até o fim da rodada.",
+          "translation": "不良状态，此状态下的攻击和忍术属性将被压制到只有面板数值的[75%]，持续至本回合结束。"
+        }
+      }
+    }
+  }
+}

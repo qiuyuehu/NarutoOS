@@ -1,0 +1,165 @@
+{
+  "id": "naruto-ninja-target-38-zh-CN-v1",
+  "rootId": "11011621",
+  "ninjaInfo": {
+    "class": "NinjaInfoCFG",
+    "rows": {
+      "11011621": {
+        "name": {
+          "source": "Zetsu Negro",
+          "translation": "黑绝"
+        }
+      }
+    }
+  },
+  "skills": {
+    "class": "SkillCFG",
+    "rows": {
+      "21011621": {
+        "name": {
+          "source": "Estilo Madeira: Empalamento",
+          "translation": "木遁·刺击"
+        },
+        "desc": {
+          "source": "Ataca inimigos aleatórios e causa dano de Terra e Água, absorvendo <font color=\"#4dc831\">20</font> de Chakra do alvo, com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌阵营随机敌人造成<font color=\"#4dc831\">土</font>、<font color=\"#4dc831\">水</font>属性伤害并吸收<font color=\"#4dc831\">20</font>点查克拉，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21011622": {
+        "name": {
+          "source": "Estilo Madeira: Empalamento",
+          "translation": "木遁·刺击"
+        },
+        "desc": {
+          "source": "Ataca inimigos aleatórios e causa dano de Terra e Água, absorvendo <font color=\"#4dc831\">20</font> de Chakra do alvo, com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌阵营随机敌人造成<font color=\"#4dc831\">土</font>、<font color=\"#4dc831\">水</font>属性伤害并吸收<font color=\"#4dc831\">20</font>点查克拉，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21011623": {
+        "name": {
+          "source": "Estilo Madeira: Empalamento",
+          "translation": "木遁·刺击"
+        },
+        "desc": {
+          "source": "Ataca inimigos aleatórios e causa dano de Terra e Água, absorvendo <font color=\"#4dc831\">20</font> de Chakra do alvo, com grande chance de causar <font color=\"#4dc831\">Queda</font>.",
+          "translation": "攻击敌阵营随机敌人造成<font color=\"#4dc831\">土</font>、<font color=\"#4dc831\">水</font>属性伤害并吸收<font color=\"#4dc831\">20</font>点查克拉，大概率造成<font color=\"#4dc831\">倒地</font>。"
+        }
+      },
+      "21011624": {
+        "name": {
+          "source": "Estilo Madeira: Ataque de Raízes de Árvore",
+          "translation": "木遁·树根击"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com Combo de 30</font> Causa dano de Terra e Água e <font color=\"#4dc831\">Imobilidade</font> a 2 inimigos e <font color=\"#4dc831\">Repelimento</font> a 1. Caso seu Chakra esteja abaixo de <font color=\"#4dc831\">40</font>, também dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">Status positivos</font> do alvo. Caso seu Chakra esteja abaixo de 80, também reduz seu <font color=\"#4dc831\">Resfriamento</font> em 1.",
+          "translation": "至少30连击时触发，对敌小队2体造成土、水属性伤害和<font color=\"#4dc831\">定身</font>，并对1体造成<font color=\"#4dc831\">击退</font>。自身查克拉低于<font color=\"#4dc831\">40</font>点时，额外驱散目标全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>；自身查克拉低于80点时，额外降低自身1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      },
+      "21011625": {
+        "name": {
+          "source": "Jutsu de Ressuscitação de Esporos",
+          "translation": "孢子再生术"
+        },
+        "desc": {
+          "source": "Ressuscita na rodada após sua morte com <font color=\"#4dc831\">15%</font> de Vida.",
+          "translation": "黑绝从战败的回合起，下个回合开始时将复活，拥有<font color=\"#4dc831\">15%</font>的血量。"
+        }
+      },
+      "21011626": {
+        "name": {
+          "source": "Relatório de Inteligência",
+          "translation": "情报传递"
+        },
+        "desc": {
+          "source": "Quando Zetsu Negro está vivo, companheiros da <font color=\"#4dc831\">Akatsuki</font> causam <font color=\"#4dc831\">30%</font> a mais de dano a alvo com <font color=\"#4dc831\">Imobilidade</font>.",
+          "translation": "黑绝存活时，己方<font color=\"#4dc831\">晓组织</font>忍者对处于<font color=\"#4dc831\">定身</font>的目标造成的伤害提升<font color=\"#4dc831\">30%</font>。"
+        }
+      },
+      "21011627": {
+        "name": {
+          "source": "Estilo Madeira: Ataque de Raízes de Árvore",
+          "translation": "木遁·树根缚"
+        },
+        "desc": {
+          "source": "Causa dano de Terra e Água <font color=\"#4dc831\">na certa</font> ao inimigo selecionado e absorve todo o seu Chakra. Após isso, causa <font color=\"#4dc831\">Imobilidade</font> e <font color=\"#4dc831\">Supressão de Imunidade a Status negativos</font> até o fim da rodada. Caso um alvo seja <font color=\"#4dc831\">Jinchuuriki</font>, causa <font color=\"#4dc831\">Imobilidade</font> na certa, reduz o dano de sua <font color=\"#4dc831\">Esotérica</font> em 40% e impede que receba cura até o fim da rodada.",
+          "translation": "对选定目标造成土、水属性的<font color=\"#4dc831\">必中</font>伤害并吸取其全部查克拉，随后造成<font color=\"#4dc831\">定身</font>及<font color=\"#4dc831\">压制不良状态免疫</font>，持续至本回合结束。若目标为<font color=\"#4dc831\">人柱力</font>，则造成必定成功的定身，降低其<font color=\"#4dc831\">奥义</font>伤害40%，并禁止其受到治疗，持续至本回合结束。"
+        }
+      },
+      "21011628": {
+        "name": {
+          "source": "Estilo Madeira: Ataque de Raízes de Árvore",
+          "translation": "木遁·树根缚"
+        },
+        "desc": {
+          "source": "Causa <font color=\"#4dc831\">Imobilidade</font> na certa, reduz o dano de sua <font color=\"#4dc831\">Esotérica</font> em 40% e impede que receba <font color=\"#4dc831\">cura</font> até o fim da rodada.",
+          "translation": "对选定目标造成<font color=\"#4dc831\">必定成功</font>的<font color=\"#4dc831\">定身</font>，并降低<font color=\"#4dc831\">40%</font>的<font color=\"#4dc831\">奥义伤害</font>，且无法接受<font color=\"#4dc831\">治疗</font>，持续至本回合结束。"
+        }
+      },
+      "21211624": {
+        "name": {
+          "source": "Estilo Madeira: Ataque de Raízes de Árvore",
+          "translation": "木遁·树根击"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com Combo de 30</font> Causa dano de Terra e Água e <font color=\"#4dc831\">Imobilidade</font> a 2 inimigos, dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">status positivos</font> e causa <font color=\"#4dc831\">Repelimento</font> a 1 inimigo.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对小队随机<font color=\"#4dc831\">2</font>体忍者造成<font color=\"#4dc831\">土</font>、<font color=\"#4dc831\">水</font>属性伤害及<font color=\"#4dc831\">定身</font>，并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>，随机1体造成<font color=\"#4dc831\">击退</font>。"
+        }
+      },
+      "21311624": {
+        "name": {
+          "source": "Estilo Madeira: Ataque de Raízes de Árvore",
+          "translation": "木遁·树根击"
+        },
+        "desc": {
+          "source": "<font color=\"#4dc831\">Lançado com Combo de 30</font> Causa dano de Terra e Água e <font color=\"#4dc831\">Imobilidade</font> a 2 inimigos, dispersa todos os <font color=\"#4dc831\">Escudos</font> e <font color=\"#4dc831\">status positivos</font>, causa <font color=\"#4dc831\">Repelimento</font> a 1 inimigo e reduz seu <font color=\"#4dc831\">Resfriamento</font> em 1.",
+          "translation": "<font color=\"#4dc831\">至少30连击时触发</font>，对小队随机<font color=\"#4dc831\">2</font>体忍者造成<font color=\"#4dc831\">土</font>、<font color=\"#4dc831\">水</font>属性伤害及<font color=\"#4dc831\">定身</font>，并驱散全部<font color=\"#4dc831\">护盾</font>及<font color=\"#4dc831\">时效增益</font>，随机1体造成<font color=\"#4dc831\">击退</font>且降低黑绝1回合<font color=\"#4dc831\">奥义冷却</font>。"
+        }
+      }
+    }
+  },
+  "skillDetails": {
+    "class": "SkillKeyDescCFG",
+    "rows": {
+      "1": {
+        "keys": {
+          "source": "Imobilidade",
+          "translation": "定身"
+        },
+        "desc": {
+          "source": "Status negativo. Não se pode agir sob este status por 1 rodada.",
+          "translation": "不良状态，此状态下无法行动，持续1回合。"
+        }
+      },
+      "45": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] é desativada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力。"
+        }
+      },
+      "46": {
+        "keys": {
+          "source": "Supressão de Imunidade a Status negativos",
+          "translation": "压制不良状态免疫"
+        },
+        "desc": {
+          "source": "Neste status, a habilidade de [Imunidade a Status negativos] será desativada, e o efeito dura até o final da rodada.",
+          "translation": "此状态下将失去[免疫不良状态]的能力，持续至回合结束。"
+        }
+      },
+      "56": {
+        "keys": {
+          "source": "Prisão Celestial",
+          "translation": "天牢"
+        },
+        "desc": {
+          "source": "Status negativo, o ninja recebe dano ao lançar Esotérica por 3 rodadas.",
+          "translation": "不良状态，此状态下使用奥义时会扣除一定生命，持续3回合。"
+        }
+      }
+    }
+  }
+}

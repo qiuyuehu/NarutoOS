@@ -5,7 +5,7 @@ const { app, BrowserWindow } = require('electron');
 
 const root = path.resolve(__dirname, '../..');
 const plugin = path.join(root, 'runtime/flash-34/PepperFlashPlayer.plugin/Contents/MacOS/PepperFlashPlayer');
-app.setPath('userData', path.join(path.dirname(process.env.DAILY_STRONG_FIXTURE_SWF), 'profile'));
+app.setPath('userData', fs.mkdtempSync(path.join(path.dirname(process.env.DAILY_STRONG_FIXTURE_SWF), 'profile-')));
 app.commandLine.appendSwitch('ppapi-flash-path', plugin);
 app.commandLine.appendSwitch('ppapi-flash-version', '34.0.0.384');
 app.commandLine.appendSwitch('disable-background-networking');
@@ -395,6 +395,72 @@ app.whenReady().then(async () => {
       } while (Date.now() < deadline);
       throw Error('Strong fixture did not reach expected state: ' + JSON.stringify(current));
     };
+
+    const selectRole = (action, region = 'cn', role = 0) => win.webContents.executeJavaScript(
+      `document.getElementById('strong').selectRole(${JSON.stringify(action)},${JSON.stringify(region)},${role})`);
+    const runRole = async (region, role) => {
+      await selectRole('open', region, role);
+      await selectRole('run');
+    };
+    const finishRoleFight = async expectedStarts => {
+      await waitStrong(current => current.fighting && current.startClicks === expectedStarts);
+      await strongCall('result', 'win');
+      const current = await waitStrong(current => !current.assistantRunning);
+      assert.equal(current.panel, null, 'the settlement panels closed');
+    };
+    const assertRoleComplete = async (region, role, starts) => {
+      await selectRole('open', region, role);
+      assert.match(await selectRole('run'), /本窗口已完成 1\/1/, `${region} role ${role} reuses its completed settlement`);
+      const current = await strongCall('snapshot');
+      assert.equal(current.startClicks, starts);
+      assert.equal(current.assistantRunning, false);
+    };
+
+    await runRole('cn', 0);
+    await finishRoleFight(1);
+    await selectRole('open', 'cn', 0);
+    await selectRole('close');
+    await assertRoleComplete('cn', 0, 1);
+    await selectRole('rebuild');
+    await assertRoleComplete('cn', 0, 1);
+    await runRole('cn', 1);
+    await finishRoleFight(2);
+    await assertRoleComplete('cn', 0, 2);
+    console.log('PASS CN Strong progress survives closing the panel and rebuilding the HUD, and follows the selected role');
+
+    // The same numeric identity in BR still starts its own fight.
+    await runRole('br', 0);
+    await waitStrong(current => current.fighting && current.startClicks === 3);
+    state = await strongCall('snapshot');
+    const scoreClicks = state.scoreClicks;
+    const scoreRequests = state.eventOrder.filter(event => event === 'score.request').length;
+    await strongCall('delayScore', 'on');
+    await strongCall('result', 'win');
+    state = await waitStrong(current => current.eventOrder.filter(event => event === 'score.request').length > scoreRequests);
+    assert.equal(state.assistantRunning, true, 'the old HUD has not completed while the score panel is pending');
+    await selectRole('rebuild');
+    await strongCall('scorePanel');
+    await wait(500);
+    state = await strongCall('snapshot');
+    assert.equal(state.scoreClicks, scoreClicks, 'the removed HUD ignores the late score panel');
+    assert.equal(state.assistantRunning, false);
+    await runRole('br', 0);
+    state = await waitStrong(current => !current.assistantRunning);
+    assert.equal(state.startClicks, 3, 'pending settlement does not start another battle');
+    assert.equal(state.scoreClicks, scoreClicks + 1, 'only the new HUD closes the late score panel');
+    assert.equal(state.panel, null);
+    await assertRoleComplete('br', 0, 3);
+    await strongCall('delayScore', 'off');
+    console.log('PASS BR Strong has separate progress and resumes its pending settlement after a HUD rebuild');
+
+    // An unavailable identity uses temporary progress before a real role appears.
+    await runRole('cn', -1);
+    await finishRoleFight(4);
+    await runRole('cn', 2);
+    await finishRoleFight(5);
+    await assertRoleComplete('cn', 0, 5);
+    await selectRole('rebuild');
+    console.log('PASS temporary Strong progress stays out of identified roles');
 
     await strongCall('sequenceClaimLate');
     state = await waitStrong(current => current.eventOrder.includes('quiz.closed'));

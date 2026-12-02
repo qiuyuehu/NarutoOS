@@ -29,7 +29,7 @@ export class GameSessions {
   constructor(private window: BrowserWindow, private changed: () => void, private report: (message: string) => void,
     private entry = ENTRY_URL, private direct = false, private loginSessions?: LoginSessions,
     private diagnostic: (code: string) => void = () => {},
-    private prepareGame?: (contents: Electron.WebContents) => Promise<void>) {}
+    private prepareGame?: (contents: Electron.WebContents, tab: GameTab) => Promise<void>) {}
   create(saved: SavedTab, entry?: string, preparedProfile?: LoginProfile, profileSlot?: number) {
     const inspectOnStart = this.inspectNextGame;
     this.inspectNextGame = false;
@@ -200,7 +200,7 @@ export class GameSessions {
       // Resource overrides are matched by exact URL, so one bridge can serve both
       // regions: the development probe, the localization pack, and the assist
       // manager each only replace resources they registered for the live build.
-      if (this.prepareGame) void this.prepareGame(contents).then(load).catch(() => {
+      if (this.prepareGame) void this.prepareGame(contents, tab).then(load).catch(() => {
         if (!contents.isDestroyed()) { update('failed'); this.report(msg('ui.resource_bridge_initialization_failed')); }
       });
       else load();
