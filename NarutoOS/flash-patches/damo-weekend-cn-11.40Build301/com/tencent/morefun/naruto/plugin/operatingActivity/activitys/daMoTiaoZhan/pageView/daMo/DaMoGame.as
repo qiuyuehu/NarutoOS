@@ -4,7 +4,9 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
    import flash.display.Sprite;
    import flash.events.Event;
    import flash.events.MouseEvent;
+   import flash.events.TimerEvent;
    import flash.geom.Point;
+   import flash.utils.Timer;
    import flash.utils.getTimer;
 
    public class DaMoGame
@@ -46,7 +48,13 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
 
       private var _assistActive:Boolean = false;
 
-      private var _assistStartedAt:int = 0;
+      private const _assistDeadline:Timer = new Timer(60000,1);
+
+      private const _awardDeadline:Timer = new Timer(60000,1);
+
+      private var _pendingAwards:int = 0;
+
+      private var _awardReplyMissing:Boolean = false;
 
       private var applyStart:Function;
 
@@ -66,6 +74,8 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
          this.applyAward = param3;
          this.onGameOver = param4;
          this.onAssistStatus = param5;
+         this._assistDeadline.addEventListener(TimerEvent.TIMER_COMPLETE,this.onAssistTimeout);
+         this._awardDeadline.addEventListener(TimerEvent.TIMER_COMPLETE,this.onAwardTimeout);
          this.initUI();
       }
 
@@ -75,8 +85,9 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
          {
             return false;
          }
-         this._assistStartedAt = getTimer();
          this._assistActive = true;
+         this._assistDeadline.reset();
+         this._assistDeadline.start();
          if(this.onAssistStatus != null)
          {
             this.onAssistStatus("round-started",this._hitCount);
@@ -101,6 +112,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
             return;
          }
          this._assistActive = false;
+         this._assistDeadline.stop();
          if(this.onAssistStatus != null)
          {
             this.onAssistStatus(param1,this._hitCount);
@@ -110,6 +122,51 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
       public function cancelAssist() : void
       {
          this.finishAssist("cancelled");
+      }
+
+      private function onAssistTimeout(event:TimerEvent) : void
+      {
+         this.finishAssist("timeout");
+      }
+
+      private function sendNextAward() : void
+      {
+         this._awardDeadline.reset();
+         this._awardDeadline.start();
+         this.applyAward();
+      }
+
+      private function onAwardTimeout(event:TimerEvent) : void
+      {
+         this._pendingAwards = 0;
+         this._awardReplyMissing = true;
+         this.finishAssist("award-timeout");
+         this.roundEnd();
+      }
+
+      public function onAwardResult(success:Boolean) : void
+      {
+         this._awardReplyMissing = false;
+         this._awardDeadline.stop();
+         if(this._pendingAwards == 0)
+         {
+            return;
+         }
+         if(!success)
+         {
+            this._pendingAwards = 0;
+            this.finishAssist("award-failed");
+            return;
+         }
+         --this._pendingAwards;
+         if(this._pendingAwards > 0)
+         {
+            this.sendNextAward();
+         }
+         else if(this._hitCount >= 6)
+         {
+            this.finishAssist("round-complete");
+         }
       }
 
       private function getAssistPoint() : Point
@@ -133,13 +190,8 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
       {
          var point:Point = null;
          var previousHitCount:int = 0;
-         if(!this._assistActive)
+         if(!this._assistActive || this._pendingAwards > 0)
          {
-            return;
-         }
-         if(getTimer() - this._assistStartedAt > 60000)
-         {
-            this.finishAssist("timeout");
             return;
          }
          if(!this._progress.isPerfect())
@@ -159,7 +211,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
             this.finishAssist("missed-target");
             return;
          }
-         if(this._hitCount >= 6)
+         if(this._hitCount >= 6 && this._pendingAwards == 0)
          {
             this.finishAssist("round-complete");
          }
@@ -186,6 +238,8 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
          this._fristMC.removeEventListener(MouseEvent.CLICK,this.onClickFrist);
          this.view["btn_start"].removeEventListener(MouseEvent.CLICK,this.onClickStart);
          this.stop();
+         this._assistDeadline.removeEventListener(TimerEvent.TIMER_COMPLETE,this.onAssistTimeout);
+         this._awardDeadline.removeEventListener(TimerEvent.TIMER_COMPLETE,this.onAwardTimeout);
          var _loc1_:int = 0;
          while(_loc1_ < this._cylinders.length)
          {
@@ -234,6 +288,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
          this._isGameOver = false;
          this._timestamp = getTimer();
          this._hitCount = 0;
+         this._pendingAwards = 0;
          this.view.addEventListener(Event.ENTER_FRAME,this.onLoop);
       }
 
@@ -241,6 +296,12 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
       {
          this.cancelFrist();
          this.finishAssist("interrupted");
+         this._awardDeadline.stop();
+         if(this._pendingAwards > 0)
+         {
+            this._awardReplyMissing = true;
+         }
+         this._pendingAwards = 0;
          this._isStart = false;
          this._isGameOver = false;
          this._hammer.enabled = false;
@@ -285,7 +346,12 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
          this._timestamp = _loc2_;
          this._time += _loc3_;
          this._direction = this._hammer.localPoint.x < this.view["container_cylinder"].x ? 1 : -1;
-         this._progress.render(_loc2_,_loc3_,this._time);
+         // Award replies share the game's one-shot callback. Do not prepare the
+         // next assisted hit until the preceding request has returned.
+         if(!this._assistActive || this._pendingAwards == 0)
+         {
+            this._progress.render(_loc2_,_loc3_,this._time,this._assistActive);
+         }
          this.updateCylinders(_loc3_);
          this.updateLight();
          this.runAssistFrame();
@@ -304,7 +370,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
             }
             _loc5_--;
          }
-         if(this._hitCount >= 6)
+         if(this._hitCount >= 6 && this._pendingAwards == 0)
          {
             this.roundEnd();
          }
@@ -353,7 +419,14 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
 
       protected function onClickStart(param1:MouseEvent) : void
       {
-         if(this.applyStart != null)
+         if(this._awardReplyMissing)
+         {
+            if(this.onAssistStatus != null)
+            {
+               this.onAssistStatus("award-timeout",this._hitCount);
+            }
+         }
+         else if(this._pendingAwards == 0 && this.applyStart != null)
          {
             this.applyStart();
          }
@@ -439,6 +512,10 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
       {
          var _loc4_:CylinderView = null;
          var _loc5_:CylinderView = null;
+         if(this._assistActive && this._pendingAwards > 0)
+         {
+            return;
+         }
          var _loc2_:int = this._progress.getScore();
          if(_loc2_ == -1)
          {
@@ -479,7 +556,11 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
                this._curHitCyl.topCylinder = this._curHitCyl.bottomCylinder = null;
                if(this.applyAward != null)
                {
-                  this.applyAward();
+                  ++this._pendingAwards;
+                  if(this._pendingAwards == 1)
+                  {
+                     this.sendNextAward();
+                  }
                }
                this.showEffect(4,this._direction);
                this._progress.small();

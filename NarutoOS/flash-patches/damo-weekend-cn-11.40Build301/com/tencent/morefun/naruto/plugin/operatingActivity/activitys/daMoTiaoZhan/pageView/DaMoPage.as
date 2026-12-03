@@ -4,6 +4,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
    import bag.utils.BagUtils;
    import base.NarutoAPI;
    import base.ProtocalUtil;
+   import cardPackage.command.ShowChargeBoxCommand;
    import com.tencent.morefun.naruto.plugin.exui.item.ItemIcon;
    import com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZhan.DaMoTiaoZhanView;
    import com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZhan.pageView.daMo.DaMoGame;
@@ -19,6 +20,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
    import naruto.component.controls.ButtonNormalBlue;
    import plugin.operatingActivity.daMoTiaoZhan.HelpUI;
    import plugin.operatingActivity.daMoTiaoZhan.Number23;
+   import server.SocketProtocol;
    import serverProto.activity.ProtoAwardPackageBox;
    import serverProto.activity.ProtoDharmaHitRsp;
    import serverProto.inc.EmptyMessage;
@@ -125,6 +127,10 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
       private function onAssistStatus(param1:String, param2:int) : void
       {
          this.updateAssistButton();
+         if(param1 == "award-timeout")
+         {
+            GameTip.show("达摩奖励回包超时，请重新进入游戏后再试。");
+         }
       }
 
       public function onReturn() : void
@@ -221,17 +227,38 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
       private function applyAward() : void
       {
          this._awardGeneration = this._generation;
-         ProtocalUtil.instance.sendMessageAndRsp(ProtocolCmdDef.CMD_ACTIVITY_DHARMA_HIT_AWARD,new EmptyMessage(),ProtoDharmaHitRsp,this.onAwardS2C,null,false);
+         // Inspect the native envelope so error replies also release the pending hit.
+         ProtocalUtil.instance.sendMessageAndRsp(ProtocolCmdDef.CMD_ACTIVITY_DHARMA_HIT_AWARD,new EmptyMessage(),ProtoDharmaHitRsp,this.onAwardS2C,null,false,2);
       }
 
-      private function onAwardS2C(param1:ProtoDharmaHitRsp) : void
+      private function onAwardS2C(response:SocketProtocol) : void
       {
-         if(this._destroyed || !this.view || !this.view.visible || this._awardGeneration != this._generation)
+         if(this._destroyed || this.game == null)
          {
             return;
          }
+         if(!this.view || !this.view.visible || this._awardGeneration != this._generation)
+         {
+            this.game.onAwardResult(false);
+            return;
+         }
+         if(response != null && response.error != 0)
+         {
+            this.game.onAwardResult(false);
+            if(response.error == -7)
+            {
+               new ShowChargeBoxCommand().call();
+            }
+            else
+            {
+               GameTip.show(response.errorStr);
+            }
+            return;
+         }
+         var param1:ProtoDharmaHitRsp = response == null ? null : response.serverMessage as ProtoDharmaHitRsp;
          var _loc2_:Point = null;
-         if(Boolean(param1) && Boolean(param1.ret) && param1.ret.code == 0)
+         var success:Boolean = Boolean(param1) && Boolean(param1.ret) && param1.ret.code == 0;
+         if(success)
          {
             this._openUIRsp = param1;
             this.updateView();
@@ -239,6 +266,7 @@ package com.tencent.morefun.naruto.plugin.operatingActivity.activitys.daMoTiaoZh
             _loc2_ = this.view.localToGlobal(_loc2_);
             NarutoAPI.showAward(param1.award,_loc2_);
          }
+         this.game.onAwardResult(success);
       }
 
       private function gameOver() : void
