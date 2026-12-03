@@ -94,8 +94,8 @@
           "region": "br",
           "build": "PT_NarutoAlpha9.41Build300",
           "url": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.41Build300/flash/operatingActivity/OperatingActivityPlugin.swf",
-          "file": "damo/br/OperatingActivityPlugin.swf",
-          "sha256": "7dc43a828798a8ce3f467ef09ad1fb3b4853753c43520a76298b7378dffc14aa",
+          "file": "damo/br/PT_NarutoAlpha9.41Build300/f6b0767c96c982a868a0ab1b9340f92ba62facf98b25a210cc3437b688b0a82a.swf",
+          "sha256": "f6b0767c96c982a868a0ab1b9340f92ba62facf98b25a210cc3437b688b0a82a",
           "baseSha256": "d7aa49d475e716f950c7f568d78c026bfb26ecd18635222f0b2a6a255607d65a",
           "contentType": "application/x-shockwave-flash"
         },
@@ -103,8 +103,8 @@
           "region": "br",
           "build": "PT_NarutoAlpha9.43Build300",
           "url": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.43Build300/flash/operatingActivity/OperatingActivityPlugin.swf",
-          "file": "damo/br/PT_NarutoAlpha9.43Build300/8f579cd1f8a963f7e7ae640411effb5f9d8a534d7510766cb8705f3dd12b85de.swf",
-          "sha256": "8f579cd1f8a963f7e7ae640411effb5f9d8a534d7510766cb8705f3dd12b85de",
+          "file": "damo/br/PT_NarutoAlpha9.43Build300/c949d06313a413954d789500bd6b8642f28a7c29bab3f503227fe21f7ec16e57.swf",
+          "sha256": "c949d06313a413954d789500bd6b8642f28a7c29bab3f503227fe21f7ec16e57",
           "baseSha256": "48563b84ba016b38ce7a1fa7f8f14889bd35ad98caf685bb665dc6164aad9d9c",
           "contentType": "application/x-shockwave-flash"
         }

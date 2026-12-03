@@ -28,30 +28,189 @@ function method(source, name) {
   throw new Error(`Unclosed AS3 method ${name}`);
 }
 
-function gameHarness(source) {
-  const snippets = ['assistCompleteRound', 'isAssistActive', 'isGameOver', 'finishAssist', 'cancelAssist', 'getAssistPoint', 'runAssistFrame']
-    .map(name => method(source, name))
+function methods(source, names) {
+  return names.map(name => method(source, name))
     .map(text => text.replace(/\b(?:public|private|protected) function get /g, 'get ')
       .replace(/\b(?:public|private|protected) function /g, '')
       .replace(/for each\((\w+) in ([^)]+)\)/g, 'for ($1 of $2)'));
+}
+
+function compile(code, globals = {}) {
+  const translated = ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2020 }, reportDiagnostics: true });
+  assert.equal(translated.diagnostics.length, 0, translated.diagnostics.map(d => d.messageText + ' near ' + code.slice(Math.max(0, d.start - 35), d.start + 50)).join('\n'));
+  return vm.runInNewContext(translated.outputText, globals);
+}
+
+function gameHarness(source, nativeHits = false) {
+  const names = ['assistCompleteRound', 'isAssistActive', 'isGameOver', 'finishAssist', 'cancelAssist', 'getAssistPoint', 'runAssistFrame'];
+  if (nativeHits) names.push('onLoop', 'onHammerHit', 'onAwardResult', 'onAssistTimeout',
+    'sendNextAward', 'onAwardTimeout', 'onClickStart');
+  const snippets = methods(source, names);
   const code = `
     type Boolean = boolean; type int = number; type CylinderView = any;
     class Point { constructor(x, y) { this.x = x; this.y = y; } }
     class Harness {
       _isStart = true; _isGameOver = false; _assistActive = false; _assistStartedAt = 0;
-      _hitCount = 3; _progress = { isPerfect: () => true }; _hammer = { globalPoint: { x: 12 } };
+      _hitCount = 3; _progress = { isPerfect: () => true };
       _cylinders = [{ floor: 1, topGlobal: { y: 6 }, bottomGlobal: { y: 20 } }];
+      _pendingAwards = 0; _time = 0; _timestamp = 1000;
+      _assistDeadline = { started: false, reset() {}, start() { this.started = true; }, stop() { this.started = false; } };
+      _awardDeadline = { ...this._assistDeadline }; _awardReplyMissing = false;
+      view = { container_cylinder: { x: 100 } }; _hammer = { globalPoint: { x: 12 }, localPoint: { x: 12 } };
       hits = []; statuses = [];
       onAssistStatus(status, hits) { this.statuses.push([status, hits]); }
-      onHammerHit(point) { this.hits.push(point); this._hitCount++; }
+      ${nativeHits ? `
+      updateCylinders() {}
+      updateLight() {}
+      showEffect() {}
+      showHitLight() {}
+      moveAllTop() {}
+      roundEnd() { this._isGameOver = true; }
+      ` : 'onHammerHit(point) { this.hits.push(point); this._hitCount++; }'}
       ${snippets.join('\n')}
     }
     Harness;
   `;
-  const translated = ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2020 }, reportDiagnostics: true });
-  assert.equal(translated.diagnostics.length, 0, translated.diagnostics.map(d => d.messageText + ' near ' + code.slice(Math.max(0, d.start - 35), d.start + 50)).join('\n'));
-  return vm.runInNewContext(translated.outputText, { getTimer: () => 1000 });
+  return compile(code, { getTimer: () => 1000, int: Math.trunc });
 }
+
+function brProgressHarness() {
+  const source = fs.readFileSync(path.join(root, path.dirname(files[1]), 'ProgressView.as'), 'utf8');
+  const snippets = methods(source, ['render', 'moveToPerfect', 'move', 'checkEnter', 'shift', 'isPerfect', 'getScore']);
+  return compile(`
+    class MovePointUI { x = 0; y = 0; }
+    class Point {
+      constructor(x, y) { this.x = x; this.y = y; }
+      static distance(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+    }
+    class Progress {
+      _ui = { point0: { x: 0 }, point7: { x: 100 }, point_meddle: { x: 50, y: 65 },
+        mc_perfect: { x: 50, width: 8 }, addChild() {} };
+      _movePointArr = []; _speed = 160; _isStop = false;
+      _enterCount = 0; _shiftCount = 0; _maxCount = 100;
+      small() {}
+      playEff() {}
+      ${snippets.join('\n')}
+    }
+    Progress;
+  `);
+}
+
+test('BR positions the current marker on the first assisted frame without pulling a passed marker back', () => {
+  const Progress = brProgressHarness();
+  for (const [start, expected] of [[null, 46], [20, 46], [51, 51], [58, 59.6]]) {
+    const progress = new Progress();
+    if (start !== null) progress._movePointArr.push({x: start});
+    progress.render(0, 10, 10, true);
+    assert.equal(progress._movePointArr[0].x, expected);
+    assert.equal(progress.isPerfect(), start !== 58);
+  }
+  const progress = new Progress();
+  progress._movePointArr.push({x: 58});
+  progress.render(0, 1000, 1000, true);
+  assert.equal(progress._movePointArr.length, 0);
+  progress.render(0, 1000, 2000, true);
+  assert.equal(progress.getScore(), 100, 'new markers reach the valid window even when a frame spans it');
+  progress.shift();
+  progress.render(0, 10, 2010, false);
+  assert.equal(progress._movePointArr[0].x, 1.6, 'manual rendering resumes with native movement');
+});
+
+function brGameWithAwards() {
+  const Game = gameHarness(fs.readFileSync(path.join(root, files[1]), 'utf8'), true);
+  const Progress = brProgressHarness();
+  const game = new Game();
+  game._progress = new Progress();
+  game._hitCount = 0;
+  game._cylinders = Array.from({length: 6}, () => ({
+    floor: 1, topGlobal: {y: 6}, bottomGlobal: {y: 20}, targetX: 0, hitTest: () => true,
+  }));
+  game.awards = 0;
+  game.applyAward = () => { game.awards++; };
+  function frame(gameMilliseconds) {
+    game._timestamp = 1000 - gameMilliseconds;
+    game.onLoop();
+  }
+  return {game, frame};
+}
+
+test('BR waits for each native award and settles exactly one round with uneven game time', () => {
+  const {game, frame} = brGameWithAwards();
+  game.assistCompleteRound();
+  assert.equal(game._assistDeadline.started, true);
+  for (let hit = 1; hit <= 6; hit++) {
+    frame(hit % 2 ? 16 : 2000);
+    assert.equal(game.awards, hit);
+    assert.equal(game._isGameOver, false, 'the round waits for the final award');
+    frame(5000);
+    game.onHammerHit({x: 12, y: 13});
+    assert.equal(game.awards, hit, 'frames and manual stage hits cannot overlap a pending award');
+    game.onAwardResult(true);
+  }
+  frame(16);
+  assert.equal(game._isGameOver, true);
+  assert.equal(game.awards, 6);
+  assert.equal(game.statuses.at(-1)[0], 'round-complete');
+  assert.equal(game._assistDeadline.started, false);
+});
+
+test('BR preserves consecutive manual hits and drains their awards before an assisted hit', () => {
+  const {game, frame} = brGameWithAwards();
+  for (let hit = 0; hit < 2; hit++) {
+    frame(312);
+    game.onHammerHit({x: 12, y: 13});
+  }
+  assert.equal(game._hitCount, 2, 'manual hits still take effect immediately');
+  assert.equal(game.awards, 1, 'manual hits also share the native response listener');
+  game.assistCompleteRound();
+  frame(16);
+  assert.equal(game.awards, 1);
+  game.onAwardResult(true);
+  frame(16);
+  assert.equal(game.awards, 2, 'the queued manual reward goes first');
+  assert.equal(game._hitCount, 2);
+  game.onAwardResult(true);
+  frame(16);
+  assert.equal(game.awards, 3, 'the next assisted hit starts after both manual rewards');
+  assert.equal(game._hitCount, 3);
+});
+
+test('BR stops on cancellation, a rejected award or scheduler timeout without repeating a hit', () => {
+  for (const stop of [
+    game => { game.cancelAssist(); game.onAwardResult(true); },
+    game => game.onAwardResult(false),
+    game => { game.onAssistTimeout(); game.onAwardResult(true); },
+    game => game.onAwardTimeout(),
+  ]) {
+    const {game, frame} = brGameWithAwards();
+    game.assistCompleteRound();
+    frame(16);
+    stop(game);
+    frame(16);
+    assert.equal(game.awards, 1);
+    assert.equal(game.isAssistActive, false);
+    assert.equal(game._assistDeadline.started, false);
+  }
+});
+
+test('BR leaves a stalled final award without attributing its late reply to another round', () => {
+  const {game, frame} = brGameWithAwards();
+  game._hitCount = 5;
+  game.assistCompleteRound();
+  frame(16);
+  let starts = 0;
+  game.applyStart = () => { starts++; };
+  game.onClickStart();
+  assert.equal(starts, 0, 'a pending award prevents a premature new round');
+  game.onAwardTimeout();
+  assert.equal(game._isGameOver, true);
+  game.onClickStart();
+  assert.equal(starts, 0);
+  game.onAwardResult(true);
+  game.onClickStart();
+  assert.equal(starts, 1, 'a late reply drains the outstanding award before another game can start');
+  assert.equal(game.awards, 1);
+});
 
 test('both regions keep one native current-round button outside the locked game container', () => {
   for (const pagePath of [files[0], files[2]]) {
@@ -76,6 +235,9 @@ test('both regions keep one native current-round button outside the locked game 
   const br = fs.readFileSync(path.join(root, files[0]), 'utf8');
   assert.match(method(br, 'setMouseEnable'), /this\.view\.parent\.mouseChildren = param1/,
     'BR restores its original parent lock while the external button remains usable');
+  assert.match(method(br, 'applyAward'), /this\.onAwardS2C,null,false,2\)/,
+    'BR receives protocol errors on the same callback as successful awards');
+  assert.match(method(br, 'onAwardS2C'), /response\.error != 0[\s\S]*this\.game\.onAwardResult\(false\)/);
   for (const pagePath of [files[0], files[2]]) {
     const source = fs.readFileSync(path.join(root, pagePath), 'utf8');
     const query = method(source, 'applyQuery');
@@ -115,7 +277,7 @@ for (const gamePath of [files[1], files[3]]) {
     assert.equal(game.hits.length, 3, 'after round completion no hit or next round is started');
     assert.match(method(source, 'stop'), /this\.cancelFrist\(\)/,
       'leaving during the first-entry guide clears the stale callback');
-    assert.match(method(source, 'onHammerHit'), /this\.applyAward\(\)/,
+    assert.match(method(source, 'onHammerHit'), /this\.(applyAward|sendNextAward)\(\)/,
       'reward requests remain on the original successful-hit path');
     assert.match(method(source, 'roundEnd'), /this\._round \+ 1 > this\._roundMax/);
     assert.match(source, /private var _roundMax:int = 1/);

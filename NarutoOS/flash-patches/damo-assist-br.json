@@ -9,7 +9,8 @@
   "patchDirectory": "damo-yuandanji-9.39Build301",
   "files": [
     "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/yuanDanJi/pageView/DaMoPage.as",
-    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/yuanDanJi/pageView/daMo/DaMoGame.as"
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/yuanDanJi/pageView/daMo/DaMoGame.as",
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/yuanDanJi/pageView/daMo/ProgressView.as"
   ],
   "compatibility": {
     "ffdecVersion": "26.4.0",
@@ -18,8 +19,7 @@
       "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.YuanDanJiView",
       "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.BaseTabPage",
       "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.CylinderView",
-      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.HammerView",
-      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.ProgressView"
+      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.HammerView"
     ],
     "baselines": [
       {
