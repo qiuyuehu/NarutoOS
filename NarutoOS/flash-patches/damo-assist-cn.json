@@ -10,6 +10,7 @@
   "files": [
     "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/daMoTiaoZhan/DaMoTiaoZhanView.as",
     "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/daMoTiaoZhan/pageView/DaMoPage.as",
-    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/daMoTiaoZhan/pageView/daMo/DaMoGame.as"
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/daMoTiaoZhan/pageView/daMo/DaMoGame.as",
+    "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/daMoTiaoZhan/pageView/daMo/ProgressView.as"
   ]
 }

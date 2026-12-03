@@ -104,8 +104,16 @@ test('Damo targets the weekend plugin in CN and the New Year plugin in BR', () =
   const targets = id => pack.modules.find(module => module.id === id)?.targets.map(target => [target.region, target.url]);
   assert.deepEqual(targets('damo-round-cn'), [['cn',
     'https://res.huoying.qq.com/NarutoBeta11.40Build301/flash/operatingActivity/OperatingActivityPlugin.swf']]);
-  assert.deepEqual(targets('damo-round-br'), [['br',
-    'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.41Build300/flash/operatingActivity/OperatingActivityPlugin.swf']]);
+  const br = pack.modules.find(module => module.id === 'damo-round-br').targets;
+  for (const build of ['PT_NarutoAlpha9.41Build300', 'PT_NarutoAlpha9.43Build300']) {
+    assert.ok(br.some(target => target.build === build), `missing ${build}`);
+  }
+  for (const target of br) {
+    assert.equal(target.region, 'br');
+    assert.equal(target.url, `https://cdnnaruto-pt.oasgames.com/${target.build}/flash/operatingActivity/OperatingActivityPlugin.swf`);
+  }
+  assert.equal(new Set(br.map(target => target.url)).size, br.length);
+  assert.equal(new Set(br.map(target => target.file)).size, br.length);
 });
 
 test('daily wanted registers separate CN and BR HUD targets only with assists enabled', () => {
