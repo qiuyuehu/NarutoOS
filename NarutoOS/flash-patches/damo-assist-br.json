@@ -10,5 +10,31 @@
   "files": [
     "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/yuanDanJi/pageView/DaMoPage.as",
     "com/tencent/morefun/naruto/plugin/operatingActivity/activitys/yuanDanJi/pageView/daMo/DaMoGame.as"
-  ]
+  ],
+  "compatibility": {
+    "ffdecVersion": "26.4.0",
+    "dependencies": [
+      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.YuanDanJiAssetsCommand",
+      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.YuanDanJiView",
+      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.BaseTabPage",
+      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.CylinderView",
+      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.HammerView",
+      "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.ProgressView"
+    ],
+    "baselines": [
+      {
+        "build": "PT_NarutoAlpha9.41Build300",
+        "sha256": {
+          "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.DaMoPage": "3d2f92929bcc05c8e633be834042ba084f3618ab176a6538f2c85d871b6c3cb5",
+          "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.DaMoGame": "8426c5bb83d539591de9852661290cbb0e7a230405c37042642ee35a3708ac11",
+          "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.YuanDanJiAssetsCommand": "610ad99e16acbcd1dcf7428b116d16b78043460d609ea6f73df041ab2b394a86",
+          "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.YuanDanJiView": "faf35b2eb6a3e257ac2d6e157ec1cd075b7513c59840f3e07a9d1c8ebb38a3b0",
+          "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.BaseTabPage": "10a03eda2dd1ef8565c25ceed330629cbd5cae21aae91cfb36921791a16908c6",
+          "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.CylinderView": "19bc0f801818efd3d84fa0d4288a0ccf8411c3d2fc108a0571e1e1d7acfc6952",
+          "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.HammerView": "24f23fcf6d61e997aafcbdd4524568ec6d9e40184f5ae7cc7180704bd841a116",
+          "com.tencent.morefun.naruto.plugin.operatingActivity.activitys.yuanDanJi.pageView.daMo.ProgressView": "928945da10f51eca1e0effed3593bc2c629dd94b2549f9aa110b140c2a4eae8a"
+        }
+      }
+    ]
+  }
 }

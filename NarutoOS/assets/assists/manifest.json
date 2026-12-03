@@ -98,6 +98,15 @@
           "sha256": "7dc43a828798a8ce3f467ef09ad1fb3b4853753c43520a76298b7378dffc14aa",
           "baseSha256": "d7aa49d475e716f950c7f568d78c026bfb26ecd18635222f0b2a6a255607d65a",
           "contentType": "application/x-shockwave-flash"
+        },
+        {
+          "region": "br",
+          "build": "PT_NarutoAlpha9.43Build300",
+          "url": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.43Build300/flash/operatingActivity/OperatingActivityPlugin.swf",
+          "file": "damo/br/PT_NarutoAlpha9.43Build300/8f579cd1f8a963f7e7ae640411effb5f9d8a534d7510766cb8705f3dd12b85de.swf",
+          "sha256": "8f579cd1f8a963f7e7ae640411effb5f9d8a534d7510766cb8705f3dd12b85de",
+          "baseSha256": "48563b84ba016b38ce7a1fa7f8f14889bd35ad98caf685bb665dc6164aad9d9c",
+          "contentType": "application/x-shockwave-flash"
         }
       ]
     }
