@@ -2,7 +2,7 @@ const {app,BrowserWindow,ipcMain}=require('electron');
 const {BattleMemoryBridge}=require('../.test-artifacts/battle-memory-bridge-test/bridge.cjs');
 const {createResourceDiagnostics}=require('../.test-artifacts/battle-memory-bridge-test/resource-diagnostics.cjs');
 const {GameSessions}=require('../dist/main/game.battle-bridge-test.cjs');
-const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert').strict;
+const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert').strict,zlib=require('zlib');
 const {createHash}=require('crypto');
 const {once}=require('events');
 const root=path.resolve(__dirname,'..');
@@ -15,7 +15,7 @@ async function until(fn, description='PPAPI fixture') { for(let i=0;i<120;i++){t
 const results=[];
 const check=(name,value)=>{assert(value,name);results.push(name);console.log('PASS',name)};
 let win,games,server,wc;
-const requests=[],consoleMessages=[];
+const requests=[],consoleMessages=[],requestCounts=new Map();
 const diagnosticEvents=[];
 const assistPath='/assets/ordinary-assist.swf';
 const cfgxPath='/assets/assist.cfgx';
@@ -100,6 +100,17 @@ async function testOrdinaryAssist(origin, fixture) {
    `);
    return until(()=>contents.executeJavaScript('window.fixtureDigest'),name);
   };
+  const readResponse=async(contents,name,headers={})=>{
+   await contents.executeJavaScript(`window.fixtureResponse=null;void (async()=>{
+    try{
+     const response=await fetch(${JSON.stringify(assistPath+'?case='+name)},{headers:${JSON.stringify(headers)}});
+     const bytes=new Uint8Array(await response.arrayBuffer());
+     window.fixtureResponse={status:response.status,url:response.url,digest:[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
+      .map(byte=>byte.toString(16).padStart(2,'0')).join(''),length:bytes.length};
+    }catch(error){window.fixtureResponse={error:String(error)}}
+   })()`);
+   return until(()=>contents.executeJavaScript('window.fixtureResponse'),name);
+  };
   const expectResult=async(contents,name,expectedBytes,outcome,pageGeneration,reason)=>{
    const resultIndex=matching(contents.id,'result').length;
    assert.equal(await readAssist(contents,name),hash(expectedBytes));
@@ -135,6 +146,59 @@ async function testOrdinaryAssist(origin, fixture) {
    generation(first.id)===originalGeneration);
   assert.deepEqual(hostResults(first.id,originalGeneration).map(event=>event.outcome),
    ['waiting','applied','original-mismatch','original-unreadable','applied']);
+
+  const beforeRange=requestCounts.get(assistPath)||0;
+  const rangeResultIndex=matching(first.id,'result').length;
+  const range=await readResponse(first,'range',{Range:'bytes=0-3'});
+  assert.equal(range.status,206);
+  assert.equal(range.digest,hash(originalAssist.subarray(0,4)));
+  assert.equal(requestCounts.get(assistPath)-beforeRange,1);
+  await until(()=>matching(first.id,'result').slice(rangeResultIndex).some(event=>event.outcome==='original-unreadable'),'partial response fallback');
+  check('206 Range response is delivered unchanged without a second request',true);
+
+  const beforeNotModified=requestCounts.get(assistPath)||0;
+  const notModifiedIndex=matching(first.id,'result').length;
+  const notModified=await readResponse(first,'not-modified');
+  assert(notModified.error || notModified.status===304,JSON.stringify(notModified));
+  await until(()=>matching(first.id,'result').slice(notModifiedIndex)
+   .some(event=>event.outcome==='original-unreadable'||event.outcome==='network-error'),'304 fallback');
+  assert.equal(requestCounts.get(assistPath)-beforeNotModified,1);
+  check('304 response is never patched and does not trigger a second request',true);
+
+  const beforeRedirect=requestCounts.get(assistPath)||0;
+  const redirectResultIndex=matching(first.id,'result').length;
+  const redirect=await readResponse(first,'redirect');
+  assert.equal(redirect.status,200);
+  assert.equal(redirect.url,origin+'/redirected-hud');
+  assert.equal(redirect.digest,hash(Buffer.from('redirect-original')));
+  assert.equal(requestCounts.get(assistPath)-beforeRedirect,1);
+  await until(()=>matching(first.id,'result').slice(redirectResultIndex)
+   .some(event=>event.outcome==='original-unreadable'||event.outcome==='network-error'),'redirect HUD fallback');
+  check('redirect response follows its original destination without replacing the redirect body',true);
+
+  const beforeCompressed=requestCounts.get(assistPath)||0;
+  const compressedResultIndex=matching(first.id,'result').length;
+  const compressed=await readResponse(first,'compressed');
+  assert.equal(requestCounts.get(assistPath)-beforeCompressed,1);
+  const compressedResult=await until(()=>matching(first.id,'result').slice(compressedResultIndex)
+   .find(event=>event.outcome==='applied'||event.outcome==='original-mismatch'),'compressed response result');
+  assert.equal(compressed.digest,hash(compressedResult.outcome==='applied'?fixture:originalAssist));
+  check('HTTP-compressed response stays readable and any replacement uses a verified body',true);
+
+  const beforeSlow=requestCounts.get(assistPath)||0;
+  const slow=await readResponse(first,'slow');
+  assert.equal(slow.digest,hash(fixture));
+  assert.equal(requestCounts.get(assistPath)-beforeSlow,1);
+  check('slow response body is read once before the verified replacement is fulfilled',true);
+
+  const beforeTruncated=requestCounts.get(assistPath)||0;
+  const truncatedResultIndex=matching(first.id,'result').length;
+  const truncated=await readResponse(first,'truncated');
+  assert(truncated.error || (truncated.digest && truncated.digest!==hash(fixture)),JSON.stringify(truncated));
+  await until(()=>matching(first.id,'result').slice(truncatedResultIndex)
+   .some(event=>event.outcome==='network-error'||event.outcome==='original-unreadable'),'truncated response failure');
+  assert.equal(requestCounts.get(assistPath)-beforeTruncated,1);
+  check('truncated HTTP body fails open as a network error without a replacement request',true);
 
   const missingId=await open(observed,'ordinary-without-network-id');
   const missingIdGeneration=await until(()=>generation(missingId.id),'page generation without Fetch network ID');
@@ -251,6 +315,7 @@ app.whenReady().then(async()=>{
   server=http.createServer((req,res)=>{
    const url=new URL(req.url,'http://127.0.0.1');
    const pathname=url.pathname;requests.push(pathname);
+   requestCounts.set(pathname,(requestCounts.get(pathname)||0)+1);
    if(pathname.endsWith('/relative.txt')){
     const reply=()=>res.end(mismatchChildResource?'unexpected-original':'relative-ok');
     if(holdChildResource)heldChildResource=reply;
@@ -262,6 +327,26 @@ app.whenReady().then(async()=>{
    if(pathname===assistPath){
     const name=url.searchParams.get('case');
     if(name==='network-failure'){req.socket.destroy();return}
+    if(name==='range'){
+     const bytes=originalAssist.subarray(0,4);
+     res.writeHead(206,{'content-type':swfType,'content-range':`bytes 0-3/${originalAssist.length}`,'content-length':bytes.length,'cache-control':'no-store'});
+     res.end(bytes);return;
+    }
+    if(name==='redirect'){res.writeHead(302,{location:'/redirected-hud','cache-control':'no-store'});res.end();return}
+    if(name==='compressed'){
+     const bytes=zlib.gzipSync(originalAssist);
+     res.writeHead(200,{'content-type':swfType,'content-encoding':'gzip','content-length':bytes.length,'cache-control':'no-store'});
+     res.end(bytes);return;
+    }
+    if(name==='slow'){
+     res.writeHead(200,{'content-type':swfType,'content-length':originalAssist.length,'cache-control':'no-store'});
+     res.flushHeaders();setTimeout(()=>res.end(originalAssist),250);return;
+    }
+    if(name==='truncated'){
+     res.writeHead(200,{'content-type':swfType,'content-length':originalAssist.length+32,'cache-control':'no-store'});
+     res.flushHeaders();res.write(originalAssist);setImmediate(()=>res.socket.destroy());return;
+    }
+    if(name==='not-modified'){res.writeHead(304,{'etag':'"fixture"','cache-control':'no-store'});res.end();return}
     const bytes=name==='mismatch'?Buffer.from('unexpected-original'):name==='unreadable'?unreadableAssist:originalAssist;
     res.setHeader('content-type',swfType);
     res.setHeader('cache-control','no-store');
@@ -272,6 +357,7 @@ app.whenReady().then(async()=>{
     else res.end(bytes);
     return;
    }
+   if(pathname==='/redirected-hud'){res.setHeader('content-type',swfType);res.end('redirect-original');return}
    if(pathname===cfgxPath){res.end('original-config');return}
    res.setHeader('content-type','text/html');
    if(pathname==='/diagnostics'){res.end('<!doctype html><title>Resource diagnostics fixture</title>');return}

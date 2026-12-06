@@ -6,6 +6,7 @@
 
 - **Electron 11.5.0**：MIT License，包含 Chromium 等第三方组件。应用包保留 Electron 自带的 LICENSE 和 LICENSES.chromium.html；详见 [Electron 许可证](https://github.com/electron/electron/blob/v11.5.0/LICENSE)。
 - **Adobe Flash Player / PPAPI**：专有运行组件，权利归其权利人所有；不适用本项目 MIT License。源码仓库不包含 runtime 目录中的 Flash 运行时。安装包所含组件的使用和再分发须遵守各自许可。
+- **运行时 JavaScript 依赖**：lzma-js 2.3.2（npm 包名 `lzma`，Nathan Rugg），MIT License；纯 JavaScript LZMA 解码代码随 HUD Worker bundle 分发，许可证文本见 `node_modules/lzma/LICENSE`。
 - **开发依赖**：TypeScript、esbuild、Node.js 类型定义和 Node-API headers 等依赖的许可，以各依赖随附的许可证为准。
 
 ## 游戏资源与图像

@@ -6,12 +6,14 @@ import { LOCALIZATION_RESOURCE_URL, bridgeResources, cfgxResources, readLocaliza
 import { WeeklyLocalizationCache } from './weekly-localization-cache';
 import { WeeklyLocalizationResponses } from './weekly-localization-response';
 import { localResourceError, type ResourceLocalDiagnostic } from './resource-local-diagnostic';
+import type { HudLocalAdapter } from './hud-local-adapter';
 
 const LOCALIZATION_PATCH_ID = 'naruto-hud-zh-CN-v1';
 
 export function createGameLocalization(root: string, enabled: boolean, changed: () => void,
-  additionalOverrides: ResourceOverride[] = [], recordLocal?: (record: ResourceLocalDiagnostic) => void) {
-  return enabled ? loadLocalization(root, changed, true, additionalOverrides, recordLocal) : undefined;
+  additionalOverrides: ResourceOverride[] = [], recordLocal?: (record: ResourceLocalDiagnostic) => void,
+  hudOverride?: (url: string) => ResourceOverride | undefined, hudLocalAdapter?: HudLocalAdapter) {
+  return enabled ? loadLocalization(root, changed, true, additionalOverrides, recordLocal, hudOverride, hudLocalAdapter) : undefined;
 }
 
 export function createLocalizationExperiment(root: string, changed: () => void) {
@@ -29,7 +31,8 @@ function recordUnavailable(receipts: string, reason: string) {
 }
 
 function loadLocalization(root: string, changed: () => void, production: boolean,
-  additionalOverrides: ResourceOverride[] = [], recordLocal?: (record: ResourceLocalDiagnostic) => void) {
+  additionalOverrides: ResourceOverride[] = [], recordLocal?: (record: ResourceLocalDiagnostic) => void,
+  hudOverride?: (url: string) => ResourceOverride | undefined, hudLocalAdapter?: HudLocalAdapter) {
   if (!production && process.env.NARUTO_BATTLE_MEMORY_EXPERIMENT === '1') throw new Error('请单独启动汉化小样');
   const bundled = app.isPackaged && process.env.NARUTO_LOCALIZATION_BUNDLED_EXPERIMENT === '1';
   const userData = path.resolve(app.getPath('userData'));
@@ -84,7 +87,7 @@ function loadLocalization(root: string, changed: () => void, production: boolean
   const bridge = new BattleMemoryBridge(LOCALIZATION_RESOURCE_URL, bytes, receipts, changed,
     { patchId: LOCALIZATION_PATCH_ID, weekly, observeOnly: original, observeTiming: !production,
       observeNinjaRequests: !production && process.env.NARUTO_LOCALIZATION_TRACE_NINJA_REQUESTS === '1',
-      resourceOverrides: [...resourceOverrides, ...additionalOverrides], cfgxOverrides });
+      resourceOverrides: [...resourceOverrides, ...additionalOverrides], cfgxOverrides, hudOverride, hudLocalAdapter });
   recordLocal?.({ moduleId: LOCALIZATION_PATCH_ID, state: 'accepted' });
   return bridge;
 }

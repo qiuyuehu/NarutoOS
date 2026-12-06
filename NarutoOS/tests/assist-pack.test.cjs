@@ -144,8 +144,32 @@ test('daily wanted registers separate CN and BR HUD targets only with assists en
     assert.deepEqual(manager.localResources.filter(item => item.moduleId === 'br-daily-wanted').map(item =>
       [item.region, item.build, item.state]), [
       ['br', 'PT_NarutoAlpha9.39Build301', 'accepted'], ['br', 'PT_NarutoAlpha9.41Build300', 'accepted'],
+      ['br', 'PT_NarutoAlpha9.43Build300', 'accepted'],
     ]);
+    const hud943 = manager.resources.find(resource => resource.url ===
+      'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.43Build300/flash/hud/HudPlugin.swf');
+    assert.equal(hud943?.baseSha256, '080ee1f6abe81698d10a52bf47d59c40f2231a1650e871a71b8e848af04296f0');
+    assert.equal(crypto.createHash('sha256').update(hud943?.bytes ?? Buffer.alloc(0)).digest('hex'),
+      'a1c41eb178b3211df62e9a2d9ac48b387c045ba2c125c9697bf8641ddc4ecd28');
   }
+});
+
+test('daily HUD target gates accept both official hosts and reject mismatched paths', () => {
+  const {spawnSync} = require('node:child_process');
+  const scripts = path.join(root, 'scripts');
+  const script = `import importlib.util,sys\nfrom pathlib import Path\nsys.path.insert(0, ${JSON.stringify(scripts)})\ns=importlib.util.spec_from_file_location('daily', Path(${JSON.stringify(path.join(root, 'scripts/prepare-daily-wanted.py'))}))\nm=importlib.util.module_from_spec(s); s.loader.exec_module(m)\nm.validate_br_hud_target('PT_NarutoAlpha9.45Build300', 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.45Build300/flash/hud/HudPlugin.swf')\nm.validate_injection_method('updateIcons', bytes.fromhex('62 0a 62 0b 47'), 12, 0)\nfor args in [('PT_NarutoAlpha9.45Build300', 'https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.44Build300/flash/hud/HudPlugin.swf'), ('PT_NarutoAlpha9.45Build300', 'https://example.com/PT_NarutoAlpha9.45Build300/flash/hud/HudPlugin.swf')]:\n try: m.validate_br_hud_target(*args)\n except ValueError: pass\n else: raise AssertionError('invalid target URL accepted')\nfor code, regs, exceptions in [(bytes.fromhex('62 0a 47'), 12, 0), (bytes.fromhex('62 0a 62 0b 47'), 11, 0), (bytes.fromhex('62 0a 62 0b 47'), 12, 1)]:\n try: m.validate_injection_method('updateIcons', code, regs, exceptions)\n except ValueError: pass\n else: raise AssertionError('incompatible HUD method accepted')`;
+  const result = spawnSync('python3', ['-c', script], {encoding: 'utf8'});
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const specPaths = script.slice(0,script.indexOf('m.validate_br_hud_target')) +
+    "assert m.generated_spec_path(Path('/tmp/work/cn'),'cn') != m.generated_spec_path(Path('/tmp/work/br'),'br')";
+  const specPathsResult = spawnSync('python3', ['-c', specPaths], {encoding: 'utf8'});
+  assert.equal(specPathsResult.status, 0, specPathsResult.stderr || specPathsResult.stdout);
+  const cnScript = script.replaceAll('m.validate_br_hud_target', 'm.validate_cn_hud_target')
+    .replaceAll('PT_NarutoAlpha9.45Build300', 'NarutoBeta11.18Build302')
+    .replaceAll('PT_NarutoAlpha9.44Build300', 'NarutoBeta11.17Build302')
+    .replaceAll('cdnnaruto-pt.oasgames.com', 'res.huoying.qq.com');
+  const cnResult = spawnSync('python3', ['-c', cnScript], {encoding: 'utf8'});
+  assert.equal(cnResult.status, 0, cnResult.stderr || cnResult.stdout);
 });
 
 test('manager records extra resource acceptance, failure and conflict by source', () => {

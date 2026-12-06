@@ -15,6 +15,13 @@
       "url": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.41Build300/flash/hud/HudPlugin.swf",
       "file": "daily-wanted/HudPlugin.daily-wanted-br-9.41.swf",
       "baseSha256": "19ff52dd07cea030c9f9aaa82a56a6fb8dd13e080dc0cc41765a39f35cc02577"
+    },
+    {
+      "region": "br",
+      "build": "PT_NarutoAlpha9.43Build300",
+      "url": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.43Build300/flash/hud/HudPlugin.swf",
+      "file": "daily-wanted/HudPlugin.daily-wanted-br-PT_NarutoAlpha9-43Build300.swf",
+      "baseSha256": "080ee1f6abe81698d10a52bf47d59c40f2231a1650e871a71b8e848af04296f0"
     }
   ]
 }

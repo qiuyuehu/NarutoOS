@@ -57,7 +57,18 @@ export function createResourceDiagnostics(instance: string, requested: { assists
         return;
       }
       if (event.kind === 'navigation') return;
-      const source = selected.get(event.target);
+      let dynamicHud: typeof event.source | undefined;
+      if (event.source?.moduleId === 'hud-daily-wanted') {
+        try {
+          const url = new URL(event.target);
+          const br = url.hostname === 'cdnnaruto-pt.oasgames.com' && /^\/(PT_NarutoAlpha\d+\.\d+Build\d+)\/flash\/hud\/HudPlugin\.swf$/.exec(url.pathname);
+          const cn = url.hostname === 'res.huoying.qq.com' && /^\/(NarutoBeta\d+\.\d+Build\d+)\/flash\/hud\/HudPlugin\.swf$/.exec(url.pathname);
+          const match = br || cn;
+          const region = cn ? 'cn' : br ? 'br' : undefined;
+          if (match && region === event.source.region && match[1] === event.source.build) dynamicHud = event.source;
+        } catch { /* Ignore malformed dynamic target diagnostics. */ }
+      }
+      const source = dynamicHud || selected.get(event.target);
       if (!source) return;
       const target = { ...context, target: event.target, moduleId: source.moduleId, resourceRegion: source.region,
         variant: source.variant, build: source.build };
@@ -109,7 +120,7 @@ export function createResourceDiagnostics(instance: string, requested: { assists
     try {
       if (probe) await probe.attach(contents);
       else if (bridge) await bridge.attach(contents, tab.region && resources.speedOverrides.get(tab.region),
-        { onEvent, getNavigationGeneration: () => tab.generation });
+        { onEvent, getNavigationGeneration: () => tab.generation }, tab.region);
       if (closed) return;
       if (attachment === 'attaching') attachment = 'attached';
     } catch (error) {

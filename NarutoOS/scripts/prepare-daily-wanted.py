@@ -4,11 +4,13 @@ import hashlib
 import json
 import lzma
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
+from urllib.parse import urlsplit
 
 from naruto_swf import decode_game_swf
 
@@ -19,6 +21,26 @@ ARTIFACTS = ROOT / '.test-artifacts'
 TOOLS = ARTIFACTS / 'battle-memory-analysis/tools'
 FLEX_TOOLS = ARTIFACTS / 'pure-timer-speed-probe/toolchain'
 HUD_CLASS = 'com.tencent.morefun.naruto.plugin.hud.view.functionBar.FunctionBarView'
+BR_HUD_HOST = 'cdnnaruto-pt.oasgames.com'
+CN_HUD_HOST = 'res.huoying.qq.com'
+
+
+def validate_br_hud_target(build, url):
+    parsed = urlsplit(url)
+    expected_path = f'/{build}/flash/hud/HudPlugin.swf'
+    if (not re.fullmatch(r'PT_NarutoAlpha[0-9]+\.[0-9]+Build[0-9]+', build)
+            or parsed.scheme != 'https' or parsed.hostname != BR_HUD_HOST or parsed.port
+            or parsed.path != expected_path or parsed.query or parsed.fragment or parsed.username or parsed.password):
+        raise ValueError('新巴服 HUD 必须提供与构建版本一致的官方实际请求 URL')
+
+
+def validate_cn_hud_target(build, url):
+    parsed = urlsplit(url)
+    expected_path = f'/{build}/flash/hud/HudPlugin.swf'
+    if (not re.fullmatch(r'NarutoBeta[0-9]+\.[0-9]+Build[0-9]+', build)
+            or parsed.scheme != 'https' or parsed.hostname != CN_HUD_HOST or parsed.port
+            or parsed.path != expected_path or parsed.query or parsed.fragment or parsed.username or parsed.password):
+        raise ValueError('新国服 HUD 必须提供与构建版本一致的官方实际请求 URL')
 
 
 def ffdec(*args):
@@ -105,6 +127,15 @@ def qname(constants, package, local_name):
                               namespace_index=str(ns), namespace_set_index='0', qname_index='0'))
 
 
+def validate_injection_method(name, code, local_count, exception_count):
+    if code[-1:] != b'\x47' or exception_count:
+        raise ValueError(f'HUD 结构变化：FunctionBarView.{name} 的返回或异常表已变化')
+    if local_count < (12 if name == 'updateIcons' else 1):
+        raise ValueError(f'HUD 结构变化：FunctionBarView.{name} 的局部变量布局已变化')
+    if name == 'updateIcons' and (b'\x62\x0a' not in code or b'\x62\x0b' not in code):
+        raise ValueError('HUD 结构变化：FunctionBarView.updateIcons 的空闲入口参数槽 10/11 已变化')
+
+
 def patch_activity_bar(tags, assistant_tags, region):
     # The verified CN 11.17 and BR 9.39 HUD layouts both use locals 10 and 11
     # for the first free activity-bar slot in updateIcons.
@@ -129,13 +160,18 @@ def patch_activity_bar(tags, assistant_tags, region):
             assistant = qname(constants, 'narutoos.daily', 'DailyAssistant')
             methods = {strings[int(names[int(trait.get('name_index'))].get('name_index'))].text:
                        trait.get('method_info') for trait in owner.findall('./instance_traits/traits/item[@method_info]')}
+            required_methods = {'updateIcons', 'hideMenu'}
+            missing = required_methods - methods.keys()
+            if missing:
+                raise ValueError('HUD 结构变化：FunctionBarView 缺少方法 ' + ', '.join(sorted(missing)))
             install = 'installBR' if region == 'br' else 'install'
             for native, call, args, count in [('updateIcons', install, bytes.fromhex('d0 62 0a 62 0b'), 3),
                                                ('hideMenu', 'hide', bytes.fromhex('d0'), 1)]:
                 body = abc.find('bodies/item[@method_info="' + methods[native] + '"]')
+                if body is None:
+                    raise ValueError('HUD 结构变化：FunctionBarView.' + native + ' 缺少方法体')
                 code = bytes.fromhex(body.get('codeBytes'))
-                if code[-1:] != b'\x47' or len(body.find('exceptions')):
-                    raise ValueError('Unexpected activity bar method: ' + native)
+                validate_injection_method(native, code, int(body.get('max_regs')), len(body.find('exceptions')))
                 # getlex DailyAssistant, getlocal arguments, callpropvoid, returnvoid.
                 suffix = b'\x60' + u30(assistant) + args + b'\x4f' + u30(qname(constants, '', call)) + u30(count)
                 body.set('codeBytes', (code[:-1] + suffix + code[-1:]).hex())
@@ -172,31 +208,54 @@ def build_hud(work, base, output, helpers, region):
     ffdec('-xml2swf', xml, output)
 
 
+def generated_spec_path(region_work, region):
+    return region_work / f'{region}-daily-wanted.generated.json'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--hud', type=Path, help='Original CN HudPlugin.swf')
+    parser.add_argument('--cn-hud-target', nargs=3, action='append', metavar=('BUILD', 'URL', 'SWF'),
+                        help='Generate a structurally compatible CN HUD target from an explicit build, actual URL, and original SWF; repeatable')
     parser.add_argument('--br-hud', type=Path, action='append', help='Original Brazil HudPlugin.swf (repeat for multiple builds)')
+    parser.add_argument('--br-hud-target', nargs=3, action='append', metavar=('BUILD', 'URL', 'SWF'),
+                        help='Generate a structurally compatible Brazil HUD target from an explicit build, actual URL, and original SWF; repeatable')
     parser.add_argument('--update-asset', action='store_true')
     args = parser.parse_args()
     builds = []
-    if args.hud:
-        builds.append(('cn', [args.hud], SPEC))
-    if args.br_hud:
+    if args.hud or args.cn_hud_target:
+        builds.append(('cn', [args.hud] if args.hud else [], SPEC))
+    if args.br_hud or args.br_hud_target:
         builds.append(('br', args.br_hud, ROOT / 'flash-patches/br-daily-wanted.json'))
     if not builds:
-        parser.error('需至少提供 --hud 或 --br-hud')
+        parser.error('需至少提供 --hud、--cn-hud-target、--br-hud 或 --br-hud-target')
     with tempfile.TemporaryDirectory(prefix='daily-wanted-', dir=ARTIFACTS) as tmp:
         work = Path(tmp)
         helpers = compile_assistant(work)
         register_args = []
+        inventory_updates = {}
         for region, hud_files, spec_path in builds:
-            targets = json.loads(spec_path.read_text())['targets']
+            spec_data = json.loads(spec_path.read_text())
+            targets = list(spec_data['targets'])
+            candidate_inputs = []
+            candidate_targets = (args.br_hud_target or []) if region == 'br' else (args.cn_hud_target or [])
+            for build, url, filename in candidate_targets:
+                (validate_br_hud_target if region == 'br' else validate_cn_hud_target)(build, url)
+                candidate_inputs.append((build, url, Path(filename).expanduser()))
             originals = {}
-            for hud in hud_files:
+            for hud in (hud_files or []):
                 base = decode_game_swf(hud.read_bytes())
                 digest = hashlib.sha256(base).hexdigest()
                 if not any(target['baseSha256'] == digest for target in targets):
                     raise ValueError(f'{region.upper()} HUD version mismatch: {hud.name}')
+                originals[digest] = base
+            for build, url, hud in candidate_inputs:
+                base = decode_game_swf(hud.read_bytes())
+                digest = hashlib.sha256(base).hexdigest()
+                if any(item['build'] == build or item['url'] == url for item in targets):
+                    raise ValueError(f'{region.upper()} HUD 构建版本或 URL 已登记：{build}')
+                file = f'daily-wanted/HudPlugin.daily-wanted-{region}-{build.replace(".", "-")}.swf'
+                targets.append({'region': region, 'build': build, 'url': url, 'file': file, 'baseSha256': digest})
                 originals[digest] = base
             region_work = work / region
             region_work.mkdir()
@@ -221,9 +280,21 @@ def main():
                     target_work = region_work / target['build']
                     target_work.mkdir()
                     build_hud(target_work, base, output, helpers, region)
-            register_args.extend(['--prebuilt-module', spec_path, region_work])
+            register_spec = spec_path
+            if candidate_inputs:
+                spec_data['targets'] = targets
+                generated_spec = generated_spec_path(region_work, region)
+                generated_spec.write_text(json.dumps(spec_data, indent=2) + '\n', encoding='utf-8')
+                register_spec = generated_spec
+                if args.update_asset:
+                    inventory_updates[spec_path] = spec_data
+            register_args.extend(['--prebuilt-module', register_spec, region_work])
         subprocess.run([sys.executable, ROOT / 'scripts/prepare-assist.py', *register_args,
                         *(['--update-asset'] if args.update_asset else [])], check=True)
+        for spec_path, spec_data in inventory_updates.items():
+            staged = spec_path.with_suffix('.json.tmp')
+            staged.write_text(json.dumps(spec_data, indent=2) + '\n', encoding='utf-8')
+            staged.replace(spec_path)
 
 
 if __name__ == '__main__':

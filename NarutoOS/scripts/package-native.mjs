@@ -26,8 +26,9 @@ if (intelTest) run('/usr/bin/plutil',['-replace','NarutoOSIntelTest','-bool','YE
 await copy('../LICENSE',path.join(resources,'LICENSE'));
 await copy('../THIRD_PARTY_NOTICES.md',path.join(resources,'THIRD_PARTY_NOTICES.md'));
 for(const file of ['LICENSE','LICENSES.chromium.html'])await copy(path.resolve(electron,'../../../..',file),path.join(resources,'licenses/electron',file));
+await copy('node_modules/lzma/LICENSE',path.join(resources,'licenses/lzma/LICENSE'));
 await copy(path.join(distDir,'prototype/native/center'),path.join(contents,'MacOS/Naruto OS'));await copy('assets/app-icon.icns',path.join(resources,'app-icon.icns'));
-for(const file of ['shared/messages.json','prototype/host.js','prototype/weekly-localization-worker.js','prototype/host-preload.js','prototype/toolbar.js','prototype/toolbar.html','prototype/toolbar.css','prototype/host-style.css','prototype/native/core','prototype/native/updater','preload/game.js','native/keychain','native/traffic-lights.node','native/embedded-login.node','native/libnaruto-login.dylib'])await copy(path.join(distDir,file),path.join(application,'dist',file));
+for(const file of ['shared/messages.json','prototype/host.js','prototype/weekly-localization-worker.js','prototype/hud-local-adapter-worker.js','prototype/host-preload.js','prototype/toolbar.js','prototype/toolbar.html','prototype/toolbar.css','prototype/host-style.css','prototype/native/core','prototype/native/updater','preload/game.js','native/keychain','native/traffic-lights.node','native/embedded-login.node','native/libnaruto-login.dylib'])await copy(path.join(distDir,file),path.join(application,'dist',file));
 await fs.cp(path.join(distDir,'prototype/launcher'),path.join(application,'dist/prototype/launcher'),{recursive:true});
 await fs.cp('assets/localization',path.join(application,'assets/localization'),{recursive:true});
 await fs.cp('assets/activity-assist-9.40Build300',path.join(application,'assets/activity-assist-9.40Build300'),{recursive:true});
