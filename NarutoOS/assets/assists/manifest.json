@@ -68,6 +68,15 @@
           "sha256": "612a1fc952dc4e9b420a388c3a7bd4092e5acc28b223a86783da12eb2f6cd720",
           "baseSha256": "19ff52dd07cea030c9f9aaa82a56a6fb8dd13e080dc0cc41765a39f35cc02577",
           "contentType": "application/x-shockwave-flash"
+        },
+        {
+          "region": "br",
+          "build": "PT_NarutoAlpha9.43Build300",
+          "url": "https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha9.43Build300/flash/hud/HudPlugin.swf",
+          "file": "daily-wanted/HudPlugin.daily-wanted-br-PT_NarutoAlpha9-43Build300.swf",
+          "sha256": "a1c41eb178b3211df62e9a2d9ac48b387c045ba2c125c9697bf8641ddc4ecd28",
+          "baseSha256": "080ee1f6abe81698d10a52bf47d59c40f2231a1650e871a71b8e848af04296f0",
+          "contentType": "application/x-shockwave-flash"
         }
       ]
     },

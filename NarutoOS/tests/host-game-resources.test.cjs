@@ -65,6 +65,10 @@ for (const [name, localization, assists, speed, variant] of [
       assert.equal(urls.includes(brHud), assists, 'the BR daily assistant follows the assist switch');
       assert.equal(urls.includes(liveBrHud), assists, 'the HUD requested by the 9.42 client follows the assist switch');
       assert.equal(urls.includes(brMainUI), localization, 'the translated BR HUD artwork follows the localization switch');
+      assert.equal(urls.includes('https://cdnnaruto-pt.oasgames.com/PT_NarutoAlpha*/flash/hud/HudPlugin.swf*'), assists,
+        'signed BR HUD targets reach the active bridge, including when localization owns it');
+      assert.equal(urls.includes('https://res.huoying.qq.com/NarutoBeta*/flash/hud/HudPlugin.swf*'), assists,
+        'signed CN HUD targets reach the active bridge, including when localization owns it');
       const weekly = fetch[0].params.patterns.filter(p => p.urlPattern.includes('PT_NarutoAlpha*Build*'));
       assert.equal(weekly.length, localization ? 2 : 0);
       assert(weekly.every(p => p.requestStage === 'Response'));

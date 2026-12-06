@@ -27,6 +27,9 @@ try{
  check('packaged activity localization matches its validated variant',fs.existsSync(localizedActivity)&&crypto.createHash('sha256').update(fs.readFileSync(localizedActivity)).digest('hex')===activityManifest.localizedSha256);
  const game=path.join(app,'Contents/Helpers/Naruto OS 游戏.app');check('inner game has its own name and bundle identity',get(path.join(game,'Contents/Info.plist'),'CFBundleIdentifier')==='cn.youye.naruto-os.game'&&get(path.join(game,'Contents/Info.plist'),'CFBundleDisplayName')==='Naruto OS 游戏');
  check('packaged game page preload is present',fs.existsSync(path.join(app,'Contents/Resources/app/dist/preload/game.js')));
+ const hudWorker=path.join(app,'Contents/Resources/app/dist/prototype/hud-local-adapter-worker.js');
+ check('packaged HUD worker bundles the pure JavaScript LZMA decoder',fs.existsSync(hudWorker)&&fs.readFileSync(hudWorker,'utf8').includes('lzma-d'));
+ check('packaged LZMA license matches its source notice',fs.readFileSync(path.join(app,'Contents/Resources/licenses/lzma/LICENSE'),'utf8')===fs.readFileSync(path.join(project,'node_modules/lzma/LICENSE'),'utf8'));
  check('center and game icons differ',!fs.readFileSync(path.join(app,'Contents/Resources/app-icon.icns')).equals(fs.readFileSync(path.join(game,'Contents/Resources/game-icon.icns'))));
  const proc=spawn(executable,['--fixture-root',root],{env:{...process.env,NARUTO_C_ROOT:'/invalid/inherited',NARUTO_C_PROJECT:'/invalid/inherited',ELECTRON_RUN_AS_NODE:'1'},stdio:['ignore','ignore','pipe']});center=proc.pid;proc.stderr.on('data',b=>process.stderr.write(b));
  const initial=await until(()=>request('snapshot'));core=initial.corePID;

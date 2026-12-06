@@ -12,6 +12,7 @@ await mkdir(dist('renderer'), { recursive: true });
 await mkdir(dist('native'), { recursive: true });
 await build({ entryPoints: ['src/main/navigation.ts', 'src/preload/game.ts'], outdir: distDir, outbase: 'src', bundle: true, platform: 'node', target: 'node12', external: ['electron'], sourcemap: true });
 await build({ entryPoints: ['src/main/weekly-localization-worker.ts'], outfile: dist('prototype/weekly-localization-worker.js'), bundle: true, platform: 'node', target: 'node12' });
+await build({ entryPoints: ['src/main/hud-local-adapter-worker.ts'], outfile: dist('prototype/hud-local-adapter-worker.js'), bundle: true, platform: 'node', target: 'node12' });
 await build({ entryPoints: ['src/renderer/app.ts'], outfile: dist('renderer/app.js'), bundle: true, platform: 'browser', target: 'chrome87', sourcemap: true, define: { __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync('package.json', 'utf8')).version) } });
 await cp('src/renderer/index.html', dist('renderer/index.html'));
 await cp('assets/app-icon.png', dist('renderer/app-icon.png'));

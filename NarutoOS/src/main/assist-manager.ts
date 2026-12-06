@@ -4,6 +4,7 @@ import { BattleMemoryBridge, type ResourceOverride, type ResourceOverrideSource 
 import { readAssistPack } from './assist-pack';
 import { localResourceError, resourceDiagnosticIdentifier, resourceDiagnosticTarget,
   type ResourceLocalDiagnostic } from './resource-local-diagnostic';
+import type { HudLocalAdapter } from './hud-local-adapter';
 
 // One owner for every bundled assist module: it collects the override resources
 // a game session needs, rejects conflicting or broken packs, and hands out the
@@ -31,7 +32,8 @@ export class AssistManager {
   readonly localResources: ResourceLocalDiagnostic[];
 
   constructor(root: string, packaged: boolean, enabled: boolean,
-    receipts: string, changed: () => void, extra: AssistExtraResourceLoadResult[] = []) {
+    receipts: string, changed: () => void, extra: AssistExtraResourceLoadResult[] = [],
+    hudOverride?: (url: string) => ResourceOverride | undefined, hudLocalAdapter?: HudLocalAdapter) {
     this.enabled = enabled;
     const modules: AssistModuleStatus[] = [];
     const rejected: { moduleId: string; reason: string }[] = [];
@@ -123,7 +125,8 @@ export class AssistManager {
     if (entry) {
       try {
         this.bridge = new BattleMemoryBridge(entry.url, entry.bytes, receipts, changed,
-          { patchId: PATCH_ID, entryBaseSha256: entry.baseSha256, entrySource: entry.source, resourceOverrides: additional });
+          { patchId: PATCH_ID, entryBaseSha256: entry.baseSha256, entrySource: entry.source,
+            resourceOverrides: additional, hudOverride, hudLocalAdapter });
       } catch (error) {
         // The localization bridge can still serve the accepted resources.
         rejected.push({ moduleId: PATCH_ID, reason: error instanceof Error ? error.message : String(error) });
@@ -153,10 +156,11 @@ function diagnosticSource(moduleId: string, region: ResourceOverrideSource['regi
 }
 
 export function createAssistManager(root: string, packaged: boolean, enabled: boolean, receipts: string,
-  changed: () => void, extra: AssistExtraResourceLoadResult[] = []): AssistManager | undefined {
+  changed: () => void, extra: AssistExtraResourceLoadResult[] = [],
+  hudOverride?: (url: string) => ResourceOverride | undefined, hudLocalAdapter?: HudLocalAdapter): AssistManager | undefined {
   if (!enabled && !extra.length) return undefined;
   try {
-    return new AssistManager(root, packaged, enabled, receipts, changed, extra);
+    return new AssistManager(root, packaged, enabled, receipts, changed, extra, hudOverride, hudLocalAdapter);
   } catch (error) {
     // An optional assist module must never stop the launcher from starting.
     console.warn(`辅助模块初始化失败：${error instanceof Error ? error.message : String(error)}`);
