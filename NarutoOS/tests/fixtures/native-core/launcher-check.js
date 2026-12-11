@@ -248,7 +248,104 @@ void (async()=>{
   await until(()=>!$('toast').hidden);check('errorFeedbackVisible',getComputedStyle($('toast')).display!=='none'&&$('toast').textContent.length>0);
   await until(()=>$('toast').hidden);invalid.remove();
   $('close-settings').click();await until(()=>$('settings-panel').hidden);
+  // Cache UI uses synthetic per-profile snapshots so this native WK test never
+  // touches a real Electron session or changes the fixture's saved profiles.
+  await testGameCacheUI();
   result.ok=true;
  }catch(error){result.ok=false;result.error=String(error)}
  window.__uiTestOutcome=result;
+ async function testGameCacheUI(){
+  const cacheButton=$('game-cache'),panel=$('game-cache-panel'),settingsWasVisible=!$('settings-panel').hidden;
+  const cacheRect=cacheButton.getBoundingClientRect(),gearRect=$('settings').getBoundingClientRect();
+  check('cache icon matches the gear hit area and sits immediately left of it',cacheRect.width===30&&cacheRect.height===30&&gearRect.width===30&&cacheRect.left<gearRect.left&&cacheButton.querySelector('svg path').getAttribute('d').includes('V4'));
+  check('cache icon has localized accessible name and native button semantics',cacheButton.getAttribute('aria-label')==='管理游戏缓存'&&cacheButton.title==='管理游戏缓存'&&cacheButton.type==='button');
+  const raw=JSON.parse(JSON.stringify(window.__narutoInitialState));
+  const baseProfiles=raw.profiles.slice(0,2);
+  if(baseProfiles.length<2)throw Error('cache UI fixture requires two profiles');
+  const busyId=baseProfiles[0].id,eligibleId=baseProfiles[1].id,emptyId='cache-empty-fixture';
+  const emptyProfile={...baseProfiles[0],id:emptyId,name:'空缓存测试',cleanupStatus:null,cleanupStage:'',deleteBlockedReason:'',deleting:false,cacheBusy:false};
+  const cacheRows=[
+   {profileId:busyId,status:'ready',bytes:8*1048576},
+   {profileId:eligibleId,status:'ready',bytes:4*1048576},
+   {profileId:emptyId,status:'ready',bytes:0},
+  ];
+  const syntheticProfiles=baseProfiles.map(profile=>({...profile,cacheBusy:profile.id===busyId}));
+  syntheticProfiles.push(emptyProfile);
+  let testSnapshot={...raw,profiles:syntheticProfiles,gameCache:cacheRows.map(row=>({...row}))};
+  const applySnapshot=window.__narutoSnapshot;
+  const publish=()=>window.__narutoSnapshot(JSON.parse(JSON.stringify(testSnapshot)));
+  window.__narutoSnapshot=incoming=>{
+   const value=JSON.parse(JSON.stringify(incoming));
+   value.profiles=syntheticProfiles.map(profile=>({...profile}));
+   value.gameCache=testSnapshot.gameCache.map(row=>({...row}));
+   return applySnapshot(value);
+  };
+  const cacheCalls=[];let clearAttempt=0;
+  const handler=window.webkit.messageHandlers.narutoCore,postMessage=handler.postMessage;
+  handler.postMessage=message=>{
+   if(['cache.query','cache.clear','snapshot'].includes(message.command)){
+    if(message.command==='cache.query'){cacheCalls.push({type:'query'});publish();window.__narutoResponse(message.id,{ok:true,value:JSON.parse(JSON.stringify(testSnapshot))});return;}
+    if(message.command==='snapshot'){window.__narutoResponse(message.id,{ok:true,value:JSON.parse(JSON.stringify(testSnapshot))});return;}
+    cacheCalls.push({type:'clear',id:message.payload.id,requestId:message.payload.requestId,revision:message.payload.revision});clearAttempt++;
+    if(clearAttempt===2){
+     testSnapshot.gameCache=testSnapshot.gameCache.map(row=>row.profileId===eligibleId?{profileId:eligibleId,status:'error',error:'模拟清理失败',errorAction:'clear'}:row);
+     publish();window.__narutoResponse(message.id,{ok:false,message:'模拟清理失败'});return;
+    }
+    testSnapshot.gameCache=testSnapshot.gameCache.map(row=>row.profileId===message.payload.id?{...row,status:'clearing'}:row);publish();
+    void (async()=>{await pause(180);testSnapshot.gameCache=testSnapshot.gameCache.map(row=>row.profileId===message.payload.id?{profileId:message.payload.id,status:'ready',bytes:0}:row);publish();window.__narutoResponse(message.id,{ok:true,value:JSON.parse(JSON.stringify(testSnapshot))});})();
+    return;
+   }
+   return postMessage.call(handler,message);
+  };
+  try{
+   $('settings').click();await until(()=>$('settings-panel').hidden===false);
+   cacheButton.focus();
+   const pressKey=(key,shiftKey=false)=>document.dispatchEvent(new KeyboardEvent('keydown',{key,shiftKey,bubbles:true,cancelable:true}));
+   const pressButtonEnter=button=>{const event=new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true});button.dispatchEvent(event);if(!event.defaultPrevented)button.click();};
+   pressButtonEnter(cacheButton);
+   await until(()=>!panel.hidden&&cacheCalls.filter(call=>call.type==='query').length===1);
+   await until(()=>document.querySelectorAll('#game-cache-list .cache-row').length===syntheticProfiles.length);
+   check('cache entry opens same-window panel without changing underlying settings state',!$('settings-panel').hidden&&document.documentElement.classList.contains('cache-open')&&cacheButton.getAttribute('aria-expanded')==='true');
+   check('cache panel receives keyboard focus and presents rows by descending MiB',panel.contains(document.activeElement)&&Array.from(document.querySelectorAll('#game-cache-list .cache-row')).map(row=>row.dataset.profileId).join(',')===[busyId,eligibleId,emptyId].join(',')&&document.querySelectorAll('#game-cache-list .cache-row-size')[0].textContent==='8.0 MiB'&&document.querySelectorAll('#game-cache-list .cache-row-size')[1].textContent==='4.0 MiB');
+   const rowFor=id=>document.querySelector(`#game-cache-list [data-profile-id="${id}"]`);
+   const busyRow=rowFor(busyId),eligibleRow=rowFor(eligibleId),emptyRow=rowFor(emptyId);
+   check('busy cache row explains blocker and disables clear while zero-byte row is empty and disabled',busyRow.textContent.includes('该档案有游戏、登录或排队任务')&&busyRow.querySelector('[data-cache-action="clear"]').disabled&&emptyRow.textContent.includes('缓存为空')&&emptyRow.querySelector('[data-cache-action="clear"]').disabled);
+   const firstPanel=$('game-cache-refresh'),clear=eligibleRow.querySelector('[data-cache-action="clear"]');
+   firstPanel.focus();pressKey('Tab',true);check('cache panel wraps Shift+Tab to last enabled action',document.activeElement===clear);
+   pressKey('Tab');check('cache panel wraps Tab to first action',document.activeElement===firstPanel);
+   clear.focus();clear.click();await until(()=>$('dialog-backdrop').hidden===false);
+   const save=$('dialog-save'),cancel=$('dialog-cancel');
+   pressKey('Tab',true);check('clear confirmation traps backward focus',document.activeElement===save);
+   pressKey('Tab');check('clear confirmation traps forward focus',document.activeElement===cancel);
+   pressKey('Escape');await until(()=>$('dialog-backdrop').hidden);
+   check('Escape cancels confirmation, restores row focus and sends no clear command',document.activeElement===clear&&cacheCalls.filter(call=>call.type==='clear').length===0);
+   clear.click();await until(()=>$('dialog-backdrop').hidden===false);cancel.click();await until(()=>$('dialog-backdrop').hidden);
+   check('explicit modal cancel leaves cache calls unchanged and restores focus',cacheCalls.filter(call=>call.type==='clear').length===0&&document.activeElement===clear);
+   clear.click();await until(()=>$('dialog-backdrop').hidden===false);
+   save.focus();pressButtonEnter(save);
+   await until(()=>rowFor(eligibleId).querySelector('.cache-row-status')?.textContent==='清理中…');
+   const firstClearCall=cacheCalls.find(call=>call.type==='clear');
+   check('confirmed clear reports busy lifecycle and uses the bridge mutation envelope',rowFor(eligibleId).querySelector('[data-cache-action="clear"]').disabled&&cacheCalls.filter(call=>call.type==='clear').length===1&&firstClearCall.id===eligibleId&&typeof firstClearCall.requestId==='string'&&typeof firstClearCall.revision==='number');
+   await until(()=>rowFor(eligibleId).querySelector('.cache-row-status')?.textContent==='缓存为空'&&rowFor(eligibleId).querySelector('.cache-row-size')?.textContent==='0.0 MiB'&&$('dialog-backdrop').hidden);
+   check('successful clear refreshes actual size and marks the cache empty',true);
+   testSnapshot.gameCache=testSnapshot.gameCache.map(row=>row.profileId===eligibleId?{profileId:eligibleId,status:'ready',bytes:4*1048576}:row);publish();
+   const failingClear=rowFor(eligibleId).querySelector('[data-cache-action="clear"]');failingClear.focus();failingClear.click();await until(()=>$('dialog-backdrop').hidden===false);$('dialog-save').click();
+   await until(()=>!$('toast').hidden&&document.querySelector(`#game-cache-list [data-profile-id="${eligibleId}"] [data-cache-action="retry"]`));
+   check('clear failure shows feedback and offers a row-level retry',!$('dialog-backdrop').hidden&&document.querySelector(`#game-cache-list [data-profile-id="${eligibleId}"]`).textContent.includes('模拟清理失败'));
+   $('dialog-cancel').click();await until(()=>$('dialog-backdrop').hidden);
+   const retry=document.querySelector(`#game-cache-list [data-profile-id="${eligibleId}"] [data-cache-action="retry"]`);
+   check('closing failed confirmation restores focus to the row retry action',document.activeElement===retry);
+   retry.focus();retry.click();await until(()=>$('dialog-backdrop').hidden===false);$('dialog-save').click();
+   await until(()=>rowFor(eligibleId).querySelector('.cache-row-status')?.textContent==='缓存为空'&&$('dialog-backdrop').hidden);
+   check('row-level retry confirms and completes a failed clear',cacheCalls.filter(call=>call.type==='clear').length===3);
+   pressKey('Escape');await until(()=>panel.hidden);
+   check('Escape closes the cache panel and restores toolbar focus without changing settings state',document.activeElement===cacheButton&&cacheButton.getAttribute('aria-expanded')==='false'&&!$('settings-panel').hidden);
+   cacheButton.focus();pressButtonEnter(cacheButton);await until(()=>!panel.hidden&&cacheCalls.filter(call=>call.type==='query').length===2);
+   check('reopening refreshes per-profile cache state',true);
+   $('toast').hidden=true;
+   const svg=cacheButton.querySelector('svg'),svgRect=svg.getBoundingClientRect();
+   result.cacheVisual={panelRect:(()=>{const r=panel.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}})(),iconRect:{x:svgRect.x,y:svgRect.y,width:svgRect.width,height:svgRect.height},theme:document.documentElement.dataset.dark||'light',settingsWasVisible};
+  }catch(error){result.cacheDebug={panelHidden:panel.hidden,cacheCalls,cacheRowCount:document.querySelectorAll('#game-cache-list .cache-row').length,activeElement:document.activeElement?.id,settingsHidden:$('settings-panel').hidden,rows:Array.from(document.querySelectorAll('#game-cache-list .cache-row')).map(row=>({id:row.dataset.profileId,size:row.querySelector('.cache-row-size')?.textContent,status:row.querySelector('.cache-row-status')?.textContent}))};throw error;}
+  finally{handler.postMessage=postMessage;}
+ }
 })();

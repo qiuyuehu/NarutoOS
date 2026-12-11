@@ -25,7 +25,9 @@ import { buildToolbarState, toolbarRefreshState, toolbarTabs } from './toolbar-s
 import { redactURL } from './safe-url';
 import { attachTrafficLights } from '../../main/traffic-lights';
 import { startHostFixture } from './host-fixture';
+import { GameCacheJobDispatcher } from './cache-manager';
 const hostEvent = (kind: string, detail: Record<string, unknown> = {}) => writeHostEvent(root, kind, detail);
+const cacheOnlyProcess = process.env.NARUTO_C_CACHE_ONLY === '1';
 app.on('child-process-gone', (_event, details: any) => hostEvent('child-process-gone', { type: details.type, reason: details.reason, exitCode: details.exitCode, name: details.name, serviceName: details.serviceName }));
 app.on('render-process-gone', (_event, contents: any, details: any) => hostEvent('render-process-gone', { reason: details.reason, exitCode: details.exitCode, url: redactURL(contents?.getURL?.()) }));
 
@@ -33,6 +35,7 @@ app.on('render-process-gone', (_event, contents: any, details: any) => hostEvent
 let updateHandoffPending = false;
 let requestUpdateHandoff: (() => void) | undefined;
 process.on('SIGUSR2', () => {
+  if (cacheOnlyProcess) { app.quit(); return; }
   if (requestUpdateHandoff) requestUpdateHandoff();
   else updateHandoffPending = true;
 });
@@ -47,13 +50,47 @@ if(!allowedRoot||fs.realpathSync(root)!==root)throw new Error(msg('ui.invalid_st
 app.setName(resolveText(msg('ui.naruto_os_game')));
 app.setPath('userData', path.join(root, 'host'));
 if(app.isPackaged)app.dock?.setIcon(path.join(project,'assets/game-icon.png'));
-if (!app.requestSingleInstanceLock()) { app.quit(); } else {
+if (!app.requestSingleInstanceLock()) { app.quit(); } else if (cacheOnlyProcess) {
+  void app.whenReady().then(startCacheOnly).catch(() => app.exit(1));
+} else {
   const flash = findFlash(project, process.env.NARUTO_C_FLASH === '31' ? '31' : '34');
   if (!flash.available) throw new Error(msg('ui.flash_component_not_ready'));
   app.commandLine.appendSwitch('ppapi-flash-path', flash.path); app.commandLine.appendSwitch('ppapi-flash-version', flash.version);
   app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
   void app.whenReady().then(start).catch(() => app.exit(1));
 }
+
+async function startCacheOnly() {
+  const instance = crypto.randomBytes(16).toString('hex');
+  let quitting = false;
+  let polling = false;
+  app.once('before-quit', () => { quitting = true; });
+  const cacheJobs = new GameCacheJobDispatcher({ root, fixture: process.env.NARUTO_C_FIXTURE === '1', isClosing: () => quitting });
+  hostEvent('cache-only-start', { windowCount: BrowserWindow.getAllWindows().length });
+  const poll = async () => {
+    if (polling) return;
+    polling = true;
+    try {
+      const sentResults = cacheJobs.cacheResults;
+      const response = await core('host.poll', {
+        pid: process.pid, instance, windowShown: false, cacheOnly: true,
+        runtime: { cacheOnly: true, windowCount: BrowserWindow.getAllWindows().length },
+        tasks: [], cacheResults: sentResults,
+        cacheActiveClears: cacheJobs.cacheActiveClears,
+      });
+      const pending = new Set((response.cacheJobs || []).map((job: any) => job?.requestId));
+      cacheJobs.acknowledge(sentResults, pending);
+      if (response.openGameHost === true) { app.quit(); return; }
+      cacheJobs.dispatch(response.cacheJobs || []);
+    } catch { app.quit(); }
+    finally {
+      polling = false;
+      if (!quitting) setTimeout(poll, 500);
+    }
+  };
+  void poll();
+}
+
 async function start() {
   app.setAboutPanelOptions({ applicationName: resolveText(msg('ui.naruto_os_game')), applicationVersion: app.getVersion(),
     copyright: 'Qiuyue · Codex', credits: 'github.com/qiuyuehu/NarutoOS' });
@@ -371,6 +408,17 @@ async function start() {
     if(!result.needed)pendingSave=undefined;else {pendingSave.update=result.update;paint();}
   });
   function flashRuntimeVersion(){return process.env.NARUTO_C_FLASH==='31'?'31':'34';}
+  function profileBusy(profileId: string, deletions: any[] = []) {
+    return deletions.some(profile => profile?.id === profileId) ||
+      Array.from(tasks.values()).some(task => task.profileId === profileId && !['closed','cancelled','failed'].includes(task.status)) ||
+      games.tabs.some(tab => tab.profileId === profileId) || taskQueue.active?.profileId === profileId;
+  }
+  let cacheDeletions: any[] = [];
+  const cacheJobs = new GameCacheJobDispatcher({
+    root, fixture,
+    isProfileBusy: profileId => profileBusy(profileId, cacheDeletions),
+    isClosing: () => hostShutdown.stopping,
+  });
   async function poll() {
     if (busyPoll || hostShutdown.stopping) return; busyPoll = true;
     let registered = false;
@@ -383,11 +431,14 @@ async function start() {
       }
       runtimeChanged(); persist();
       pollPhase = 'rpc';
-      const response = await core('host.poll', { pid: process.pid, instance, windowShown: win.isVisible(), runtime:{preferences:startupPrefs,localizationActive:resources.localizationActive,assistsEnabled,assistsActive:assistsEnabled,speedActive:speedEnabled,assists:resources.status,flash:flashRuntimeVersion(),loginOperation:login.operation||null,slots:[...new Set([...knownSlots,...(fs.existsSync(path.join(root,'host','Partitions'))?fs.readdirSync(path.join(root,'host','Partitions'),{withFileTypes:true}):[]).filter(d=>d.isDirectory()&&/^naruto-(br|cn)-[1-9]\d*$/.test(d.name)).map(d=>'persist:'+d.name)])]},deletionResults, tasks: Array.from(tasks.values()).map(t => ({ operationId: t.operationId, profileId: t.profileId, status: t.status })) });
+      const sentCacheResults = cacheJobs.cacheResults;
+      const response = await core('host.poll', { pid: process.pid, instance, windowShown: win.isVisible(), runtime:{preferences:startupPrefs,localizationActive:resources.localizationActive,assistsEnabled,assistsActive:assistsEnabled,speedActive:speedEnabled,assists:resources.status,flash:flashRuntimeVersion(),loginOperation:login.operation||null,slots:[...new Set([...knownSlots,...(fs.existsSync(path.join(root,'host','Partitions'))?fs.readdirSync(path.join(root,'host','Partitions'),{withFileTypes:true}):[]).filter(d=>d.isDirectory()&&/^naruto-(br|cn)-[1-9]\d*$/.test(d.name)).map(d=>'persist:'+d.name)])]},deletionResults, tasks: Array.from(tasks.values()).map(t => ({ operationId: t.operationId, profileId: t.profileId, status: t.status })), cacheResults: sentCacheResults, cacheActiveClears: cacheJobs.cacheActiveClears });
       registered = true;
       pollPhase = 'apply';
       if(hostShutdown.stopping)return;
       failures = 0;clearNotice('connection');
+      const pendingCacheJobs = new Set((response.cacheJobs || []).map((job: any) => job?.requestId));
+      cacheJobs.acknowledge(sentCacheResults, pendingCacheJobs);
       taskQueue.dropAcknowledged();
       for(const profile of response.deletions || []) {
         if(clearing.has(profile.id)||deletionResults.some(r=>r.id===profile.id&&r.requestId===profile.deleteRequest))continue;
@@ -399,7 +450,11 @@ async function start() {
         }catch {deletionResults.push({id:profile.id,requestId:profile.deleteRequest,ok:false});}
         finally{clearing.delete(profile.id)}
       }
-      if(response.deletions?.length===0&&deletionResults.length&&!games.tabs.length&&!taskQueue.active&&!taskQueue.hasQueuedTasks){void hostShutdown.shutdown();return;}
+      if (response.deletions?.length === 0 && deletionResults.length && !response.tasks.length &&
+          !pendingCacheJobs.size && !cacheJobs.hasWork && !games.tabs.length && !taskQueue.active && !taskQueue.hasQueuedTasks) {
+        void hostShutdown.shutdown();
+        return;
+      }
 
       if (response.preferences.quality !== prefs.quality) for (const tab of games.tabs) tab.view.webContents.send('game:quality', response.preferences.quality);
       if (response.preferences.muted !== prefs.muted) {games.muted = response.preferences.muted; games.syncAudio();}
@@ -411,6 +466,8 @@ async function start() {
       if (response.tasks.length) {if (win.isMinimized()) win.restore();win.show();}
       if (response.tasks.length) hostEvent('tasks-received', { ids: (response.tasks as Task[]).map(t=>t.profileId) });
       taskQueue.registerTasks(response.tasks);
+      cacheDeletions = response.deletions || [];
+      cacheJobs.dispatch(response.cacheJobs || []);
       persist(); // ACK is sent on the next poll, after tasks are actually registered and the window is shown.
       void taskQueue.executeNext(); paint();
     } catch (error) {

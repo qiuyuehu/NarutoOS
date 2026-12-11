@@ -131,7 +131,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   if command=="ui.state"{dirty=payload["dirty"] as? Bool ?? false;managementOpen=payload["settingsOpen"] as? Bool ?? false;return}
   if command=="about.open"{guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return};NSWorkspace.shared.open(URL(string:"https://github.com/qiuyuehu/NarutoOS")!);reply(id,["ok":true,"value":[:]]);return}
   if command=="update.check"{guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return};reply(id,["ok":true,"value":[:]]);DispatchQueue.main.async{self.updates.manualCheck()};return}
-  let allowed=["snapshot","preferences.patch","catalog.create","catalog.update","catalog.select","catalog.delete","batch.start","batch.get","credentials.metadata","credentials.reveal","credentials.addManual","credentials.edit","credentials.remove"]
+  let allowed=["snapshot","preferences.patch","catalog.create","catalog.update","catalog.select","catalog.delete","batch.start","batch.get","cache.query","cache.clear","credentials.metadata","credentials.reveal","credentials.addManual","credentials.edit","credentials.remove"]
   guard allowed.contains(command),let id=body["id"] as? String,UUID(uuidString:id) != nil else{return}
   if command=="batch.start"{ownBatch=payload["requestId"] as? String;userRevealed=false}
   pendingWrites+=1
@@ -175,7 +175,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  }
  func paint(_ state:[String:Any]){
   revision=state["revision"] as? Int ?? 0
-  hostPid=(state["hostPID"] as? Int) ?? 0
+  hostPid=(state["runtime"] as? [String:Any])?["cacheOnly"] as? Bool == true ? 0 : (state["hostPID"] as? Int ?? 0)
   // Keep the centre alive after the game window closes. It used to terminate itself
   // after a few idle seconds, which looked like a crash when the user had not brought
   // it back yet. Quitting stays an explicit action.
@@ -210,8 +210,10 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  }
  func webView(_ webView:WKWebView,didFinish navigation:WKNavigation!){
   let checkMode=ProcessInfo.processInfo.environment["NARUTO_C_UI_CHECKS"] ?? ""
-  guard ["1","launcher","login-tabs","i18n"].contains(checkMode),ProcessInfo.processInfo.environment["NARUTO_C_AUTO_PROFILES"]==nil else{return}
-  let checkFile=checkMode=="i18n" ? "i18n-check.js" : checkMode=="login-tabs" ? "login-tabs-check.js" : checkMode=="launcher" ? "launcher-check.js" : "center-check.js"
+  let checksByMode=["1":"center-check.js","launcher":"launcher-check.js","login-tabs":"login-tabs-check.js",
+                    "i18n":"i18n-check.js","cache":"game-cache-check.js"]
+  guard ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"]=="1",let checkFile=checksByMode[checkMode],
+        ProcessInfo.processInfo.environment["NARUTO_C_AUTO_PROFILES"]==nil else{return}
   if let script=try? String(contentsOfFile:project+"/tests/fixtures/native-core/"+checkFile,encoding:.utf8){webView.evaluateJavaScript(script,completionHandler:nil)}
   var checks=0
   Timer.scheduledTimer(withTimeInterval:0.5,repeats:true){timer in

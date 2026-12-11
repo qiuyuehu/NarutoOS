@@ -2588,5 +2588,70 @@
     "zh-CN": "除『静音』外，本页设置在下次打开游戏页时生效。",
     "en": "Except for “Mute”, these settings apply the next time you open a game tab.",
     "pt-BR": "Exceto “Silenciar”, os ajustes valem ao abrir a próxima aba do jogo."
+  },
+  "ui.manage_game_cache": {
+    "zh-CN": "管理游戏缓存",
+    "en": "Manage game cache",
+    "pt-BR": "Gerenciar cache do jogo"
+  },
+  "ui.game_cache": {
+    "zh-CN": "游戏缓存",
+    "en": "Game cache",
+    "pt-BR": "Cache do jogo"
+  },
+  "ui.game_cache_description": {
+    "zh-CN": "查看各登录档案的 HTTP 缓存。清理后，下次进入游戏时会重新下载部分资源。",
+    "en": "View HTTP cache for each login profile. After clearing, some resources will download again the next time you enter the game.",
+    "pt-BR": "Veja o cache HTTP de cada perfil. Após limpar, alguns recursos serão baixados novamente na próxima vez que entrar no jogo."
+  },
+  "ui.game_cache_loading": {
+    "zh-CN": "正在读取缓存大小…",
+    "en": "Reading cache sizes…",
+    "pt-BR": "Lendo tamanhos do cache…"
+  },
+  "ui.game_cache_read_failed": {
+    "zh-CN": "无法读取缓存大小",
+    "en": "Could not read cache size",
+    "pt-BR": "Não foi possível ler o tamanho do cache"
+  },
+  "ui.game_cache_empty": {
+    "zh-CN": "缓存为空",
+    "en": "Cache is empty",
+    "pt-BR": "Cache vazio"
+  },
+  "ui.game_cache_profile_busy": {
+    "zh-CN": "该档案正在运行游戏、登录或排队任务，请先关闭游戏标签或结束任务。",
+    "en": "This profile has a game, login or queued task. Close its game tab or finish the task first.",
+    "pt-BR": "Este perfil tem um jogo, login ou tarefa na fila. Feche a aba ou conclua a tarefa primeiro."
+  },
+  "ui.clear_game_cache": {
+    "zh-CN": "清理",
+    "en": "Clear",
+    "pt-BR": "Limpar"
+  },
+  "ui.clearing_game_cache": {
+    "zh-CN": "清理中…",
+    "en": "Clearing…",
+    "pt-BR": "Limpando…"
+  },
+  "ui.confirm_clear_game_cache": {
+    "zh-CN": "清理「{p0}」的游戏缓存？账号档案、登录状态和设置会保留。下次进入游戏时会重新下载部分资源。",
+    "en": "Clear the game cache for “{p0}”? The profile, login session and settings will remain. Some resources will download again the next time you enter the game.",
+    "pt-BR": "Limpar o cache do jogo de “{p0}”? O perfil, a sessão e os ajustes serão mantidos. Alguns recursos serão baixados novamente na próxima vez que entrar no jogo."
+  },
+  "ui.game_cache_operation_failed": {
+    "zh-CN": "缓存操作失败，请重试。",
+    "en": "The cache operation failed. Try again.",
+    "pt-BR": "A operação de cache falhou. Tente novamente."
+  },
+  "ui.game_cache_cleaning_in_progress": {
+    "zh-CN": "该档案正在清理缓存，请稍后重试。",
+    "en": "This profile's cache is being cleared. Try again shortly.",
+    "pt-BR": "O cache deste perfil está sendo limpo. Tente novamente em instantes."
+  },
+  "ui.refresh_game_cache": {
+    "zh-CN": "重新读取",
+    "en": "Refresh",
+    "pt-BR": "Atualizar"
   }
 }

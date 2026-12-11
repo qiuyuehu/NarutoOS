@@ -326,7 +326,7 @@ final class UpdateController: NSObject {
             let snapshot = try coreRPC("snapshot")
             let corePID = (snapshot["corePID"] as? NSNumber)?.int32Value ?? 0
             let hostPID = (snapshot["hostPID"] as? NSNumber)?.int32Value ?? 0
-            self.handoffHostExpected = hostPID != 0
+            self.handoffHostExpected = gameHostNeedsSave(snapshot)
             let resources = (Bundle.main.resourceURL?.path ?? "") + "/app"
             let updaterSource = resources + "/dist/prototype/native/updater"
             let messagesSource = resources + "/dist/shared/messages.json"
@@ -360,7 +360,8 @@ final class UpdateController: NSObject {
             try record.write(to: path)
             recordPath = path
             self.record = record
-            _ = try coreRPC("update.prepare")
+            let prepared = try coreRPC("update.prepare")
+            self.handoffHostExpected = self.handoffHostExpected || gameHostNeedsSave(prepared)
             _ = try coreRPC("update.quitHost")
             center?.logCenter("update-prepared", "version=\(release.version)")
             phase = .handoff
@@ -375,6 +376,12 @@ final class UpdateController: NSObject {
     }
 
     // MARK: - Exit handoff
+
+    private func gameHostNeedsSave(_ snapshot: [String: Any]) -> Bool {
+        let pid = (snapshot["hostPID"] as? NSNumber)?.int32Value ?? 0
+        let cacheOnly = (snapshot["runtime"] as? [String: Any])?["cacheOnly"] as? Bool == true
+        return pid != 0 && !cacheOnly
+    }
 
     private func startHandoffPolling() {
         handoffTimer?.invalidate()
