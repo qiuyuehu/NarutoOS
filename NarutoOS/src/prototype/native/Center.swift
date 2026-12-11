@@ -88,7 +88,11 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   web=CenterWebView(frame:window.contentView!.bounds,configuration:config);web.autoresizingMask=[.width,.height];web.navigationDelegate=self;web.uiDelegate=self
   let content=NSView(frame:web.frame)
   window.contentView=content;content.addSubview(web)
-  let drag=CenterDragArea(frame:NSRect(x:85,y:content.bounds.height-42,width:max(0,content.bounds.width-137),height:42))
+  let dragStart: CGFloat = 85
+  // Match the launcher's two 30-point tools, 5-point gap and 10-point right padding.
+  let toolsInset: CGFloat = 30 + 5 + 30 + 10
+  let drag=CenterDragArea(frame:NSRect(x:dragStart,y:content.bounds.height-42,
+                                    width:max(0,content.bounds.width-dragStart-toolsInset),height:42))
   drag.autoresizingMask=[.width,.minYMargin];content.addSubview(drag)
   page=URL(fileURLWithPath:project+"/dist/prototype/launcher/index.html").standardizedFileURL
   web.loadFileURL(page,allowingReadAccessTo:page.deletingLastPathComponent())
@@ -215,6 +219,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   guard ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"]=="1",let checkFile=checksByMode[checkMode],
         ProcessInfo.processInfo.environment["NARUTO_C_AUTO_PROFILES"]==nil else{return}
   if let script=try? String(contentsOfFile:project+"/tests/fixtures/native-core/"+checkFile,encoding:.utf8){webView.evaluateJavaScript(script,completionHandler:nil)}
+  if checkMode=="cache" { clickCacheToolbarForFixture() }
   var checks=0
   Timer.scheduledTimer(withTimeInterval:0.5,repeats:true){timer in
    checks+=1;if checks>120{timer.invalidate();return}
@@ -226,6 +231,55 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
      try? png.write(to:URL(fileURLWithPath:self.root+"/ui-center.png"))
     }
    }
+  }
+ }
+ private func clickCacheToolbarForFixture(){
+  web.evaluateJavaScript("""
+   JSON.stringify(Object.fromEntries([...document.querySelectorAll('.tools button, .drag-space')].flatMap(node => {
+     const {x,y,width,height}=node.getBoundingClientRect();
+     if (!node.id) return [['drag-space', [[x+width/2, document.querySelector('.chrome').getBoundingClientRect().height/2]]]];
+     if (!width || !height) return [];
+     const points=[[x+width/2,y+height/2]];
+     points.push([x+1,y+1],[x+width-1,y+1],[x+1,y+height-1],[x+width-1,y+height-1]);
+     return [[node.id,points]];
+   })))
+   """){[weak self] value,_ in
+   guard let self=self else{return}
+   func report(_ result:String){
+    guard let encoded=try? JSONEncoder().encode(result), let literal=String(data:encoded,encoding:.utf8) else{return}
+    self.web.evaluateJavaScript("window.__cacheNativeClick = \(literal)",completionHandler:nil)
+   }
+   guard let text=value as? String, let encoded=text.data(using:.utf8),
+         let points=try? JSONDecoder().decode([String:[[Double]]].self,from:encoded),
+         let cacheCenter=points["game-cache"]?.first,
+         points["settings"] != nil, points["drag-space"] != nil, let content=self.window.contentView else {
+    report("Missing title bar hit-test coordinates");return
+   }
+   func location(_ point:[Double])->NSPoint {
+    self.web.convert(NSPoint(x:point[0],y:self.web.isFlipped ? point[1] : self.web.bounds.height-point[1]),to:nil)
+   }
+   for (id,samples) in points {
+    for sample in samples {
+     let point=location(sample)
+     let hit=content.hitTest(content.superview?.convert(point,from:nil) ?? point)
+     if id=="drag-space" {
+      guard hit is CenterDragArea else {report("Title bar no longer drags");return}
+     } else {
+      guard let target=hit, target===self.web || target.isDescendant(of:self.web) else {
+       report("Native title bar intercepts \(id)");return
+      }
+     }
+    }
+   }
+   for type in [NSEvent.EventType.leftMouseDown,.leftMouseUp] {
+    guard let event=NSEvent.mouseEvent(with:type,location:location(cacheCenter),modifierFlags:[],
+      timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:self.window.windowNumber,
+      context:nil,eventNumber:0,clickCount:1,pressure:type == .leftMouseDown ? 1 : 0) else {
+     report("Could not create cache click");return
+    }
+    self.window.sendEvent(event)
+   }
+   report("ok")
   }
  }
  func webView(_ webView:WKWebView,decidePolicyFor navigationAction:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void){decisionHandler(navigationAction.request.url?.standardizedFileURL==page ? .allow:.cancel)}

@@ -114,12 +114,15 @@
   <div id="toast" role="status" hidden></div>
   <section id="game-cache-panel" class="cache-panel" aria-labelledby="game-cache-title" hidden>
     <div class="cache-content">
-      <header class="cache-head">
-        <div><h1 id="game-cache-title" data-i18n="ui.game_cache">游戏缓存</h1><p data-i18n="ui.game_cache_description">查看各登录档案的 HTTP 缓存。清理后，下次进入游戏时会重新下载部分资源。</p></div>
-        <div class="cache-head-actions"><button id="game-cache-refresh" class="quiet small" type="button" data-i18n="ui.refresh_game_cache">重新读取</button><button id="game-cache-close" class="quiet small" type="button" data-i18n="ui.done">完成</button></div>
-      </header>
-      <div id="game-cache-status" class="cache-status" role="status" aria-live="polite"></div>
-      <div id="game-cache-list" class="cache-list"></div>
+      <div class="cache-card">
+        <header class="cache-head">
+          <div><h1 id="game-cache-title" data-i18n="ui.game_cache">游戏缓存</h1><p data-i18n="ui.game_cache_description">查看各登录档案的 HTTP 缓存。清理后，下次进入游戏时会重新下载部分资源。</p></div>
+          <div class="cache-head-actions"><button id="game-cache-refresh" class="quiet small" type="button" data-i18n="ui.refresh_game_cache">重新读取</button><button id="game-cache-close" class="quiet small" type="button" data-i18n="ui.done">完成</button></div>
+        </header>
+        <div id="game-cache-status" class="cache-status" role="status" aria-live="polite"></div>
+        <div class="cache-column-head" aria-hidden="true"><span data-i18n="ui.game_cache_column_profile">登录档案</span><span data-i18n="ui.game_cache_column_size">HTTP 缓存</span><span data-i18n="ui.game_cache_column_actions">操作</span></div>
+        <div id="game-cache-list" class="cache-list"></div>
+      </div>
     </div>
   </section>
   <div id="profile-picker-backdrop" class="profile-picker-backdrop" hidden><section class="profile-picker" role="dialog" aria-modal="true" aria-labelledby="profile-picker-title"><h2 id="profile-picker-title" data-i18n="ui.select_login_profile">选择登录档案</h2><p id="profile-picker-help" class="profile-help"></p><div id="profile-picker-status" role="status"></div><div id="profile-picker-list"></div><div class="profile-picker-actions"><button id="profile-picker-create" class="quiet" type="button" data-i18n="ui.new_profile">新建档案</button><button id="profile-picker-retry" class="quiet small" type="button" hidden data-i18n="ui.retry">重试</button><span></span><button id="profile-picker-cancel" class="quiet" type="button" data-i18n="common.cancel">取消</button></div></section></div>

@@ -2653,5 +2653,20 @@
     "zh-CN": "重新读取",
     "en": "Refresh",
     "pt-BR": "Atualizar"
+  },
+  "ui.game_cache_column_profile": {
+    "zh-CN": "登录档案",
+    "en": "Login profile",
+    "pt-BR": "Perfil"
+  },
+  "ui.game_cache_column_size": {
+    "zh-CN": "HTTP 缓存",
+    "en": "HTTP cache",
+    "pt-BR": "Cache HTTP"
+  },
+  "ui.game_cache_column_actions": {
+    "zh-CN": "操作",
+    "en": "Action",
+    "pt-BR": "Ação"
   }
 }

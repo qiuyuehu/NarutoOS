@@ -342,6 +342,21 @@ void (async()=>{
    check('Escape closes the cache panel and restores toolbar focus without changing settings state',document.activeElement===cacheButton&&cacheButton.getAttribute('aria-expanded')==='false'&&!$('settings-panel').hidden);
    cacheButton.focus();pressButtonEnter(cacheButton);await until(()=>!panel.hidden&&cacheCalls.filter(call=>call.type==='query').length===2);
    check('reopening refreshes per-profile cache state',true);
+   const extraProfiles=Array.from({length:12},(_,index)=>({...emptyProfile,id:`cache-extra-${index}`,name:`更多档案 ${index+1}`}));
+   syntheticProfiles.push(...extraProfiles);
+   testSnapshot.gameCache.push(...extraProfiles.map(profile=>({profileId:profile.id,status:'ready',bytes:0})));
+   publish();
+   panel.scrollTop=0;
+   const panelBounds=panel.getBoundingClientRect();
+   check('a long cache list keeps its heading accessible at the top of the scroll area',
+     panel.scrollHeight>panel.clientHeight&&$('game-cache-title').getBoundingClientRect().top>=panelBounds.top);
+   panel.scrollTop=panel.scrollHeight;
+   check('a long cache list can scroll to its last profile',
+     rowFor(extraProfiles[extraProfiles.length-1].id).getBoundingClientRect().bottom<=panelBounds.bottom+1);
+   syntheticProfiles.splice(-extraProfiles.length);
+   testSnapshot.gameCache.splice(-extraProfiles.length);
+   publish();
+   panel.scrollTop=0;
    $('toast').hidden=true;
    const svg=cacheButton.querySelector('svg'),svgRect=svg.getBoundingClientRect();
    result.cacheVisual={panelRect:(()=>{const r=panel.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}})(),iconRect:{x:svgRect.x,y:svgRect.y,width:svgRect.width,height:svgRect.height},theme:document.documentElement.dataset.dark||'light',settingsWasVisible};

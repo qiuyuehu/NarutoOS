@@ -164,19 +164,23 @@ try {
     return centerPID > 0;
   });
   const initialBr = await until(async () => {
+    const uiFile = path.join(root, 'ui-check.json');
+    const ui = fs.existsSync(uiFile) ? read('ui-check.json') : null;
+    if (ui?.ok === false) return { error: ui.error };
     const snapshot = await request('snapshot');
     hostPID = snapshot.hostPID || hostPID;
     const item = row(snapshot, 'br-1');
     return snapshot.runtime?.cacheOnly === true && item?.status === 'ready' && item.bytes > 0
       ? { snapshot, item } : null;
   });
+  assert(!initialBr.error, initialBr.error);
   const initialBr2 = await queryUntil('br-2', 'ready');
   const initialCn = await queryUntil('cn-1', 'ready');
   check('opening the cache panel starts the real Electron host without windows or game tasks', initialBr.snapshot.runtime?.windowCount === 0 && initialBr.snapshot.hostPID > 0 && initialBr.snapshot.batches.every(batch => batch.items.every(item => ['closed', 'rejected', 'interrupted'].includes(item.status))));
   check('Core reports per-slot and per-region cache sizes', initialBr.item.bytes >= 48 * 1024 && initialBr2.item.bytes >= 48 * 1024 && initialCn.item.bytes >= 32 * 1024);
 
   const uiResult = await until(() => fs.existsSync(path.join(root, 'ui-check.json')) ? read('ui-check.json') : null, 30000);
-  check('WK cache panel displays, cancels confirmation, and confirms the selected clear', uiResult.ok === true && uiResult.before !== '0.0 MiB' && uiResult.after === '0.0 MiB');
+  check('native toolbar click reaches the WK cache panel, which can cancel and confirm a clear', uiResult.ok === true && uiResult.nativeToolbarClick === true && uiResult.before !== '0.0 MiB' && uiResult.after === '0.0 MiB');
   const afterUIClear = await request('cache.query', {});
   const uiClearedBr = await queryUntil('br-1', 'ready');
   const uiRetainedBr2 = await queryUntil('br-2', 'ready');

@@ -196,7 +196,9 @@ function renderGameCache(state: AppState) {
     const row = document.createElement('div'); row.className = 'cache-row'; row.dataset.profileId = profile.id;
     const info = document.createElement('div'); info.className = 'cache-row-info';
     const title = document.createElement('div'); title.className = 'cache-row-title';
-    setText(title, `${REGIONS[profile.region].label} · ${profile.name}`);
+    const region = document.createElement('span'); region.className = 'cache-region'; setText(region, REGIONS[profile.region].label);
+    const name = document.createElement('span'); name.className = 'cache-profile-name'; setText(name, profile.name);
+    title.append(region, name);
     const detail = document.createElement('div'); detail.className = 'cache-row-status';
     const size = document.createElement('div'); size.className = 'cache-row-size';
     const actions = document.createElement('div'); actions.className = 'cache-row-actions';

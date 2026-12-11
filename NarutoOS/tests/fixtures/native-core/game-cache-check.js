@@ -12,10 +12,10 @@
   };
   try {
     await until(() => !!window.naruto, 'Launcher bridge is unavailable');
-    let measured;
-    $('game-cache').click();
+    await until(() => !!window.__cacheNativeClick, 'Native toolbar click did not run');
+    if (window.__cacheNativeClick !== 'ok') throw new Error(window.__cacheNativeClick);
     await until(() => size()?.endsWith(' MiB') && clear() && !clear().disabled, 'Seeded cache was not displayed');
-    measured = size();
+    const measured = size();
     clear().click();
     await until(() => !$('dialog-backdrop').hidden, 'Cache confirmation did not open');
     if (!$('dialog-description').textContent.includes('重新下载部分资源')) throw new Error('Missing redownload notice');
@@ -26,7 +26,7 @@
     await until(() => !$('dialog-backdrop').hidden, 'Cache confirmation did not reopen');
     $('dialog-save').click();
     await until(() => size() === '0.0 MiB' && clear()?.disabled && $('dialog-backdrop').hidden, 'Cache row did not refresh after clear');
-    window.__uiTestOutcome = {ok: true, before: measured, after: size()};
+    window.__uiTestOutcome = {ok: true, nativeToolbarClick: true, before: measured, after: size()};
   } catch (error) {
     window.__uiTestOutcome = {ok: false, error: String(error)};
   }
