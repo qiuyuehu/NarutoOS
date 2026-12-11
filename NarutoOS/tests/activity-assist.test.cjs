@@ -11,7 +11,7 @@ class Display{
  addFrameScript(i,f){this.frames[i]=f;}stop(){this.stopped=true;}gotoAndStop(){this.stopped=true;}gotoAndPlay(){this.stopped=false;}
 }
 class MouseEvent{static CLICK='click';static MOUSE_DOWN='mousedown';constructor(type){this.type=type;}stopImmediatePropagation(){}}
-function fixture(file){
+function fixture(file,savedProgress){
  let s=fs.readFileSync(file,'utf8');s=s.slice(s.indexOf('public class TrainView'),s.lastIndexOf('}'));
  s=s.replace('public class TrainView','class TrainView').replace(/\b(private|public|protected) var /g,'$1 ').replace(/public function TrainView/g,'constructor').replace(/public function get model/g,'get model').replace(/\b(private|public|protected) function /g,'$1 ').replace(/Vector\.<int>/g,'number[]').replace(/:\*/g,':any').replace(/\bsuper\(\);/g,'').replace(/for each\(var hand:HandItem in this.arrHandItem\)/g,'for(const hand of this.arrHandItem)').replace(/function\(\):void/g,'():void =>');
  // AS3 closures bind the instance and resolve bare instance members lexically.
@@ -19,11 +19,12 @@ function fixture(file){
  s=s.replace('private this.mBgUI','private mBgUI').replace('get this.model()','get model()').replace(/(?<![\w.])nextNinjutsu\(\);/g,'this.nextNinjutsu();').replace(/(?<![\w.])popFailWin\(\);/g,'this.popFailWin();');
  const js=ts.transpileModule(s,{compilerOptions:{target:ts.ScriptTarget.ES2020},reportDiagnostics:true});assert.equal(js.diagnostics.length,0,js.diagnostics.map(d=>d.messageText+' at '+s.slice(Math.max(0,d.start-35),d.start+50)).join('\n'));
  const requests=[],model={STATUS_STARTED:1,STATUS_FAIL:3,gameStatus:1,finishCount:0,printCount:0,startTime:Date.now(),totalSeconds:60,ninjutsuIndex0:0,ninjutsuIndex1:1,ninjutsuIndex2:2,printList:[{award:[{id:2},{id:5},{id:1}]},{award:[{id:12},{id:3},{id:4},{id:5}]},{award:[{id:6},{id:7},{id:8},{id:9},{id:10},{id:11}]}]};
- const scope={DisplayObject:Display,MovieClip:Display,Sprite:Display,TextField:Display,TextFormat:class{},ColorMatrixFilter:class{},HandItem:Display,MouseEvent,Event:{ENTER_FRAME:'frame'},NinjutsuTrainModel:{instance:model},NinjutsuTrainModel2:{instance:model},NinjutsuOrder:class{constructor(){this.orders=[];}},ProtoNinjaTrainChooseReq:class{},ProtoNinjaTrainRsp:class{},NinjutsuTrainView:Display,NinjutsuTrainView2:Display,NinjutsuTrainSuccessPanel:class{},NinjutsuTrainFailPanel:class{},ButtonNormalBlue:class extends Display{set label(v){this._label=v}get label(){return this._label}},ProtocalUtil:{instance:{sendMessageAndRsp(...args){requests.push(args);}}},ProtocolCmdDef:{CMD_ACTIVITY_NINJA_TRAIN_CHOOSE:'old',CMD_ACTIVITY_NINJA_TRAIN_NEW_CHOOSE:'new'},int:Math.trunc,Date:class extends Date{get time(){return this.getTime();}}};
+ Object.assign(model,savedProgress);
+ const scope={DisplayObject:Display,MovieClip:Display,Sprite:Display,TextField:Display,TextFormat:class{},ColorMatrixFilter:class{},HandItem:Display,MouseEvent,Event:{ENTER_FRAME:'frame'},NinjutsuTrainModel:{instance:model},NinjutsuTrainModel2:{instance:model},NinjutsuOrder:class{constructor(){this.orders=[];}},ProtoNinjaTrainChooseReq:class{},ProtoNinjaTrainRsp:class{},NinjutsuTrainView:Display,NinjutsuTrainView2:Display,NinjutsuTrainSuccessPanel:class{show(){}},NinjutsuTrainFailPanel:class{},ButtonNormalBlue:class extends Display{set label(v){this._label=v}get label(){return this._label}},ProtocalUtil:{instance:{sendMessageAndRsp(...args){requests.push(args);}}},ProtocolCmdDef:{CMD_ACTIVITY_NINJA_TRAIN_CHOOSE:'old',CMD_ACTIVITY_NINJA_TRAIN_NEW_CHOOSE:'new'},int:Math.trunc,Date:class extends Date{get time(){return this.getTime();}}};
  const Train=vm.runInNewContext(js.outputText+'\nTrainView',scope);
  // AS3 method closures remain bound when used as event listeners.
  for(const name of Object.getOwnPropertyNames(Train.prototype)){const d=Object.getOwnPropertyDescriptor(Train.prototype,name);if(name!=='constructor'&&typeof d.value==='function'){const cache=new WeakMap();Object.defineProperty(Train.prototype,name,{get(){if(!cache.has(this))cache.set(this,d.value.bind(this));return cache.get(this);}});}}
- const ui=new Display();ui.parent=new Display();ui.parent.parent=new Display();
+ const ui=new Display();ui.parent=new Display();ui.parent.parent=new Display();ui.parent.parent.resetTrain=()=>{};
  for(const key of ['listSpace','finishOneAnim','explodeAnim','wrongMark','ninjutsuName','burnRop'])ui[key]=new Display();
  ui.listSpace.x=87;ui.listSpace.y=429.45;ui.ninjutsuName.y=161.05;
  ui.finishOneAnim.ninjutsuAnim=new Display();ui.finishOneAnim.ninjutsuAnim.hand=new Display();ui.finishOneAnim.ninjutsuAnim.nameImg=new Display();ui.burnRop.fire=new Display();
@@ -31,8 +32,9 @@ function fixture(file){
  const view=new Train(ui);return {view,ui,model,requests,click:()=>view.onAssistClick(new MouseEvent(MouseEvent.CLICK)),advance:()=>{const a=ui.finishOneAnim.ninjutsuAnim;a.frames[a.totalFrames-1]();}};
 }
 for(const version of ['ninjutsuTrain','ninjutsuTrain2']){
- const source=path.join(root,'flash-patches/ninjutsu-train-9.40Build300',prefix,version,'TrainView.as'),exported=path.join(root,'.test-artifacts/activity-assist-9.40Build300/patched-export/scripts',prefix,version,'TrainView.as');
- for(const file of process.env.ACTIVITY_ASSIST_EXPORTED==='1'?[source,exported]:[source]){
+ const exportDir=process.env.ACTIVITY_ASSIST_EXPORT_DIR||path.join(root,'.test-artifacts/activity-assist-9.40Build300/patched-export/scripts');
+ const source=path.join(root,'flash-patches/ninjutsu-train-9.40Build300',prefix,version,'TrainView.as'),exported=path.join(exportDir,prefix,version,'TrainView.as');
+ for(const file of process.env.ACTIVITY_ASSIST_EXPORTED==='1'||process.env.ACTIVITY_ASSIST_EXPORT_DIR?[source,exported]:[source]){
   const tag=version+'/'+(file===source?'source':'compiled-export');
   test(tag+': button stays inside the measured visible header area',()=>{const {view}=fixture(file);assert(view.assistButton.y>=115&&view.assistButton.y+28<=161.05,'button must sit above the ninjutsu title, inside the frame');});
   test(tag+': one group per click, continue manual progress, animation lock, three groups settle once',()=>{
@@ -42,6 +44,8 @@ for(const version of ['ninjutsuTrain','ninjutsuTrain2']){
    f.click();f.click();assert.equal(f.model.finishCount,1);f.advance();assert.equal(f.view.canAssist(),true);assert.equal(f.model.printCount,0);
    f.click();assert.equal(f.model.finishCount,2);f.advance();f.click();assert.equal(f.model.finishCount,3);assert.equal(f.requests.length,0);
    f.click();f.advance();f.click();assert.equal(f.requests.length,1);assert.equal(f.requests[0][0],version==='ninjutsuTrain'?'old':'new');assert.equal(f.requests[0][1].result,1);assert.equal(f.view.canAssist(),false);
+   f.requests[0][3]({boxs:{awardStatus:1}});
+   assert.equal(f.model.awardStatus,1);assert.equal(f.requests.length,1,'settlement must leave the reward for manual claim');
   });
   test(tag+': hidden, detached, expired, failed and invalid orders refuse input',()=>{
    for(const alter of [f=>f.ui.parent.visible=false,f=>f.ui.stage=null,f=>f.model.startTime=Date.now()-61000,f=>f.model.gameStatus=3,f=>f.ui.explodeAnim.visible=true,f=>f.model.ninjutsuOrder.orders[1]=13]){
@@ -54,9 +58,12 @@ for(const version of ['ninjutsuTrain','ninjutsuTrain2']){
    assert.deepEqual(Array.from(f.model.ninjutsuOrder.orders),[11,10,9]);f.click();assert.equal(f.model.finishCount,1);assert.equal(f.requests.length,0);
    f.view.destroy();f.view.onResponse({boxs:{awardStatus:1}});assert.equal(f.requests.length,0);
   });
-  test(tag+': closing during animation removes listeners and invalidates callbacks',()=>{
+  test(tag+': closing during animation invalidates callbacks and reopening uses current progress',()=>{
    const f=fixture(file);f.view.nextNinjutsu();f.click();const a=f.ui.finishOneAnim.ninjutsuAnim,callback=a.frames[a.totalFrames-1],button=f.view.assistButton,hands=[...f.view.arrHandItem];f.view.destroy();
    assert.equal(button.listeners.click,undefined);assert.equal(a.stopped,true);assert.equal(a.frames[a.totalFrames-1],null);assert(hands.every(h=>!h.listeners.mousedown));assert.equal(f.view.canAssist(),false);f.click();callback();assert.equal(f.requests.length,0);
+   const reopened=fixture(file,{finishCount:1,printCount:0});
+   reopened.view.nextNinjutsu();assert.deepEqual(Array.from(reopened.model.ninjutsuOrder.orders),[12,3,4,5]);
+   reopened.click();assert.equal(reopened.model.finishCount,2);assert.equal(reopened.requests.length,0);
   });
  }
 }

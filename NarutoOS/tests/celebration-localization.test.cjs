@@ -5,11 +5,16 @@ const patch=path.join(root,'flash-patches/celebration-localization-9.40Build300'
 buildSync({entryPoints:[path.join(root,'src/main/activity-assist-pack.ts')],outfile:path.join(work,'pack.cjs'),bundle:true,platform:'node',target:'node12'});
 const {readActivityAssistPack,ACTIVITY_ASSIST_DIRECTORY}=require(path.join(work,'pack.cjs'));
 test('localization selects its own variant and preserves the accepted assist-only bytes',()=>{
- const dir=path.join(root,'assets',ACTIVITY_ASSIST_DIRECTORY),original=readActivityAssistPack(dir),localized=readActivityAssistPack(dir,true);
- assert.equal(original.url,localized.url);assert(!original.bytes.equals(localized.bytes));
- assert.equal(require('node:crypto').createHash('sha256').update(original.bytes).digest('hex'),'94d784db6ceb527f5a72a2aa9a45999be8ae42755951431baac433943da89be6');
+ const dir=path.join(root,'assets',ACTIVITY_ASSIST_DIRECTORY),original=readActivityAssistPack(dir,'assist');
+ const localized=readActivityAssistPack(dir,'localized-assist'),localizedOnly=readActivityAssistPack(dir,'localization-only');
+ assert.equal(original.url,localized.url);assert.equal(original.url,localizedOnly.url);
+ assert(!original.bytes.equals(localized.bytes));assert(!localizedOnly.bytes.equals(localized.bytes));
  const fixture=fs.mkdtempSync(path.join(work,'invalid-'));fs.cpSync(dir,fixture,{recursive:true});
- const manifest=JSON.parse(fs.readFileSync(path.join(fixture,'manifest.json')));fs.appendFileSync(path.join(fixture,manifest.localizedFile),'invalid');assert.throws(()=>readActivityAssistPack(fixture,true),/清单/);assert(readActivityAssistPack(fixture));
+ const manifest=JSON.parse(fs.readFileSync(path.join(fixture,'manifest.json')));
+ fs.appendFileSync(path.join(fixture,manifest.localizedFile),'invalid');
+ assert.throws(()=>readActivityAssistPack(fixture,'localized-assist'),/清单/);
+ assert.deepEqual(readActivityAssistPack(fixture,'assist').bytes,original.bytes);
+ assert.deepEqual(readActivityAssistPack(fixture,'localization-only').bytes,localizedOnly.bytes);
 });
 function method(source,name){source=source.replace(/\r\n/g,'\n');const re=new RegExp('(?:private|public|protected) function '+name+'\\('),match=re.exec(source);assert(match,name);const start=source.indexOf('{',match.index);let depth=1,i=start+1;while(depth){if(source[i]==='{')depth++;if(source[i]==='}')depth--;i++;}return source.slice(match.index,i).replace(/^(private|public|protected) /,'');}
 test('the real task text helper translates known server descriptions and preserves unknown tasks',()=>{

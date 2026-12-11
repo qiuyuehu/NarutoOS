@@ -1,0 +1,24 @@
+{
+  "version": "PT_NarutoAlpha9.43Build300",
+  "baseSha256": "48563b84ba016b38ce7a1fa7f8f14889bd35ad98caf685bb665dc6164aad9d9c",
+  "trainingSha256": {
+    "ninjutsuTrain.EntryView": "46091206f7927deae5cd7befa678e2a4f9724af49517b0e9026456370dbf6c53",
+    "ninjutsuTrain.HandItem": "3beb96025b93df7896041336b4450c89b6fe325b20441a36b9cc03bd29969f5f",
+    "ninjutsuTrain.NinjutsuOrder": "aa5d8a3ae658de525898876d635b6a340fde39223f1f13d875d274a15fa3cde2",
+    "ninjutsuTrain.NinjutsuTrainFailPanel": "3a83ff95f116138d65a525a8451ef8ca63f6e15d123ccbbf42d456f1f448d190",
+    "ninjutsuTrain.NinjutsuTrainModel": "7d9c459da1b7e311477aff87990dc6f45082340c508f128ca4497374e8da7944",
+    "ninjutsuTrain.NinjutsuTrainSuccessPanel": "ba40e441b2e7c080f5ab1901275bf3e443680841dadd6731a25aca5596d6f3a8",
+    "ninjutsuTrain.NinjutsuTrainView": "b3d59d235b7ca929614fd0feb287a46c1d56b68b784916d185cd9a4faa162fa1",
+    "ninjutsuTrain.OpenNinjutsuTrainCommand": "eafcec3efbfceff406e6c19ecb66e8e1c9b3b7eeda1e18edbfd743d1a592188a",
+    "ninjutsuTrain.TrainView": "66fa7a2187d0b5582995c7cdbce261ed660531826b51c5a2400624c510b5a9dd",
+    "ninjutsuTrain2.EntryView": "af4870b203a420d08cf57d1281376b26aeb40ef8365357b99067e0ca14caf23a",
+    "ninjutsuTrain2.HandItem": "9757ddbfa73d3389c3adbd0364ef4ade3d9eb26ba1219b76b2a968613b67a0d7",
+    "ninjutsuTrain2.NinjutsuOrder": "aba9abf79637b4ab543978441fb7214be8694684642fe28926b55bd4f89d2931",
+    "ninjutsuTrain2.NinjutsuTrainFailPanel": "db893e27cf0a467f5558ee601acc733d151b2b2af94e46c87bd4abc22881276f",
+    "ninjutsuTrain2.NinjutsuTrainModel2": "1d91732c77ff617d4bb9d47a98a9652aec16125ba83566ed0b42168d0dbdfbce",
+    "ninjutsuTrain2.NinjutsuTrainSuccessPanel": "556c13a1ef263178d614de7e61d99336cd1d189b06f63e3bdb5311fc80f81575",
+    "ninjutsuTrain2.NinjutsuTrainView2": "ad51f2e3c2e4a58aad8c849f6faeb7da32835bda5ca1a3ded3b13760ead0386f",
+    "ninjutsuTrain2.OpenNinjutsuTrainCommand": "35eca217209fe805dfa773a595f3cd803edac1f108974bc47980a45adf82284d",
+    "ninjutsuTrain2.TrainView": "13354bb307212c924e3b0433a89f17db1400ee09b4d865ee3be9f488e6a6ce58"
+  }
+}
