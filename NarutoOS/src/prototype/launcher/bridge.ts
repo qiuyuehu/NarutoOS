@@ -33,7 +33,7 @@ function state():AppState {
   const profiles=snapshot.profiles;
   const runtime=snapshot?.runtime||{};
   return {preferences,tabs:[],activeId:null,settingsOpen,prompt:null,recovery:null,refresh:{enabled:false,label:msg('ui.refresh')},flash:{version:snapshot?.hostPID?(runtime.flash||preferences.flash):preferences.flash,available:true},localizationActive:!!runtime.localizationActive,assistsActive:!!runtime.assistsActive,speedActive:!!runtime.speedActive,notice,
-    profiles,selectedProfileId:[...checked].find(id=>profiles.some((p:any)=>p.id===id&&p.region===selectedRegion))||snapshot.selectedByRegion[selectedRegion]||null,profileDiscovery:snapshot?'ready':'loading',profileError:'',canCreateProfile:snapshot.canCreateProfile,profilePickerOpen,profilePickerIntent:pickerIntent};
+    profiles,gameCache:snapshot.gameCache,selectedProfileId:[...checked].find(id=>profiles.some((p:any)=>p.id===id&&p.region===selectedRegion))||snapshot.selectedByRegion[selectedRegion]||null,profileDiscovery:snapshot?'ready':'loading',profileError:'',canCreateProfile:snapshot.canCreateProfile,profilePickerOpen,profilePickerIntent:pickerIntent};
 }
 function emit(){if(!snapshot)return;document.documentElement.dataset.centerSettings=String(settingsOpen);for(const fn of listeners)fn(state());paintSelection();}
 browser.__narutoSnapshot=(value:any)=>{
@@ -88,6 +88,8 @@ async function command(input:Command):Promise<void|boolean>{
     case 'profile-create':await mutate('catalog.create',{region:selectedRegion,name:input.name,serverNote:input.serverNote});return;
     case 'profile-update':await mutate('catalog.update',input);return;
     case 'profile-delete':await mutate('catalog.delete',{id:input.id});return;
+    case 'cache-query':snapshot=await request('cache.query');emit();return;
+    case 'cache-clear':await mutate('cache.clear',{id:input.id});return;
     case 'profiles-picker':case 'new':pickerIntent=input.type==='new'?'open':'select';if(input.type==='new'){checked.clear();selectionTouched=true;}profilePickerOpen=true;emit();return;
     case 'profiles-close-picker':profilePickerOpen=false;emit();return;
     case 'profiles-retry':await sync();return;

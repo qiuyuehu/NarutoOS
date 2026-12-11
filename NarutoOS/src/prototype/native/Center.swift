@@ -88,7 +88,11 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   web=CenterWebView(frame:window.contentView!.bounds,configuration:config);web.autoresizingMask=[.width,.height];web.navigationDelegate=self;web.uiDelegate=self
   let content=NSView(frame:web.frame)
   window.contentView=content;content.addSubview(web)
-  let drag=CenterDragArea(frame:NSRect(x:85,y:content.bounds.height-42,width:max(0,content.bounds.width-137),height:42))
+  let dragStart: CGFloat = 85
+  // Match the launcher's two 30-point tools, 5-point gap and 10-point right padding.
+  let toolsInset: CGFloat = 30 + 5 + 30 + 10
+  let drag=CenterDragArea(frame:NSRect(x:dragStart,y:content.bounds.height-42,
+                                    width:max(0,content.bounds.width-dragStart-toolsInset),height:42))
   drag.autoresizingMask=[.width,.minYMargin];content.addSubview(drag)
   page=URL(fileURLWithPath:project+"/dist/prototype/launcher/index.html").standardizedFileURL
   web.loadFileURL(page,allowingReadAccessTo:page.deletingLastPathComponent())
@@ -131,7 +135,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   if command=="ui.state"{dirty=payload["dirty"] as? Bool ?? false;managementOpen=payload["settingsOpen"] as? Bool ?? false;return}
   if command=="about.open"{guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return};NSWorkspace.shared.open(URL(string:"https://github.com/qiuyuehu/NarutoOS")!);reply(id,["ok":true,"value":[:]]);return}
   if command=="update.check"{guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return};reply(id,["ok":true,"value":[:]]);DispatchQueue.main.async{self.updates.manualCheck()};return}
-  let allowed=["snapshot","preferences.patch","catalog.create","catalog.update","catalog.select","catalog.delete","batch.start","batch.get","credentials.metadata","credentials.reveal","credentials.addManual","credentials.edit","credentials.remove"]
+  let allowed=["snapshot","preferences.patch","catalog.create","catalog.update","catalog.select","catalog.delete","batch.start","batch.get","cache.query","cache.clear","credentials.metadata","credentials.reveal","credentials.addManual","credentials.edit","credentials.remove"]
   guard allowed.contains(command),let id=body["id"] as? String,UUID(uuidString:id) != nil else{return}
   if command=="batch.start"{ownBatch=payload["requestId"] as? String;userRevealed=false}
   pendingWrites+=1
@@ -175,7 +179,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  }
  func paint(_ state:[String:Any]){
   revision=state["revision"] as? Int ?? 0
-  hostPid=(state["hostPID"] as? Int) ?? 0
+  hostPid=(state["runtime"] as? [String:Any])?["cacheOnly"] as? Bool == true ? 0 : (state["hostPID"] as? Int ?? 0)
   // Keep the centre alive after the game window closes. It used to terminate itself
   // after a few idle seconds, which looked like a crash when the user had not brought
   // it back yet. Quitting stays an explicit action.
@@ -210,9 +214,12 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  }
  func webView(_ webView:WKWebView,didFinish navigation:WKNavigation!){
   let checkMode=ProcessInfo.processInfo.environment["NARUTO_C_UI_CHECKS"] ?? ""
-  guard ["1","launcher","login-tabs","i18n"].contains(checkMode),ProcessInfo.processInfo.environment["NARUTO_C_AUTO_PROFILES"]==nil else{return}
-  let checkFile=checkMode=="i18n" ? "i18n-check.js" : checkMode=="login-tabs" ? "login-tabs-check.js" : checkMode=="launcher" ? "launcher-check.js" : "center-check.js"
+  let checksByMode=["1":"center-check.js","launcher":"launcher-check.js","login-tabs":"login-tabs-check.js",
+                    "i18n":"i18n-check.js","cache":"game-cache-check.js"]
+  guard ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"]=="1",let checkFile=checksByMode[checkMode],
+        ProcessInfo.processInfo.environment["NARUTO_C_AUTO_PROFILES"]==nil else{return}
   if let script=try? String(contentsOfFile:project+"/tests/fixtures/native-core/"+checkFile,encoding:.utf8){webView.evaluateJavaScript(script,completionHandler:nil)}
+  if checkMode=="cache" { clickCacheToolbarForFixture() }
   var checks=0
   Timer.scheduledTimer(withTimeInterval:0.5,repeats:true){timer in
    checks+=1;if checks>120{timer.invalidate();return}
@@ -224,6 +231,55 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
      try? png.write(to:URL(fileURLWithPath:self.root+"/ui-center.png"))
     }
    }
+  }
+ }
+ private func clickCacheToolbarForFixture(){
+  web.evaluateJavaScript("""
+   JSON.stringify(Object.fromEntries([...document.querySelectorAll('.tools button, .drag-space')].flatMap(node => {
+     const {x,y,width,height}=node.getBoundingClientRect();
+     if (!node.id) return [['drag-space', [[x+width/2, document.querySelector('.chrome').getBoundingClientRect().height/2]]]];
+     if (!width || !height) return [];
+     const points=[[x+width/2,y+height/2]];
+     points.push([x+1,y+1],[x+width-1,y+1],[x+1,y+height-1],[x+width-1,y+height-1]);
+     return [[node.id,points]];
+   })))
+   """){[weak self] value,_ in
+   guard let self=self else{return}
+   func report(_ result:String){
+    guard let encoded=try? JSONEncoder().encode(result), let literal=String(data:encoded,encoding:.utf8) else{return}
+    self.web.evaluateJavaScript("window.__cacheNativeClick = \(literal)",completionHandler:nil)
+   }
+   guard let text=value as? String, let encoded=text.data(using:.utf8),
+         let points=try? JSONDecoder().decode([String:[[Double]]].self,from:encoded),
+         let cacheCenter=points["game-cache"]?.first,
+         points["settings"] != nil, points["drag-space"] != nil, let content=self.window.contentView else {
+    report("Missing title bar hit-test coordinates");return
+   }
+   func location(_ point:[Double])->NSPoint {
+    self.web.convert(NSPoint(x:point[0],y:self.web.isFlipped ? point[1] : self.web.bounds.height-point[1]),to:nil)
+   }
+   for (id,samples) in points {
+    for sample in samples {
+     let point=location(sample)
+     let hit=content.hitTest(content.superview?.convert(point,from:nil) ?? point)
+     if id=="drag-space" {
+      guard hit is CenterDragArea else {report("Title bar no longer drags");return}
+     } else {
+      guard let target=hit, target===self.web || target.isDescendant(of:self.web) else {
+       report("Native title bar intercepts \(id)");return
+      }
+     }
+    }
+   }
+   for type in [NSEvent.EventType.leftMouseDown,.leftMouseUp] {
+    guard let event=NSEvent.mouseEvent(with:type,location:location(cacheCenter),modifierFlags:[],
+      timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:self.window.windowNumber,
+      context:nil,eventNumber:0,clickCount:1,pressure:type == .leftMouseDown ? 1 : 0) else {
+     report("Could not create cache click");return
+    }
+    self.window.sendEvent(event)
+   }
+   report("ok")
   }
  }
  func webView(_ webView:WKWebView,decidePolicyFor navigationAction:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void){decisionHandler(navigationAction.request.url?.standardizedFileURL==page ? .allow:.cancel)}

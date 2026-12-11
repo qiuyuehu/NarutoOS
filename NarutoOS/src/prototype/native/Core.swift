@@ -51,6 +51,14 @@ import Security
     var hostPID=(state["hostPID"] as? Int32) ?? 0
     var hostInstance=state["hostInstance"] as? String ?? ""
     if hostPID != 0 && !alive(hostPID) { hostPID=0;hostInstance="" }
+    var cacheOnlyHost=hostPID != 0 && state["cacheOnlyHost"] as? Bool == true
+    var cacheHostLeaving=false
+    var cacheHostIdleSince=Date()
+    var retiringHostPID:Int32=0
+    var retiringHostInstance=""
+    var gameCache=GameCacheOperations()
+    var hostCacheClears=Set<String>()
+    var requestedDeletes=Set<String>()
     var centerPID:Int32=0;var centerRegistered=false;var centerIntent:[String:Any]=[:]
     var reconciling=alive(hostPID)
     // Update handoff is runtime-only state: the centre prepares a replacement,
@@ -83,30 +91,50 @@ import Security
         (batches, recentBatches) = try batchHistory.compactBatches(batches, recentBatches: recentBatches)
         state["recentBatches"]=recentBatches
         state["profiles"]=profiles;state["selectedByRegion"]=selected;state["deletedIds"]=deleted;state["mutations"]=mutations;state["batches"]=batches;state["preferences"]=preferences;state["revision"]=revision;state["hostPID"]=hostPID;state["hostInstance"]=hostInstance
+        state["cacheOnlyHost"]=cacheOnlyHost
         let bytes=try json(state); if bytes != lastSaved {try atomic(state,statePath);lastSaved=bytes}
     }
-    func reconcileDeadHost() throws {
+    func reconcileDeadHost(recovering: Bool = false) throws {
+        if retiringHostPID != 0 && !alive(retiringHostPID) {
+            gameCache.hostExited(retiringHostInstance, failWaiting:false)
+            hostCacheClears.removeAll()
+            retiringHostPID=0;retiringHostInstance=""
+        }
         guard !alive(hostPID) else { return }
+        guard hostPID != 0 || reconciling || recovering else { return }
+        if hostPID != 0 {
+            gameCache.hostExited(hostInstance, failWaiting: cacheOnlyHost && !cacheHostLeaving && hostInstance.isEmpty)
+            hostCacheClears.removeAll()
+        }
+        if cacheOnlyHost {
+            // This host never owned game tasks. Pending launches can use the next game host.
+            hostPID=0;hostInstance="";cacheOnlyHost=false;cacheHostLeaving=false
+            hostRuntime=[:];reconciling=false;hostWatchdogSuspended=false
+            try save()
+            return
+        }
         if hostPID == 0 && !reconciling && !batches.contains(where:{($0["items"] as! [[String:Any]]).contains{["pending","queued","login-required","loading","ready","failed"].contains($0["status"] as? String ?? "")}}) { return }
         for b in batches.indices {
             var items=batches[b]["items"] as! [[String:Any]]
             for i in items.indices where !["rejected","cancelled","interrupted","closed"].contains(items[i]["status"] as? String ?? "") { items[i]["status"]="interrupted"; items[i]["accepted"]=false }
             batches[b]["items"]=items
         }
-        hostPID=0;hostInstance="";reconciling=false;try save()
+        hostPID=0;hostInstance="";hostRuntime=[:];reconciling=false;try save()
     }
     logEvent("core-start","pid=\(getpid()) root=\(root)")
-    try reconcileDeadHost()
+    try reconcileDeadHost(recovering:true)
     try save() // Persist first-launch language and existing management migrations before accepting requests.
-    func spawnRole(_ role:String) throws {
+    func spawnRole(_ role:String, cacheOnly: Bool = false) throws {
         let process=Process(); var childEnv=env
         childEnv["NARUTO_C_TOKEN"]=tokens[role]; childEnv["NARUTO_C_ROOT"]=root
         childEnv.removeValue(forKey:"ELECTRON_RUN_AS_NODE");childEnv["NARUTO_C_FLASH"]=preferences["flash"] as? String ?? "34"
         if role=="host" {
+            childEnv.removeValue(forKey:"NARUTO_C_CACHE_ONLY")
+            if cacheOnly { childEnv["NARUTO_C_CACHE_ONLY"]="1" }
             process.executableURL=URL(fileURLWithPath:electron)
             process.arguments=env["NARUTO_C_PACKAGED"]=="1" ? [] : [project+"/dist/prototype/host.js"]
             // 游戏变速：开关开启且使用 Flash 34 时，向宿主进程树注入时间挂钩（仅 ppapi 子进程激活）。
-            if (preferences["gameSpeed"] as? Bool)==true,(preferences["flash"] as? String ?? "34")=="34" {
+            if !cacheOnly,(preferences["gameSpeed"] as? Bool)==true,(preferences["flash"] as? String ?? "34")=="34" {
                 let dylib=project+"/assets/game-speed/libgame-speed.dylib"
                 if FileManager.default.fileExists(atPath:dylib) {
                     childEnv["DYLD_INSERT_LIBRARIES"]=dylib
@@ -136,18 +164,24 @@ import Security
             process.standardOutput=FileHandle.nullDevice;process.standardError=FileHandle.nullDevice
         }
         try process.run()
-        if role=="host" { hostPID=process.processIdentifier;lastHostSpawn=Date();lastHostSeen=Date();logEvent("host-spawn","pid=\(hostPID)");try save() } else { centerPID=process.processIdentifier;centerRegistered=false;logEvent("center-spawn","pid=\(centerPID)") }
+        if role=="host" {
+            hostPID=process.processIdentifier;lastHostSpawn=Date();lastHostSeen=Date()
+            cacheOnlyHost=cacheOnly;cacheHostLeaving=false;cacheHostIdleSince=Date()
+            hostRuntime=cacheOnly ? ["cacheOnly":true] : [:]
+            logEvent("host-spawn","pid=\(hostPID) cacheOnly=\(cacheOnly)")
+            try save()
+        } else { centerPID=process.processIdentifier;centerRegistered=false;logEvent("center-spawn","pid=\(centerPID)") }
     }
-    func rearmPendingTasks() {
-        for b in batches.indices {
-            var items=batches[b]["items"] as! [[String:Any]]
-            for i in items.indices where ["pending","queued"].contains(items[i]["status"] as? String ?? "") { items[i]["status"]="pending"; items[i]["accepted"]=false }
-            batches[b]["items"]=items
+    func gameHostNeeded() -> Bool {
+        batches.contains { ($0["items"] as! [[String: Any]]).contains {
+            $0["status"] as? String == "pending" && $0["accepted"] as? Bool != true
+        }} || profiles.contains {
+            $0["deleting"] as? Bool == true && requestedDeletes.contains($0["id"] as? String ?? "")
         }
     }
     func ensureHost() throws {
         // An update handoff owns the process lifecycle until it finishes or aborts.
-        guard !updateMode else { return }
+        guard !updateMode, !alive(retiringHostPID) else { return }
         // Never run two hosts: the second one cannot hold the Chromium singleton
         // lock, quits immediately, and leaves the first one rejected forever.
         if hostPID != 0 {
@@ -156,13 +190,17 @@ import Security
                 if !hostWatchdogSuspended && Date().timeIntervalSince(lastHostSeen) > limit { logEvent("host-kill","pid=\(hostPID) stale=\(Int(Date().timeIntervalSince(lastHostSeen)))s"); kill(hostPID, SIGTERM) }
                 return
             }
-            hostPID=0;hostInstance="";reconciling=false;hostWatchdogSuspended=false;rearmPendingTasks();try save()
+            try reconcileDeadHost()
         }
-        guard Date().timeIntervalSince(lastHostSpawn) > 2 else { return }
-        try spawnRole("host")
+        let needsGame=gameHostNeeded()
+        guard needsGame || gameCache.hasWork, Date().timeIntervalSince(lastHostSpawn) > 2 else { return }
+        try spawnRole("host", cacheOnly: !needsGame)
     }
     func profileIsBusy(_ id:String)->Bool {
         batches.contains{batch in (batch["items"] as! [[String:Any]]).contains{$0["profileId"] as? String==id && ["pending","queued","login-required","loading","ready","failed"].contains($0["status"] as? String ?? "")}}
+    }
+    func cacheIsClearing(_ id: String) -> Bool {
+        gameCache.isClearing(id) || hostCacheClears.contains(id)
     }
     func snapshot(_ preferredBatch:String? = nil) -> [String:Any] {
         var display=recentBatches+batches
@@ -177,7 +215,11 @@ import Security
             view["identityNeedsConfirmation"]=(profile["name"] as? String ?? "")=="历史登录槽位\(profile["slot"] as? Int ?? 0)"
             view["cleanupStatus"]=profile["deleting"] as? Bool==true ? "pending" : NSNull()
             view["cleanupStage"]=profile["deleteError"] as? String ?? ""
-            view["deleteBlockedReason"]=profileIsBusy(profile["id"] as! String) ? msg("ui.close_this_account_s_game_login_or") : ""
+            let id=profile["id"] as! String
+            let busy=profileIsBusy(id)
+            view["cacheBusy"]=busy || reconciling || profile["deleting"] as? Bool == true || cacheIsClearing(id)
+            view["deleteBlockedReason"]=cacheIsClearing(id) ? msg("ui.game_cache_cleaning_in_progress") :
+                busy ? msg("ui.close_this_account_s_game_login_or") : ""
             return view
         }
         var choices=selected
@@ -185,7 +227,7 @@ import Security
             choices[region]=profiles.first(where:{$0["region"] as? String==region && $0["deleting"] as? Bool != true})?["id"] as? String
         }
         let running=batches.flatMap{$0["items"] as! [[String:Any]]}.filter{["queued","login-required","loading","ready"].contains($0["status"] as? String ?? "")}
-        return ["version":1,"runtimeIdentity":env["NARUTO_C_RUNTIME_ID"] ?? project,"centerIntent":centerIntent,"revision":revision,"update":["mode":updateMode,"handoff":updateHandoff],"corePID":getpid(),"centerPID":alive(centerPID) ? centerPID : 0,"hostPID":alive(hostPID) ? hostPID : 0,"hostInstance":hostInstance,"reconciling":reconciling,"fixture":env["NARUTO_C_FIXTURE"] == "1","profiles":views,"preferences":preferences,"batches":visibleBatches,"selectedByRegion":choices,"runtime":hostRuntime,"canCreateProfile":!reconciling,"runningAccountCount":Set(running.compactMap{$0["profileId"] as? String}).count]
+        return ["version":1,"runtimeIdentity":env["NARUTO_C_RUNTIME_ID"] ?? project,"centerIntent":centerIntent,"revision":revision,"update":["mode":updateMode,"handoff":updateHandoff],"corePID":getpid(),"centerPID":alive(centerPID) ? centerPID : 0,"hostPID":alive(hostPID) ? hostPID : 0,"hostInstance":hostInstance,"reconciling":reconciling,"fixture":env["NARUTO_C_FIXTURE"] == "1","profiles":views,"preferences":preferences,"batches":visibleBatches,"selectedByRegion":choices,"runtime":hostRuntime,"gameCache":gameCache.snapshot(),"canCreateProfile":!reconciling,"runningAccountCount":Set(running.compactMap{$0["profileId"] as? String}).count]
     }
     let server=socket(AF_UNIX,SOCK_STREAM,0); guard server>=0 else { throw ProtoError.failure("socket") }
     let sock=socketPath(root);unlink(sock);var addr=address(sock)
@@ -194,23 +236,20 @@ import Security
     defer {close(server);unlink(sock)}
     try atomic(["pid":getpid(),"socket":sock],root+"/core-runtime.json")
     while true {
+        try reconcileDeadHost()
+        gameCache.expireWaiting()
         var descriptor=pollfd(fd:server,events:Int16(POLLIN),revents:0)
-        if poll(&descriptor,1,500)<=0 {
-            try reconcileDeadHost()
-            // A wedged host keeps its identity until it really exits; otherwise a
-            // replacement would be rejected and the old window would stay blank.
-            if hostPID != 0 && alive(hostPID) {
-                let limit: TimeInterval = hostInstance.isEmpty ? 30 : 10
-                // During a handoff the host intentionally stops polling while the
-                // confirmation dialog or session save is open. The centre has its
-                // own bounded wait; do not turn that pause into a SIGTERM.
-                if !updateMode && !hostWatchdogSuspended && Date().timeIntervalSince(lastHostSeen) > limit { logEvent("host-kill","pid=\(hostPID) stale=\(Int(Date().timeIntervalSince(lastHostSeen)))s"); kill(hostPID, SIGTERM) }
-            } else if Date().timeIntervalSince(lastHostSpawn) > 2 && batches.contains(where:{($0["items"] as! [[String:Any]]).contains{$0["status"] as? String=="pending" && $0["accepted"] as? Bool != true}}) {
-                try? ensureHost()
-            }
-            if !alive(centerPID) && !alive(hostPID) && Date().timeIntervalSince(lastActivity)>8 { logEvent("core-idle-exit","pid=\(getpid())"); break }
-            continue
+        // Keep the host identity until the process exits so a replacement cannot
+        // contend for Chromium's lock. The watchdog is suspended during handoff.
+        if hostPID != 0 && alive(hostPID) {
+            let limit: TimeInterval = hostInstance.isEmpty ? 30 : 10
+            if !updateMode && !hostWatchdogSuspended && Date().timeIntervalSince(lastHostSeen) > limit { logEvent("host-kill","pid=\(hostPID) stale=\(Int(Date().timeIntervalSince(lastHostSeen)))s"); kill(hostPID, SIGTERM) }
+        } else if gameHostNeeded() || gameCache.hasWork {
+            do { try ensureHost() }
+            catch { gameCache.hostExited("", failWaiting: true) }
         }
+        if !alive(centerPID) && !alive(hostPID) && !gameCache.hasWork && Date().timeIntervalSince(lastActivity)>8 { logEvent("core-idle-exit","pid=\(getpid())"); break }
+        if poll(&descriptor,1,500)<=0 {continue}
         let client=accept(server,nil,nil);if client<0 {continue}
         defer {close(client)}
         var uid:uid_t=0;var gid:gid_t=0
@@ -233,6 +272,25 @@ import Security
                 if payload["page"] as? String == "settings" {centerIntent=["id":UUID().uuidString,"page":"settings"]}
                 if updateMode { output=snapshot(); break }
                 if alive(centerPID) {if centerRegistered {kill(centerPID,SIGUSR1)}} else { try spawnRole("center") };output=snapshot()
+            case "cache.query", "cache.clear":
+                guard role=="center" else {throw ProtoError.failure(msg("ui.insufficient_permissions"))}
+                guard !updateMode else {throw ProtoError.failure(msg("update.in_progress"))}
+                if command=="cache.clear" {
+                    guard let id=payload["id"] as? String,
+                          let profile=profiles.first(where:{$0["id"] as? String==id})
+                    else {throw ProtoError.failure(msg("ui.profile_no_longer_exists"))}
+                    guard !cacheIsClearing(id) else {throw ProtoError.failure(msg("ui.game_cache_cleaning_in_progress"))}
+                    guard !reconciling, profile["deleting"] as? Bool != true, !profileIsBusy(id)
+                    else {throw ProtoError.failure(msg("ui.this_profile_has_game_login_or_queued"))}
+                    gameCache.enqueue(profile, .clear)
+                } else {
+                    for profile in profiles where profile["deleting"] as? Bool != true {
+                        gameCache.enqueue(profile, .query)
+                    }
+                }
+                do {try ensureHost()}
+                catch {gameCache.hostExited("", failWaiting: true)}
+                output=snapshot()
             case "preferences.patch" where role=="center":
                 guard payload["revision"] as? Int == revision else {throw ProtoError.failure(msg("error.preferenceConflict"))}
                 guard let key=payload["key"] as? String else {throw ProtoError.failure(msg("ui.missing_field"))}
@@ -286,13 +344,19 @@ import Security
                     else if command=="catalog.select" {selected[profiles[i]["region"] as! String]=profileID}
                     else {
                         let busy=profileIsBusy(profileID)
+                        guard !cacheIsClearing(profileID) else {throw ProtoError.failure(msg("ui.game_cache_cleaning_in_progress"))}
                         guard !busy else {throw ProtoError.failure(msg("ui.this_profile_has_game_login_or_queued"))}
                         profiles[i]["deleting"]=true;profiles[i]["deleteRequest"]=requestID;profiles[i]["deleteError"]=""
                     }
                 }
                 revision+=1;mutations[requestID]=["command":command,"id":profileID]
                 do {try save()} catch {profiles=oldProfiles;selected=oldSelected;mutations=oldMutations;revision=oldRevision;throw error}
-                if command=="catalog.delete" {try ensureHost()};output=mutations[requestID]!
+                if command=="catalog.delete" {
+                    requestedDeletes.insert(profileID)
+                    gameCache.forget(profileID)
+                    try ensureHost()
+                }
+                output=mutations[requestID]!
             case "credentials.metadata", "credentials.reveal", "credentials.addManual", "credentials.edit", "credentials.remove":
                 guard role=="center" else {throw ProtoError.failure(msg("ui.insufficient_permissions"))};output=try vault.manage(command,payload)
             case "batch.get" where role=="center":
@@ -310,7 +374,9 @@ import Security
                 var items=[[String:Any]]()
                 for profileId in Array(NSOrderedSet(array:ids)) as! [String] {
                     let profile=profiles.first{$0["id"] as? String==profileId && $0["deleting"] as? Bool != true}
-                    items.append(["operationId":UUID().uuidString,"profileId":profileId,"generation":profile?["generation"] ?? 0,"status":profile == nil ? "rejected":"pending","accepted":false,"reason":profile == nil ? "unknown-profile":""])
+                    let reason=profile == nil ? "unknown-profile" :
+                        cacheIsClearing(profileId) ? msg("ui.game_cache_cleaning_in_progress") : ""
+                    items.append(["operationId":UUID().uuidString,"profileId":profileId,"generation":profile?["generation"] ?? 0,"status":reason.isEmpty ? "pending":"rejected","accepted":false,"reason":reason])
                 }
                 logEvent("batch-start","id=\(id) ids=\(ids.joined(separator:","))")
                 let batch:[String:Any]=["id":id,"profileIds":ids,"items":items,"autoClose":preferences["autoClose"] as? Bool ?? true]
@@ -342,18 +408,43 @@ import Security
                 guard updateMode else {throw ProtoError.failure(msg("update.not_in_progress"))}
                 setUpdateHandoff(state,["host":state]);logEvent("update-host-state",state);output=[:]
             case "host.poll" where role=="host":
-                guard let pid=payload["pid"] as? Int32,alive(pid),let instance=payload["instance"] as? String,
+                guard let pid=payload["pid"] as? Int32,alive(pid),let instance=payload["instance"] as? String,!instance.isEmpty,
                       let reports=payload["tasks"] as? [[String:Any]] else {throw ProtoError.failure("host-identity")}
                 // The only live poller owns the window. Adopt it instead of
                 // rejecting forever after a failed replacement.
-                if hostPID == 0 || !alive(hostPID) { hostPID=pid;hostInstance="";reconciling=false }
+                let cachePoll=payload["cacheOnly"] as? Bool == true
+                if hostPID == 0 || !alive(hostPID) {
+                    guard !cachePoll, pid != retiringHostPID else {throw ProtoError.failure("host-identity")}
+                    hostPID=pid;hostInstance="";reconciling=false
+                }
                 if pid != hostPID { throw ProtoError.failure("host-identity") }
+                guard cachePoll == cacheOnlyHost, !cachePoll || reports.isEmpty else {throw ProtoError.failure("host-identity")}
                 if !hostInstance.isEmpty && hostInstance != instance {throw ProtoError.failure(msg("error.staleHost"))}
-                if hostInstance.isEmpty && payload["windowShown"] as? Bool != true {throw ProtoError.failure("host-window-not-ready")}
+                if !cachePoll && hostInstance.isEmpty && payload["windowShown"] as? Bool != true {throw ProtoError.failure("host-window-not-ready")}
                 hostInstance=instance;reconciling=false;hostWatchdogSuspended=false;lastHostSeen=Date()
                 hostRuntime=payload["runtime"] as? [String:Any] ?? [:]
+                hostRuntime["cacheOnly"]=cacheOnlyHost
+                hostCacheClears=Set(payload["cacheActiveClears"] as? [String] ?? [])
+                let cacheReports=payload["cacheResults"] as? [[String:Any]]
+                if let cacheReports=cacheReports {gameCache.finish(cacheReports, from:instance)}
+                let handoff=cachePoll && gameHostNeeded()
+                // Finish operations already owned by this host. New work can
+                // follow the launcher or deletion to the regular host.
+                let cacheJobs=cacheReports == nil || cacheHostLeaving ? [] :
+                    gameCache.dispatch(to:instance, allowNew:!updateMode && !handoff)
+                if cachePoll {
+                    let busy = !cacheJobs.isEmpty || !hostCacheClears.isEmpty
+                    if busy {cacheHostIdleSince=Date()}
+                    if !busy && (handoff || (!gameCache.hasWork && Date().timeIntervalSince(cacheHostIdleSince)>8)) {
+                        cacheHostLeaving=true
+                    }
+                    try save()
+                    output=["cacheJobs":cacheJobs,"openGameHost":cacheHostLeaving]
+                    break
+                }
                 for result in payload["deletionResults"] as? [[String:Any]] ?? [] {
                     guard let id=result["id"] as? String,let index=profiles.firstIndex(where:{$0["id"] as? String==id && $0["deleting"] as? Bool==true}),result["requestId"] as? String==profiles[index]["deleteRequest"] as? String else {continue}
+                    requestedDeletes.remove(id)
                     if result["ok"] as? Bool==true {
                         let region=profiles[index]["region"] as! String;profiles.remove(at:index);deleted.append(id)
                         if selected[region]==id {selected[region]=profiles.first(where:{$0["region"] as? String==region && $0["deleting"] as? Bool != true})?["id"] as? String}
@@ -381,9 +472,11 @@ import Security
                 for batch in batches {for item in batch["items"] as! [[String:Any]] where item["status"] as? String=="pending" {
                     if let profile=profiles.first(where:{$0["id"] as? String==item["profileId"] as? String && $0["generation"] as? Int==item["generation"] as? Int}) {var task=item;task["profile"]=profile;work.append(task)}
                 }}
-                output=["tasks":work,"profiles":profiles,"preferences":preferences,"revision":revision,"deletions":profiles.filter{$0["deleting"] as? Bool==true}]
+                output=["tasks":work,"profiles":profiles,"preferences":preferences,"revision":revision,"deletions":profiles.filter{$0["deleting"] as? Bool==true},"cacheJobs":cacheJobs]
             case "host.closed" where role=="host":
-                guard payload["instance"] as? String==hostInstance else {throw ProtoError.failure(msg("ui.stale_exit_request"))};hostPID=0;reconciling=true;hostWatchdogSuspended=false;try reconcileDeadHost()
+                guard !cacheOnlyHost, payload["instance"] as? String==hostInstance else {throw ProtoError.failure(msg("ui.stale_exit_request"))}
+                retiringHostPID=hostPID;retiringHostInstance=hostInstance
+                hostPID=0;reconciling=true;hostWatchdogSuspended=false;try reconcileDeadHost()
                 if updateMode {setUpdateHandoff("host-exited",["host":"closed"])}
             case "credentials.list" where role=="host", "credentials.select" where role=="host":
                 guard let operation=payload["operationId"] as? String,let origin=payload["origin"] as? String,trustedCredentialOrigin(origin),

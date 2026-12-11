@@ -84,6 +84,60 @@ for (const [name, localization, assists, speed, variant] of [
   });
 }
 
+const brActivityOriginal = path.join(project, '.test-artifacts/damo-weekly-verify/9.43.swf');
+test('BR 9.43 uses one verified combination with either localization setting', async t => {
+  const {load} = fixture(t);
+  const original = fs.existsSync(brActivityOriginal) ? fs.readFileSync(brActivityOriginal) : undefined;
+  if (!original) t.diagnostic('Positive replacement requires the captured BR 9.43 activity SWF');
+  const dir = path.join(project, 'assets/assists');
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+  const targets = manifest.modules.flatMap(module => module.targets).filter(target =>
+    target.build === 'PT_NarutoAlpha9.43Build300' && target.url.endsWith('/OperatingActivityPlugin.swf'));
+  assert.equal(targets.length, 1);
+  const [{url, file}] = targets;
+  const expected = fs.readFileSync(path.join(dir, file));
+
+  for (const [localization, assists] of [[false, true], [true, true], [true, false], [false, false]]) {
+    const {bridge, diagnosticTargets} = load(project, {localization, assists, speed: false}, () => {});
+    assert.equal(diagnosticTargets.filter(target => target.target === url).length, assists ? 1 : 0);
+    if (!bridge) {
+      assert(!assists && !localization);
+      continue;
+    }
+    const debug = new EventEmitter();
+    const commands = [];
+    const mismatch = Buffer.from('different original');
+    let body = mismatch;
+    debug.attach = () => {};
+    debug.sendCommand = async (method, params) => {
+      commands.push({method, params});
+      if (method === 'Fetch.getResponseBody') return {body: body.toString('base64'), base64Encoded: true};
+    };
+    const page = Object.assign(new EventEmitter(), {id: 1, debugger: debug, getURL: () => 'about:blank',
+      session: {webRequest: {onHeadersReceived() {}}}});
+    await bridge.attach(page);
+    const patterns = commands.find(call => call.method === 'Fetch.enable').params.patterns;
+    assert.equal(patterns.filter(pattern => pattern.urlPattern === url + '*').length, assists ? 1 : 0);
+    const replies = [[mismatch, 200], [original || mismatch, 206]];
+    if (original) replies.push([original, 200]);
+    for (const [input, status] of replies) {
+      body = input;
+      commands.length = 0;
+      debug.emit('message', {}, 'Fetch.requestPaused', {requestId: 'activity', request: {url, method: 'GET'},
+        responseStatusCode: status, responseHeaders: [{name: 'Content-Length', value: String(body.length)}]});
+      await new Promise(setImmediate);
+      const finals = commands.filter(call => /^Fetch\.(fulfill|continue)Request$/.test(call.method));
+      assert.equal(finals.length, 1);
+      if (assists && input === original && status === 200) {
+        assert.equal(finals[0].method, 'Fetch.fulfillRequest');
+        assert.deepEqual(Buffer.from(finals[0].params.body, 'base64'), expected);
+      } else {
+        assert.equal(finals[0].method, 'Fetch.continueRequest');
+      }
+    }
+  }
+});
+
 test('speed-only host reports a bad CN patch and still tracks the BR patch', t => {
   const {profile, load} = fixture(t);
   const dir = 'assets/assists/global2x';

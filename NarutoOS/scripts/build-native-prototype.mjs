@@ -11,7 +11,7 @@ mkdirSync(dist('prototype/native'), { recursive: true });
 const moduleCache = path.resolve(dist('swift-module-cache'));
 mkdirSync(moduleCache, { recursive: true });
 const targets = [
-  ['core', ['Transport.swift', 'I18n.swift', 'Management.swift', 'BatchHistory.swift', 'Core.swift']],
+  ['core', ['Transport.swift', 'I18n.swift', 'Management.swift', 'BatchHistory.swift', 'GameCache.swift', 'Core.swift']],
   ['center', ['Transport.swift', 'I18n.swift', ...updateSourceFiles, 'UpdateProgressPanel.swift', 'UpdateReconciliation.swift', 'UpdateUI.swift', 'Packaged.swift', 'CenterWindowLayout.swift', 'Center.swift']],
   ['updater', ['Transport.swift', 'I18n.swift', ...updateSourceFiles, 'Updater.swift']]
 ];

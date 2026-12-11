@@ -41,7 +41,8 @@ export interface AppState {
   refresh: { enabled: boolean; label: string };
   flash: { version: string; available: boolean }; localizationActive: boolean; assistsActive: boolean; speedActive: boolean; notice: string;
   profiles: Array<{ id: string; region: Region; name: string; serverNote: string; identityNeedsConfirmation: boolean;
-    cleanupStatus: 'deleting' | 'pending' | null; cleanupStage: string; deleteBlockedReason: string }>;
+    cleanupStatus: 'deleting' | 'pending' | null; cleanupStage: string; deleteBlockedReason: string; cacheBusy?: boolean }>;
+  gameCache?: Array<{ profileId: string; bytes?: number; status: 'loading' | 'ready' | 'error' | 'clearing'; error?: string; errorAction?: 'query' | 'clear' }>;
   selectedProfileId: string | null; profileDiscovery: 'idle' | 'loading' | 'ready' | 'failed';
   profileError: string; canCreateProfile: boolean; profilePickerOpen: boolean; profilePickerIntent: 'select' | 'open';
 }
@@ -52,6 +53,8 @@ export type Command =
   | { type: 'select' | 'close' | 'complete-recovery' | 'cancel-recovery'; id: string }
   | { type: 'profile-select' | 'profile-open' | 'profile-edit'; id: string }
   | { type: 'profile-delete'; id: string }
+  | { type: 'cache-query' }
+  | { type: 'cache-clear'; id: string }
   | { type: 'profile-create'; name: string; serverNote: string }
   | { type: 'profile-update'; id: string; name: string; serverNote: string }
   | { type: 'rename'; id: string; name: string }
