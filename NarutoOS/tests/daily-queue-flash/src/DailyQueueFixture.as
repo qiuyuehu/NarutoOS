@@ -32,13 +32,13 @@ package
             reset();
         }
 
-        private function selection(action:String, server:int, option:String = "strong"):String
+        private function selection(action:String, server:int, option:String = "strong", role:int = 0):String
         {
             if(action == "groceryOrders") return JSON.stringify(GrocerySettings.orders(JSON.parse(option)));
             var modal:DisplayObjectContainer = stage.getChildByName("dailyAssistantModal") as DisplayObjectContainer;
             if(action == "open" || action == "openBR")
             {
-                ApplicationData.singleton.selfInfo = {uin:761, svrId:server, role:0};
+                ApplicationData.singleton.selfInfo = {uin:761, svrId:server, role:role};
                 if(action == "openBR") DailyAssistant.installBR(this, 0, 0);
                 else DailyAssistant.install(this, 0, 0);
                 var assistant:DisplayObjectContainer = getChildByName("narutoosDailyAssistant") as DisplayObjectContainer;

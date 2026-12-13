@@ -46,7 +46,7 @@ function readMessage(socket) {
   });
 }
 
-async function exercise(label, beforeRegistration) {
+async function exercise(label, { beforeRegistration = false, cancelUpdate = false } = {}) {
   const root = fs.mkdtempSync(path.join(artifacts, 'native-core-host-handoff-'));
   const hash = createHash('sha256').update(root).digest('hex').slice(0, 16);
   const socket = `/tmp/naruto-c-${process.getuid()}-${hash}.sock`;
@@ -62,7 +62,7 @@ async function exercise(label, beforeRegistration) {
   const firstPoll = Promise.withResolvers();
   const retryPoll = Promise.withResolvers();
   const closed = Promise.withResolvers();
-  let polls = 0, successfulPolls = 0, hostPID, tokens, coreError, proxyError;
+  let polls = 0, successfulPolls = 0, protectedPolls = 0, hostPID, tokens, coreError, proxyError;
   let firstPollReply, closeRequested = false, closeReply, closing = false;
 
   async function forward(message) {
@@ -95,6 +95,7 @@ async function exercise(label, beforeRegistration) {
       const message = await readMessage(front);
       let expectNotReady = false;
       if (message.command === 'host.poll') {
+        assert.equal(closeRequested, false, 'a late heartbeat could register a retired host again');
         polls++;
         if (beforeRegistration && polls === 1) {
           await firstPoll.promise;
@@ -107,13 +108,22 @@ async function exercise(label, beforeRegistration) {
       if (message.command === 'host.updateHandoff') handoffStates.push(message.payload.state);
       if (message.command === 'host.closed') {
         assert.equal(closeRequested, false, 'host must only request one close acknowledgement');
+        assert.ok(protectedPolls > 0, 'Core must accept the exit heartbeat before host.closed');
         closeRequested = true;
         await closed.promise;
       }
       if (closing) return;
       const reply = await forward(message);
       if (expectNotReady) firstPollReply = reply;
-      if (message.command === 'host.poll' && reply.ok) successfulPolls++;
+      if (message.command === 'host.poll' && reply.ok) {
+        successfulPolls++;
+        if (message.payload.stopping === true) {
+          assert.deepEqual(reply.value.tasks, []);
+          assert.deepEqual(reply.value.deletions, []);
+          assert.deepEqual(reply.value.cacheJobs, []);
+          protectedPolls++;
+        }
+      }
       if (message.command === 'host.closed') closeReply = reply;
       front.end(JSON.stringify(reply) + '\n');
     } catch (error) {
@@ -168,37 +178,53 @@ async function exercise(label, beforeRegistration) {
 
     await wait('host.closed request', () => closeRequested);
     assert.ok(successfulPolls > 0, 'host must register before requesting close');
-    // Repeat the real signal while shutdown is still waiting for its Core ACK.
+    // Repeat the update request while shutdown is still waiting for its Core ACK.
     await command('update.quitHost');
-    await delay(100);
+    if (cancelUpdate) {
+      assert.equal((await command('update.cancel')).update.mode, false);
+      // Hold the close ACK for a full poll period to catch accidental re-registration.
+      await delay(600);
+    } else {
+      await delay(100);
+    }
     closed.resolve();
     await wait('host exit', () => !alive(hostPID));
     const snapshot = await command('snapshot');
     assert.equal(closeReply?.ok, true, closeReply?.message || 'Core must accept host.closed');
-    assert.deepEqual(handoffStates.filter(state => state !== 'closed'), ['confirming', 'saving']);
-    assert.equal(snapshot.update.handoff.state, 'host-exited');
-    assert.equal(snapshot.update.handoff.host, 'closed');
+    assert.deepEqual(handoffStates, ['confirming', 'saving']);
+    if (cancelUpdate) {
+      assert.equal(snapshot.update.mode, false);
+      assert.deepEqual(snapshot.update.handoff, {}, 'a late close must not resume a cancelled update');
+    } else {
+      assert.equal(snapshot.update.handoff.state, 'host-exited');
+      assert.equal(snapshot.update.handoff.host, 'closed');
+    }
     assert.equal(snapshot.hostPID, 0);
     console.log(`PASS ${label}`);
   } catch (error) {
     console.error(`Handoff fixture logs: ${root}`);
     throw error;
   } finally {
-    closing = true;
-    for (const connection of connections) connection.destroy();
-    proxy.close();
     firstPoll.resolve();
     retryPoll.resolve();
     closed.resolve();
+    if (hostPID && alive(hostPID)) {
+      // On failure only the host watching this fixture directory may be asked
+      // to exit. A saved PID alone is insufficient to signal a process.
+      fs.writeFileSync(path.join(root, 'fixture-stop'), '');
+      try { await waitFor('fixture shutdown', () => !alive(hostPID), 5000); }
+      catch { console.warn(`Fixture shutdown unconfirmed: ${root}`); }
+    }
+    closing = true;
+    for (const connection of connections) connection.destroy();
+    proxy.close();
     core.kill('SIGTERM');
     await coreStopped;
-    if (hostPID && alive(hostPID)) {
-      try { process.kill(hostPID, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
-    }
     for (const file of [socket, backend]) fs.rmSync(file, { force: true });
   }
 }
 
 fs.mkdirSync(artifacts, { recursive: true });
-await exercise('SIGUSR2 before the first successful host.poll', true);
-await exercise('SIGUSR2 after host registration', false);
+await exercise('SIGUSR2 before the first successful host.poll', { beforeRegistration: true });
+await exercise('SIGUSR2 after host registration');
+await exercise('Center cancels while host.closed is in flight', { cancelUpdate: true });

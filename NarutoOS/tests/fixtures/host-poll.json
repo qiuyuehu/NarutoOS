@@ -1,0 +1,25 @@
+{
+  "request": {
+    "pid": 1234, "instance": "synthetic-owner", "windowShown": true, "stopping": false,
+    "tasks": [{
+      "operationId": "00000000-0000-4000-8000-000000000001", "profileId": "br-1",
+      "generation": 1, "batchId": "00000000-0000-4000-8000-000000000002", "status": "closed"
+    }],
+    "cacheResults": [], "cacheActiveClears": [], "deletionResults": []
+  },
+  "response": {
+    "tasks": [], "taskAcks": [{
+      "operationId": "00000000-0000-4000-8000-000000000001", "profileId": "br-1",
+      "generation": 1, "instance": "synthetic-owner", "status": "closed"
+    }],
+    "profiles": [{ "id": "br-1", "name": "Synthetic", "region": "br", "generation": 1, "slot": 1 }],
+    "revision": 1, "discoverSlots": false, "deletions": [], "cacheJobs": [],
+    "preferences": {
+      "language": "zh-CN", "quality": "high", "muted": false, "localization": false, "assistsEnabled": false,
+      "gameSpeed": false, "gameSpeedRate": 1, "flash": "34", "autoClose": true, "theme": "system",
+      "titleBarColor": null, "region": "br", "lobbyBackground": null, "lobbyMotion": true, "cnEntry": "qq"
+    }
+  },
+  "legacy": { "operationId": "00000000-0000-4000-8000-000000000001", "profileId": "br-1", "status": "ready" },
+  "invalidStatuses": ["pending", "rejected", "interrupted", "unexpected"]
+}

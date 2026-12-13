@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { createHash } from 'crypto';
 import { hudPatchCatalogDigest, verifyHudPatchCatalog, type HudPatchCatalog, type HudPatchTarget } from './hud-patch-catalog';
-import type { ResourceOverride } from './battle-memory-experiment';
+import type { ResourceOverride } from './resource-override';
 
 export const HUD_PATCH_RELEASE_BASE = 'https://github.com/qiuyuehu/NarutoOS/releases/download/hud-patches';
 const CATALOG_LIMIT = 512 * 1024;

@@ -19,7 +19,9 @@ function ink(handle, filename) {
   let opaque = false; for (let y = 0; y < height; y++) if (bitmap[(y * width + x) * 4 + 3] > 128) { opaque = true; break; }
   if (opaque) { let run = runs[runs.length - 1]; if (!run || x !== run.right + 1) { run = {left:x,right:x}; runs.push(run); } else run.right=x; }
  }
- return runs.map(run => ({...run, width:run.right-run.left+1}));
+ // Snapshot covers the first 100 AppKit points. Retina PNGs contain two pixels per point.
+ const scale = width / 100;
+ return runs.map(run => ({left:run.left/scale,right:(run.right+1)/scale-1,width:(run.right-run.left+1)/scale}));
 }
 app.whenReady().then(async () => {
  let win;
@@ -34,7 +36,7 @@ app.whenReady().then(async () => {
   const after = measureTrafficLights(win); const afterInk = ink(handle, 'after.png');
   console.log('NATIVE_INK', JSON.stringify({before:beforeInk,after:afterInk}));
   check('native frames draw 14pt circles at scheme C centers', matches(after));
-  check('actual native drawing grows to 14px with 8px gaps', afterInk.length === 3 && afterInk.every((run,i) => run.width === 14 && (i === 0 || run.left - afterInk[i-1].right - 1 === 8)));
+  check('actual native drawing grows to 14pt with 8pt gaps', afterInk.length === 3 && afterInk.every((run,i) => run.width === 14 && (i === 0 || run.left - afterInk[i-1].right - 1 === 8)));
   check('native actions preserved', after.every((b,i) => b.action === before[i].action && b.enabled));
   for (let i = 0; i < 8; i++) { win.setSize(i % 2 ? 800 : 1100, i % 2 ? 560 : 700); await pause(50); }
   check('repeated resize does not shrink or compound scale', matches(measureTrafficLights(win)));

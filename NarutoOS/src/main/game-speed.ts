@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { createHash } from 'crypto';
-import type { ResourceOverrideStatus } from './battle-memory-experiment';
+import type { ResourceOverrideStatus } from './resource-override';
 import type { AssistExtraResourceLoadResult } from './assist-manager';
 import { localResourceError } from './resource-local-diagnostic';
 

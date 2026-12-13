@@ -1,3 +1,4 @@
+import { flashCompiler } from '../tests/helpers/artifacts.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +14,7 @@ const finalTimeoutRealTest = process.argv.includes('--final-timeout-real');
 if ([speedTest, speedSwitchSmokeTest, finalTimeoutTest, finalTimeoutBRTest, finalTimeoutRealTest].filter(Boolean).length > 1)
   throw new Error('Choose one test mode');
 const artifacts = path.join(root, '.test-artifacts', speedSwitchSmokeTest ? 'wanted-speed-switch-smoke' : finalTimeoutRealTest ? 'wanted-final-timeout-real-flash' : finalTimeoutBRTest ? 'wanted-final-timeout-br-flash' : finalTimeoutTest ? 'wanted-final-timeout-flash' : speedTest ? 'wanted-monitor-flash-10x' : 'wanted-monitor-flash');
-const tools = path.join(root, '.test-artifacts/pure-timer-speed-probe/toolchain');
+const { java, flex, player, frameworks, speedLibrary } = flashCompiler(root);
 fs.mkdirSync(artifacts, { recursive: true });
 const source = path.join(artifacts, 'source');
 fs.rmSync(source, { recursive: true, force: true });
@@ -43,22 +44,21 @@ if (finalTimeoutBRTest) {
     ['NETWORK_WAIT_MIN_MS:int = 900000', 'NETWORK_WAIT_MIN_MS:int = 6000'],
   ]);
 }
-const java = path.join(tools, 'java/jdk8u504-b01/Contents/Home/bin/java');
 execFileSync(java, [
-  '-jar', path.join(tools, 'flex/lib/mxmlc.jar'), '-load-config=', '-target-player=11.2',
+  '-jar', flex, '-load-config=', '-target-player=11.2',
   '-swf-version=13', '-debug=true', '-strict=true', '-theme=',
   '-includes=def.BoxFlagDef,def.ModelDef,task.defs.TaskTypeDef,user.def.UserStateDef,serverProto.fight.FightStartType,def.PluginDef',
-  '-external-library-path=' + path.join(tools, 'playerglobal/32.0/playerglobal.swc'),
+  '-external-library-path=' + player,
   '-source-path=' + [source, path.join(fixture, 'src')].join(path.delimiter),
   '-output=' + path.join(artifacts, 'WantedFixture.swf'),
   path.join(fixture, 'src/WantedFixture.as'),
-], { cwd: path.join(tools, 'flex/frameworks'), stdio: 'inherit' });
+], { cwd: frameworks, stdio: 'inherit' });
 
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
 if (speedTest) {
   Object.assign(env, {
-    DYLD_INSERT_LIBRARIES: path.join(root, 'assets/game-speed/libgame-speed.dylib'),
+    DYLD_INSERT_LIBRARIES: speedLibrary,
     NARUTO_GSCALE_MODE: 'sites',
     NARUTO_GSCALE_SITES: 'PepperFlashPlayer@1a7143,PepperFlashPlayer@1a70f5',
     NARUTO_GSCALE_RATE: '10',
@@ -66,7 +66,7 @@ if (speedTest) {
 }
 if (finalTimeoutRealTest) {
   Object.assign(env, {
-    DYLD_INSERT_LIBRARIES: path.join(root, 'assets/game-speed/libgame-speed.dylib'),
+    DYLD_INSERT_LIBRARIES: speedLibrary,
     NARUTO_GSCALE_MODE: 'sites',
     NARUTO_GSCALE_SITES: 'PepperFlashPlayer@1a7143,PepperFlashPlayer@1a70f5',
     NARUTO_GSCALE_RATE: '1',
@@ -76,7 +76,7 @@ if (finalTimeoutRealTest) {
 }
 if (speedSwitchSmokeTest) {
   Object.assign(env, {
-    DYLD_INSERT_LIBRARIES: path.join(root, 'assets/game-speed/libgame-speed.dylib'),
+    DYLD_INSERT_LIBRARIES: speedLibrary,
     NARUTO_GSCALE_MODE: 'sites',
     NARUTO_GSCALE_SITES: 'PepperFlashPlayer@1a7143,PepperFlashPlayer@1a70f5',
     NARUTO_GSCALE_RATE: '1',

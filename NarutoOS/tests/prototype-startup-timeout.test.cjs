@@ -1,21 +1,25 @@
-const {attachTaskQueue,loadTaskQueue}=require('./helpers/host-task-queue.cjs');
+const {attachTaskQueue,loadTaskQueue,loadHostModule}=require('./helpers/host-task-queue.cjs');
 const TaskQueue=loadTaskQueue();
 const i18n=require('./helpers/i18n.cjs');
-// Source-function regression with synthetic pages; 30000ms deadline asserted, timer accelerated.
-const fs=require('fs'),vm=require('vm'),ts=require('typescript'),{EventEmitter}=require('events');
-const host=ts.createSourceFile('host.ts',fs.readFileSync('src/prototype/host/main.ts','utf8'),99,true),game=ts.createSourceFile('game.ts',fs.readFileSync('src/main/game.ts','utf8'),99,true);
+const {EventEmitter}=require('node:events');
 const assert=require('node:assert/strict');
-const names=['runtimeChanged','report','clearNotice'];let chunks=[],wait;
-function walk(node) {
- if (ts.isFunctionDeclaration(node) && names.includes(node.name?.text)) chunks.push(node.getText(host));
- ts.forEachChild(node, walk);
-}
-walk(host);
-function find(n){if(ts.isMethodDeclaration(n)&&n.name.getText(game)==='waitForReady')wait=n.getText(game);ts.forEachChild(n,find)}find(game);
 const life=new EventEmitter(),profile={id:'synthetic-cn',generation:1,region:'cn',slot:1,name:'synthetic'},task={operationId:'old',ownerOperationId:'old',profileId:profile.id,generation:1,profile,status:'queued'};
 const logs=[],start=Date.now();
 const ctx={Promise,Error,setTimeout:(fn,ms)=>{assert.ok(ms===30000||ms===5000,`unexpected timer: ${ms}`);if(ms===5000){const timer=setTimeout(fn,ms);timer.unref();return timer}return setTimeout(fn,60)},clearTimeout,console,fixture:false,shutting:false,executing:undefined,executingRecovery:false,recoveryAwait:false,recoveryQueue:[],queue:[task],tasks:new Map([['old',task]]),login:{busy:false},loginPages:new Map(),win:{isDestroyed:()=>false,show(){},focus(){}},noticeScope:'',noticeKind:'info',noticeTimer:undefined,notice:'',paint(){},persist(){},executeNext(){},core:async()=>({profiles:[profile]}),navigation:{selectGame(){}},games:{tabs:[],lifecycle:life,create(saved){const tab={...saved,state:'loading'};this.tabs.push(tab);ctx.runtimeChanged();return tab},close(id){this.tabs=this.tabs.filter(t=>t.id!==id);ctx.runtimeChanged();}}};
-Object.assign(ctx,i18n,{speed:{applySpeed(){}},hostEvent(){}});attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(ts.transpileModule(chunks.join('\n')+'\nfunction actualWait'+wait.slice('waitForReady'.length),{compilerOptions:{target:7}}).outputText,ctx);ctx.games.waitForReady=ctx.actualWait;
+Object.assign(ctx,{
+  speed:{applySpeed(){},toolbarState:()=>({available:false,rate:1,allowRaise:false})},
+  hostEvent(){},passwordSave:{},prefs:{},hostShutdown:{state:'running',stopping:false}
+});
+ctx.win.webContents={send(){}};
+ctx.login.hide=()=>{};
+ctx.games.layout=()=>{};
+attachTaskQueue(ctx,TaskQueue);
+const clock={setTimeout:ctx.setTimeout};
+const toolbar=loadHostModule('host-toolbar',{},clock).createHostToolbar(ctx);
+Object.assign(ctx,{runtimeChanged:toolbar.runtimeChanged,report:toolbar.report,clearNotice:toolbar.clearNotice,paint:toolbar.paint});
+Object.defineProperty(ctx,'notice',{get:()=>toolbar.notice});
+const {GameSessions}=loadHostModule('../../main/game',{electron:{}},clock);
+ctx.games.waitForReady=GameSessions.prototype.waitForReady;
 function record(stage){const x={stage,elapsedMs:Date.now()-start,tasks:[...ctx.taskQueue.tasks.values()].map(t=>({id:t.operationId,status:t.status,tabId:t.tabId,owner:t.ownerOperationId})),pages:ctx.games.tabs.map(t=>({id:t.id,state:t.state})),notice:ctx.notice,executing:ctx.taskQueue.active?.operationId};logs.push(x);console.log(JSON.stringify(x));}
 (async()=>{const work=ctx.taskQueue.runNext();await new Promise(r=>setTimeout(r,50));record('loading');await work;record('after accelerated 30000ms timeout catch/finally');
 // Run the real task intake with a second launch request for the same account.

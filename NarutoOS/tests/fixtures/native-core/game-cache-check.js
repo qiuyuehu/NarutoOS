@@ -12,8 +12,11 @@
   };
   try {
     await until(() => !!window.naruto, 'Launcher bridge is unavailable');
-    await until(() => !!window.__cacheNativeClick, 'Native toolbar click did not run');
+    await until(() => !$('settings-panel').hidden, 'Native settings click did not open settings');
+    await until(() => !!window.__cacheNativeClick, 'Native settings/cache click did not run');
     if (window.__cacheNativeClick !== 'ok') throw new Error(window.__cacheNativeClick);
+    await until(() => !$('game-cache-panel').hidden, 'Native sidebar click did not open cache management');
+    if ($('game-cache-close')) throw new Error('Cache panel still has a duplicate close control');
     await until(() => size()?.endsWith(' MiB') && clear() && !clear().disabled, 'Seeded cache was not displayed');
     const measured = size();
     clear().click();
@@ -25,8 +28,8 @@
     clear().click();
     await until(() => !$('dialog-backdrop').hidden, 'Cache confirmation did not reopen');
     $('dialog-save').click();
-    await until(() => size() === '0.0 MiB' && clear()?.disabled && $('dialog-backdrop').hidden, 'Cache row did not refresh after clear');
-    window.__uiTestOutcome = {ok: true, nativeToolbarClick: true, before: measured, after: size()};
+    await until(() => size() === '无缓存' && clear()?.disabled && $('dialog-backdrop').hidden, 'Cache row did not refresh after clear');
+    window.__uiTestOutcome = {ok: true, nativeSettingsCacheClick: true, before: measured, after: size()};
   } catch (error) {
     window.__uiTestOutcome = {ok: false, error: String(error)};
   }

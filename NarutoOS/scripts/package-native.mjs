@@ -4,16 +4,24 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import electron from 'electron';
 import crypto from 'node:crypto';
-import { intelTest, distDir, gameSpeedDir } from './build-target.mjs';
+import { currentGameSpeed, stageGameSpeed } from './game-speed-artifact.mjs';
+import { stageGameAssets } from './stage-game-assets.mjs';
+import { launcherFiles, validateLauncherFiles } from './launcher-html-check.mjs';
+import { intelTest, distDir } from './build-target.mjs';
 const project=path.resolve(import.meta.dirname,'..');process.chdir(project);
 const pkg=JSON.parse(await fs.readFile('package.json','utf8'));
-// Refuse to ship a localization pack that the host would silently drop at runtime.
-execFileSync(process.execPath,['scripts/check-localization-pack.mjs'],{stdio:'inherit'});
-execFileSync(process.execPath,['scripts/check-activity-assist.mjs'],{stdio:'inherit'});
-execFileSync(process.execPath,['scripts/check-assist-pack.mjs'],{stdio:'inherit'});
+// Preflight both channels before creating the app. No runtime preparation or network.
+const runtime = (...args) => execFileSync('/usr/bin/python3', ['-B', 'scripts/prepare-runtime.py', ...args], {stdio:'inherit'});
+const launcher = path.join(distDir, 'prototype/launcher');
+const native = path.join(distDir, 'prototype/native');
+execFileSync(process.execPath,['scripts/check-assets.mjs'],{stdio:'inherit'});
+runtime('--check-only');
+validateLauncherFiles(launcher);
+const expectedID = currentGameSpeed(native, intelTest).record.id;
 await fs.mkdir('release/builds.noindex',{recursive:true});
 const directory=intelTest ? process.env.NARUTO_INTEL_BUILD_DIR : await fs.mkdtemp(path.resolve('release/builds.noindex',`NarutoOS-${pkg.version}-native-`));
 const app=path.join(directory,'Naruto OS.app'),contents=path.join(app,'Contents'),resources=path.join(contents,'Resources'),application=path.join(resources,'app');
+await fs.mkdir(app);
 await fs.mkdir(path.join(contents,'MacOS'),{recursive:true});await fs.mkdir(application,{recursive:true});
 const run=(command,args)=>execFileSync(command,args,{stdio:'inherit'});
 const set=(file,key,value)=>run('/usr/bin/plutil',['-replace',key,'-string',value,file]);
@@ -29,15 +37,13 @@ for(const file of ['LICENSE','LICENSES.chromium.html'])await copy(path.resolve(e
 await copy('node_modules/lzma/LICENSE',path.join(resources,'licenses/lzma/LICENSE'));
 await copy(path.join(distDir,'prototype/native/center'),path.join(contents,'MacOS/Naruto OS'));await copy('assets/app-icon.icns',path.join(resources,'app-icon.icns'));
 for(const file of ['shared/messages.json','prototype/host.js','prototype/weekly-localization-worker.js','prototype/hud-local-adapter-worker.js','prototype/host-preload.js','prototype/toolbar.js','prototype/toolbar.html','prototype/toolbar.css','prototype/host-style.css','prototype/native/core','prototype/native/updater','preload/game.js','native/keychain','native/traffic-lights.node','native/embedded-login.node','native/libnaruto-login.dylib'])await copy(path.join(distDir,file),path.join(application,'dist',file));
-await fs.cp(path.join(distDir,'prototype/launcher'),path.join(application,'dist/prototype/launcher'),{recursive:true});
-await fs.cp('assets/localization',path.join(application,'assets/localization'),{recursive:true});
-await fs.cp('assets/activity-assist-9.40Build300',path.join(application,'assets/activity-assist-9.40Build300'),{recursive:true});
-await fs.cp('assets/assists',path.join(application,'assets/assists'),{recursive:true});
-for(const version of ['34','31'])await fs.cp(`runtime/flash-${version}`,path.join(application,`runtime/flash-${version}`),{recursive:true});
+const stagedLauncher = path.join(application, 'dist/prototype/launcher');
+for (const name of launcherFiles) await copy(path.join(launcher, name), path.join(stagedLauncher, name));
+validateLauncherFiles(stagedLauncher);
+const nativeBuildID = stageGameSpeed(native, path.join(application, 'dist/prototype/native'), intelTest, expectedID, sign);
+stageGameAssets('assets', path.join(application, 'assets'));
+runtime('--stage', path.join(application, 'runtime'));
 await copy('tests/fixtures/native-core/quality.swf',path.join(application,'assets/checks/quality.swf'));
-// 游戏变速：挂钩动态库与两区移动补丁随包分发；缺失时核心跳过注入、功能按 1 倍降级。
-await fs.cp(gameSpeedDir,path.join(application,'assets/game-speed'),{recursive:true});
-await fs.cp('assets/assists',path.join(application,'assets/assists'),{recursive:true});
 await copy('assets/app-icon.png',path.join(application,'assets/app-icon.png'));
 const gamePNG=path.join(directory,'game-icon.png');run('/usr/bin/xcrun',['swift','native/PrepareGameIcon.swift',path.resolve('assets/app-icon.png'),gamePNG]);
 await copy(gamePNG,path.join(application,'assets/game-icon.png'));
@@ -60,10 +66,9 @@ await fs.rm(path.join(gc,'Resources/default_app.asar'),{force:true});await copy(
 const gameSource=path.join(gc,'Resources/app');await fs.mkdir(gameSource);await fs.writeFile(path.join(gameSource,'package.json'),JSON.stringify({name:'naruto-os-game',productName:'Naruto OS 游戏',version:pkg.version,main:'index.js'}));
 await fs.writeFile(path.join(gameSource,'index.js'),"require(require('path').resolve(__dirname,'../../../../../Resources/app/dist/prototype/host.js'));\n");
 await fs.writeFile(path.join(application,'package.json'),JSON.stringify({name:pkg.name,productName:pkg.productName,version:pkg.version,private:true}));
-await fs.writeFile(path.join(application,'build-info.json'),JSON.stringify({version:pkg.version,buildID:crypto.randomUUID(),architecture:'native-center-electron-game',builtAt:new Date().toISOString()},null,2));
+await fs.writeFile(path.join(application,'build-info.json'),JSON.stringify({version:pkg.version,buildID:crypto.randomUUID(),nativeBuildID,architecture:'native-center-electron-game',builtAt:new Date().toISOString()},null,2));
 for(const file of ['dist/prototype/native/core','dist/prototype/native/updater','dist/native/keychain','dist/native/traffic-lights.node','dist/native/embedded-login.node','dist/native/libnaruto-login.dylib'])sign(path.join(application,file));
 if (intelTest) {
-  sign(path.join(application, 'assets/game-speed/libgame-speed.dylib'));
   // Electron 11 ships these loose executables as framework resources.
   // Sign their staged copies before sealing the containing frameworks.
   const libraries = path.join(frameworks, 'Electron Framework.framework/Versions/A/Libraries');

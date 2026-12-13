@@ -249,21 +249,11 @@ func appendLog(_ path: String, _ kind: String, _ detail: String) {
 
 // MARK: - Process helpers
 
-@_silgen_name("proc_pidpath")
-private func c_proc_pidpath(_ pid: Int32, _ buffer: UnsafeMutableRawPointer?, _ buffersize: UInt32) -> Int32
 @_silgen_name("proc_listchildpids")
 private func c_proc_listchildpids(_ ppid: Int32, _ buffer: UnsafeMutableRawPointer?, _ buffersize: Int32) -> Int32
 
 func processIsAlive(_ pid: Int32) -> Bool {
     pid > 1 && kill(pid, 0) == 0
-}
-
-func processExecutablePath(_ pid: Int32) -> String? {
-    guard pid > 1 else { return nil }
-    var buffer = [UInt8](repeating: 0, count: 4096)
-    let length = c_proc_pidpath(pid, &buffer, UInt32(buffer.count))
-    guard length > 0 else { return nil }
-    return String(cString: buffer)
 }
 
 func processChildren(_ pid: Int32) -> [Int32] {

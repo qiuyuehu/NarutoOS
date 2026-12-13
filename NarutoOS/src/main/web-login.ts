@@ -106,8 +106,8 @@ export class WebLogin {
     private diagnostic: (code: string) => void = () => {},
     private readonly onForegroundHandoff: () => void = () => {},
     private readonly credentials?: {
-      list(requestId: string, origin: string, query: string): Promise<Array<{ id: string; username: string }>>;
-      select(requestId: string, origin: string, id: string): Promise<{ username: string; password: string }>;
+      list(page: number, origin: string, query: string, current: () => boolean): Promise<Array<{ id: string; username: string }>>;
+      select(page: number, origin: string, id: string): Promise<{ username: string; password: string }>;
     }, private readonly independent = false) {
     this.games.lifecycle.on('changed', this.onGameChanged);
     this.games.lifecycle.on('closed', this.onGameClosed);
@@ -164,17 +164,13 @@ export class WebLogin {
         const all = await profile.session.cookies.get({});
         let seed = all.filter(c => this.test ? c.domain?.replace(/^\./, '') === '127.0.0.1' : allowedDomain(c.domain!));
         if (attempt.cancelled) return;
-        const credentialOrigin = (origin: string) => {
-          if (this.test) { try { if (new URL(this.test.fixture).origin === origin) return 'https://naruto.narutowebgame.com'; } catch { /* Invalid fixtures never authorize credential access. */ } }
-          return origin;
-        };
         const handle = startEmbeddedLogin(this.binary, this.window, { ...this.test, independent: this.independent, initialCookies: cookieSeed(seed, this.test?.fixture),
           onSnapshot: snapshot => profile.updateCookies(async ses => {
             await reconcileCookies(ses, seed, snapshot, this.test?.fixture);
             if (this.independent) seed = (await ses.cookies.get({})).filter(c => this.test ? c.domain?.replace(/^\./, '') === '127.0.0.1' : allowedDomain(c.domain!));
           }),
-          onCredentialQuery: this.credentials ? (requestId, origin, query) => this.credentials!.list(requestId, credentialOrigin(origin), query) : undefined,
-          onCredentialSelect: this.credentials ? (requestId, origin, id) => this.credentials!.select(requestId, credentialOrigin(origin), id) : undefined,
+          onCredentialQuery: this.credentials?.list,
+          onCredentialSelect: this.credentials?.select,
           onStatus: code => {
             this.diagnostic('WEB_LOGIN_' + code);
             if (code.startsWith('HTTP_')) this.report(attempt.replacesTabId

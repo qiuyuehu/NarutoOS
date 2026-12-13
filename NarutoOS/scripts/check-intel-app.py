@@ -1,4 +1,6 @@
 """Check the actual Intel slice of every Mach-O in the extracted test app."""
+import hashlib
+import json
 import plistlib
 import re
 import subprocess
@@ -70,8 +72,17 @@ required = {"Contents/MacOS/Naruto OS", "Contents/Helpers/Naruto OS 游戏.app/C
 required.update(resources + f for f in (
     "dist/prototype/native/core", "dist/prototype/native/updater", "dist/native/keychain",
     "dist/native/embedded-login.node", "dist/native/traffic-lights.node", "dist/native/libnaruto-login.dylib",
-    "assets/game-speed/libgame-speed.dylib",
 ))
+speed = json.loads((APP / resources / "dist/prototype/native/game-speed.json").read_bytes())
+build = json.loads((APP / resources / "build-info.json").read_bytes())
+require(build.get("nativeBuildID") == speed.get("id"), "Wrong native build ID")
+require(speed.get("status") == "ready" and speed.get("intel") is True and
+        re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", speed["id"]),
+        "Invalid Intel speed component manifest")
+library = resources + f"dist/prototype/native/speed-{speed['id']}/libgame-speed.dylib"
+required.add(library)
+require(hashlib.sha256((APP / library).read_bytes()).hexdigest() == speed.get("sha256"),
+        "Intel speed component digest mismatch")
 for flash in ("31", "34"):
     plugin = f"{resources}runtime/flash-{flash}/PepperFlashPlayer.plugin"
     required.add(plugin + "/Contents/MacOS/PepperFlashPlayer")

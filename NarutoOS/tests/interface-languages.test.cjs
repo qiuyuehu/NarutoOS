@@ -34,10 +34,40 @@ test('English and Portuguese use singular and plural count templates',()=>{
   }
  }
 });
-test('layout migration preserves unrelated preferences',()=>{
- const output=buildSync({entryPoints:['src/main/config.ts'],bundle:true,write:false,platform:'node',format:'cjs'}).outputFiles[0].text;
+function loadModule(file){
+ const output=buildSync({entryPoints:[file],bundle:true,write:false,platform:'node',format:'cjs'}).outputFiles[0].text;
  const ctx={exports:{},module:{exports:{}},require,console,__filename:__filename,__dirname:__dirname};vm.createContext(ctx);vm.runInContext(output,ctx);
- const {normalizeLayout,defaultLayout}=ctx.module.exports;
+ return ctx.module.exports;
+}
+test('layout migration preserves unrelated preferences',()=>{
+ const {normalizeLayout,defaultLayout}=loadModule('src/main/config.ts');
  const layout=defaultLayout();layout.preferences.localization=true;layout.preferences.region='cn';layout.preferences.muted=true;layout.preferences.language='invalid';
  const next=normalizeLayout(layout);assert.equal(next.preferences.language,'zh-CN');assert.equal(next.preferences.localization,true);assert.equal(next.preferences.region,'cn');assert.equal(next.preferences.muted,true);
+});
+
+test('Center and Host use the requested theme and ignore retained custom colors',()=>{
+ const {isDarkTheme}=loadModule('src/shared/appearance.ts');
+ const {buildToolbarState}=loadModule('src/prototype/host/toolbar-state.ts');
+ for(const titleBarColor of [null,'#234567']){
+  for(const [theme,lightSystem,darkSystem] of [['system',false,true],['light',false,false],['dark',true,true]]){
+   const preferences=Object.freeze({language:'en',theme,titleBarColor});
+   const state=buildToolbarState({preferences,shutdown:{},tasks:[]});
+   assert.equal(state.preferences.theme,theme);
+   assert.equal(Object.hasOwn(state.preferences,'titleBarColor'),false);
+   assert.equal(isDarkTheme(theme,false),lightSystem);
+   assert.equal(isDarkTheme(theme,true),darkSystem);
+  }
+ }
+});
+
+test('launch counts and restart requirements remain available in all three languages',()=>{
+ for(const language of ['zh-CN','en','pt-BR']){
+  setLanguage(language);
+  for(const count of [1,2,18])assert.match(resolveText(pluralMessage('launch.action',count)),new RegExp('\\b'+count+'\\b'));
+  assert.match(resolveText(msg('ui.game_speed_reenter_hint')),/Flash 34/);
+  assert.match(resolveText(msg('settings.game_restart')),/重开游戏窗口后生效|Reopen the game window|Reabra a janela do jogo/);
+  assert.match(resolveText(msg('settings.new_tab')),/新开的国服游戏页|New CN game tabs|Novas abas do servidor chinês/);
+  assert.match(resolveText(msg('launch.failed_accounts',{details:'fixture'})),/fixture/);
+ }
+ setLanguage('zh-CN');
 });

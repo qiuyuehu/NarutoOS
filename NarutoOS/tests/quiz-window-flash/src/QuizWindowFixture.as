@@ -4,6 +4,7 @@ package
     import com.tencent.morefun.naruto.plugin.quiz.view.QuizPanel;
     import com.tencent.morefun.naruto.plugin.ui.box.BoxManager;
     import fixture.QuizWindow;
+    import fixture.RemainingCases;
     import flash.display.MovieClip;
     import flash.display.Sprite;
     import flash.events.MouseEvent;
@@ -20,6 +21,7 @@ package
         private static const PROMPT_HTML:String = "<b>10.Teste ninja?</b>";
         private static const ANSWERED:String = "select 10.Teste ninja?,submit 10.Teste ninja?";
         private static const INVALID_QUESTION:String = "abort:当前测验题号无效。";
+        private static const PROBE:Boolean = CONFIG::expiryProbe;
         private var passes:Array = [];
         private var failures:Array = [];
 
@@ -68,6 +70,9 @@ package
                     cases.push(question);
                 }
             }
+            if (PROBE) cases = [];
+            RemainingCases.append(cases, false, PROBE);
+            RemainingCases.append(cases, true, PROBE);
             next(cases);
             return "started";
         }
@@ -91,11 +96,78 @@ package
                 finishes.push(status + ":" + message);
             };
             var report:Function = function(message:String):void { reports.push(message); };
-            var runner:IDailyTask = test.br ? new BrQuizRun(this, finished, report) : new CnQuizRun(this, finished, report);
+            var owner:Sprite = new Sprite();
+            addChild(owner);
+            var create:Function = function():IDailyTask
+            {
+                return test.br ? new BrQuizRun(owner, finished, report) : new CnQuizRun(owner, finished, report);
+            };
+            var runner:IDailyTask = create();
 
             var unrelated:Boolean = test.opening == "unrelated";
             var content:MovieClip = questionView(test, clicks);
             var panel:QuizWindow = unrelated ? new QuizWindow(test.name, content) : new QuizPanel(test.name, content);
+            var stopped:Boolean = true;
+            var restart:Function = function(reusePanel:Boolean):void
+            {
+                removeChild(owner);
+                stopped = stopped && !runner.running;
+                owner = new Sprite();
+                addChild(owner);
+                if (!reusePanel)
+                {
+                    removeChild(panel);
+                    BoxManager.showingList = [];
+                    show(new QuizPanel(test.name, questionView({br:test.br}, clicks)));
+                }
+                runner = create();
+                runner.start();
+                if (!reusePanel)
+                {
+                    announceOpen(panel);
+                    BoxManager.dispathcer.dispatchEvent(new QuizBoxEvent("boxHided", panel));
+                }
+            };
+            if (test.detach || test.cancel)
+            {
+                test.onSelect = function():void
+                {
+                    if (test.detach) removeChild(panel);
+                    else
+                    {
+                        runner.cancel();
+                        stopped = !runner.running;
+                        restart(false);
+                    }
+                };
+            }
+            if (test.rebuild || test.advance)
+            {
+                test.onSubmit = function():void
+                {
+                    if (test.rebuild)
+                    {
+                        if (clicks.length != 2) return;
+                        restart(true);
+                        setTimeout(function():void
+                        {
+                            stopped = stopped && runner.running && clicks.length == 2 && reports.length == 2;
+                            restart(false);
+                        }, 500);
+                    }
+                    else if (clicks.length == 2)
+                    {
+                        announceOpen(panel);
+                        announceOpen(panel);
+                        setTimeout(function():void
+                        {
+                            content.leftText.text = test.br ? "Perguntas restantes: 0" : "剩余题目：0";
+                            setQuestion(content.questionArea, PROMPT_HTML);
+                        }, 400);
+                    }
+                    else settle(content, panel, clicks);
+                };
+            }
             if (unrelated)
             {
                 show(new QuizWindow("baseBox23", questionView(test, clicks)));
@@ -118,6 +190,14 @@ package
             }
 
             var waitedForRecovery:Boolean = true;
+            if (test.wait)
+            {
+                setTimeout(function():void
+                {
+                    waitedForRecovery = runner.running && clicks.length == 0 && finishes.length == 0 && reports.length == 0;
+                    if (test.advance) setRemaining(content, "Perguntas restantes: 1");
+                }, PROBE ? 900 : 350);
+            }
             if (test.recover)
             {
                 setTimeout(function():void
@@ -129,18 +209,47 @@ package
 
             setTimeout(function():void
             {
+                var running:Boolean = runner.running;
                 runner.cancel();
+                var observed:Boolean = !PROBE || (content.observedRemaining === test.value &&
+                    content.observedTimeout === (test.br ? 900000 : 60000));
                 if (clicks.join() == test.clicks && routes == test.routes &&
-                    finishes.join() == (test.finish || "") && waitedForRecovery &&
+                    finishes.join() == (test.finish || "") && waitedForRecovery && stopped &&
+                    running == !Boolean(test.finish) && observed &&
                     (test.report == null || reports.join() == test.report))
                     passes.push(test.label);
                 else failures.push(test.label + ": clicks [" + clicks.join() + "], navigation count " + routes +
                     ", finishes [" + finishes.join() + "], progress [" + reports.join() +
-                    "], waited for recovery " + waitedForRecovery);
+                    "], waited for recovery " + waitedForRecovery + ", running " + running + ", old HUD stopped " + stopped +
+                    (PROBE ? ", observed " + content.observedRemaining + ", deadline " + content.observedTimeout : ""));
                 BoxManager.showingList = [];
                 removeChildren();
                 next(cases);
-            }, test.recover ? 850 : 650);
+            }, test.duration != null ? int(test.duration) : (test.recover ? 850 : 650));
+        }
+
+        private function settle(content:MovieClip, panel:QuizWindow, clicks:Array):void
+        {
+            var reward:MovieClip = new MovieClip();
+            var claim:MovieClip = new MovieClip();
+            claim.enabled = true;
+            reward.rewardButton = claim;
+            reward.addChild(claim);
+            content.rewardArea = reward;
+            content.addChild(reward);
+            claim.addEventListener(MouseEvent.CLICK, function(event:MouseEvent):void
+            {
+                clicks.push("claim");
+                claim.enabled = false;
+            });
+            content.closeButton = new Sprite();
+            content.addChild(content.closeButton);
+            content.closeButton.addEventListener(MouseEvent.CLICK, function(event:MouseEvent):void
+            {
+                clicks.push("close");
+                removeChild(panel);
+                BoxManager.dispathcer.dispatchEvent(new QuizBoxEvent("boxHided", panel));
+            });
         }
 
         private function show(panel:QuizWindow):void
@@ -160,8 +269,7 @@ package
         private static function questionView(test:Object, clicks:Array):MovieClip
         {
             var content:MovieClip = new MovieClip();
-            content.leftText = new TextField();
-            content.leftText.text = test.br ? "Perguntas restantes: 0" : "剩余题目：0";
+            setRemaining(content, test.hasOwnProperty("left") ? test.left : (test.br ? "Perguntas restantes: 0" : "剩余题目：0"));
             content.rewardArea = null;
             content.startAnimation = null;
             content.nextAnimation = null;
@@ -177,14 +285,22 @@ package
             area.commitButton.addEventListener(MouseEvent.CLICK, function(event:MouseEvent):void
             {
                 clicks.push("submit " + (area.questionText ? area.questionText.text : ""));
+                if (test.onSubmit != null) test.onSubmit();
             });
             area.addChild(area.commitButton);
             area.addChild(new QuizTabBar(area.answer0, function():void
             {
                 clicks.push("select " + (area.questionText ? area.questionText.text : ""));
                 if (clicks.length == 1 && test.afterSelect) setQuestion(area, test.afterSelect);
+                if (test.onSelect != null) test.onSelect();
             }));
             return content;
+        }
+
+        private static function setRemaining(content:MovieClip, value:String):void
+        {
+            content.leftText = value == null ? null : new TextField();
+            if (value != null) content.leftText.text = value;
         }
 
         private static function setQuestion(area:MovieClip, html:String):void

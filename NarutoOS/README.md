@@ -1,102 +1,252 @@
 # Naruto OS 开发说明
 
-应用介绍与下载见[仓库首页](../README.md)，新环境准备与运行步骤见[安装与源码运行](#运行)。下方保留开发过程与专项检查记录。
+状态归属见[状态与恢复](docs/架构设计/状态与恢复.md)，职责边界见[进程与模块](docs/架构设计/进程与模块.md)。本页介绍当前源码的开发环境、运行方式、目录与配置、验证及打包流程。产品功能、下载和安装见[仓库首页](../README.md)。
 
-为 Apple Silicon 和 Intel Mac 制作的个人火影 Online 启动器。正式界面由 Swift Native Core 承载，游戏页由 Electron 11.5.0 Intel 宿主承载，在 Apple Silicon 上经 Rosetta 运行；默认入口为巴西服。旧项目和 360 浏览器均未修改。
+## 项目概览
+
+启动管理界面由 Swift Native Core 与系统 WebKit 承载，Flash 游戏页由 Electron 11.5.0 x64 宿主承载。Apple Silicon Mac 通过 Rosetta 运行 Intel 游戏组件。
+
+Git 仓库根目录位于本目录的上一层；本目录才是包含 `package.json` 的应用工程目录。下文命令均在本目录执行。
+
+## 环境准备
+
+- macOS：常规开发构建的最低部署版本为 macOS 15.0；面向 macOS 12.0 的 Intel 测试包使用独立构建入口，见[构建与打包](#构建与打包)。
+- Node.js 22.13 或更高版本、pnpm 11、Python 3。
+- macOS Command Line Tools：提供 Swift、Clang 等原生编译工具。
+- Apple Silicon Mac 需准备 Rosetta；Electron 和 Flash 插件必须使用 x64 版本。
+
+首次准备时，从克隆后的仓库根目录进入应用工程：
+
+```sh
+cd NarutoOS
+npm_config_arch=x64 pnpm install
+python3 scripts/prepare-runtime.py
+```
+
+运行前确认当前目录中存在 `package.json`。如果终端已经位于应用工程目录，跳过 `cd NarutoOS`。
+
+准备脚本会在项目的 `runtime/flash-34/` 中准备独立的 Flash 34 组件；已有组件会先验证签名并保留。脚本不执行 Flash 安装器，也不修改系统插件或 360 浏览器。
+
+Flash 31 是可选的开发备用组件。仅当本机已有脚本所识别的 360 插件来源、或项目已备好独立副本时，才运行：
+
+```sh
+python3 scripts/prepare-runtime.py --fallback31
+```
+
+该参数将已有组件复制到 `runtime/flash-31/`，不会自动下载 Flash 31；找不到来源时会报错。当前应用打包脚本需要同时准备 Flash 31 和 Flash 34。
+
+已有两套运行组件时用 `python3 scripts/prepare-runtime.py --check-only` 只读核对渠道、必要文件、版本、架构和签名。准备命令可能联网或写入运行目录，需另行授权。
 
 ## 运行
 
-本地试用版可直接双击桌面试用目录中的 **Naruto OS.app**。自带 Flash，0.1.10 起默认跟随系统网络设置，不需要开发环境。常规版使用 `pnpm package:local` 构建。
-
-在已备好 Intel Electron 和两版 Flash 的开发机上，运行 `pnpm package:intel-test` 可单独编译面向 macOS 12.7.6 的 Intel 测试包（最低部署版本 12.0）。脚本在全新目录构建，解压 ZIP 复核签名与每个 Intel 二进制的最低系统版本，产物位于 `release/intel-test/NarutoOS-<版本>-macOS-Intel-Test.zip`。0.3.14 起，启动器从同一 GitHub Release 选择匹配当前架构的 ZIP。旧 Intel 0.3.13 需手动安装一次。
-
-系统 WebKit 登录/选区嵌在启动器原窗口中，选区后原位置进入 Flash 游戏标签。登录 Cookie 由该账号槽位保存，下次点击开始前恢复；关闭待登录标签也会保存已完成的登录。国服沿用现有流程。应用启动时只显示主页。
-
-开发版使用 Native Core。`pnpm dev` 会构建并启动隔离预览，`pnpm start` 启动已构建的 Native Core；也可双击 **启动开发版.command**。这些入口都不会生成或安装 `.app` / DMG。预览资料位于 `.test-artifacts/native-core-preview/`。**启动直连测试.command** 使用另一份 `.test-artifacts/native-core-direct-live/` 资料，只将游戏会话设为直连，不影响正式应用或系统代理。
-
-启动器不修改 macOS 或 Clash 设置。游戏页跟随系统网络代理。工具栏、菜单和 `⌘R` 共用一个刷新入口：巴西服游戏会重新打开官网登录/选服，登录页本身只刷新当前页面；国服仍按普通方式刷新。巴西服恢复页准备好后，旧页会保留，用户确认新游戏可以正常操作后才完成切换；也可以取消并回到旧页。诊断日志只记录状态码和固定失败阶段。
-
-开发环境：Node.js 22+、pnpm 11、macOS Command Line Tools、Rosetta。终端首次准备：
+### 离线开发预览
 
 ```sh
-cd <克隆到本地的 NarutoOS 目录>
-npm_config_arch=x64 pnpm install
-python3 scripts/prepare-runtime.py --fallback31
 pnpm dev
 ```
 
-如果终端找不到 Node，本机还可使用 Codex 自带运行时：
+该命令依次构建共享代码、原生核心和游戏宿主，再启动离线预览。预览首次创建两个合成账号，使用本地 Flash 样本，不访问游戏官网。
+
+已有构建后可直接启动：
 
 ```sh
-export PATH="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH"
+pnpm start
 ```
 
-Electron 必须为 x64，不能使用 ARM 版配合 Intel Flash。`runtime/flash-34/` 为官方 Flash 34.0.0.384 独立副本；`runtime/flash-31/` 为只读复制的已有备用组件。准备脚本不会执行 Flash 安装器，不修改系统插件或 360。设置中切换版本，下次启动生效。
+也可双击本目录的 **启动开发版.command**，它会先构建再打开离线预览。上述入口用于开发，不会封装或安装可分发的 Naruto OS 应用包。
 
-开发过程的 Electron 官方直链连接失败，当前包由 npm 镜像取得，SHA-256 已与 GitHub 官方 Release API 下载的 `SHASUMS256.txt` 核对一致：`32937dca29fc397f0b15dbab720ed3edb88eee24f00f911984b307bf12dc8fd5`。Flash 安装包 SHA-256 为 `824dfe95a40b674acc0ab139bf4c86250a7b19f5cf3c23cd948866ef0ab2fc12`，提取后的插件通过原始代码签名验证。
+### 官网联调
 
-## 使用
+先完成开发构建，再显式启用官网模式：
 
-- 设置 → 游戏 →“默认画质”可保存低／中／高三档，默认高；修改后应用已有 Flash 实例，新实例和刷新后沿用。右键菜单可临时调整当前实例。真实游戏战斗效果见开发验收记录。
-- 设置 → 游戏 →“游戏汉化”控制巴西服已有汉化内容，默认关闭。修改后可选“稍后重启”或“立即重启”；重启会结束游戏会话并回到主页面，游戏需重新打开。同一个应用内切换，无需安装两个版本。
-- 每次启动只显示知言启动页，不恢复上次的游戏标签或网页。右上角切换国服的朱砂执扇版／巴西服的墨绿挥手版；主页用下拉框直接选择当前地区的账号档案，点击“开始游戏”才打开它固定的登录环境。没有档案时可从主页直接新建。地区和所选档案分别记忆，官网继续负责选择具体区号。
-- `⌘T` 或顶部加号打开账号选择入口，可切换并打开其他档案；同一档案已经打开时会切回原标签，不会再开一个副本。切换标签或回主页时，登录和恢复会留在后台继续；明确关闭登录标签或取消恢复才会结束流程。巴西服同一时间只运行一个登录/恢复流程，已打开的其他账号仍可切换，未打开的新账号会显示忙碌提示。
-- 设置里的“登录档案”区域用于新建、改名、填写／清空常用区服备注和删除不用的档案。删除会清除该档案在本机的 Cookie、网站数据和会话登录快照，不会注销官网账号，也不会删除独立保存的密码；清理中断后可在设置里重试。档案名称只是你给登录环境起的名字，启动器不会读取网页身份来验证；备注只是提醒，官网实际选择的区服由你手动确认。历史槽位会以“历史登录槽位”显示，并提示“登录身份待自行确认”；打开官网核对后可以改成自己的名称。
-- 本次运行中有游戏标签时，点顶部房屋图标或按 `⇧⌘H` 返回启动页，后台标签继续运行。重新启动后回到无游戏标签的主页面。
-- 直接打开游戏；`⌘T` 新建、`⌘W` 关闭。工具栏和 `⌘R` 使用同一刷新操作：巴西服游戏重新获取游戏入口，国服刷新当前页面，登录/选服页刷新当前页面。恢复的新游戏页就绪后，需确认可正常操作再点“完成切换”；取消则保留原页。
-- 游戏标题栏的书本按钮“打开乌冬图鉴”会在系统默认浏览器中打开 [乌冬图鉴](https://udonwiki.net)。
-- `⌃Tab` / `⌃⇧Tab` 切换，`⌘1…8` 按序选择，`⌘9` 最后一个标签。
-- 双击或右键标签修改备注，备注与账号互不绑定。
-- `⇧⌘M` 总静音；仅当前标签有声，后台标签保持运行。
-- 默认深浅色跟随系统；设置中可手选主题、自定义标题栏颜色，偏好会保存。
-- 启动页按地区展示账号档案胶囊菜单；支持调整背景颜色、跟随主题背景和开关轻动画，偏好会保存。
-- `⌘,` 打开设置，可手动新增、查看、编辑和删除已保存密码。记录写入独立钥匙串，保存不验证密码正确性。
-- Electron 登录表单和巴西服原生 WK 登录页均支持选择当前网站已保存的账号并填入账号与密码，不会自动提交。
-- Electron 登录表单识别到登录提交并离开表单后，顶部提示保存或更新；用户点击保存才写入钥匙串。巴西服提示可保留到区服页面，保存或暂不后恢复游戏视口。跨网站不会移用密码。
-- 关闭最后一个标签后保留空白入口；退出有标签的窗口时提醒一次。
-- 游戏页面中的 HTTP/HTTPS 导航、弹出链接和重定向均在当前标签内打开，不调用默认浏览器。此项以用户后续确认覆盖早期方案的外链策略。
-- 主页面就绪后结束标签加载指示；后到的 iframe 或社交资源不会重新开启转圈。巴西服密码登录一次只保留一笔请求，提供密码错误、403、429 和超时提示。认证成功但区服加载失败时停止并提示手动刷新，不自动重读登录状态、刷新页面或重新提交密码。
+```sh
+pnpm prototype:build
+pnpm start --live
+```
 
-## 数据与模块
+官网模式使用独立开发资料；实际登录、区服选择与游戏操作需要自己的账号。默认开发入口不会复用安装版账号资料。
 
-开发预览的隔离资料位于 `.test-artifacts/native-core-preview/`；集成检查使用各自的 `.test-artifacts/native-core-*` 目录和合成档案。Native Core 通过原生钥匙串接口管理凭据，测试目录与正式应用数据分开。
+双击 **启动直连测试.command** 会构建后以 `--live --direct` 启动，使用另一份专属开发资料，并额外设置 `NARUTO_DAMO_ASSIST=1`。
 
-国服／巴西服各档案使用固定持久分区。网站存储与有有效期的Cookie由Chromium保存；会话Cookie存入独立钥匙串服务 `cn.youye.naruto-os.sessions`，在首次网页请求前恢复。官网设定的有效期保留，主动退出登录会同步移除状态。关闭标签释放网页及回调，退出程序前等待保存完成。
+两种官网联调模式的游戏会话都由 Electron 宿主直连，不修改系统代理。仅传 `--live` 使用普通开发资料，增加 `--direct` 选用直连专属测试目录。离线预览不访问官网。
 
-`src/prototype/native/` 提供 Swift 窗口与 Native Core；`src/prototype/host/` 提供游戏 Electron 宿主。`src/main/` 保留宿主复用的游戏会话、登录、Flash、凭据、配置、导航、汉化与达摩辅助模块；`src/preload/game.ts` 是游戏页最小权限桥接。`src/renderer/` 提供共享启动器界面。远端页面开启 sandbox / contextIsolation、关闭 Node / remote；没有访问整个密码库的接口。
+默认资料目录：
+
+| 入口 | 相对于本目录的资料位置 |
+| --- | --- |
+| `pnpm dev`、`pnpm start`、启动开发版.command | `.test-artifacts/native-core-preview/` |
+| `pnpm start --live` | `.test-artifacts/native-core-dev/` |
+| 启动直连测试.command | `.test-artifacts/native-core-direct-live/` |
+
+## 目录与配置
+
+### 主要目录
+
+| 路径 | 内容 |
+| --- | --- |
+| [src/prototype/native/](src/prototype/native/) | Swift 核心、启动中心、更新与进程管理 |
+| [src/prototype/launcher/](src/prototype/launcher/) | 系统 WebKit 启动中心的界面桥接与样式 |
+| [src/prototype/host/](src/prototype/host/) | Electron 游戏宿主、工具栏与登录协调 |
+| [src/main/](src/main/) | 游戏会话、登录、凭据、配置、汉化与辅助等共享模块 |
+| [src/preload/](src/preload/) | 网页与本地功能之间的受限桥接 |
+| [src/renderer/](src/renderer/) | 共享启动器界面与样式 |
+| [src/shared/](src/shared/) | 共享数据结构与界面语言资源 |
+| [native/](native/) | 钥匙串、登录及原生扩展组件 |
+| [scripts/](scripts/)、[tests/](tests/) | 构建、检查、测试脚本与样本 |
+| [assets/](assets/)、[localization/](localization/)、[flash-patches/](flash-patches/) | 图像、汉化与游戏辅助资源 |
+| `runtime/`、`node_modules/` | 本机准备的运行组件与安装的依赖，不纳入 Git |
+| `dist/`、`release/`、`.test-artifacts/` | 构建产物、应用包与开发测试资料，不纳入 Git |
+
+源码中的 `prototype` 是沿用的目录名称，当前 Native Core 开发与打包入口仍使用这些目录。
+
+### 兼容入口
+
+- [LoginSessions](src/main/login-sessions.ts) 用 [parseStoredPartitionNames](src/main/account-profiles.ts) 识别历史分区。账号档案由 Swift Core 管理，旧档案类仍供兼容测试。[newTab](src/main/config.ts) 供 TaskQueue 和网页登录使用，旧布局存储另有契约测试。
+- `prototype/` 含正式入口。[WebLoginPrototype.swift](native/WebLoginPrototype.swift) 也参与嵌入式登录构建。`experiment` 名称涵盖现行资源桥及历史导出，维护前检查构建、动态注册、测试与外部调用。
+- 在工程目录运行 `pnpm inspect:storage` 可只读统计仓库内占用。先读[计量与保护边界](docs/开发指南/测试与数据保护.md#只读盘点)，不要按目录名或文件后缀推断可清理范围。
+
+### 四个配置文件
+
+| 文件 | 用途与主要内容 |
+| --- | --- |
+| [package.json](package.json) | 项目名称、版本、命令与依赖清单。`scripts` 定义 `pnpm dev` 等入口；`dependencies`、`devDependencies` 分别列出运行与开发依赖。`private: true` 阻止作为 npm 软件包发布，不决定 GitHub 仓库是否公开。 |
+| [tsconfig.json](tsconfig.json) | TypeScript 检查规则。检查 `src/**/*.ts`，启用严格类型检查；`noEmit: true` 表示由 TypeScript 只做检查，实际构建由 esbuild 与原生编译工具完成。 |
+| [pnpm-lock.yaml](pnpm-lock.yaml) | pnpm 自动维护的依赖锁文件，记录具体版本、下载校验信息与依赖关系，用于保持安装结果一致。`lockfileVersion` 是文件格式版本，不是应用版本。 |
+| [pnpm-workspace.yaml](pnpm-workspace.yaml) | 当前主要存放 pnpm 设置：允许 Electron、esbuild 执行安装阶段的构建脚本；`verifyDepsBeforeRun: false` 关闭运行命令前的依赖状态检查，不会关闭项目测试。 |
 
 ## 验证
 
+先在工程目录运行 `pnpm test:plan` 查看领域。如 `pnpm test:plan startup`、`pnpm test:plan cache` 或 `pnpm test:plan flash`，只列前置环境、样本、副作用和对应命令。按改动选测，参见[测试与数据保护](docs/开发指南/测试与数据保护.md)。
+
+### 工程检查
+
+`pnpm verify:project` 手动串行执行下表各项，不编译应用或运行界面专项。仓库未配置自动安装钩子，已有本机提交提醒不等于执行了本套检查。
+
+| 命令 | 验证范围 |
+| --- | --- |
+| `pnpm typecheck` | TypeScript 严格类型、未使用的局部声明和参数 |
+| `pnpm check:source-size` | 相对 HEAD 比较工作树含未忽略新源码。可加 `--staged` 或 `--base <提交>`，单独用 `--all` 只做全量报告 |
+| `pnpm check:architecture` | 检查 src 中 TS 与 JS 的相对导入、再导出、静态可解析的 require 和动态导入。运行循环、shared 反向依赖、renderer 引用 main 报错。纯类型循环及无法解析的动态加载提示复核 |
+| `pnpm check:index` | 核对项目约定、索引、本文和现行指南的相对链接、标题锚点、领域与测试。新增目标需先加入 Git 索引。使用行内链接和井号标题 |
+| `pnpm check:tests` | 按[登记表](scripts/tests-registry.mjs)核对测试归属、夹具与调用命令 |
+
+`pnpm check:assets` 单独校验内置资源并逐目标报告补丁来源。需要对所有补丁提供重建证据时用 `pnpm check:assets --strict`，历史产物缺证时会失败。详见[来源核对](docs/开发指南/资源与补丁维护.md#补丁来源)。
+
+源码按实际字节数比较。新增普通手写源码超过 20,000 字节会失败，存量超限保持或缩小放行，增长提示并在提交或交接记录说明原因。测试、夹具和需保留原类结构的兼容补丁只提示。第三方 fishhook、原始网页样本、构建产物和锁文件排除。移动并改写文件时先暂存，以便 Git 识别改名。
+
+公共导航仅链接可检出的文件。新指南按主题放入 `docs/开发指南/` 或 `docs/架构设计/`，采用中文主题名并在根索引登记。历史方案、诊断、验收与个人记录留在本机。有本地文档目录时可另用 `pnpm check:index:local` 核对方案编号、登记和本机索引链接。
+
+### 基础与专项测试
+
+日常基础检查可运行
+
 ```sh
 pnpm verify
-pnpm test:sessions
-pnpm test:web-login
-pnpm test:integration
-pnpm test:login
-pnpm test:network
-pnpm test:native
-pnpm test:focus
-pnpm test:refresh
-pnpm test:memory
-pnpm test:resource-bridge
 ```
 
-`pnpm verify`执行类型检查、构建和模块测试，不包含集成或安装包测试。其余命令为按功能选择的专项检查。
+它依次执行类型检查、常规构建、模块测试和汉化资源检查，不包含 Native Core 完整构建、专项集成测试或应用包测试。`pnpm test` 可单独运行基础用例。捕获原件正例默认标为跳过，只有显式执行并通过 `pnpm test:samples` 才能证明相应兼容性。样本路径和 Flash 前置见[资源与补丁维护](docs/开发指南/资源与补丁维护.md#分层验收)。
 
-`pnpm test:integration` 运行 Native Core 的维护、窗口和操作归属专项检查。`pnpm test:package` 读取 `release/latest-native-package.json` 指向的 Native Core 包；源码修改后需先生成新包，旧包的结果不用于验收新源码。打包与安装按用户授权进行。
+启动中心日常选测先执行 `pnpm prototype:build`，再用 `pnpm test:quiet`。它只运行无窗口部分，输出逐项结果和待前台清单。源码或产物与构建记录不符时会停止。看稿可另选置后复用矩阵，窗口可能露出。重启、键窗和真实焦点仍按原命令验。见[无窗口选测与前台验收](docs/开发指南/测试与数据保护.md#无窗口选测与前台验收)。
 
-模块测试使用内存合成数据。Native Core 集成测试使用 `.test-artifacts/native-core-*` 隔离目录和合成账号，不访问正式账号。
+安排前台时段后，用 `pnpm test:wk` 串行运行启动中心、界面语言和游戏缓存。另用 `node scripts/test-launcher-center.mjs --matrix` 做 12 组前台截图。避免同时启动其他窗口测试。启动中心会保存视口、原生尺寸和进度，失败时查看本次隔离目录的 `results.json` 与 `launcher-progress.json`。
 
-`pnpm test:sessions` 使用独立配置、本机网页及专用合成钥匙串，连续启动三个 Electron 进程，验证双地区 Cookie／localStorage 保留、首次请求已带 Cookie、同地区标签隔离、退出登录及 Cookie 到期后不恢复。测试结束清理专用钥匙串项；不退出正式游戏或使用真实账号。
+按改动范围选择专项检查，无需每次全部运行：
 
-登录回归使用官网原版 jQuery 1.7.2 与原版登录函数、本机 HTTPS 合成接口和独立会话。仅该测试会话信任临时生成的固定证书；所有请求都留在回环接口，不连接官网或钥匙串。生产超时为 15 秒，测试页面将该定时器缩短以验证失败路径。详见 `docs/LOGIN-DIAGNOSIS.md`。
+| 检查范围 | 命令 |
+| --- | --- |
+| Native Core 维护、窗口和操作归属 | `pnpm test:integration`（包含 Native Core 构建） |
+| 登录状态与原生登录 | `pnpm test:sessions`、`pnpm test:web-login` |
+| 登录兼容与会话网络策略 | `pnpm test:login`、`pnpm test:network` |
+| 原生控件、焦点与刷新 | `pnpm test:native`、`pnpm test:focus`、`pnpm test:refresh` |
+| 内存、会话清理与资源桥接 | `pnpm test:memory`、`pnpm test:resource-bridge` |
+| 应用更新 | `pnpm test:update` |
+| 界面语言与启动页结构 | `pnpm check:interface-languages`、`pnpm test:interface-languages`、`pnpm test:launcher-html` |
+| 已生成的应用包 | `pnpm test:package` |
 
-网络回归在本机分别启动合成目标服务和拒绝代理，验证首笔页面请求绕过代理、HTTP/HTTPS 解析为 DIRECT、新标签继承，以及其他会话代理不变。界面回归包含保存按钮的真实命中/鼠标点击、区服跨域提示保留、保存后的高度恢复，以及官网原版 CSS 下反馈文字的横排与隐藏。
+涉及原生界面或宿主的专项检查，应先准备对应构建；脚本若未自行构建，先运行 `pnpm prototype:build`。专项检查可能打开测试窗口，结果与截图通常保存在各自的 `.test-artifacts/` 子目录。
 
-资源与内存测试使用独立配置和空白页面，连续四轮创建并关闭五个标签，检查回调解除、渲染进程退出、保留标签与分区隔离、同分区重开及异常销毁清理。每轮记录应用各进程工作集、主进程内存和 JS 堆，结果保存在独立的 `.test-artifacts/session-memory-*/results.json`。资源清理失败会使测试失败；内存变化作为观测数据写入报告。
+### 宿主退出、任务回执与连续启动
 
-深浅色截图和集成结果在 `.test-artifacts/`。用户已在诊断窗口直连登录巴西服并进入游戏；本次修复后的真实登录体验、多账号长期在线和游戏操作仍需使用验收。启动器不更改系统网络或代理设置，直连仅影响自己的登录和游戏会话。
+在 `NarutoOS/` 下执行一次 `pnpm prototype:build` 后，可按改动范围选择以下检查。每个原生场景创建独立的合成资料目录。完整 UI 用例和维护用例共享大部分步骤，前者还会在真实 WK 页面操作两个区服并向 Core 核对批次。
 
-开发验证可通过 `NARUTO_TEST_PROBE=qq` 在独立 `NARUTO_DATA_DIR` 打开用户提供的国服入口，默认产品入口不变；该模式不启用 QQ 密码保存。
+| 检查目标 | 命令 |
+| --- | --- |
+| 队列、退出保护和启动提交 | `node --test tests/exit-guard.test.cjs tests/prototype-maintenance.test.cjs tests/prototype-task-receipts.test.cjs tests/launcher-bridge.test.cjs` |
+| 进程替身和启动标识变化，信号由测试函数接收 | `xcrun swiftc src/prototype/native/Transport.swift src/prototype/native/I18n.swift src/prototype/native/HostIdentity.swift tests/host-identity.swift -o dist/host-identity-check && dist/host-identity-check` |
+| 更新交接、重复退出与取消 | `node scripts/test-update-handoff.mjs && node scripts/test-host-shutdown-handoff.mjs` |
+| 恢复身份、失联阈值、写入失败与归档后补报 | `node scripts/test-native-prototype.mjs --task-receipts` |
+| 两个档案交替关闭、回执延迟与缓存互斥 | `node scripts/test-attempt-ownership.mjs && node scripts/test-game-cache.mjs` |
+| 两种窗口尺寸、大厅与档案列表、拒绝反馈 | `node scripts/test-launcher-center.mjs` |
+| 完整 WK、Electron、Flash 和保存重试 | `NARUTO_C_SKIP_MEASURE=1 node scripts/test-native-prototype.mjs` |
 
-已按用户授权进行本地提交、源码备份及自用 `.app` 打包；没有发布、上传或推送。
+`--task-receipts` 使用当前测试进程模拟宿主，等待真实超时并捕获发给自身的信号。Core 从磁盘恢复的 PID 仅占位，重连时核对进程与实例。收到 `host.poll(stopping: true)` 后暂停派发工作，新启动返回 `error.hostStopping`，原有请求仍可按 ID 查询。取消退出后恢复领取，普通宿主退出时剩余未完成项记为 `interrupted`。
+
+Core 分发任务时附带 `batchId`。Host 报告每轮的任务快照，Core 保存成功后用 `taskAcks` 确认终态。Host 按 `instance`、`operationId`、`profileId`、`generation` 和 `status` 核对，仅回收仍匹配的 `closed`、`cancelled`。旧 Core 缺少确认时继续重报，建议两端一起更新。大厅和档案列表共用提交状态，只提交当前区服。结果未知先用 `batch.get` 核对，WebView 重建后不会自动重放内存中的请求。
+
+### 档案、凭据与本地通信
+
+创建档案前，Core 合并现有档案、已删除编号、磁盘分区与钥匙串分区。常规 Host 在 LoginSessions 就绪后立即异步检查，退出保护期不再发现。未启动游戏时，Core 按需调用已有钥匙串辅助程序，只取分区名。检查中可用原请求号和原 revision 重试，失败不会当作空库。历史登录先保留身份待确认提示。
+
+游戏的密码提示有效期为 60 秒。Host 先用 `credentials.needsSave` 取得 `expected`，确认后原样带给 `credentials.stageSave`。Core 核对任务、站点、用户名、候选值与记录版本或预期不存在。冲突后须重新提交登录。与旧端混用、缺少凭据证明时不能通过旧提示写入。
+
+管理文件仍为版本 1。Core 先校验身份、偏好与回执关系，读取失败不重建。旧资料缺语言时按系统匹配，已有非法值回到简体中文。首次初始化仅在新建默认目录时临时给位置记录增加 `initializing`，保持原 `root` 可读。确认 Core 身份后移除此标记。旧指针缺管理文件或目录归属不明时，保留现场并报错。
+
+导入先校验档案、凭据和容量。凭据已保存但档案写入失败时，修复存储问题后可重试原输入。原请求号在管理回执落盘后可安全重放。落盘之前按站点、用户名、内容及更新时间合并，期间若手工删除或改名须重新核对输入。不要用真实资料同步脚本做验收。
+
+本地协议 v1 使用 UTF-8 JSON，每个连接一帧，末尾 LF 计入字节预算。请求和未协商的响应最多 256 KiB，新端在请求顶层发送 `responseLimit: 8388608` 后可接收最多 8 MiB。Swift 限制在 `Transport.swift`，Node 与 Electron 共用 `src/prototype/core-transport.cjs`，跨端探针核对两侧常量。超限报 `ui.message_too_large`，客户端不把该错误当作核心失联。整帧解码会占用额外内存，档案数与可同时运行的任务数没有固定换算关系。
+
+完成开发构建后按需运行下列隔离检查。
+
+| 目标 | 命令 |
+| --- | --- |
+| 首次发现、授权延迟、合成分区与并发建档 | `node --test tests/host-slot-discovery.test.cjs`、`node scripts/test-native-prototype.mjs --slots`、`pnpm test:sessions` |
+| 密码冲突、删除、过期及重复确认 | `node --test tests/prototype-maintenance.test.cjs tests/prototype-navigation.test.cjs`、上表的任务归属与完整 WK 场景 |
+| 历史兼容、损坏保护、首启中断与部分写入 | `node scripts/test-management-recovery.mjs`、`node scripts/test-native-prototype.mjs --import-recovery`、`node scripts/test-interface-languages.mjs` |
+| 分块编码、边界、兼容、异常连接和真实容量 | `node --test tests/core-transport.test.cjs tests/launcher-bridge.test.cjs`、`node scripts/test-swift-transport.mjs`、`node scripts/test-core-capacity.mjs` |
+
+### 测试边界
+
+`pnpm test:package` 默认检查 `release/latest-native-package.json` 指向的应用包。源码修改后，应先生成新包，再验收该包；旧包检查结果不能证明新源码已通过验证。
+
+自动化检查使用合成数据、本地页面或隔离测试资料。官网登录、多账号长期在线与真实游戏操作仍需单独进行实机验收。
+
+### 巴服活动辅助
+
+`PT_NarutoAlpha9.43Build300` 的忍术训练和达摩共用 `assets/assists/manifest.json` 中的一条活动插件记录。用捕获的官方原件重新生成时，在本目录运行以下命令。
+
+```sh
+python3 scripts/prepare-assist.py --br-damo-base-swf "$BR_ACTIVITY_SWF" \
+  --br-damo-resource-url "$BR_ACTIVITY_URL" --update-asset
+node scripts/check-assist-pack.mjs
+```
+
+9.43 的固定原版摘要及训练类兼容签名在 [activity-assist-br-9.43.json](flash-patches/activity-assist-br-9.43.json)。生成器会核对训练与达摩的分发入口、目标类和插件内依赖。对候选周更原件，用 `--probe-br-activity` 代替 `--update-asset`，通过后输出到独立的 `.test-artifacts/br-activity-weekly-probe-*/`。
+
+已有本地 9.43 原件时，可运行 `node scripts/verify-br-activity-local.mjs [结构变化样本.swf ...]` 验证离线 Worker 的兼容判断和响应桥放行。省略负样本路径时使用本地留存的 9.39 原件。正式宿主的动态适配入口用于 HUD，活动合包由实际请求 URL 和解包后 SHA-256 确定。
+
+## 构建与打包
+
+| 目的 | 命令 | 产物 |
+| --- | --- | --- |
+| 构建共享代码与原生辅助组件 | `pnpm build` | `dist/` |
+| 完整开发构建，包含 Native Core 与游戏宿主 | `pnpm prototype:build` | `dist/`，以及游戏变速组件 |
+| 构建并封装常规本地应用包 | `pnpm package:local` | `release/builds.noindex/` 下的独立构建目录 |
+| 构建面向 macOS 12.0 的 Intel 测试包 | `pnpm package:intel-test` | `release/intel-test/NarutoOS-<版本>-macOS-Intel-Test.zip` |
+
+开发运行和装配按 `dist/prototype/native/game-speed.json` 识别本轮专属目录中的变速库。普通构建允许明确降级为 1 倍，Intel 测试构建必须成功。见[取件与验证](docs/开发指南/测试与数据保护.md#原生构建与运行组件)。
+
+常规包的应用路径记录在 `release/latest-native-package.json`。Intel 测试入口使用独立构建目录，并复核 ZIP 解压后的签名与 Intel 二进制最低系统版本。
+
+打包前需备齐 Intel Electron、Flash 31 和 Flash 34。脚本从仓库根目录读取 [LICENSE](../LICENSE) 和 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)，随应用保留许可证与第三方说明；请保持仓库与应用工程的相对目录结构。
+
+打包、安装、备份、远程推送及发布按维护者授权执行，开发构建与验证不代表已授权这些操作。
+
+## 数据与开发边界
+
+默认开发预览和官网联调使用前述隔离目录，专项测试使用各自的测试资料。安装版资料由安装版管理，日常开发与自动化测试应保持隔离，不使用正式账号资料作为测试样本。
+
+各账号档案分别保存网站数据与登录状态。Chromium 管理网站存储和有有效期的 Cookie；会话 Cookie 通过独立钥匙串服务保存并在首次网页请求前恢复。密码与登录状态的保存不改变官网会话有效期，官网注销或会话到期后仍需重新登录。
+
+远端游戏页启用 sandbox 和 contextIsolation，关闭 Node 集成与 remote；网页仅能通过受限桥接使用明确提供的功能。测试使用独立资料与专用凭据，交付包和开发材料不应携带个人登录信息。
+
+本页维护当前开发入口，不记录某次任务的完成状态或历史验收结论。本机额外保存的方案、诊断与验证记录位于仓库外层的 `开发文档/`，该目录被 Git 忽略，不是克隆源码后的必需依赖；历史版本也可通过 Git 记录追溯。

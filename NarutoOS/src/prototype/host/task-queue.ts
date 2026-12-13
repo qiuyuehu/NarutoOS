@@ -9,8 +9,20 @@ import type { Navigation } from '../../main/navigation';
 import type { WebLogin } from '../../main/web-login';
 import type { core } from './client';
 
-export type Profile = { id: string; region: 'br' | 'cn'; slot: number; generation: number; name: string; deleting?: boolean };
-export type Task = { operationId: string; profileId: string; generation: number; profile: Profile; status: string; tabId?: string; ownerOperationId?: string; recoveryOriginalId?: string };
+import { isTaskAck, type TaskReport, type PendingTask, type Profile } from '../../shared/contracts/host';
+
+export type Task = Omit<PendingTask, 'status'> & {
+  status: TaskReport['status']; tabId?: string; ownerOperationId?: string; recoveryOriginalId?: string;
+};
+
+function isTerminal(status: Task['status']) {
+  return status === 'closed' || status === 'cancelled';
+}
+
+function matchesReport(report: TaskReport, other: TaskReport) {
+  return report.operationId === other.operationId && report.profileId === other.profileId &&
+    report.generation === other.generation && report.status === other.status;
+}
 
 type Dependencies = {
   games: GameSessions;
@@ -44,6 +56,7 @@ export function sameAttempt(a: Task, b: Task) {
 // owns profile leases and storage. Core still supplies tasks via host.poll.
 export class TaskQueue {
   readonly tasks = new Map<string, Task>();
+  private readonly closing = new Set<Task>();
   private readonly queue: Task[] = [];
   private readonly recoveryQueue: string[] = [];
   private executing?: Task;
@@ -59,10 +72,27 @@ export class TaskQueue {
   get hasQueuedTasks() { return this.queue.some(task => task.status === 'queued'); }
   isRecoveryQueued(tabId: string) { return this.recoveryQueue.includes(tabId); }
 
-  dropAcknowledged() {
-    // Terminal tasks have been acknowledged by Core on this poll.
-    for (const [id, task] of this.tasks) {
-      if (['closed', 'cancelled'].includes(task.status)) this.tasks.delete(id);
+  get taskReports(): readonly TaskReport[] {
+    const reports: TaskReport[] = [];
+    for (const task of this.tasks.values()) {
+      if (this.closing.has(task)) continue;
+      const { operationId, profileId, generation, status, batchId } = task;
+      reports.push(Object.freeze({ operationId, profileId, generation, status, ...(batchId && { batchId }) }));
+    }
+    return Object.freeze(reports);
+  }
+
+  dropAcknowledged(sent: readonly TaskReport[], acknowledgements: unknown, instance: string) {
+    // A missing receipt (including a legacy Core reply) leaves the task for the next poll.
+    if (!instance || !Array.isArray(acknowledgements) || !acknowledgements.length) return;
+    const reported = new Map(sent.filter(task => isTerminal(task.status)).map(task => [task.operationId, task]));
+    for (const ack of acknowledgements) {
+      if (!isTaskAck(ack) || ack.instance !== instance) continue;
+      const report = reported.get(ack.operationId);
+      const current = this.tasks.get(ack.operationId);
+      if (report && current && matchesReport(report, ack) && matchesReport(report, current)) {
+        this.tasks.delete(report.operationId);
+      }
     }
   }
 
@@ -73,15 +103,19 @@ export class TaskQueue {
     }
   }
 
-  registerTasks(incomingTasks: Task[]) {
+  registerTasks(incomingTasks: PendingTask[]) {
     const { hostEvent } = this.deps;
     for (const incoming of incomingTasks) {
       if (this.tasks.has(incoming.operationId)) continue;
-      const existing = Array.from(this.tasks.values()).find(task =>
-        task.profileId === incoming.profileId && task.generation === incoming.generation &&
-        !['closed', 'failed', 'cancelled'].includes(task.status));
-      const task = {
-        ...incoming,
+      const peers = Array.from(this.tasks.values()).filter(task =>
+        task.profileId === incoming.profileId && task.generation === incoming.generation);
+      // Leave this operation pending in Core until the previous page has either
+      // closed or recovered. The next poll will deliver it again.
+      if (peers.some(task => this.closing.has(task))) continue;
+      const existing = peers.find(task => !isTerminal(task.status) && task.status !== 'failed');
+      const { profileId, generation, operationId, profile, batchId } = incoming;
+      const task: Task = {
+        profileId, generation, operationId, profile, batchId,
         ownerOperationId: existing?.ownerOperationId ?? existing?.operationId ?? incoming.operationId,
         recoveryOriginalId: existing?.recoveryOriginalId,
         status: existing?.status ?? 'queued',
@@ -96,8 +130,11 @@ export class TaskQueue {
   }
 
   cancelAll() {
+    // Only a committed exit takes ownership from in-flight single-page closes.
+    // An open confirmation dialog can still be dismissed.
+    this.closing.clear();
     for (const task of this.tasks.values()) {
-      if (!['closed', 'cancelled'].includes(task.status)) task.status = 'cancelled';
+      if (!isTerminal(task.status)) task.status = 'cancelled';
     }
     this.queue.length = 0;
     this.recoveryQueue.length = 0;
@@ -130,7 +167,7 @@ export class TaskQueue {
     const operation = login?.operation;
     if (!operation && !this.recoveryQueue.length && !this.executingRecovery) clearNotice('recovery');
     for (const task of this.tasks.values()) {
-      if (['cancelled', 'closed'].includes(task.status)) continue;
+      if (isTerminal(task.status)) continue;
       this.restoreRecoveryPage(task);
       if (operation && this.executing && sameAttempt(task, this.executing)) {
         task.tabId = operation.tabId;
@@ -141,9 +178,7 @@ export class TaskQueue {
       if (tab?.state === 'ready') clearNotice(JSON.stringify(['startup', task.profileId, task.generation, task.ownerOperationId ?? task.operationId, tab.id]));
       if (tab) {
         task.tabId = tab.id;
-        if (!['cancelled', 'closed'].includes(task.status)) {
-          task.status = tab.state === 'ready' ? 'ready' : ['failed', 'crashed'].includes(tab.state) ? 'failed' : 'loading';
-        }
+        task.status = tab.state === 'ready' ? 'ready' : ['failed', 'crashed'].includes(tab.state) ? 'failed' : 'loading';
       }
     }
   }
@@ -175,8 +210,8 @@ export class TaskQueue {
     if (this.recoveryQueue.length) {
       const id = this.recoveryQueue.shift()!;
       const tab = games.tabs.find(t => t.id === id);
-      const task = tab && Array.from(this.tasks.values()).find(t => t.tabId === tab.id && !['closed', 'cancelled'].includes(t.status));
-      if (!tab || !task || tab.recoveryStage || ['closed', 'cancelled'].includes(task.status)) {
+      const task = tab && Array.from(this.tasks.values()).find(t => t.tabId === tab.id && !isTerminal(t.status));
+      if (!tab || !task || tab.recoveryStage) {
         void this.executeNext();
         return;
       }
@@ -212,6 +247,13 @@ export class TaskQueue {
       const snapshot = await core('snapshot');
       if (isCancelled()) return;
       if (!snapshot.profiles.some((p: Profile) => p.id === task.profileId && p.generation === task.generation && !p.deleting)) throw new Error(msg('ui.profile_changed'));
+      // An earlier startup may have failed before creating its page. Keep it
+      // retryable until a replacement for the same generation is validated.
+      for (const old of this.tasks.values()) {
+        if (old.status !== 'failed' || old.profileId !== task.profileId || old.generation !== task.generation || sameAttempt(old, task)) continue;
+        if (old.tabId && (games.tabs.some(tab => tab.id === old.tabId) || this.deps.loginPages.has(old.tabId))) continue;
+        old.status = 'closed';
+      }
       // A fresh attempt owns a fresh page; failed pages from previous attempts are retired.
       const stalePages = games.tabs.filter(tab => tab.profileId === task.profileId && ['failed', 'crashed'].includes(tab.state) && tab.id !== login.operation?.originalId && tab.id !== login.operation?.candidateId);
       for (const tab of stalePages) {
@@ -237,7 +279,7 @@ export class TaskQueue {
         task.tabId = tab.id;
         navigation.selectGame(tab.id);
         await games.waitForReady(tab.id, 20000);
-        if (!['closed', 'cancelled'].includes(task.status)) task.status = 'ready';
+        if (!isTerminal(task.status)) task.status = 'ready';
       } else if (task.profile.region === 'br') {
         task.status = 'login-required';
         await openInitialLogin(task, saved, () => {
@@ -245,17 +287,17 @@ export class TaskQueue {
           void this.executeNext();
         });
         const tab = games.tabs.find(t => t.id === task.tabId);
-        task.status = tab ? 'loading' : task.status === 'cancelled' ? 'cancelled' : 'failed';
+        if (!isTerminal(task.status)) task.status = tab ? 'loading' : 'failed';
       } else {
         const tab = games.create(saved, undefined, undefined, task.profile.slot);
         task.tabId = tab.id;
         navigation.selectGame(tab.id);
         // CN login stays independently owned by the tab. The next task starts only once the top-level page is ready.
         await games.waitForReady(tab.id, 30000);
-        if (!['closed', 'cancelled'].includes(task.status)) task.status = 'ready';
+        if (!isTerminal(task.status)) task.status = 'ready';
       }
     } catch (error) {
-      if (!['closed', 'cancelled'].includes(task.status)) {
+      if (!isTerminal(task.status)) {
         task.status = 'failed';
         const message = error instanceof Error && error.message === 'game-tab-timeout'
           ? msg('ui.game_page_timed_out_and_is_still')
@@ -264,7 +306,7 @@ export class TaskQueue {
       }
     } finally {
       for (const alias of this.tasks.values()) {
-        if (sameAttempt(alias, task) && !['closed', 'cancelled'].includes(alias.status)) {
+        if (sameAttempt(alias, task) && !isTerminal(alias.status)) {
           alias.status = task.status;
           alias.tabId = task.tabId;
         }
@@ -277,6 +319,7 @@ export class TaskQueue {
   }
 
   async cancel(task: Task, pageId = task.tabId) {
+    if (isTerminal(task.status)) return;
     const { games, login, loginPages } = this.deps;
     const { report, hostEvent, paint, persist, poll, shutdown } = this.deps;
     const owner = this.executing;
@@ -288,17 +331,33 @@ export class TaskQueue {
     for (let i = this.recoveryQueue.length - 1; i >= 0; i--) {
       if (this.recoveryQueue[i] === pageId) this.recoveryQueue.splice(i, 1);
     }
-    for (const t of this.tasks.values()) if (sameAttempt(t, task)) t.status = 'cancelled';
-    this.deps.clearPendingSave(task);
-    if (pageId) await loginPages.get(pageId)?.cancel();
-    if (owner && sameAttempt(owner, task) && login.busy) {
-      await login.cancel();
-      this.resumeAfterRecovery(owner);
+    // Stop pending startup immediately, but withhold the terminal report until
+    // login cancellation and page closure have settled for the entire attempt.
+    const aliases = Array.from(this.tasks.values()).filter(t => sameAttempt(t, task));
+    const previous = aliases.map(t => t.status);
+    for (const t of aliases) {
+      this.closing.add(t);
+      t.status = 'cancelled';
     }
-    if (tab && games.tabs.some(t => t.id === tab.id)) {
-      hostEvent('task-closed', { operationId: task.operationId, profileId: task.profileId, tabId: tab.id });
-      games.close(tab.id, { deferDestroy: true });
-      for (const t of this.tasks.values()) if (sameAttempt(t, task)) t.status = 'closed';
+    try {
+      this.deps.clearPendingSave(task);
+      const page = pageId && loginPages.get(pageId);
+      if (page) await page.cancel();
+      if (owner && sameAttempt(owner, task) && login.busy) {
+        await login.cancel();
+        this.resumeAfterRecovery(owner);
+      }
+      if (this.closing.has(task) && tab && games.tabs.some(t => t.id === tab.id)) {
+        hostEvent('task-closed', { operationId: task.operationId, profileId: task.profileId, tabId: tab.id });
+        games.close(tab.id, { deferDestroy: true });
+        for (const t of aliases) t.status = 'closed';
+      }
+    } catch (error) {
+      // A failed close still owns the profile and can be retried.
+      if (this.closing.has(task)) aliases.forEach((t, index) => { t.status = previous[index]; });
+      throw error;
+    } finally {
+      for (const t of aliases) this.closing.delete(t);
     }
     paint();
     persist();
@@ -311,7 +370,12 @@ export class TaskQueue {
   retry(task: Task) {
     const { games } = this.deps;
     const { fixture, paint } = this.deps;
-    if (!['failed', 'cancelled', 'closed'].includes(task.status)) return;
+    if (task.status !== 'failed') return;
+    // A replacement may still be awaiting its Core snapshot.
+    for (const peer of this.tasks.values()) {
+      if (peer.profileId === task.profileId && peer.generation === task.generation &&
+          peer.status !== 'failed' && !isTerminal(peer.status)) return;
+    }
     const previous = games.tabs.find(t => t.id === task.tabId);
     if (previous) {
       if (!['failed', 'crashed'].includes(previous.state)) return;

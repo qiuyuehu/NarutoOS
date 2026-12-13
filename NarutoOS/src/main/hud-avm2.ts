@@ -553,7 +553,7 @@ const BASELINE_SYMBOL_FINGERPRINTS: Record<HudRegion, string> = {
 };
 
 function injectHudMethods(payload: Buffer, region: HudRegion) {
-  const { item, parsed, bodyFingerprints } = inspectHudAbc(payload);
+  const { parsed, bodyFingerprints } = inspectHudAbc(payload);
   if (parsed.targetClassIndex < 0) throw new Error('FunctionBarView class missing');
   for (const name of ['updateIcons', 'hideMenu']) {
     if (bodyFingerprints[name] !== BASELINE_METHOD_FINGERPRINTS[region][name]) throw new Error(`HUD compatibility signature mismatch: ${name} (${bodyFingerprints[name]})`);

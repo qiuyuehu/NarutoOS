@@ -84,11 +84,13 @@ for (const [name, localization, assists, speed, variant] of [
   });
 }
 
-const brActivityOriginal = path.join(project, '.test-artifacts/damo-weekly-verify/9.43.swf');
-test('BR 9.43 uses one verified combination with either localization setting', async t => {
-  const {load} = fixture(t);
-  const original = fs.existsSync(brActivityOriginal) ? fs.readFileSync(brActivityOriginal) : undefined;
-  if (!original) t.diagnostic('Positive replacement requires the captured BR 9.43 activity SWF');
+test('BR 9.43 synthetic response matches only its declared digest', t => verifyActivity(t));
+require('./helpers/original-samples.cjs')('BR 9.43 uses one verified combination with either localization setting',
+  ['activity943'], (t, file) => verifyActivity(t, file));
+
+async function verifyActivity(t, filePath) {
+  const {profile, load} = fixture(t);
+  const original = filePath ? fs.readFileSync(filePath) : Buffer.from('synthetic BR 9.43 original');
   const dir = path.join(project, 'assets/assists');
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
   const targets = manifest.modules.flatMap(module => module.targets).filter(target =>
@@ -96,9 +98,19 @@ test('BR 9.43 uses one verified combination with either localization setting', a
   assert.equal(targets.length, 1);
   const [{url, file}] = targets;
   const expected = fs.readFileSync(path.join(dir, file));
+  if (!filePath) {
+    // Substitute only the original digest in an isolated manifest, never the production verifier.
+    const assets = path.join(profile, 'assets');
+    fs.cpSync(dir, path.join(assets, 'assists'), {recursive: true});
+    targets[0].baseSha256 = require('node:crypto').createHash('sha256').update(original).digest('hex');
+    fs.writeFileSync(path.join(assets, 'assists/manifest.json'), JSON.stringify(manifest));
+    for (const name of ['activity-assist-9.40Build300', 'localization']) {
+      fs.symlinkSync(path.join(project, 'assets', name), path.join(assets, name));
+    }
+  }
 
   for (const [localization, assists] of [[false, true], [true, true], [true, false], [false, false]]) {
-    const {bridge, diagnosticTargets} = load(project, {localization, assists, speed: false}, () => {});
+    const {bridge, diagnosticTargets} = load(filePath ? project : profile, {localization, assists, speed: false}, () => {});
     assert.equal(diagnosticTargets.filter(target => target.target === url).length, assists ? 1 : 0);
     if (!bridge) {
       assert(!assists && !localization);
@@ -118,8 +130,7 @@ test('BR 9.43 uses one verified combination with either localization setting', a
     await bridge.attach(page);
     const patterns = commands.find(call => call.method === 'Fetch.enable').params.patterns;
     assert.equal(patterns.filter(pattern => pattern.urlPattern === url + '*').length, assists ? 1 : 0);
-    const replies = [[mismatch, 200], [original || mismatch, 206]];
-    if (original) replies.push([original, 200]);
+    const replies = [[mismatch, 200], [original, 206], [original, 200]];
     for (const [input, status] of replies) {
       body = input;
       commands.length = 0;
@@ -136,7 +147,7 @@ test('BR 9.43 uses one verified combination with either localization setting', a
       }
     }
   }
-});
+}
 
 test('speed-only host reports a bad CN patch and still tracks the BR patch', t => {
   const {profile, load} = fixture(t);

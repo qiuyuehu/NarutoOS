@@ -1,5 +1,9 @@
 import { Theme } from './model';
 
+export function isDarkTheme(theme: Theme, systemDark: boolean) {
+  return theme === 'dark' || (theme === 'system' && systemDark);
+}
+
 export function validTheme(value: unknown): value is Theme { return value === 'system' || value === 'light' || value === 'dark'; }
 export function validTitleColor(value: unknown): value is string { return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value); }
 // Prefer the foreground with the higher WCAG contrast on any chosen title color.

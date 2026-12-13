@@ -1,4 +1,109 @@
 {
+  "ui.saved_refresh_pending": {
+    "zh-CN": "已保存，等待刷新。请重试读取。",
+    "en": "Saved. Refresh to load your changes.",
+    "pt-BR": "Salvo. Atualize para carregar as alterações."
+  },
+  "cover.remove": {
+    "zh-CN": "账号：{name}\n网站：{site}\n下次登录时需重新输入密码。",
+    "en": "Account: {name}\nWebsite: {site}\nYou’ll need to enter your password again the next time you sign in.",
+    "pt-BR": "Conta: {name}\nSite: {site}\nVocê precisará digitar a senha novamente no próximo login."
+  },
+  "cover.display": {
+    "zh-CN": "显示与动效",
+    "en": "Display & motion",
+    "pt-BR": "Tela e movimento"
+  },
+  "cover.version": {
+    "zh-CN": "当前版本",
+    "en": "Version",
+    "pt-BR": "Versão atual"
+  },
+  "cover.center": {
+    "zh-CN": "启动中心",
+    "en": "Launch Center",
+    "pt-BR": "Central de inicialização"
+  },
+  "cover.by": {
+    "zh-CN": "制作",
+    "en": "Created by",
+    "pt-BR": "Criação"
+  },
+  "cover.repository": {
+    "zh-CN": "项目仓库",
+    "en": "Repository",
+    "pt-BR": "Repositório"
+  },
+  "cover.title": {
+    "zh-CN": "火影忍者",
+    "en": "NARUTO",
+    "pt-BR": "NARUTO"
+  },
+  "cover.region": {
+    "zh-CN": "区服",
+    "en": "Region",
+    "pt-BR": "Região"
+  },
+  "cover.fold": {
+    "zh-CN": "收起账号列表",
+    "en": "Collapse list",
+    "pt-BR": "Fechar lista"
+  },
+  "cover.clear": {
+    "zh-CN": "取消全选",
+    "en": "Deselect all",
+    "pt-BR": "Desmarcar todos"
+  },
+  "cover.all": {
+    "zh-CN": "全选",
+    "en": "All",
+    "pt-BR": "Todos"
+  },
+  "cover.accounts": {
+    "zh-CN": "已选 {count} 个账号",
+    "en": "{count} selected",
+    "pt-BR": "{count} selecionados"
+  },
+  "cover.light": {
+    "zh-CN": "切换至浅色",
+    "en": "Use light theme",
+    "pt-BR": "Usar tema claro"
+  },
+  "cover.dark": {
+    "zh-CN": "切换至深色",
+    "en": "Use dark theme",
+    "pt-BR": "Usar tema escuro"
+  },
+  "ui.launch_selection_limit_reached": {
+    "zh-CN": "每次最多启动 20 个档案，请调整选择。",
+    "en": "Select up to 20 profiles per launch.",
+    "pt-BR": "Selecione até 20 perfis por vez."
+  },
+  "error.importPartiallySaved": {
+    "zh-CN": "密码已保存，但档案写入失败。请修复存储问题后用相同资料重试。",
+    "en": "Passwords were saved, but profiles could not be written. Check storage and retry with the same data.",
+    "pt-BR": "As senhas foram salvas, mas os perfis não. Verifique o armazenamento e tente de novo com os mesmos dados."
+  },
+  "error.managementField": {
+    "zh-CN": "管理资料中的 {p0} 无效，原文件已保留。",
+    "en": "Invalid management field {p0}. The original file was kept.",
+    "pt-BR": "Campo de gerenciamento inválido em {p0}. O arquivo original foi preservado."
+  },
+  "ui.password_save_conflict": {
+    "zh-CN": "密码记录已变化或提示已过期，请重新提交登录后确认保存。",
+    "en": "The password changed or the prompt expired. Sign in again to confirm saving.",
+    "pt-BR": "A senha mudou ou o aviso expirou. Entre novamente para confirmar o salvamento."
+  },
+  "error.slotsPending": {
+    "zh-CN": "正在检查历史登录槽位，请完成钥匙串授权后重试。",
+    "en": "Checking existing login slots. Allow Keychain access and try again.",
+    "pt-BR": "Verificando os espaços de login existentes. Autorize o acesso às Chaves e tente novamente."
+  },
+  "error.slotsUnavailable": {
+    "zh-CN": "无法确认登录槽位是否空闲，请检查钥匙串授权和资料目录后重试。",
+    "en": "Could not verify free login slots. Check Keychain access and the data directory, then retry.",
+    "pt-BR": "Não foi possível verificar os espaços livres. Confira o acesso às Chaves e o diretório de dados e tente novamente."
+  },
   "ui.new_login_profile": {
     "zh-CN": "新建登录档案",
     "en": "New login profile",
@@ -59,11 +164,6 @@
     "en": "Cleaning up…",
     "pt-BR": "Limpando…"
   },
-  "ui.cleanup_incomplete_click_to_retry": {
-    "zh-CN": "清理未完成 · 点击重试清理",
-    "en": "Cleanup incomplete · Click to retry",
-    "pt-BR": "Limpeza incompleta · Clique para tentar novamente"
-  },
   "ui.no_server_note": {
     "zh-CN": "区服备注未设置",
     "en": "No server note",
@@ -95,9 +195,9 @@
     "pt-BR": "Nenhum perfil de login"
   },
   "ui.open_account_profile": {
-    "zh-CN": "打开账号档案",
-    "en": "Open account profile",
-    "pt-BR": "Abrir perfil de conta"
+    "zh-CN": "打开登录档案",
+    "en": "Open login profile",
+    "pt-BR": "Abrir perfil de login"
   },
   "ui.select_login_profile": {
     "zh-CN": "选择登录档案",
@@ -135,9 +235,9 @@
     "pt-BR": "Abrir"
   },
   "ui.no_login_profiles_in_this_region_yet": {
-    "zh-CN": "这个地区还没有登录档案",
-    "en": "No login profiles in this region yet",
-    "pt-BR": "Nenhum perfil de login nesta região"
+    "zh-CN": "当前区服还没有登录档案",
+    "en": "No login profiles on this server yet",
+    "pt-BR": "Ainda não há perfis de login neste servidor"
   },
   "ui.double_click_to_edit_note": {
     "zh-CN": "{p0} · {p1}{p2} · 双击修改备注",
@@ -244,20 +344,15 @@
     "en": "Component not ready",
     "pt-BR": "Componente indisponível"
   },
-  "ui.applies_on_next_launch": {
-    "zh-CN": "下次启动生效",
-    "en": "Applies on next launch",
-    "pt-BR": "Aplicado na próxima abertura"
-  },
   "ui.reading": {
     "zh-CN": "读取中…",
     "en": "Reading…",
     "pt-BR": "Lendo…"
   },
   "ui.no_accounts_yet": {
-    "zh-CN": "暂无账号",
-    "en": "No accounts yet",
-    "pt-BR": "Nenhuma conta"
+    "zh-CN": "暂无已保存的密码",
+    "en": "No saved passwords",
+    "pt-BR": "Nenhuma senha salva"
   },
   "ui.update_saved_password": {
     "zh-CN": "更新已保存密码？",
@@ -330,14 +425,14 @@
     "pt-BR": "Salvo nas Chaves do macOS"
   },
   "ui.show": {
-    "zh-CN": "查看",
-    "en": "Show",
-    "pt-BR": "Mostrar"
+    "zh-CN": "查看密码",
+    "en": "Show password",
+    "pt-BR": "Mostrar senha"
   },
   "ui.hide": {
-    "zh-CN": "隐藏",
-    "en": "Hide",
-    "pt-BR": "Ocultar"
+    "zh-CN": "隐藏密码",
+    "en": "Hide password",
+    "pt-BR": "Ocultar senha"
   },
   "ui.modify": {
     "zh-CN": "修改",
@@ -345,9 +440,9 @@
     "pt-BR": "Alterar"
   },
   "ui.edit_saved_account": {
-    "zh-CN": "修改已保存的账号",
-    "en": "Edit saved account",
-    "pt-BR": "Editar conta salva"
+    "zh-CN": "编辑已保存的账号和密码",
+    "en": "Edit saved username and password",
+    "pt-BR": "Editar usuário e senha salvos"
   },
   "ui.account": {
     "zh-CN": "账号",
@@ -355,9 +450,9 @@
     "pt-BR": "Conta"
   },
   "ui.delete_this_saved_account": {
-    "zh-CN": "删除这个已保存账号？",
-    "en": "Delete this saved account?",
-    "pt-BR": "Excluir esta conta salva?"
+    "zh-CN": "删除已保存的密码？",
+    "en": "Delete saved password?",
+    "pt-BR": "Excluir senha salva?"
   },
   "ui.usual_server_note": {
     "zh-CN": "常用区服备注",
@@ -485,9 +580,9 @@
     "pt-BR": "Falha na leitura. Tente novamente."
   },
   "ui.no_login_profiles_in_the_current_region": {
-    "zh-CN": "当前地区还没有登录档案",
-    "en": "No login profiles in the current region",
-    "pt-BR": "Nenhum perfil de login na região atual"
+    "zh-CN": "当前区服还没有登录档案",
+    "en": "No login profiles on this server yet",
+    "pt-BR": "Ainda não há perfis de login neste servidor"
   },
   "ui.finish_pending_cleanup_or_create_a_new": {
     "zh-CN": "请先完成待清理档案，或新建一个档案",
@@ -1219,6 +1314,11 @@
     "en": "Host identity or window is not ready",
     "pt-BR": "A identidade ou janela do jogo não está pronta"
   },
+  "error.hostStopping": {
+    "zh-CN": "游戏窗口正在退出，请在取消退出或关闭完成后重试。",
+    "en": "The game window is closing. Try again after it closes or after you cancel quitting.",
+    "pt-BR": "A janela do jogo está fechando. Tente novamente depois que ela fechar ou após cancelar a saída."
+  },
   "error.staleHost": {
     "zh-CN": "过期宿主实例",
     "en": "Stale host instance",
@@ -1400,9 +1500,9 @@
     "pt-BR": "Encerre normalmente o jogo e a central antigos, aguarde cerca de dez segundos e reabra."
   },
   "ui.startup_incomplete_original_data_was_kept_try": {
-    "zh-CN": "启动未完成，原资料已保留；请稍后重试",
-    "en": "Startup incomplete. Original data was kept; try again later.",
-    "pt-BR": "Inicialização incompleta. Os dados originais foram mantidos; tente mais tarde."
+    "zh-CN": "原资料已保留。请稍后重新打开应用。\n\n若仍无法启动，请检查磁盘剩余空间和资料文件夹的写入权限。请勿删除原资料。",
+    "en": "Your original data has been kept. Try reopening the app later.\n\nIf the app still won’t start, check the available disk space and whether you can write to the data folder. Do not delete your original data.",
+    "pt-BR": "Seus dados originais foram preservados. Tente abrir o aplicativo novamente mais tarde.\n\nSe o problema persistir, verifique o espaço livre em disco e a permissão de gravação na pasta de dados. Não exclua os dados originais."
   },
   "error.coreDisconnected": {
     "zh-CN": "核心暂未连接",
@@ -1535,19 +1635,19 @@
     "pt-BR": "Concluído"
   },
   "ui.mute": {
-    "zh-CN": "静音",
-    "en": "Mute",
-    "pt-BR": "Silenciar"
+    "zh-CN": "全局静音",
+    "en": "Mute all games",
+    "pt-BR": "Silenciar todos os jogos"
   },
   "ui.chinese_game_translation": {
-    "zh-CN": "游戏汉化",
-    "en": "Chinese game translation",
-    "pt-BR": "Tradução do jogo para chinês"
+    "zh-CN": "巴西服汉化",
+    "en": "Brazil server in Chinese",
+    "pt-BR": "Servidor brasileiro em chinês"
   },
   "ui.default_quality": {
-    "zh-CN": "默认画质",
-    "en": "Default quality",
-    "pt-BR": "Qualidade padrão"
+    "zh-CN": "游戏画质",
+    "en": "Game quality",
+    "pt-BR": "Qualidade gráfica"
   },
   "ui.cn_entry": {
     "zh-CN": "国服入口",
@@ -1764,15 +1864,20 @@
     "en": "Update the password for {username} in Keychain?",
     "pt-BR": "Atualizar a senha de {username} nas Chaves?"
   },
+  "launch.unknown": {
+    "zh-CN": "上次启动结果未知。再次点击将先核对回执。",
+    "en": "The last launch result is unknown. Click again to check its receipt first.",
+    "pt-BR": "O resultado da última inicialização é desconhecido. Clique novamente para verificar o recibo primeiro."
+  },
   "launch.rejected": {
     "zh-CN": "未接管：{details}",
     "en": "Not accepted: {details}",
     "pt-BR": "Não aceito: {details}"
   },
   "settings.autoClose": {
-    "zh-CN": "启动游戏后关闭启动中心",
-    "en": "Close launch center after starting games",
-    "pt-BR": "Fechar central após iniciar os jogos"
+    "zh-CN": "游戏启动后关闭启动中心",
+    "en": "Close the launcher when the game starts",
+    "pt-BR": "Fechar o iniciador ao iniciar o jogo"
   },
   "error.keychainTimeout": {
     "zh-CN": "钥匙串响应超时，请重试",
@@ -2114,15 +2219,10 @@
     "en": "Assist scripts",
     "pt-BR": "Scripts de assistência"
   },
-  "ui.assist_scripts_reenter_hint": {
-    "zh-CN": "完整退出游戏窗口后重新进入生效",
-    "en": "Takes effect after closing the game window and entering again",
-    "pt-BR": "Passa a valer após fechar a janela do jogo e entrar novamente"
-  },
-  "ui.assist_scripts_saved_reenter_hint": {
-    "zh-CN": "已保存，完整退出游戏窗口后重新进入生效",
-    "en": "Saved. Takes effect after closing the game window and entering again",
-    "pt-BR": "Salvo. Passa a valer após fechar a janela do jogo e entrar novamente"
+  "settings.game_restart": {
+    "zh-CN": "重开游戏窗口后生效",
+    "en": "Reopen the game window to apply",
+    "pt-BR": "Reabra a janela do jogo para aplicar"
   },
   "ui.assist_scripts_description": {
     "zh-CN": "随应用提供的游戏辅助功能，可统一开启或关闭；游戏汉化不受影响。",
@@ -2155,14 +2255,9 @@
     "pt-BR": "Velocidade do jogo"
   },
   "ui.game_speed_reenter_hint": {
-    "zh-CN": "国服/巴西 · Flash 34 · 完整退出游戏窗口后重新进入生效",
-    "en": "CN & BR servers · Flash 34 · Takes effect after closing the game window and entering again",
-    "pt-BR": "Servidores CN e BR · Flash 34 · Passa a valer após fechar a janela do jogo e entrar novamente"
-  },
-  "ui.game_speed_saved_reenter_hint": {
-    "zh-CN": "已保存，完整退出游戏窗口后重新进入生效",
-    "en": "Saved. Takes effect after closing the game window and entering again",
-    "pt-BR": "Salvo. Passa a valer após fechar a janela do jogo e entrar novamente"
+    "zh-CN": "仅支持 Flash 34",
+    "en": "Flash 34 only",
+    "pt-BR": "Apenas Flash 34"
   },
   "ui.speed_rate_toggle": {
     "zh-CN": "切换游戏倍率（当前 {p0}×）",
@@ -2584,10 +2679,15 @@
     "en": "The game exit did not confirm a completed save, so this update stopped.",
     "pt-BR": "A saída do jogo não confirmou o salvamento; a atualização foi interrompida."
   },
-  "settings.game_effective_hint": {
-    "zh-CN": "除『静音』外，本页设置在下次打开游戏页时生效。",
-    "en": "Except for “Mute”, these settings apply the next time you open a game tab.",
-    "pt-BR": "Exceto “Silenciar”, os ajustes valem ao abrir a próxima aba do jogo."
+  "settings.game_options": {
+    "zh-CN": "常规",
+    "en": "General",
+    "pt-BR": "Geral"
+  },
+  "settings.features": {
+    "zh-CN": "游戏功能",
+    "en": "Game features",
+    "pt-BR": "Recursos do jogo"
   },
   "ui.manage_game_cache": {
     "zh-CN": "管理游戏缓存",
@@ -2600,9 +2700,9 @@
     "pt-BR": "Cache do jogo"
   },
   "ui.game_cache_description": {
-    "zh-CN": "查看各登录档案的 HTTP 缓存。清理后，下次进入游戏时会重新下载部分资源。",
-    "en": "View HTTP cache for each login profile. After clearing, some resources will download again the next time you enter the game.",
-    "pt-BR": "Veja o cache HTTP de cada perfil. Após limpar, alguns recursos serão baixados novamente na próxima vez que entrar no jogo."
+    "zh-CN": "刷新缓存大小",
+    "en": "Refresh cache sizes",
+    "pt-BR": "Atualizar tamanhos do cache"
   },
   "ui.game_cache_loading": {
     "zh-CN": "正在读取缓存大小…",
@@ -2615,9 +2715,9 @@
     "pt-BR": "Não foi possível ler o tamanho do cache"
   },
   "ui.game_cache_empty": {
-    "zh-CN": "缓存为空",
-    "en": "Cache is empty",
-    "pt-BR": "Cache vazio"
+    "zh-CN": "无缓存",
+    "en": "No cache",
+    "pt-BR": "Sem cache"
   },
   "ui.game_cache_profile_busy": {
     "zh-CN": "该档案正在运行游戏、登录或排队任务，请先关闭游戏标签或结束任务。",
@@ -2635,9 +2735,9 @@
     "pt-BR": "Limpando…"
   },
   "ui.confirm_clear_game_cache": {
-    "zh-CN": "清理「{p0}」的游戏缓存？账号档案、登录状态和设置会保留。下次进入游戏时会重新下载部分资源。",
-    "en": "Clear the game cache for “{p0}”? The profile, login session and settings will remain. Some resources will download again the next time you enter the game.",
-    "pt-BR": "Limpar o cache do jogo de “{p0}”? O perfil, a sessão e os ajustes serão mantidos. Alguns recursos serão baixados novamente na próxima vez que entrar no jogo."
+    "zh-CN": "清理「{p0}」的游戏缓存？登录档案、已保存的账号和密码、登录状态及设置都会保留。下次进入游戏时会重新下载部分资源。",
+    "en": "Clear the game cache for “{p0}”? Your login profile, saved accounts and passwords, session and settings will be kept. Some resources will download again the next time you play.",
+    "pt-BR": "Limpar o cache do jogo de “{p0}”? O perfil de login, as contas e senhas salvas, a sessão e as configurações serão mantidos. Alguns recursos serão baixados novamente na próxima vez que você jogar."
   },
   "ui.game_cache_operation_failed": {
     "zh-CN": "缓存操作失败，请重试。",
@@ -2668,5 +2768,80 @@
     "zh-CN": "操作",
     "en": "Action",
     "pt-BR": "Ação"
+  },
+  "cover.passwords": {
+    "zh-CN": "已保存的密码",
+    "en": "Saved passwords",
+    "pt-BR": "Senhas salvas"
+  },
+  "cover.hint": {
+    "zh-CN": "国服推荐扫码登录",
+    "en": "Use QR sign-in for China",
+    "pt-BR": "Na China, prefira entrar por QR Code"
+  },
+  "cover.help": {
+    "zh-CN": "只在选人时提醒你，不会切换游戏区服。",
+    "en": "For reference only. This does not switch the game server.",
+    "pt-BR": "Apenas um lembrete. Não altera o servidor do jogo."
+  },
+  "cover.motionOff": {
+    "zh-CN": "系统已开启减少动态效果",
+    "en": "Reduce Motion is on",
+    "pt-BR": "Redução de movimento ativa no sistema"
+  },
+  "cover.edit": {
+    "zh-CN": "编辑档案",
+    "en": "Edit profile",
+    "pt-BR": "Editar perfil"
+  },
+  "cover.noteExample": {
+    "zh-CN": "例如 S776",
+    "en": "e.g. S776",
+    "pt-BR": "Ex. S776"
+  },
+  "cover.saved": {
+    "zh-CN": "档案已保存",
+    "en": "Profile saved",
+    "pt-BR": "Perfil salvo"
+  },
+  "cover.refresh": {
+    "zh-CN": "刷新",
+    "en": "Refresh",
+    "pt-BR": "Atualizar"
+  },
+  "cover.picked": {
+    "zh-CN": "已选",
+    "en": "Selected",
+    "pt-BR": "Selecionado"
+  },
+  "settings.partial": {
+    "zh-CN": "仅翻译部分内容",
+    "en": "Partial translation",
+    "pt-BR": "Tradução parcial"
+  },
+  "settings.unavailable": {
+    "zh-CN": "{name}组件未加载，请检查安装。",
+    "en": "The {name} component didn’t load. Check your installation.",
+    "pt-BR": "O componente “{name}” não foi carregado. Verifique a instalação."
+  },
+  "settings.game_display": {
+    "zh-CN": "画质与启动",
+    "en": "Graphics and launch",
+    "pt-BR": "Gráficos e inicialização"
+  },
+  "launch.failed_accounts": {
+    "zh-CN": "启动未完成，请重试 · {details}",
+    "en": "Launch incomplete. Try again · {details}",
+    "pt-BR": "Falha ao iniciar. Tente novamente · {details}"
+  },
+  "settings.new_tab": {
+    "zh-CN": "新开的国服游戏页将使用此入口",
+    "en": "New CN game tabs will use this entry",
+    "pt-BR": "Novas abas do servidor chinês usarão esta entrada"
+  },
+  "settings.flash": {
+    "zh-CN": "Flash 版本",
+    "en": "Flash version",
+    "pt-BR": "Versão do Flash"
   }
 }

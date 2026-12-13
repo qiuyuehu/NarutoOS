@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { msg } from '../shared/i18n';
 import { session, Session, Cookie } from 'electron';
 import { Region } from '../shared/model';
@@ -71,7 +73,9 @@ export class LoginSessions {
   constructor(private transport: VaultTransport, private report: () => void) {}
 
   async listStoredPartitions(): Promise<string[]> {
-    return parseStoredPartitionNames(await this.transport('list-partitions'));
+    const serialized = await this.transport('list-partitions');
+    if (!serialized) throw new Error(msg('error.keychainAccess'));
+    return parseStoredPartitionNames(serialized);
   }
 
   leaseCount(region: Region, slot: number) {
@@ -400,5 +404,48 @@ export class LoginSessions {
 
   private hasPendingChanges(profile: Profile) {
     return profile.forceDirty || profile.revision !== profile.persistedRevision || (profile.mergeRequired && profile.changes.size > 0);
+  }
+}
+
+async function diskPartitions(userData: string): Promise<string[]> {
+  try {
+    const entries = await fs.promises.readdir(path.join(userData, 'Partitions'), { withFileTypes: true });
+    return entries.filter(entry => entry.isDirectory() && /^naruto-(br|cn)-[1-9]\d*$/.test(entry.name))
+      .map(entry => 'persist:' + entry.name);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
+// Neither source may block host.poll. A successful empty scan is distinct
+// from an inconclusive one, even when there is no previously known slot.
+export class LoginSlotDiscovery {
+  private status: 'idle' | 'pending' | 'ready' | 'failed' = 'idle';
+  private slots: string[] = [];
+  private running?: Promise<void>;
+
+  constructor(private sessions: LoginSessions, private userData: string) {}
+
+  get runtime() {
+    return { slotDiscovery: this.status, slots: this.slots };
+  }
+
+  refresh(): Promise<void> {
+    if (this.running) return this.running;
+    this.status = 'pending';
+    // Settle both reads before allowing a retry so a late authorization
+    // cannot complete over a newer scan or spawn a second Keychain dialog.
+    this.running = Promise.allSettled([this.sessions.listStoredPartitions(), diskPartitions(this.userData)])
+      .then(([stored, disk]) => {
+        if (stored.status === 'fulfilled' && disk.status === 'fulfilled') {
+          this.slots = [...new Set([...stored.value, ...disk.value])];
+          this.status = 'ready';
+        } else {
+          this.status = 'failed';
+        }
+        this.running = undefined;
+      });
+    return this.running;
   }
 }

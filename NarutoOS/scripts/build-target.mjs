@@ -8,7 +8,6 @@ if (intelTest && (!intelBuildRoot || !path.isAbsolute(intelBuildRoot))) {
 }
 
 export const distDir = intelTest ? path.join(intelBuildRoot, 'dist') : 'dist';
-export const gameSpeedDir = intelTest ? path.join(intelBuildRoot, 'game-speed') : 'assets/game-speed';
 export const macOSDeploymentTarget = intelTest ? '12.0' : '15.0';
 export const nativeTarget = intelTest
   ? 'x86_64-apple-macos12.0'

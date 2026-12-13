@@ -315,12 +315,9 @@ test('local adaptation failures and partial HUD replies continue the original re
   assert.equal(calls, 1);
 });
 
-test('real BR 9.43 and CN 11.17 samples adapt with their region-specific structural signatures', async t => {
-  const samples = [
-    ['br', 'PT_NarutoAlpha9.43Build300', path.join(root, '.test-artifacts/HudPlugin-PT_NarutoAlpha9.43Build300.swf')],
-    ['cn', 'NarutoBeta11.17Build302', path.join(root, '.test-artifacts/r2-cn-native/HudPlugin.swf')]
-  ];
-  if (!fs.existsSync(helperPath) || samples.some(([, , file]) => !fs.existsSync(file))) return t.skip('Locally captured original HUD samples are unavailable');
+require('./helpers/original-samples.cjs')('real BR 9.43 and CN 11.17 samples adapt with their region-specific structural signatures',
+  ['hudBR', 'hudCN'], async (t, br, cn) => {
+  const samples = [['br', 'PT_NarutoAlpha9.43Build300', br], ['cn', 'NarutoBeta11.17Build302', cn]];
   const targets = require('../assets/assists/manifest.json').modules.flatMap(module => module.targets);
   const helper = await swf.inflateHudSwf(decodeGameSwf(fs.readFileSync(helperPath)));
   const runtime = avm.prepareDailyRuntime(helper);

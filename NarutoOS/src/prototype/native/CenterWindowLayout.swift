@@ -3,18 +3,27 @@ import AppKit
 @MainActor enum CenterWindowLayout {
     private static let buttons: [NSWindow.ButtonType] = [.closeButton, .miniaturizeButton, .zoomButton]
 
-    static func initialContentRect(small: Bool) -> NSRect {
+    // Screen changes and position restoration must keep the same fixture size as launch.
+    private static let target: NSSize = {
+        let env = ProcessInfo.processInfo.environment
+        let small = env["NARUTO_C_FIXTURE"] == "1" && ["launcher", "i18n"].contains(env["NARUTO_C_UI_CHECKS"] ?? "")
+            && env["NARUTO_C_LAUNCHER_SMALL"] == "1"
+        return small ? NSSize(width: 700, height: 490) : NSSize(width: 1000, height: 700)
+    }()
+
+    static func initialContentRect() -> NSRect {
         let area = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1000, height: 732)
         return NSRect(x: 0, y: 0,
-                      width: min(small ? 700 : 1000, area.width),
-                      height: min(small ? 490 : 700, max(300, area.height - 32)))
+                      width: min(target.width, area.width),
+                      height: min(target.height, max(300, area.height - 32)))
     }
 
-    static func fitWindow(_ window: NSWindow) {
+    static func fitWindow(_ window: NSWindow, fixtureSize: NSSize? = nil) {
+        let target = fixtureSize ?? Self.target
         guard let screen = window.screen ?? NSScreen.main else { return }
         let area = screen.visibleFrame
         let titleHeight = window.frame.height - (window.contentView?.frame.height ?? 0)
-        window.setContentSize(NSSize(width: min(1000, area.width), height: min(700, max(200, area.height - titleHeight))))
+        window.setContentSize(NSSize(width: min(target.width, area.width), height: min(target.height, max(200, area.height - titleHeight))))
         var frame = window.frame
         frame.origin.x = min(max(frame.minX, area.minX), max(area.minX, area.maxX - frame.width))
         frame.origin.y = min(max(frame.minY, area.minY), max(area.minY, area.maxY - frame.height))

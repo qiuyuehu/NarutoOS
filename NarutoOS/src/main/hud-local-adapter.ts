@@ -6,7 +6,7 @@ import { Worker } from 'worker_threads';
 import { decodeGameSwf } from './game-swf';
 import { parseHudSwf, HUD_SWF_LIMITS } from './hud-swf';
 import { prepareDailyRuntime, type DailyRuntime } from './hud-avm2';
-import type { ResourceOverride } from './battle-memory-experiment';
+import type { ResourceOverride } from './resource-override';
 
 export const HUD_LOCAL_ADAPTER_VERSION = 2;
 export const HUD_LOCAL_ADAPTER_BUDGET_MS = 500;

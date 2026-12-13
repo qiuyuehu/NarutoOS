@@ -1,10 +1,11 @@
+import { flashCompiler } from '../tests/helpers/artifacts.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tools = path.join(root, '.test-artifacts/pure-timer-speed-probe/toolchain');
+const { java, flex, player, frameworks } = flashCompiler(root);
 const fixture = path.join(root, 'tests/expedition-reset-label-flash');
 const output = path.join(root, '.test-artifacts/expedition-reset-label-flash/ExpeditionResetLabelFixture.swf');
 const sources = [
@@ -12,14 +13,14 @@ const sources = [
   path.join(root, 'flash-patches/cn-daily-wanted'),
 ];
 fs.mkdirSync(path.dirname(output), { recursive: true });
-execFileSync(path.join(tools, 'java/jdk8u504-b01/Contents/Home/bin/java'), [
-  '-jar', path.join(tools, 'flex/lib/mxmlc.jar'), '-load-config=', '-target-player=11.2',
+execFileSync(java, [
+  '-jar', flex, '-load-config=', '-target-player=11.2',
   '-swf-version=13', '-debug=true', '-strict=true', '-theme=',
-  '-external-library-path=' + path.join(tools, 'playerglobal/32.0/playerglobal.swc'),
+  '-external-library-path=' + player,
   '-source-path=' + sources.join(path.delimiter),
   '-output=' + output,
   path.join(fixture, 'src/ExpeditionResetLabelFixture.as'),
-], { cwd: path.join(tools, 'flex/frameworks'), stdio: 'inherit' });
+], { cwd: frameworks, stdio: 'inherit' });
 
 const env = { ...process.env, EXPEDITION_RESET_LABEL_SWF: output };
 delete env.ELECTRON_RUN_AS_NODE;

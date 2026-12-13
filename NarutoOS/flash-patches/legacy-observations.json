@@ -1,0 +1,122 @@
+{
+  "br/assist/9.40Build300": {
+    "baseSha256": "2b80bb73e8baf884f52ea029f38a59afd8358aeac14b1f4b26d562e73b23ea85",
+    "build": "9.40Build300",
+    "configSha256": "066329542886605e68d9190316fd8c39f83bb74f52e424c38d6718ee19aa0fdd",
+    "file": "OperatingActivityPlugin.activity-assist.swf",
+    "module": "assist",
+    "outputSha256": "5613718b30aa229ced2e75eb22804db4002d64946e8c71e84f4eadd0fab2cb83",
+    "region": "br",
+    "sourceSha256": "2ffe78f7e579d098d297c73ae3fc663aa5dccd6388bc2f27ade8363d403ed629"
+  },
+  "br/br-daily-wanted/PT_NarutoAlpha9.39Build301": {
+    "baseSha256": "7b35a42bfde4a9323752afda7890ac425b11dc2eaf09732354f3abeeb0e112af",
+    "build": "PT_NarutoAlpha9.39Build301",
+    "configSha256": "5b65bc0b46b21716db2a7042297e70e728e290f0d7e9de610907695331447f11",
+    "file": "daily-wanted/HudPlugin.daily-wanted-br-9.39.swf",
+    "module": "br-daily-wanted",
+    "outputSha256": "7f00c53e945c61553628b962d7ac710826a94ede5bafcb69e98364a8cb1451fe",
+    "region": "br",
+    "sourceSha256": "c82d14b78503703ca163108d79c7b741a416a036c3a94dc66153b6a63d7f39a1"
+  },
+  "br/br-daily-wanted/PT_NarutoAlpha9.41Build300": {
+    "baseSha256": "19ff52dd07cea030c9f9aaa82a56a6fb8dd13e080dc0cc41765a39f35cc02577",
+    "build": "PT_NarutoAlpha9.41Build300",
+    "configSha256": "cd73fc37de35f90fb469e70a4b168a99e9c53ef33c1346d2ce6d3cac2cc90b94",
+    "file": "daily-wanted/HudPlugin.daily-wanted-br-9.41.swf",
+    "module": "br-daily-wanted",
+    "outputSha256": "612a1fc952dc4e9b420a388c3a7bd4092e5acc28b223a86783da12eb2f6cd720",
+    "region": "br",
+    "sourceSha256": "c82d14b78503703ca163108d79c7b741a416a036c3a94dc66153b6a63d7f39a1"
+  },
+  "br/br-daily-wanted/PT_NarutoAlpha9.43Build300": {
+    "baseSha256": "080ee1f6abe81698d10a52bf47d59c40f2231a1650e871a71b8e848af04296f0",
+    "build": "PT_NarutoAlpha9.43Build300",
+    "configSha256": "624e09a34c19facae6485f03d58b9f20dde4ea3159e9b35d0f975e164ce3dfe0",
+    "file": "daily-wanted/HudPlugin.daily-wanted-br-PT_NarutoAlpha9-43Build300.swf",
+    "module": "br-daily-wanted",
+    "outputSha256": "a1c41eb178b3211df62e9a2d9ac48b387c045ba2c125c9697bf8641ddc4ecd28",
+    "region": "br",
+    "sourceSha256": "c82d14b78503703ca163108d79c7b741a416a036c3a94dc66153b6a63d7f39a1"
+  },
+  "br/damo-round-br/PT_NarutoAlpha9.41Build300": {
+    "baseSha256": "d7aa49d475e716f950c7f568d78c026bfb26ecd18635222f0b2a6a255607d65a",
+    "build": "PT_NarutoAlpha9.41Build300",
+    "configSha256": "dbe1e195c3b82cca68860ddcfbbc6c0ed6589bc4d2aa4efea39fce67a01ad64e",
+    "file": "damo/br/PT_NarutoAlpha9.41Build300/f6b0767c96c982a868a0ab1b9340f92ba62facf98b25a210cc3437b688b0a82a.swf",
+    "module": "damo-round-br",
+    "outputSha256": "f6b0767c96c982a868a0ab1b9340f92ba62facf98b25a210cc3437b688b0a82a",
+    "region": "br",
+    "sourceSha256": "76e29c91f338a823dec4665663830e0e61e5aa863d91a5afd8b97f391627e125"
+  },
+  "br/damo-round-br/PT_NarutoAlpha9.43Build300": {
+    "baseSha256": "48563b84ba016b38ce7a1fa7f8f14889bd35ad98caf685bb665dc6164aad9d9c",
+    "build": "PT_NarutoAlpha9.43Build300",
+    "configSha256": "b817c429cf96c07a8cc3f4f5d15abd72f0ccd431539851fdeecdd4942e1281c1",
+    "file": "damo/br/PT_NarutoAlpha9.43Build300/6c00486a09c7bb6267998dcaba917dd6b56293598db255e66fa6b62d80b3ad14.swf",
+    "module": "damo-round-br",
+    "outputSha256": "6c00486a09c7bb6267998dcaba917dd6b56293598db255e66fa6b62d80b3ad14",
+    "region": "br",
+    "sourceSha256": "51af129d5bbd35696befdbf34f660db0d4a0985e57a397ac703358a162fb4329"
+  },
+  "br/huntlife-batch-br/PT_NarutoAlpha8.65Build300": {
+    "baseSha256": "e4160a0f8354221cf436f7055ea268ef7d08bf324b2095c053214b4428e33956",
+    "build": "PT_NarutoAlpha8.65Build300",
+    "configSha256": "175de937e2bd22305512602c1178db51a1674758fa19479546e4a1cb9a2cdb58",
+    "file": "huntlife/HuntLifePlugin.batch-assist-br.swf",
+    "module": "huntlife-batch-br",
+    "outputSha256": "e85fa5455e606886737a453089af2361d3f08b6fb02d4677639139e3017f433e",
+    "region": "br",
+    "sourceSha256": "9ef170f12a6b45ab8ece0981ff17639c8da415d07e1fefcee916de55ba801815"
+  },
+  "br/localization-only/9.40Build300": {
+    "baseSha256": "2b80bb73e8baf884f52ea029f38a59afd8358aeac14b1f4b26d562e73b23ea85",
+    "build": "9.40Build300",
+    "configSha256": "b66d6d71177750f106897af10e57ccd1f6bf74e46b90d69bd49e7eb094beebc0",
+    "file": "OperatingActivityPlugin.activity-assist.zh-CN-only.swf",
+    "module": "localization-only",
+    "outputSha256": "038e12ad94264c2cceda1f3e5f784382d6be655219f88783d04c47edf4131d02",
+    "region": "br",
+    "sourceSha256": "b292cfd40b65e92a74b380481d3e9a9ac1173d630ea7b86258a3096bd6c50752"
+  },
+  "br/localized-assist/9.40Build300": {
+    "baseSha256": "2b80bb73e8baf884f52ea029f38a59afd8358aeac14b1f4b26d562e73b23ea85",
+    "build": "9.40Build300",
+    "configSha256": "761b61569466f10439007a4c7d846fbd95a185aa719e96fc51f1fe71e56a1e7f",
+    "file": "OperatingActivityPlugin.activity-assist.zh-CN.swf",
+    "module": "localized-assist",
+    "outputSha256": "25f6d86e16edc1b3feb97c7d9fd1149d160774d1c6ed0ca2bd278a8edde523c3",
+    "region": "br",
+    "sourceSha256": "9a3cc126f99bf75b8377a5867425057eba3b58155d5cab90863f2af4e873f77a"
+  },
+  "cn/cn-daily-wanted/NarutoBeta11.17Build302": {
+    "baseSha256": "104b64041595404be4b6537023c97938deb9dd87d184db668633b3af6b0031bc",
+    "build": "NarutoBeta11.17Build302",
+    "configSha256": "b0aef79c484223e42c2c841c08a0a80ff37ee061713a4e2d8ffdbc92b95109f6",
+    "file": "daily-wanted/HudPlugin.daily-wanted.swf",
+    "module": "cn-daily-wanted",
+    "outputSha256": "51a0f63b321203a7555db693f5c65321bed609c232572724dfbe163b5352e704",
+    "region": "cn",
+    "sourceSha256": "c82d14b78503703ca163108d79c7b741a416a036c3a94dc66153b6a63d7f39a1"
+  },
+  "cn/damo-round-cn/NarutoBeta11.40Build301": {
+    "baseSha256": "fd01d9cd4f491d3aac90e321d0a10e52167b4a585dfd4e11f00bbb26c63027e4",
+    "build": "NarutoBeta11.40Build301",
+    "configSha256": "f835f98495c315f8143eae5121bed8a605b0554d4a21f5e53f5d709a87949728",
+    "file": "damo/cn/OperatingActivityPlugin.swf",
+    "module": "damo-round-cn",
+    "outputSha256": "4105e30516573fb603e94161455765efccaad84cb4058b0a11f254559881bde6",
+    "region": "cn",
+    "sourceSha256": "8c3f1f9775799d1845ae8412de7e0a0aade8786439d3f629d0d2561da5115e4b"
+  },
+  "cn/huntlife-batch/NarutoBeta6.38Build302": {
+    "baseSha256": "95a955264f832b351f7b7e2db3e86c99b49f53d6e9f6811841755a3795bc8eb6",
+    "build": "NarutoBeta6.38Build302",
+    "configSha256": "4a7bbdffa78890aee82345cdb502915249a1c221b0e17371406549c64dc69e55",
+    "file": "huntlife/HuntLifePlugin.batch-assist.swf",
+    "module": "huntlife-batch",
+    "outputSha256": "0d0868d99b8ec09e6f7c4b1c797129792e6aeffed4cf0dd4372cf9c37a56a97e",
+    "region": "cn",
+    "sourceSha256": "64a48df3cbdfb9592dcfcdde59d841e2a23bd0d014e25d75f8ce2f390ec1ddaf"
+  }
+}

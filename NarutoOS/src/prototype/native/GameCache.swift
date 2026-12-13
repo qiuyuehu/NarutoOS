@@ -60,13 +60,15 @@ struct GameCacheOperations {
         return jobs.map(\.payload)
     }
 
-    mutating func finish(_ reports: [[String: Any]], from owner: String) {
+    mutating func finish(_ reports: [CacheResult], from owner: String) {
         for report in reports {
-            guard let requestId = report["requestId"] as? String,
-                  let job = pending.values.first(where: { $0.requestId == requestId && $0.owner == owner })
+            guard let job = pending.values.first(where: { $0.requestId == report.request && $0.owner == owner })
             else { continue }
-            let bytes = report["ok"] as? Bool == true ? report["bytes"] as? Int : nil
-            finish(job, bytes: bytes, sizeFailed: report["failureStage"] as? String == "size")
+            switch report.outcome {
+            case .success(let bytes): finish(job, bytes: bytes)
+            case .sizeFailed: finish(job, bytes: nil, sizeFailed: true)
+            case .clearFailed, .legacyFailure: finish(job, bytes: nil)
+            }
         }
     }
 

@@ -2,29 +2,11 @@ import { session } from 'electron';
 import fs from 'fs';
 import path from 'path';
 
-export type GameCacheJob = {
-  requestId: string;
-  profileId: string;
-  region: 'br' | 'cn';
-  slot: number;
-  action: 'query' | 'clear';
-};
+import { isObject } from '../../shared/contracts/common';
+import { isGameCacheJob, isCacheRequestId, type GameCacheJob, type GameCacheResult } from '../../shared/contracts/host';
 
-export type GameCacheResult = {
-  requestId: string;
-  ok: boolean;
-  bytes?: number;
-  failureStage?: 'clear' | 'size';
-};
-
-export function isGameCacheJob(input: any): input is GameCacheJob {
-  return input && typeof input === 'object' &&
-    typeof input.requestId === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(input.requestId) &&
-    (input.region === 'br' || input.region === 'cn') &&
-    Number.isSafeInteger(input.slot) && input.slot >= 1 &&
-    input.profileId === `${input.region}-${input.slot}` &&
-    (input.action === 'query' || input.action === 'clear');
-}
+export { isGameCacheJob };
+export type { GameCacheJob, GameCacheResult };
 
 export async function runGameCacheJob(job: GameCacheJob): Promise<GameCacheResult> {
   let failureStage: 'clear' | 'size' = job.action === 'clear' ? 'clear' : 'size';
@@ -35,7 +17,9 @@ export async function runGameCacheJob(job: GameCacheJob): Promise<GameCacheResul
       await gameSession.clearCache();
     }
     failureStage = 'size';
-    return { requestId: job.requestId, ok: true, bytes: await gameSession.getCacheSize() };
+    const bytes = await gameSession.getCacheSize();
+    if (!Number.isSafeInteger(bytes) || bytes < 0) return { requestId: job.requestId, ok: false, failureStage };
+    return { requestId: job.requestId, ok: true, bytes };
   } catch {
     return { requestId: job.requestId, ok: false, failureStage };
   }
@@ -63,25 +47,25 @@ export class GameCacheJobDispatcher {
   dispatch(inputs: unknown[]) {
     for (const input of inputs) {
       if (!isGameCacheJob(input)) {
-        if (input && typeof input === 'object' && typeof (input as any).requestId === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test((input as any).requestId)) {
-          this.results.set((input as any).requestId, { requestId: (input as any).requestId, ok: false });
+        if (isObject(input) && isCacheRequestId(input.requestId)) {
+          this.results.set(input.requestId, { requestId: input.requestId, ok: false, failureStage: input.action === 'clear' ? 'clear' : 'size' });
         }
         continue;
       }
       if (this.results.has(input.requestId) || this.running.has(input.requestId) ||
           Array.from(this.running.values()).some(job => job.profileId === input.profileId)) continue;
       if (input.action === 'clear' && this.options.isProfileBusy?.(input.profileId)) {
-        this.results.set(input.requestId, { requestId: input.requestId, ok: false });
+        this.results.set(input.requestId, { requestId: input.requestId, ok: false, failureStage: 'clear' });
         continue;
       }
       this.running.set(input.requestId, input);
       void this.execute(input).then(result => { this.results.set(input.requestId, result); })
-        .catch(() => { this.results.set(input.requestId, { requestId: input.requestId, ok: false }); })
+        .catch(() => { this.results.set(input.requestId, { requestId: input.requestId, ok: false, failureStage: input.action === 'clear' ? 'clear' : 'size' }); })
         .finally(() => { this.running.delete(input.requestId); });
     }
   }
 
-  acknowledge(sentResults: GameCacheResult[], pendingRequestIds: Set<unknown>) {
+  acknowledge(sentResults: GameCacheResult[], pendingRequestIds: ReadonlySet<string>) {
     for (const result of sentResults) if (!pendingRequestIds.has(result.requestId)) this.results.delete(result.requestId);
   }
 

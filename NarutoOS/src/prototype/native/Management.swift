@@ -15,7 +15,7 @@ func validatePreference(_ key:String, _ value:Any) throws {
  case "region": guard let s=value as? String,["br","cn"].contains(s) else {throw ProtoError.failure(msg("ui.invalid_region"))}
  case "cnEntry": guard let s=value as? String,["qq","official"].contains(s) else {throw ProtoError.failure(msg("ui.invalid_cn_entry"))}
  case "autoClose","muted","localization","assistsEnabled","lobbyMotion","gameSpeed": guard let n=value as? NSNumber,CFGetTypeID(n)==CFBooleanGetTypeID() else {throw ProtoError.failure(msg("ui.invalid_switch_value"))}
- case "gameSpeedRate": guard let r=value as? Int,r>=1,r<=10 else {throw ProtoError.failure(msg("ui.invalid_switch_value"))}
+ case "gameSpeedRate": guard let r=managementInteger(value),r>=1,r<=10 else {throw ProtoError.failure(msg("ui.invalid_switch_value"))}
  case "lobbyBackground","titleBarColor": guard value is NSNull || ((value as? String)?.range(of:"^#[0-9a-fA-F]{6}$",options:.regularExpression) != nil) else {throw ProtoError.failure(msg("ui.invalid_color"))}
  default: throw ProtoError.failure(msg("ui.setting_field_is_not_available"))
  }
@@ -27,10 +27,22 @@ func checkedName(_ payload:[String:Any]) throws -> (String,String) {
 }
 final class CoreVault {
  let service:String;let key:SymmetricKey
+ private struct SavePrompt {
+  let origin:String, user:String, version:String?, expires:Int
+ }
+ private var prompts=[String:SavePrompt]()
  init(_ root:String,_ secret:String){service="cn.youye.naruto-os.test.native-core.credentials.\(URL(fileURLWithPath:root).lastPathComponent)";key=SymmetricKey(data:Data(secret.utf8))}
  var query:[String:Any]{[kSecClass as String:kSecClassGenericPassword,kSecAttrService as String:service,kSecAttrAccount as String:"vault-v1"]}
  func read() throws -> [[String:Any]] {
   var q=query;q[kSecReturnData as String]=true;q[kSecMatchLimit as String]=kSecMatchLimitOne;var item:CFTypeRef?
+  // Only the isolated screenshot Core is prohibited from asking for authentication.
+  let env=ProcessInfo.processInfo.environment
+  if env["NARUTO_C_FIXTURE"]=="1",env["NARUTO_C_PACKAGED"]==nil,
+     env["NARUTO_C_MATRIX_NO_PROMPT"]=="1",env["NARUTO_C_ELECTRON"]=="/usr/bin/true",
+     let root=env["NARUTO_C_ROOT"],let project=env["NARUTO_C_PROJECT"],
+     root.hasPrefix(project+"/.test-artifacts/native-core-launcher-") {
+   q[kSecUseAuthenticationUI as String]=kSecUseAuthenticationUIFail
+  }
   let status=SecItemCopyMatching(q as CFDictionary,&item);if status==errSecItemNotFound{return []}
   guard status==errSecSuccess,let data=item as? Data,let records=try JSONSerialization.jsonObject(with:data) as? [[String:Any]],records.allSatisfy({$0["id"] is String && $0["origin"] is String && $0["username"] is String && $0["password"] is String}) else {throw ProtoError.failure(msg("ui.password_vault_could_not_be_read_original"))};return records
  }
@@ -38,6 +50,18 @@ final class CoreVault {
   let data=try json(records);var status=SecItemUpdate(query as CFDictionary,[kSecValueData as String:data] as CFDictionary)
   if status==errSecItemNotFound {var q=query;q[kSecValueData as String]=data;q[kSecAttrAccessible as String]=kSecAttrAccessibleWhenUnlockedThisDeviceOnly;status=SecItemAdd(q as CFDictionary,nil)}
   guard status==errSecSuccess else {throw ProtoError.failure(msg("ui.password_could_not_be_saved_to_keychain"))}
+  // An absent record can be created and then deleted before a confirmation
+  // arrives. Invalidate its original proof on the first successful change.
+  prompts=prompts.filter { _, prompt in
+   let current=records.first{$0["origin"] as? String==prompt.origin && $0["username"] as? String==prompt.user}
+   return current.map(version) == prompt.version
+  }
+ }
+ // Preserve the same subsecond precision used to compare imported updates.
+ func updateTimestamp() -> String {
+  let formatter=ISO8601DateFormatter()
+  formatter.formatOptions=[.withInternetDateTime,.withFractionalSeconds]
+  return formatter.string(from:Date())
  }
  func importedDate(_ text:String) throws -> Date {
   let formatter=ISO8601DateFormatter();formatter.formatOptions=[.withInternetDateTime,.withFractionalSeconds]
@@ -65,6 +89,46 @@ final class CoreVault {
  }
  func version(_ record:[String:Any])->String {HMAC<SHA256>.authenticationCode(for:(try? json(record)) ?? Data(),using:key).map{String(format:"%02x",$0)}.joined()}
  func metadata(_ record:[String:Any])->[String:Any]{var value=record;value.removeValue(forKey:"password");value["version"]=version(record);return value}
+ // A game prompt names the exact record (or its absence) and proposed
+ // change. Reusing a prompt for a different task, account or value fails.
+ private func gameSave(_ command:String, _ payload:[String:Any], origin:String, user:String,
+                       password:String, record:[String:Any]?) throws -> [String:Any]? {
+  guard let operation=payload["operationId"] as? String,!operation.isEmpty,
+        trustedCredentialOrigin(origin),payload["siteId"] == nil,payload["id"] == nil else {
+   throw ProtoError.failure(msg("ui.invalid_save_task"))
+  }
+  let now=Int(Date().timeIntervalSince1970*1000)
+  prompts=prompts.filter{$0.value.expires>now}
+  func binding(_ condition:[String:Any]) -> String {
+   version(["command":"credentials.stageSave","operationId":operation,"origin":origin,
+            "username":user,"password":password,"condition":condition])
+  }
+  let same=record?["password"] as? String == password
+  if command=="credentials.needsSave" {
+   var expected:[String:Any]=["expires":now+60_000,"nonce":UUID().uuidString]
+   if let record=record {
+    expected["id"]=record["id"];expected["version"]=version(record)
+   } else {
+    expected["absent"]=true
+   }
+   let proof=binding(expected)
+   expected["binding"]=proof
+   if !same {prompts[proof]=SavePrompt(origin:origin,user:user,version:record.map(version),expires:now+60_000)}
+   return ["needed":!same,"update":record != nil,"expected":expected]
+  }
+  guard var expected=payload["expected"] as? [String:Any],
+        let expires=expected["expires"] as? Int,expires>now,
+        let proof=expected.removeValue(forKey:"binding") as? String,proof==binding(expected)
+  else {return ["status":"stale"]}
+  // A lost save reply may be retried while the original proof is still valid.
+  if same {return ["status":"unchanged"]}
+  guard prompts[proof] != nil else {return ["status":"stale"]}
+  if let record=record {
+   guard expected["id"] as? String == record["id"] as? String,
+         expected["version"] as? String == version(record) else {return ["status":"stale"]}
+  } else if expected["absent"] as? Bool != true {return ["status":"stale"]}
+  return nil
+ }
  func manage(_ command:String,_ payload:[String:Any]) throws -> [String:Any] {
   var records=try read()
   if command=="credentials.metadata"{return ["records":records.map(metadata)]}
@@ -79,7 +143,11 @@ final class CoreVault {
   let user=(payload["username"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines);let password=payload["password"] as? String ?? ""
   guard !user.isEmpty,user.count<=320,!password.isEmpty,password.count<=4096 else {throw ProtoError.failure(msg("ui.invalid_username_or_password"))}
   let index=records.firstIndex{r in if let id=payload["id"] as? String{return r["id"] as? String==id && r["origin"] as? String==origin};return r["origin"] as? String==origin && r["username"] as? String==user}
-  if index==nil && payload["expected"] != nil {return ["status":"stale"]}
+  if command=="credentials.needsSave" || command=="credentials.stageSave" {
+   if let result=try gameSave(command,payload,origin:origin,user:user,password:password,record:index.map({records[$0]})) {
+    return result
+   }
+  } else if index==nil && payload["expected"] != nil {return ["status":"stale"]}
   if index==nil && command=="credentials.edit" {throw ProtoError.failure(msg("ui.record_was_deleted_reopen_the_password_list"))}
   let currentID=index.flatMap{records[$0]["id"] as? String}
   guard !records.contains(where:{$0["origin"] as? String==origin && $0["username"] as? String==user && $0["id"] as? String != currentID}) else{throw ProtoError.failure(msg("ui.this_site_already_has_an_account_with"))}
@@ -92,8 +160,8 @@ final class CoreVault {
    if command=="credentials.addManual" {
     guard let expected=payload["expected"] as? [String:Any],expected["id"] as? String==records[i]["id"] as? String,expected["version"] as? String==version(records[i]) else {return ["status":"confirm-update","id":records[i]["id"]!,"version":version(records[i])]}
    }
-   records[i]["username"]=user;records[i]["password"]=password;records[i]["updatedAt"]=ISO8601DateFormatter().string(from:Date())
-  }else {records.append(["id":UUID().uuidString,"origin":origin,"username":user,"password":password,"updatedAt":ISO8601DateFormatter().string(from:Date())])}
+   records[i]["username"]=user;records[i]["password"]=password;records[i]["updatedAt"]=updateTimestamp()
+  }else {records.append(["id":UUID().uuidString,"origin":origin,"username":user,"password":password,"updatedAt":updateTimestamp()])}
   try write(records);return ["status":"saved"]
  }
 }

@@ -1,6 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { Navigation } = require('../dist/main/navigation.js');
+const entry = require('node:path').resolve(__dirname, '../src/main/navigation.ts');
+const compiled = require('esbuild').buildSync({entryPoints:[entry], bundle:true, write:false, platform:'node', format:'cjs'});
+const loaded = new (require('node:module'))(entry);
+loaded._compile(compiled.outputFiles[0].text,entry);
+const { Navigation } = loaded.exports;
 
 function fixture() {
   const games = {

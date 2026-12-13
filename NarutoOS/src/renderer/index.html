@@ -1,38 +1,86 @@
 <!doctype html>
-<html lang="zh-CN" class="interface-pending">
+<html lang="zh-CN" class="interface-pending" data-edition="5" data-panel="paw" data-mode="manga" data-motion="off">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Naruto OS</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lobby.css">
+  <title>Naruto OS</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lobby.css"><link rel="stylesheet" href="roster.css"><link rel="stylesheet" href="book.css">
 </head>
 <body>
+  <!--paw-symbols-->
   <header class="chrome">
-    <div class="tabline"><span class="traffic-space" aria-hidden="true"></span><button id="home" class="icon-button" title="启动页 ⇧⌘H" aria-label="启动页" hidden data-i18n-title="ui.launch_page_h" data-i18n-aria-label="ui.launch_page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10"/></svg></button><nav id="tabs" aria-label="游戏标签" data-i18n-aria-label="ui.game_tabs"></nav><button id="new-tab" class="icon-button add" title="选择或打开其他账号 ⌘T" aria-label="选择或打开其他账号" data-i18n-title="ui.select_or_open_another_account_t" data-i18n-aria-label="ui.select_or_open_another_account"></button><span class="drag-space"></span><div class="status" role="status"><span id="status-dot" class="status-dot"></span><span id="status-text"></span></div><div class="tools"><button id="refresh" class="icon-button" title="刷新当前页面 ⌘R" aria-label="刷新当前页面" data-i18n-title="ui.refresh_current_page_r" data-i18n-aria-label="ui.refresh_current_page"></button><button id="mute" class="icon-button" title="总静音" aria-label="总静音" aria-pressed="false" data-i18n-title="ui.mute_all" data-i18n-aria-label="ui.mute_all"></button><button id="game-cache" class="icon-button" type="button" title="管理游戏缓存" aria-label="管理游戏缓存" aria-expanded="false" data-i18n-title="ui.manage_game_cache" data-i18n-aria-label="ui.manage_game_cache"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v6m4-6v6"/></svg></button><button id="settings" class="icon-button" title="设置 ⌘," aria-label="设置" aria-expanded="false" data-i18n-title="ui.settings_297" data-i18n-aria-label="settings.title"></button></div></div>
+    <div class="tabline"><span class="traffic-space" aria-hidden="true"></span><button id="home" class="icon-button" title="启动页 ⇧⌘H" aria-label="启动页" hidden data-i18n-title="ui.launch_page_h" data-i18n-aria-label="ui.launch_page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10"/></svg></button><nav id="tabs" aria-label="游戏标签" data-i18n-aria-label="ui.game_tabs"></nav><button id="new-tab" class="icon-button add" title="选择或打开其他账号 ⌘T" aria-label="选择或打开其他账号" data-i18n-title="ui.select_or_open_another_account_t" data-i18n-aria-label="ui.select_or_open_another_account"></button><span class="drag-space"></span><div class="status" role="status"><span id="status-dot" class="status-dot"></span><span id="status-text"></span></div><div class="tools"><button id="refresh" class="icon-button" title="刷新当前页面 ⌘R" aria-label="刷新当前页面" data-i18n-title="ui.refresh_current_page_r" data-i18n-aria-label="ui.refresh_current_page"></button><button id="mute" class="icon-button" title="总静音" aria-label="总静音" aria-pressed="false" data-i18n-title="ui.mute_all" data-i18n-aria-label="ui.mute_all"></button><button id="theme-toggle" class="icon-button" type="button"><svg class="icon"><use href="#ink-moon"/></svg></button><button id="settings" class="icon-button" title="设置 ⌘," aria-label="设置" aria-expanded="false" data-i18n-title="ui.settings_297" data-i18n-aria-label="settings.title"><svg class="icon" aria-hidden="true"><use href="#ink-gear"/></svg></button></div></div>
   </header>
   <aside id="save-prompt" class="save-prompt" hidden><span id="save-text"></span><button id="save-password" class="primary small" data-i18n="common.save">保存</button><button id="dismiss-password" class="quiet small" data-i18n="ui.not_now">暂不</button></aside>
   <aside id="recovery-prompt" class="recovery-prompt" role="status" hidden><span id="recovery-text" data-i18n="ui.once_the_new_game_works_correctly_complete">确认新游戏可以正常操作后，完成切换。</span><button id="complete-recovery" class="primary small" data-i18n="ui.complete_switch">完成切换</button><button id="cancel-recovery" class="quiet small" data-i18n="common.cancel">取消</button></aside>
   <main id="surface">
-    <section id="lobby" class="lobby" aria-labelledby="lobby-title" hidden>
-      <div class="lobby-artwork" aria-hidden="true">
-        <canvas id="lobby-dots" class="lobby-canvas dots"></canvas>
-        <canvas id="lobby-lines" class="lobby-canvas lines"></canvas>
-        <img id="lobby-character" class="lobby-character" src="lobby-art-br.png" alt="" draggable="false">
-      </div>
+    <section id="lobby" hidden aria-label="Naruto OS">
+        <div id="launcher">
+          <div class="art" aria-hidden="true">
+            <div class="prologue">
+              <!--paw-keyboard-->
+            </div>
+            <div class="manga-panel"></div>
+            <canvas id="burst" width="2000" height="1400"></canvas>
+            <div class="paper"></div>
+            <div class="girl">
+              <img id="lobby-character" src="zhiyan.png" alt="" fetchpriority="high" draggable="false">
+            </div>
+            <div class="manga-accents">
+              <svg class="wink"><use href="#spark"/></svg>
+              <svg class="wink small"><use href="#spark"/></svg>
+              <svg class="marks" viewBox="0 0 74 86"><path d="M1 61 15 3l15 4-20 57zm18 8L56 20l10 12-41 43zm12 10 39-20 2 11-37 15Z"/></svg>
+            </div>
+          </div>
 
-      <div id="lobby-dock" class="lobby-dock" aria-label="启动" data-i18n-aria-label="ui.launch_301">
-        <h1 id="lobby-title" class="lobby-brand" aria-label="Naruto OS">
-          <span class="word">NARUTO</span><span class="word os"><svg class="swirl" viewBox="0 0 12 12" aria-hidden="true"><path d="M5.91 5.41 L5.91 5.05 L5.98 4.90 L6.06 4.79 L6.15 4.70 L6.25 4.63 L6.36 4.58 L6.48 4.54 L6.60 4.52 L6.72 4.51 L6.85 4.51 L6.98 4.52 L7.11 4.55 L7.24 4.59 L7.36 4.64 L7.49 4.71 L7.61 4.79 L7.72 4.87 L7.83 4.97 L7.93 5.08 L8.03 5.20 L8.11 5.32 L8.19 5.46 L8.26 5.60 L8.32 5.75 L8.37 5.91 L8.40 6.07 L8.43 6.23 L8.44 6.40 L8.44 6.57 L8.42 6.75 L8.40 6.92 L8.36 7.09 L8.31 7.26 L8.24 7.43 L8.17 7.60 L8.07 7.76 L7.97 7.92 L7.86 8.07 L7.73 8.21 L7.59 8.35 L7.45 8.47 L7.29 8.59 L7.12 8.69 L6.95 8.79 L6.76 8.87 L6.57 8.94 L6.37 9.00 L6.17 9.04 L5.97 9.07 L5.76 9.09 L5.55 9.09 L5.33 9.08 L5.12 9.05 L4.91 9.01 L4.70 8.95 L4.49 8.87 L4.29 8.78 L4.09 8.68 L3.90 8.56 L3.71 8.43 L3.54 8.29 L3.37 8.13 L3.22 7.96 L3.07 7.78 L2.94 7.59 L2.82 7.39 L2.71 7.18 L2.62 6.96 L2.54 6.73 L2.48 6.50 L2.43 6.26 L2.40 6.02 L2.39 5.78 L2.39 5.53 L2.41 5.29 L2.45 5.04 L2.50 4.80 L2.57 4.55 L2.66 4.32 L2.76 4.08 L2.88 3.86 L3.02 3.64 L3.17 3.43 L3.34 3.23 L3.52 3.05 L3.71 2.87 L3.92 2.71 L4.13 2.56 L4.36 2.42 L4.60 2.30 L4.85 2.20 L5.10 2.11 L5.37 2.04 L5.63 1.99 L5.90 1.96 L6.18 1.94 L6.45 1.94 L6.73 1.97 L7.01 2.01 L7.28 2.07 L7.55 2.15 L7.81 2.24 L8.07 2.36 L8.32 2.49 L8.56 2.64 L8.79 2.81 L9.02 2.99 L9.22 3.19 L9.42 3.41 L9.60 3.63 L9.77 3.87 L9.92 4.13 L10.05 4.39 L10.17 4.66 L10.26 4.94 L10.34 5.23 L10.40 5.52 L10.44 5.82 L10.46 6.12 L10.45 6.42 L10.43 6.72 L10.39 7.02 L10.32 7.32 L10.24 7.62 L10.13 7.91 L10.01 8.19 L9.87 8.46 L9.70 8.73 L9.52 8.98 L9.33 9.22 L9.11 9.45 L8.88 9.67 L8.64 9.86 L8.38 10.05 L8.10 10.21 L7.82 10.36 L7.53 10.49 L7.23 10.59 L6.92 10.68 L6.60 10.75 L6.28 10.79 L5.95 10.81 L5.63 10.81 L5.30 10.79 L4.98 10.75 L4.66 10.68 L4.34 10.60 L4.03 10.49 L3.72 10.36 L3.42 10.20 L3.14 10.03 L2.86 9.84 L2.60 9.63 L2.35 9.40 L2.12 9.16 L1.91 8.90 L1.71 8.62 L1.53 8.33 L1.37 8.03 L1.23 7.72 L1.11 7.40 L1.01 7.07 L0.94 6.73 L0.89 6.39 L0.86 6.04 L0.85 5.69 L0.87 5.34 L0.92 5.00 L0.98 4.65 L1.07 4.31 L1.18 3.98 L1.32 3.65 L1.48 3.33 L1.66 3.03 L1.86 2.73 L2.08 2.45 L2.32 2.19 L2.57 1.94 L2.85 1.70 L3.14 1.49 L3.44 1.29 L3.76 1.12 L4.09 0.97 L4.43 0.84 L4.78 0.73 L5.14 0.65 L5.50 0.59 L5.86 0.55 L6.23 0.54 L6.60 0.56 L6.97 0.60 L7.33 0.67 L7.69 0.76 L8.05 0.87 L8.40 1.01 L8.73 1.17 L9.06 1.36 L9.38 1.56 L9.68 1.79 L9.96 2.04"/></svg>S</span>
-        </h1>
-        <div id="profile-deck" class="lobby-deck" role="listbox" aria-label="选择启动账号" tabindex="-1" hidden data-i18n-aria-label="ui.select_launch_account"></div>
-        <div class="lobby-capsule">
-          <button id="lobby-region" class="lobby-region" type="button" aria-label="当前巴西服，点击切换地区" data-i18n-aria-label="ui.current_region_brazil_click_to_switch"><span id="lobby-region-label" data-i18n="region.br">巴西服</span></button>
-          <button id="lobby-current" class="lobby-current" type="button" aria-haspopup="listbox" aria-controls="profile-deck" aria-expanded="false" aria-label="选择启动账号" data-i18n-aria-label="ui.select_launch_account">
-            <span id="lobby-stack" class="lobby-stack" aria-hidden="true"></span>
-            <span id="lobby-avatar" class="lobby-avatar" aria-hidden="true">·</span>
-            <span class="lobby-label"><b id="lobby-account-name"></b><small id="profile-choice-note" hidden></small></span>
-          </button>
-          <button id="open-game" disabled class="lobby-start" type="button"><span data-i18n="ui.launch">出发</span></button>
-        </div>
+          <div class="brand">
+            <h1 aria-label="Naruto OS">
+              <svg class="masthead" viewBox="0 0 424 80" aria-hidden="true">
+                <g transform="translate(15 4) skewX(-11)">
+                  <g class="register" stroke-linejoin="round">
+                    <use href="#type-outline" transform="translate(5.8 5.8)" fill="var(--accent)" stroke="var(--accent)" stroke-width="2.6"/>
+                    <use href="#type-outline" fill="var(--paper)" stroke="var(--paper)" stroke-width="4.4"/>
+                  </g>
+                  <use href="#naruto-type" fill="var(--ink)"/>
+                  <g class="type-os">
+                    <use href="#spiral" width="12" height="12" transform="translate(305 .2) scale(4.54 6.15)"/>
+                    <use href="#type-s" fill="currentColor"/>
+                  </g>
+                </g>
+              </svg>
+            </h1>
+            <div class="subtitle"><span data-i18n="cover.title">火影忍者</span><span lang="en">ONLINE</span><i></i></div>
+          </div>
+
+          <section id="lobby-dock" class="launch lobby-capsule" data-i18n-aria-label="ui.select_launch_account">
+            <div class="regions" role="group" data-i18n-aria-label="cover.region">
+              <button data-region="cn" data-i18n="region.cn" aria-pressed="true">国服</button>
+              <button id="lobby-region" data-region="br" data-i18n="region.br" aria-pressed="false">巴西服</button>
+              <i aria-hidden="true"></i>
+            </div>
+            <button class="selection" id="lobby-current" aria-expanded="false" aria-controls="profile-deck">
+              <span class="faces"></span>
+              <span class="summary"><strong id="lobby-account-name"></strong><small id="profile-choice-note"></small></span>
+              <svg class="icon"><use href="#chevron"/></svg>
+            </button>
+            <section id="profile-deck" class="popup lobby-deck" tabindex="-1" data-i18n-aria-label="ui.select_launch_account" hidden>
+              <div class="popup-head">
+
+                <button id="profiles-all" data-i18n="cover.all"></button>
+                <button id="profiles-clear" data-i18n="cover.clear"></button>
+              </div>
+              <div id="list" role="group" data-i18n-aria-label="ui.select_launch_account"></div>
+              <button id="done" data-i18n-aria-label="cover.fold" data-i18n-title="cover.fold"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+            </section>
+            <button class="go" id="open-game" disabled>
+              <svg class="balloon comic-bubble" aria-hidden="true" viewBox="0 0 302 88" preserveAspectRatio="none">
+                <use href="#balloon-a" class="underprint" transform="translate(-2 5.5)"/>
+                <use href="#balloon-a" fill="var(--button)"/>
+                <g clip-path="url(#trim-a)"><rect class="charge" width="320" height="88"/></g>
+              </svg>
+              <svg class="departed icon" aria-hidden="true"><use href="#check"/></svg>
+              <span class="go-label">出发</span>
+            </button>
+          </section>
         <div class="lobby-status-area"><div id="profile-launch-status" role="status" hidden></div><div class="profile-launch-actions"><button id="lobby-create-profile" class="quiet small" type="button" hidden data-i18n="ui.new_profile">新建档案</button><button id="lobby-profile-retry" class="quiet small" type="button" hidden data-i18n="ui.retry">重试</button></div></div>
       </div>
     </section>
@@ -40,70 +88,143 @@
   </main>
   <section id="settings-panel" class="settings-panel" aria-label="设置" hidden data-i18n-aria-label="settings.title">
     <nav class="settings-nav" aria-label="设置分类" data-i18n-aria-label="ui.settings_categories">
-      <button class="settings-nav-item" type="button" data-settings-page="game" aria-current="page" data-i18n="ui.game_306">游戏</button>
-      <button class="settings-nav-item" type="button" data-settings-page="appearance" data-i18n="ui.appearance">外观</button>
-      <button class="settings-nav-item" type="button" data-settings-page="accounts" data-i18n="ui.account">账号</button>
-      <button class="settings-nav-item" type="button" data-settings-page="about" data-i18n="ui.about">关于</button>
+      <div id="book-signature" class="book-signature" aria-label="Naruto OS"></div>
+      <div id="book-chapters">
+      <button class="settings-nav-item" type="button" data-settings-page="game" aria-current="page"><span data-i18n="ui.game_306">游戏</span><svg class="book-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button>
+      <button class="settings-nav-item" type="button" data-settings-page="appearance"><span data-i18n="ui.appearance">外观</span><svg class="book-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button>
+      <button class="settings-nav-item" type="button" data-settings-page="accounts"><span data-i18n="ui.account">账号</span><svg class="book-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button>
+      <button class="settings-nav-item" type="button" id="game-cache" data-settings-page="cache" aria-expanded="false" aria-controls="game-cache-panel" data-i18n-aria-label="ui.manage_game_cache" data-i18n-title="ui.manage_game_cache"><span data-i18n="ui.game_cache">游戏缓存</span><svg class="book-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button>
+      <button class="settings-nav-item" type="button" data-settings-page="about"><span data-i18n="ui.about">关于</span><svg class="book-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="book-cameo" aria-hidden="true">
+        <div class="book-screen"></div>
+        <div class="book-cutout"><svg viewBox="0 0 360 360" aria-hidden="true"><defs><clipPath id="book-hair"><path d="M145 213 Q146 196 162 184 Q145 187 138 179 Q132 193 116 189 Q129 185 120 174 Q108 186 96 174 Q107 179 99 167 Q85 164 85 144 Q73 137 82 116 Q68 132 79 146 Q60 137 81 100 Q89 61 113 44 Q145 9 171 18 Q178 6 201 11 L184 15 Q227 14 250 62 Q260 79 264 96 Q286 116 270 137 Q280 156 264 168 Q272 158 263 146 Q260 159 248 164 Q243 179 255 184 Q243 185 238 174 Q230 190 219 184 Q213 181 203 182 Q217 189 222 213 L207 240 Q245 252 231 274 L127 274 L151 238 Z"/></clipPath></defs><image href="./zhiyan-avatar.png" width="360" height="360" clip-path="url(#book-hair)"/></svg></div>
+        <svg class="book-shine" viewBox="0 0 24 24"><path d="m12 1 2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4Z"/></svg>
+        <svg class="book-heart" viewBox="0 0 80 64"><path d="M12 46C-12 22 12 2 40 3S87 25 71 44Q55 57 33 53L16 61L19 50Z" fill="#fffdf4" stroke="#151613" stroke-width="3.2"/><g class="heart-mark"><path d="M40 43C35 39 23 32 23 23C23 14 34 11 40 20C46 11 57 14 57 23C57 31 46 39 40 43Z" fill="#f05a56" stroke="#95262c" stroke-width="1.35"/><path d="M27.4 23.7Q28 19 32.6 19" stroke="#fff9dc" stroke-width="2.7" stroke-linecap="round" fill="none"/></g></svg>
+      </div>
     </nav>
-    <div class="settings-main" id="settings-main">
-      <div class="preferences">
+    <div class="preferences">
         <div class="settings-head">
-          <h1 data-i18n="settings.title">设置</h1>
-          <p id="game-settings-note" data-i18n="settings.game_effective_hint">除『静音』外，本页设置在下次打开游戏页时生效。</p>
-          <button id="close-settings" class="quiet" data-i18n="ui.done">完成</button>
+          <h1 class="book-heading" data-i18n="settings.title">设置</h1>
+            <span class="stripes" aria-hidden="true"></span>
+            <svg class="night-sky" viewBox="0 0 450 110" aria-hidden="true">
+              <defs>
+                <linearGradient id="lunar" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#fff3b0"/><stop offset="1" stop-color="#fda82a"/></linearGradient>
+                <pattern id="lunar-dot" width="4" height="4" patternUnits="userSpaceOnUse"><circle r="1.2" cx="2" cy="2" fill="#995222" opacity=".36"/></pattern>
+                <path id="moon-cut" d="M326 7a42 42 0 1 0 37 55A45 45 0 0 1 326 7Z"/>
+              </defs>
+              <g transform="rotate(-15 322 49)">
+                <use href="#moon-cut" fill="url(#lunar)"/>
+                <use href="#moon-cut" fill="url(#lunar-dot)"/>
+              </g>
+              <g fill="#ffcd65">
+                <use href="#spark" x="331" y="27" width="26" height="26"/>
+                <use href="#spark" x="236" y="24" width="13" height="13"/>
+                <use href="#spark" x="160" y="61" width="9" height="9"/>
+                <use href="#spark" x="387" y="65" width="10" height="10"/>
+                <path d="M0 72 206 16 42 64ZM88 60 163 39 119 53ZM182 55 241 38 200 52Z" opacity=".58"/>
+                <circle cx="369" cy="30" r="1.9"/><circle cx="223" cy="78" r="1.4"/><circle cx="201" cy="26" r="1.4"/>
+              </g>
+              <g fill="var(--paper)">
+                <path d="M208 81Q221 75 239 76Q243 60 257 64Q271 42 293 62Q309 61 310 76L357 79L265 81Z"/>
+                <path d="M327 92Q345 76 366 79Q370 70 379 77L430 84Z"/>
+              </g>
+              <path fill="#ffc24a" d="M184 79 277 76 255 80ZM239 87 304 84 277 88ZM260 96 415 81 335 92ZM341 98 399 91 379 96Z"/>
+            </svg>
+          <button id="close-settings" class="speech" data-i18n="ui.done">完成</button>
         </div>
+      <div class="settings-main" id="settings-main">
+        <div id="settings-feedback" role="status" hidden><span></span> <button class="quiet small" id="settings-refresh" data-i18n="ui.retry"></button></div>
         <div class="settings-page" data-settings-content="game">
-          <section class="section" aria-labelledby="game-heading">
-            <div class="section-head"><h2 id="game-heading" data-i18n="ui.game_306">游戏</h2></div>
+          <div role="status" id="game-feedback">
+            <p id="game-component-note" hidden></p>
+          </div>
+          <section class="section game-settings-group" aria-labelledby="game-options-heading">
+            <div class="section-head"><h2 id="game-options-heading"><span data-i18n="settings.game_options">常规</span></h2></div>
             <div class="rows">
               <!--center-auto-close-->
-              <div class="row"><label id="mute-label" data-i18n="ui.mute">静音</label><button id="settings-mute" class="switch" role="switch" aria-labelledby="mute-label" aria-checked="false"><span></span></button></div>
-              <div class="row"><label id="localization-label" data-i18n="ui.chinese_game_translation">游戏汉化</label><button id="settings-localization" class="switch" role="switch" aria-labelledby="localization-label" aria-checked="false"><span></span></button></div>
-              <div class="row"><label id="assists-label"><span data-i18n="ui.assist_scripts">辅助脚本</span><span class="hint" id="assists-detail">重新进入游戏后生效</span></label><button id="settings-assists" class="switch" role="switch" aria-labelledby="assists-label" aria-describedby="assists-detail" aria-checked="false"><span></span></button></div>
-              <div class="row"><label id="game-speed-label"><span data-i18n="ui.game_speed">游戏变速</span><span class="hint" id="game-speed-detail">国服/巴西 · Flash 34 · 重新进入游戏后生效</span></label><button id="settings-game-speed" class="switch" role="switch" aria-labelledby="game-speed-label" aria-describedby="game-speed-detail" aria-checked="false"><span></span></button></div>
-              <div class="row"><label for="quality-select" data-i18n="ui.default_quality">默认画质</label><select id="quality-select"><option value="low" data-i18n="ui.low">低</option><option value="medium" data-i18n="ui.medium">中</option><option value="high" data-i18n="ui.high">高</option></select></div>
-              <div class="row"><label for="cn-entry-select" data-i18n="ui.cn_entry">国服入口</label><select id="cn-entry-select"><option value="qq" data-i18n="ui.cn_entry_qq">QQ游戏大厅</option><option value="official" data-i18n="ui.cn_entry_official">官网</option></select></div>
-              <div class="row"><label for="flash-select">Flash</label><div class="flash-options"><select id="flash-select"><option value="34">34.0.0.384</option><option value="31">31.0.0.148</option></select><span id="flash-detail" hidden></span></div></div>
+              <div class="row"><label for="settings-mute" id="mute-label" data-i18n="ui.mute">全局静音</label><button id="settings-mute" class="switch" role="switch" aria-labelledby="mute-label" aria-checked="false"><span></span></button></div>
+            </div>
+          </section>
+          <section class="section game-settings-group" aria-labelledby="game-next-heading">
+            <div class="section-head"><h2 id="game-next-heading" data-i18n="settings.features">游戏功能</h2>
+              <span id="game-restart-note" role="status" aria-atomic="true"><span></span><span class="book-source-hidden"></span></span></div>
+            <div class="rows">
+              <div class="row"><label for="settings-localization"><span id="localization-label" data-i18n="ui.chinese_game_translation">巴西服汉化</span><span class="hint" id="localization-detail" data-i18n="settings.partial">仅翻译部分内容</span></label><button id="settings-localization" class="switch" role="switch" aria-labelledby="localization-label" aria-describedby="localization-detail" aria-checked="false"><span></span></button></div>
+              <div class="row"><label for="settings-assists"><span id="assists-label" data-i18n="ui.assist_scripts">辅助脚本</span></label><button id="settings-assists" class="switch" role="switch" aria-labelledby="assists-label" aria-checked="false"><span></span></button></div>
+              <div class="row"><label for="settings-game-speed"><span id="game-speed-label" data-i18n="ui.game_speed">游戏变速</span><span class="hint" id="game-speed-detail" data-i18n="ui.game_speed_reenter_hint">仅支持 Flash 34</span></label><button id="settings-game-speed" class="switch" role="switch" aria-labelledby="game-speed-label" aria-describedby="game-speed-detail" aria-checked="false"><span></span></button></div>
+            </div>
+          </section>
+          <section class="section game-settings-group" aria-labelledby="game-display-heading">
+            <div class="section-head"><h2 id="game-display-heading" data-i18n="settings.game_display">画质与启动</h2></div>
+            <div class="rows">
+              <div class="row"><label for="quality-select"><span data-i18n="ui.default_quality">游戏画质</span></label><select id="quality-select"><option value="low" data-i18n="ui.low">低</option><option value="medium" data-i18n="ui.medium">中</option><option value="high" data-i18n="ui.high">高</option></select></div>
+              <div class="row"><label for="cn-entry-select" aria-labelledby="cn-entry-title"><span id="cn-entry-title" data-i18n="ui.cn_entry">国服入口</span><span id="cn-entry-note" role="status"></span></label><select id="cn-entry-select"><option value="qq" data-i18n="ui.cn_entry_qq">QQ游戏大厅</option><option value="official" data-i18n="ui.cn_entry_official">官网</option></select></div>
+              <div class="row"><label for="flash-select"><span id="flash-label" data-i18n="settings.flash">Flash 版本</span></label><div class="flash-options"><select id="flash-select"><option value="34">34.0.0.384</option><option value="31">31.0.0.148</option></select></div></div>
             </div>
           </section>
         </div>
         <div class="settings-page" data-settings-content="appearance" hidden>
-          <section class="section" aria-labelledby="appearance-heading">
-            <div class="section-head"><h2 id="appearance-heading" data-i18n="ui.appearance">外观</h2></div>
+          <section class="section game-settings-group" aria-labelledby="appearance-heading">
+            <div class="section-head"><h2 id="appearance-heading"><span data-i18n="cover.display">显示与动效</span></h2></div>
             <div class="rows">
               <div class="row"><label for="language-select" data-i18n="settings.language">界面语言</label><select id="language-select"><option value="zh-CN" lang="zh-CN">简体中文</option><option value="en" lang="en">English</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option></select></div>
               <div class="row"><label for="theme-select" data-i18n="ui.theme">主题</label><select id="theme-select"><option value="system" data-i18n="ui.follow_system">跟随系统</option><option value="light" data-i18n="ui.light">浅色</option><option value="dark" data-i18n="ui.dark">深色</option></select></div>
-              <div class="row"><label for="title-mode" data-i18n="ui.title_bar">标题栏</label><div class="title-options"><input id="title-color" type="color" value="#b7c4d4" aria-label="标题栏颜色" hidden data-i18n-aria-label="ui.title_bar_color"><select id="title-mode"><option value="default" data-i18n="ui.default">默认</option><option value="custom" data-i18n="ui.custom_color">自定义颜色</option></select></div></div>
-              <div class="row"><label for="lobby-bg-mode" data-i18n="ui.launch_page_background">启动页背景</label><div class="lobby-background-options"><input id="lobby-bg-custom" type="color" value="#fdfcfa" aria-label="自定义启动页背景" hidden data-i18n-aria-label="ui.custom_launch_page_background"><select id="lobby-bg-mode" aria-label="启动页背景" data-i18n-aria-label="ui.launch_page_background"><option value="theme" data-i18n="ui.follow_theme">跟随主题</option><option value="#fdfcfa" data-i18n="ui.paper_white">纸白</option><option value="#f3ede2" data-i18n="ui.rice_paper">宣纸</option><option value="#e8e8ea" data-i18n="ui.mist_gray">雾灰</option><option value="#f5e3df" data-i18n="ui.cherry_pink">樱粉</option><option value="#e1e7d6" data-i18n="ui.matcha">抹茶</option><option value="#dde7ec" data-i18n="ui.sky_blue">天青</option><option value="#e8bf55" data-i18n="ui.mustard">芥黄</option><option value="#6f8aa6" data-i18n="ui.slate_blue">灰蓝</option><option value="#161514" data-i18n="ui.ink_black">夜墨</option><option value="#19202c" data-i18n="ui.navy">藏青</option><option value="#2b2d2a" data-i18n="ui.pine_charcoal">松烟</option><option value="custom" data-i18n="ui.custom_color">自定义颜色</option></select></div></div>
-              <div class="row"><label id="lobby-motion-label" data-i18n="ui.launch_page_animation">启动页动态效果</label><button id="lobby-motion" class="switch" type="button" role="switch" aria-labelledby="lobby-motion-label" aria-checked="true"><span></span></button></div>
+              <div class="row"><label for="lobby-motion" id="lobby-motion-label"><span data-i18n="ui.launch_page_animation">启动页动态效果</span><span id="motion-note" class="hint" data-i18n="cover.motionOff" hidden></span></label><button id="lobby-motion" class="switch" type="button" role="switch" aria-labelledby="lobby-motion-label" aria-checked="true"><span></span></button></div>
             </div>
           </section>
         </div>
+  <section id="game-cache-panel" class="cache-panel settings-page" tabindex="-1" data-settings-content="cache" data-i18n-aria-label="ui.game_cache" hidden>
+    <header class="cache-head">
+      <div class="book-regions" role="group" data-i18n-aria-label="cover.region">
+        <button data-cache-region="cn" data-i18n="region.cn"></button>
+        <button data-cache-region="br" data-i18n="region.br"></button>
+      </div>
+      <button id="game-cache-refresh" class="book-action" type="button" data-i18n-title="ui.game_cache_description">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.5 6m.5-11v5h-5"/></svg><span data-i18n="cover.refresh"></span>
+      </button>
+    </header>
+    <div id="game-cache-status" class="cache-status" role="status" aria-live="polite"></div>
+    <div id="game-cache-list" class="cache-list"></div>
+  </section>
         <div class="settings-page" data-settings-content="about" hidden>
-          <section class="section" aria-labelledby="about-heading">
-            <div class="section-head"><h2 id="about-heading" data-i18n="ui.about">关于</h2></div>
-            <div class="about-hero">
-              <img class="about-icon" src="app-icon.png" alt="">
-              <strong class="about-name">Naruto OS</strong>
-              <span class="about-by">Qiuyue · Codex</span>
-              <div class="about-actions">
-                <button id="about-github" class="about-link" type="button">qiuyuehu/NarutoOS <span aria-hidden="true">↗</span></button>
-                <button id="about-check-update" class="about-link" type="button" data-i18n="update.menu_check">检查更新…</button>
-              </div>
-              <span id="about-version" class="about-meta"></span>
+          <section class="about" aria-label="Naruto OS">
+            <div class="jacket">
+              <div class="portrait-panel"><img src="./honey.png" alt="" draggable="false"></div>
+              <div class="imprint"><strong data-i18n="cover.center"></strong></div>
+              <svg class="glint one" aria-hidden="true"><use href="#spark"/></svg>
+              <svg class="glint two" aria-hidden="true"><use href="#spark"/></svg>
+              <div class="issue" aria-hidden="true"></div>
             </div>
+            <div class="edition">
+              <img class="version-icon" src="./honey.png" alt="" draggable="false">
+              <div><small data-i18n="cover.version"></small><b id="about-version"></b><small>MIT</small></div>
+              <button id="about-check-update" class="book-action" type="button">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.5 6m.5-11v5h-5"/></svg>
+                <span data-i18n="update.menu_check"></span>
+              </button>
+            </div>
+            <div class="credit"><span data-i18n="cover.by"></span><b>Qiuyue <i>×</i> Codex</b></div>
+            <button class="credit" type="button" id="about-github"><span data-i18n="cover.repository"></span><b>qiuyuehu/NarutoOS
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-10 10M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></b>
+            </button>
           </section>
         </div>
         <div class="settings-page" data-settings-content="accounts" hidden>
           <div class="account-grid">
             <section class="section account-card" aria-labelledby="profiles-heading">
-              <div class="section-head"><h2 id="profiles-heading" data-i18n="ui.login_profiles">登录档案</h2><button id="profile-create" class="quiet small" type="button" data-i18n="ui.new_profile">新建档案</button></div>
+              <div class="section-head"><h2 id="profiles-heading"><span data-i18n="ui.login_profiles">登录档案</span></h2><div class="account-tools"><label class="visually-hidden" for="settings-region" data-i18n="cover.region">当前区服</label><select id="settings-region" hidden><option value="cn" data-i18n="region.cn">国服</option><option value="br" data-i18n="region.br">巴西服</option></select>
+                <div class="book-regions" role="group" data-i18n-aria-label="cover.region">
+                  <button data-profile-region="cn" data-i18n="region.cn"></button>
+                  <button data-profile-region="br" data-i18n="region.br"></button>
+                </div>
+                <button id="profile-create" class="book-action" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="ui.new_profile">新建档案</span></button></div></div>
               <div id="profile-error" class="profile-error" role="status" hidden></div>
               <button id="profile-retry" class="quiet small" type="button" hidden data-i18n="ui.recheck_old_login_slots">重新检查旧登录槽位</button>
               <div id="profile-list" aria-live="polite"></div>
             </section>
             <section class="section account-card" aria-labelledby="accounts-heading">
-              <div class="section-head"><h2 id="accounts-heading" data-i18n="ui.saved_passwords_qr_login_recommended_for_china">已保存的密码（国服推荐扫码登录）</h2><div class="section-tools"><button id="credential-create" class="quiet small" type="button" data-i18n="ui.add">新增</button><span id="vault-count" hidden>0</span></div></div>
+              <div class="section-head"><h2 id="accounts-heading"><span data-i18n="cover.passwords">已保存的密码</span></h2><span class="qr-hint" data-i18n="cover.hint"></span><div class="section-tools"><button id="credential-create" class="book-action" type="button" data-i18n="ui.add">新增</button><span id="vault-count" hidden>0</span></div></div>
               <div id="credentials" aria-live="polite"></div><button id="reload-credentials" class="quiet small" hidden data-i18n="ui.retry">重试</button>
             </section>
           </div>
@@ -112,20 +233,8 @@
     </div>
   </section>
   <div id="toast" role="status" hidden></div>
-  <section id="game-cache-panel" class="cache-panel" aria-labelledby="game-cache-title" hidden>
-    <div class="cache-content">
-      <div class="cache-card">
-        <header class="cache-head">
-          <div><h1 id="game-cache-title" data-i18n="ui.game_cache">游戏缓存</h1><p data-i18n="ui.game_cache_description">查看各登录档案的 HTTP 缓存。清理后，下次进入游戏时会重新下载部分资源。</p></div>
-          <div class="cache-head-actions"><button id="game-cache-refresh" class="quiet small" type="button" data-i18n="ui.refresh_game_cache">重新读取</button><button id="game-cache-close" class="quiet small" type="button" data-i18n="ui.done">完成</button></div>
-        </header>
-        <div id="game-cache-status" class="cache-status" role="status" aria-live="polite"></div>
-        <div class="cache-column-head" aria-hidden="true"><span data-i18n="ui.game_cache_column_profile">登录档案</span><span data-i18n="ui.game_cache_column_size">HTTP 缓存</span><span data-i18n="ui.game_cache_column_actions">操作</span></div>
-        <div id="game-cache-list" class="cache-list"></div>
-      </div>
-    </div>
-  </section>
+
   <div id="profile-picker-backdrop" class="profile-picker-backdrop" hidden><section class="profile-picker" role="dialog" aria-modal="true" aria-labelledby="profile-picker-title"><h2 id="profile-picker-title" data-i18n="ui.select_login_profile">选择登录档案</h2><p id="profile-picker-help" class="profile-help"></p><div id="profile-picker-status" role="status"></div><div id="profile-picker-list"></div><div class="profile-picker-actions"><button id="profile-picker-create" class="quiet" type="button" data-i18n="ui.new_profile">新建档案</button><button id="profile-picker-retry" class="quiet small" type="button" hidden data-i18n="ui.retry">重试</button><span></span><button id="profile-picker-cancel" class="quiet" type="button" data-i18n="common.cancel">取消</button></div></section></div>
-  <div id="dialog-backdrop" class="dialog-backdrop" hidden><form id="edit-form" class="dialog" aria-labelledby="dialog-title" role="dialog" aria-modal="true"><h2 id="dialog-title" data-i18n="ui.tab_note_75">标签备注</h2><p id="dialog-description" class="dialog-description" hidden></p><label id="credential-site-label" for="credential-site" hidden data-i18n="ui.login_site">登录站点</label><select id="credential-site" hidden></select><label id="name-label" for="edit-name" data-i18n="ui.note">备注</label><input id="edit-name" maxlength="320" autocomplete="off"><label id="password-label" for="edit-password" hidden data-i18n="ui.password">密码</label><input id="edit-password" type="password" autocomplete="new-password" hidden><label id="server-note-label" for="edit-server-note" hidden data-i18n="ui.usual_server_note_reminder_only">常用区服备注（仅供提醒）</label><input id="edit-server-note" maxlength="40" autocomplete="off" hidden><p id="dialog-error" class="error" role="alert"></p><div class="dialog-actions"><button id="dialog-cancel" type="button" class="quiet" data-i18n="common.cancel">取消</button><button id="dialog-save" type="submit" class="primary" data-i18n="common.save">保存</button></div></form></div>
+  <div id="dialog-backdrop" class="dialog-backdrop" hidden><form id="edit-form" class="dialog" aria-labelledby="dialog-title" role="dialog" aria-modal="true"><div class="dialog-heading"><span id="dialog-mark" class="dialog-mark" aria-hidden="true" hidden></span><h2 id="dialog-title" data-i18n="ui.tab_note_75">标签备注</h2><span id="dialog-region" class="dialog-region" hidden></span></div><p id="dialog-description" class="dialog-description" hidden></p><label id="credential-site-label" for="credential-site" hidden data-i18n="ui.login_site">登录站点</label><select id="credential-site" hidden></select><label id="name-label" for="edit-name" data-i18n="ui.note">备注</label><span id="edit-name-count" class="field-count" aria-live="polite"></span><input id="edit-name" aria-describedby="edit-name-count dialog-error" maxlength="320" autocomplete="off"><label id="password-label" for="edit-password" hidden data-i18n="ui.password">密码</label><input id="edit-password" type="password" autocomplete="new-password" hidden><label id="server-note-label" for="edit-server-note" hidden data-i18n="ui.usual_server_note_reminder_only">常用区服备注（仅供提醒）</label><span id="edit-server-note-count" class="field-count" aria-live="polite"></span><input id="edit-server-note" aria-describedby="dialog-help edit-server-note-count" maxlength="40" autocomplete="off" hidden><p id="dialog-help" class="dialog-help" hidden></p><p id="dialog-error" class="error" role="alert"></p><div class="dialog-actions"><button id="dialog-cancel" type="button" class="quiet" data-i18n="common.cancel">取消</button><button id="dialog-save" type="submit" class="speech" data-i18n="common.save">保存</button></div></form></div>
   <script src="app.js"></script>
 </body></html>

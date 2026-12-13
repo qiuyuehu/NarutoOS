@@ -67,8 +67,34 @@ for(const version of ['ninjutsuTrain','ninjutsuTrain2']){
   });
  }
 }
-for(const [name,entry] of [['loader','activity-assist'],['localization','localization-experiment']])buildSync({entryPoints:[path.join(root,'src/main/'+entry+'.ts')],outfile:path.join(work,name+'.cjs'),bundle:true,platform:'node',target:'node12',external:['electron']});
+for(const [name,entry] of [['loader','activity-assist'],['bridge','battle-memory-experiment'],['localization','localization-experiment']])buildSync({entryPoints:[path.join(root,'src/main/'+entry+'.ts')],outfile:path.join(work,name+'.cjs'),bundle:true,platform:'node',target:'node12',external:['electron']});
 function load(name,app){const Module=require('node:module'),file=path.join(work,name+'.cjs'),m=new Module(file,module);m.filename=file;m.paths=module.paths;m.require=function(id){return id==='electron'?{app}:Module.prototype.require.call(this,id);};m._compile(fs.readFileSync(file,'utf8'),file);return m.exports;}
+async function exerciseActivity(assist,original,shared){
+ const calls=[];let message,body;
+ const debug={attach(){},on(n,f){if(n==='message')message=f;},async sendCommand(c,p){
+  calls.push([c,p]);if(c==='Fetch.getResponseBody')return {body:body.toString('base64'),base64Encoded:true};
+ }};
+ const wc={id:1,getURL:()=> 'about:blank',debugger:debug,on(){},once(){}};
+ await assist.attach(wc,shared);
+ const fetch=calls.filter(([c])=>c==='Fetch.enable');
+ assert.equal(fetch.length,1);assert.equal(fetch[0][1].patterns.length,1);
+ const url=assist.resource.url;
+ for(const [target,input,expected] of [
+  [url,original,'Fetch.fulfillRequest'],[url,Buffer.from('mismatch'),'Fetch.continueRequest'],
+  [url.replace('9.40Build300','0.0Unsupported'),original,'Fetch.continueRequest'],
+  [url.replace('cdnnaruto-pt.oasgames.com','example.com'),original,'Fetch.continueRequest']]){
+  calls.length=0;body=input;
+  message({},'Fetch.requestPaused',{requestId:'probe',request:{method:'GET',url:target},responseStatusCode:200});
+  await new Promise(setImmediate);
+  assert.equal(calls.at(-1)[0],expected);
+  if(expected==='Fetch.fulfillRequest')assert.deepEqual(Buffer.from(calls.at(-1)[1].body,'base64'),assist.resource.bytes);
+ }
+ return {calls,wc};
+}
+require('./helpers/original-samples.cjs')('BR 9.40 packaged activity matches its original', ['activity940'], async(t,file)=>{
+ const assist=load('loader',{isPackaged:true,getPath:()=>fs.mkdtempSync(path.join(work,'original-'))}).createActivityAssist(root);
+ await exerciseActivity(assist,fs.readFileSync(file));
+});
 test('loader: default off, legacy/new flags, isolation, localization on/off and exact resource matching',async()=>{
  const before=[process.env.NARUTO_ACTIVITY_ASSIST,process.env.NARUTO_DAMO_ASSIST],project=fs.mkdtempSync(path.join(work,'dev-project-')),data=path.join(project,'.test-artifacts/profile'),{createActivityAssist}=load('loader',{isPackaged:false,getPath:()=>data});
  const devAssets=path.join(project,'.test-artifacts/activity-assist-9.40Build300');fs.mkdirSync(devAssets,{recursive:true});fs.cpSync(path.join(root,'assets/activity-assist-9.40Build300'),devAssets,{recursive:true});
@@ -76,13 +102,11 @@ test('loader: default off, legacy/new flags, isolation, localization on/off and 
   delete process.env.NARUTO_ACTIVITY_ASSIST;delete process.env.NARUTO_DAMO_ASSIST;assert.equal(createActivityAssist(project),undefined);
   process.env.NARUTO_DAMO_ASSIST='1';assert(createActivityAssist(project));delete process.env.NARUTO_DAMO_ASSIST;process.env.NARUTO_ACTIVITY_ASSIST='1';const assist=createActivityAssist(project);assert(assist);
   assert.throws(()=>load('loader',{isPackaged:false,getPath:()=>require('node:os').tmpdir()}).createActivityAssist(project),/隔离/);
-  const originalSource=path.join(root,'.test-artifacts/activity-assist-9.40Build300/OperatingActivityPlugin.original.swf');
-  const originalBody=fs.existsSync(originalSource)?fs.readFileSync(originalSource):undefined;
-  const calls=[];let message;const debug={attach(){},on(n,f){if(n==='message')message=f;},async sendCommand(c,p){calls.push([c,p]);if(c==='Fetch.getResponseBody'){assert(originalBody,'需要本地原版活动资源才能校验响应阶段');return {body:originalBody.toString('base64'),base64Encoded:true};}}},wc={id:1,getURL:()=> 'about:blank',debugger:debug,on(){},once(){}};
-  await assist.attach(wc);assert.equal(calls.filter(([c])=>c==='Fetch.enable').length,1);assert.equal(calls.find(([c])=>c==='Fetch.enable')[1].patterns.length,1);
-  for(const [url,expected] of [[assist.resource.url,'Fetch.fulfillRequest'],[assist.resource.url.replace('9.40Build300','0.0Unsupported'),'Fetch.continueRequest'],[assist.resource.url.replace('cdnnaruto-pt.oasgames.com','example.com'),'Fetch.continueRequest']]){
-   calls.length=0;message({},'Fetch.requestPaused',{requestId:'probe',request:{method:'GET',url},responseStatusCode:200});await new Promise(setImmediate);assert.equal(calls.at(-1)[0],expected);
-  }
+  const original=Buffer.from('synthetic BR 9.40 original');
+  const {BattleMemoryBridge}=load('bridge',{});
+  const bridge=new BattleMemoryBridge(assist.resource.url,assist.resource.bytes,path.join(data,'responses'),()=>{},
+    {entryBaseSha256:require('node:crypto').createHash('sha256').update(original).digest('hex')});
+  const {calls,wc}=await exerciseActivity(assist,original,bridge);
   calls.length=0;const {createGameLocalization}=load('localization',{isPackaged:true,getPath:()=>data});assert.equal(createGameLocalization(root,false,()=>{},[assist.resource]),undefined);
   const localized=createGameLocalization(root,true,()=>{},[assist.resource]);assert(localized);await assist.attach({...wc,id:2},localized);assert.equal(calls.filter(([c])=>c==='Fetch.enable').length,1);
   const patterns=calls.find(([c])=>c==='Fetch.enable')[1].patterns;assert(patterns.some(p=>p.urlPattern===assist.resource.url+'*'));assert(patterns.length>1);

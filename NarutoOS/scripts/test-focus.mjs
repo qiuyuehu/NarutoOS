@@ -4,7 +4,10 @@ import { mkdir } from 'node:fs/promises';
 import electron from 'electron';
 await mkdir('.test-artifacts/memory-focus', { recursive: true });
 await build({
-  entryPoints: ['src/renderer/focus.ts'],
+  stdin: {
+    contents: "export { installFocusModality } from './src/renderer/focus.ts'; export { bindChoices } from './src/renderer/choices.ts';",
+    resolveDir: process.cwd(),
+  },
   outfile: '.test-artifacts/memory-focus/focus-helper.js',
   bundle: true,
   format: 'iife',

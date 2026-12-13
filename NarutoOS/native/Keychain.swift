@@ -1,4 +1,5 @@
 import Foundation
+import CoreFoundation
 import Security
 
 // JSON over stdin/stdout; secrets never appear in process arguments or error messages.
@@ -33,7 +34,8 @@ do {
             do {
                 let object = try JSONSerialization.jsonObject(with: data)
                 if let empty = object as? [Any], empty.isEmpty { output(["ok": true, "value": "[]"]) }
-                else if let stored = object as? [String: Any], (stored["version"] as? Int) == 1,
+                else if let stored = object as? [String: Any], let version = stored["version"] as? NSNumber,
+                        CFGetTypeID(version) != CFBooleanGetTypeID(), (version as? Int) == 1,
                         let partitions = stored["partitions"] as? [String: Any] {
                     let keys = partitions.keys.sorted()
                     let pattern = try NSRegularExpression(pattern: "^persist:naruto-(br|cn)-[1-9][0-9]*$")

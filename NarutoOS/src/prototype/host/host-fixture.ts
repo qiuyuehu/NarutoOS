@@ -26,8 +26,20 @@ export function startHostFixture({
   root, instance, win, games, tasks, hostShutdown, loginFixture, loginPages, visibleTabs, openCenter,
 }: HostFixtureInputs) {
   setInterval(async () => {
-    const status: any = { appName:app.getName(), packaged:app.isPackaged, executable:app.getPath('exe'), pid: process.pid, instance, exitState: hostShutdown.state, sessionMarkers: {}, tasks: Array.from(tasks.values()).map(t => ({ operationId: t.operationId, profileId: t.profileId, status: t.status })), ticks: {}, quality: {}, activeProfile: games.active?.profileId || null, window: { trafficLights: measureTrafficLights(win), bounds: win.getBounds(), contentBounds: win.getContentBounds(), settingsMenu: !!Menu.getApplicationMenu()?.items[0]?.submenu?.items.some(item => item.label === resolveText(msg('ui.settings'))) } };
-    if(process.env.NARUTO_C_UI_CHECKS==='i18n')status.interface=await win.webContents.executeJavaScript("({language:document.documentElement.lang,settings:document.getElementById('settings').getAttribute('aria-label'),text:document.body.innerText})");
+    const status: Record<string, unknown> & {
+      sessionMarkers: Record<string, string | null>; ticks: Record<string, unknown>; quality: Record<string, unknown>;
+    } = { appName:app.getName(), packaged:app.isPackaged, executable:app.getPath('exe'), pid: process.pid, instance, exitState: hostShutdown.state, sessionMarkers: {}, tasks: Array.from(tasks.values()).map(t => ({ operationId: t.operationId, profileId: t.profileId, status: t.status })), ticks: {}, quality: {}, activeProfile: games.active?.profileId || null, window: { trafficLights: measureTrafficLights(win), bounds: win.getBounds(), contentBounds: win.getContentBounds(), settingsMenu: !!Menu.getApplicationMenu()?.items[0]?.submenu?.items.some(item => item.label === resolveText(msg('ui.settings'))) } };
+    if (process.env.NARUTO_C_UI_CHECKS === 'i18n') {
+      status.interface = await win.webContents.executeJavaScript(`({
+        language:document.documentElement.lang,settings:document.getElementById('settings').getAttribute('aria-label'),
+        text:document.body.innerText,dark:document.documentElement.dataset.dark,
+        systemDark:matchMedia('(prefers-color-scheme: dark)').matches,
+        background:getComputedStyle(document.querySelector('.chrome')).backgroundColor,
+        paper:getComputedStyle(document.querySelector('.chrome')).backgroundImage,
+        tools:getComputedStyle(document.querySelector('.tools'),'::before').backgroundImage,
+        selected:document.querySelector('.tab[aria-selected=true]') && getComputedStyle(document.querySelector('.tab[aria-selected=true]'),'::after').backgroundColor
+      })`);
+    }
     if(loginFixture){
       status.loginTabs=visibleTabs().map(t=>({profile:t.profileId,active:t.active,visible:loginPages.get(t.id)?.loginViewVisible,status:t.status}));
       status.notice=await win.webContents.executeJavaScript("document.getElementById('notice').textContent");

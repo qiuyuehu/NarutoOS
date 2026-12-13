@@ -34,8 +34,7 @@ final class WebLoginPrototype: NSObject, NSApplicationDelegate, NSWindowDelegate
     var checkpointCookies = false
     var seeded = false
     var terminating = false
-    var credentialRequests: [String: String] = [:]
-    var credentialPage = 0
+    private var credentials = LoginCredentialBridge()
     var embeddedEditMenuItem: NSMenuItem?
 
     var bridge: Bool { arguments.contains("--bridge") }
@@ -171,6 +170,7 @@ final class WebLoginPrototype: NSObject, NSApplicationDelegate, NSWindowDelegate
         if !embedded { NSApp.terminate(nil); return }
         guard !terminating && !disposed else { return }
         terminating = true
+        clearCredentialState()
         if handingOff { return }
         if seeded {
             webView.configuration.websiteDataStore.httpCookieStore.getAllCookies { [weak self] cookies in
@@ -209,6 +209,7 @@ final class WebLoginPrototype: NSObject, NSApplicationDelegate, NSWindowDelegate
     }
 
     func disposeEmbedded() {
+        clearCredentialState()
         removeEmbeddedEditMenu()
         if checkpointCookies { webView?.configuration.websiteDataStore.httpCookieStore.remove(self) }
         disposed = true; completed = true; eventSink = nil
@@ -216,7 +217,13 @@ final class WebLoginPrototype: NSObject, NSApplicationDelegate, NSWindowDelegate
         webView?.removeFromSuperview(); webView = nil
     }
 
-    @objc func reloadPage() { clearCredentialState(); webView.reload() }
+    func setEmbeddedHidden(_ hidden: Bool) {
+        guard let webView, webView.isHidden != hidden else { return }
+        if hidden { clearCredentialState() }
+        webView.isHidden = hidden
+    }
+
+    @objc func reloadPage() { clearCredentialState(); webView?.reload() }
 
     private func records(_ cookies: [HTTPCookie], target: String? = nil) -> [[String: Any]] {
         let result = WebLoginCookies.exportRecords(cookies, target: target, isFixture: fixture != nil)
@@ -305,8 +312,8 @@ final class WebLoginPrototype: NSObject, NSApplicationDelegate, NSWindowDelegate
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         guard let url = navigationAction.request.url else { decisionHandler(.cancel); return }
         guard ["http", "https"].contains(url.scheme ?? "") else { decisionHandler(.cancel); return }
-        if navigationAction.targetFrame?.isMainFrame != false && url.absoluteString != webView.url?.absoluteString { clearCredentialState() }
         if navigationAction.targetFrame?.isMainFrame != false {
+            clearCredentialState()
             let official = ["naruto.narutowebgame.com", "naruto.oasgames.com", "passport.oasgames.com", "passport.narutowebgame.com"]
             let allowed: Bool
             if let fixture = fixture {
@@ -327,6 +334,7 @@ final class WebLoginPrototype: NSObject, NSApplicationDelegate, NSWindowDelegate
             }
             guard !handingOff, (navigationAction.request.httpMethod ?? "GET") == "GET" else { return }
             handingOff = true
+            clearCredentialState()
             webView.configuration.websiteDataStore.httpCookieStore.getAllCookies { [weak self] cookies in
                 guard let self = self, !self.disposed else { return }
                 // Private parent pipe only. Never print this event to a terminal or report.
@@ -347,54 +355,50 @@ final class WebLoginPrototype: NSObject, NSApplicationDelegate, NSWindowDelegate
         decisionHandler(.allow)
     }
 
+    private var activeCredentialURL: URL? {
+        guard !disposed, !terminating, !handingOff, let webView, !webView.isHidden,
+              webView.superview != nil, let top = webView.url, credentialPage(top) else { return nil }
+        return top
+    }
+
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard bridge, embedded, !disposed, message.name == "narutoCredentials", message.frameInfo.isMainFrame,
-              let top = webView.url, credentialPage(top), sameOrigin(message.frameInfo.securityOrigin, top),
-              let body = message.body as? [String: Any], let type = body["type"] as? String,
-              let requestId = body["requestId"] as? String,
-              requestId.range(of: #"^p\d{1,12}$"#, options: .regularExpression) != nil else { return }
-        let origin = "\(top.scheme ?? "")://\(top.host ?? "")" + (top.port.map { ":\($0)" } ?? "")
-        if type == "query", let query = body["query"] as? String, query.count <= 320 {
-            credentialPage += 1
-            credentialRequests = [requestId: top.absoluteString]
-            emit(["type": "credential-query", "requestId": requestId, "origin": origin, "query": query, "page": credentialPage])
-        } else if type == "select", let id = body["id"] as? String,
-                  id.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil,
-                  credentialRequests[requestId] == top.absoluteString {
-            emit(["type": "credential-select", "requestId": requestId, "origin": origin, "id": id, "page": credentialPage])
+        guard bridge, embedded, !disposed, message.webView === webView, message.name == "narutoCredentials",
+              message.frameInfo.isMainFrame, let top = webView.url, credentialPage(top),
+              sameOrigin(message.frameInfo.securityOrigin, top), let body = message.body as? [String: Any] else { return }
+        // A background login may finish loading before its tab is selected.
+        if body["type"] as? String == "ready", let id = body["documentId"] as? String {
+            credentials.register(id)
+            return
         }
+        let origin = "\(top.scheme ?? "")://\(top.host ?? "")" + (top.port.map { ":\($0)" } ?? "")
+        guard activeCredentialURL != nil, let event = credentials.event(body, url: top, origin: origin) else { return }
+        emit(event)
     }
 
     func credentialResponse(_ json: String) {
-        if let data=json.data(using:.utf8),let object=(try? JSONSerialization.jsonObject(with:data)) as? [String:Any],object["type"] as? String=="language",let strings=object["strings"] as? [String:String] {
-            interfaceStrings=strings
-            if let payload=try? JSONSerialization.data(withJSONObject:strings),let literal=String(data:payload,encoding:.utf8),#available(macOS 11.0, *) {
-                webView?.evaluateJavaScript("window.__narutoSetLanguage?.(\(literal))",in:nil,in:.defaultClient,completionHandler:nil)
+        guard !disposed, let webView, let value = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any],
+              #available(macOS 11.0, *) else { return }
+        if value["type"] as? String == "language", let strings = value["strings"] as? [String: String] {
+            interfaceStrings = strings
+            if let payload = try? JSONSerialization.data(withJSONObject: strings), let literal = String(data: payload, encoding: .utf8) {
+                webView.evaluateJavaScript("window.__narutoSetLanguage?.(\(literal))", in: nil, in: .defaultClient, completionHandler: nil)
             }
             return
         }
-        guard !disposed, let webView = webView, let data = json.data(using: .utf8),
-              let value = try? JSONSerialization.jsonObject(with: data),
-              let payload = try? JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed]),
-              let literal = String(data: payload, encoding: .utf8),
-              let requestId = (value as? [String: Any])?["requestId"] as? String,
-              credentialRequests[requestId] == webView.url?.absoluteString else { return }
-        let method = (value as? [String: Any])?["type"] as? String == "fill" ? "__narutoCredentialFill" : "__narutoCredentialResponse"
-        if method == "__narutoCredentialFill" { credentialRequests.removeValue(forKey: requestId) }
-        if #available(macOS 11.0, *) {
-            webView.evaluateJavaScript("window.\(method)&&window.\(method)(\(literal))", in: nil, in: .defaultClient, completionHandler: nil)
-        }
+        guard let top = activeCredentialURL, let payload = try? JSONSerialization.data(withJSONObject: value),
+              let literal = String(data: payload, encoding: .utf8), let method = credentials.accept(value, url: top) else { return }
+        webView.evaluateJavaScript("window.\(method)?.(\(literal))", in: nil, in: .defaultClient, completionHandler: nil)
     }
 
     func clearCredentialState() {
-        credentialRequests.removeAll(); credentialPage += 1
-        if #available(macOS 11.0, *) {
-            webView?.evaluateJavaScript("window.__narutoClearCredentialState&&window.__narutoClearCredentialState()", in: nil, in: .defaultClient, completionHandler: nil)
+        credentials.invalidate()
+        if let id = credentials.documentId, #available(macOS 11.0, *) {
+            webView?.evaluateJavaScript("window.__narutoClearCredentialState?.('\(id)')", in: nil, in: .defaultClient, completionHandler: nil)
         }
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
-        credentialRequests.removeAll(); credentialPage += 1
+        credentials.invalidate(newDocument: true)
         if !embedded { window.title = caption + " · " + (webView.url?.host ?? "隔离会话") }
         if !committed {
             committed = true
@@ -403,6 +407,7 @@ final class WebLoginPrototype: NSObject, NSApplicationDelegate, NSWindowDelegate
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        credentials.invalidate(newDocument: true)
         let root=ProcessInfo.processInfo.environment["NARUTO_C_ROOT"] ?? ""
         if !root.isEmpty {
             let line="{\"time\":\"\(ISO8601DateFormatter().string(from: Date()))\",\"kind\":\"wkcontent-terminated\",\"url\":\"\(redactLogURL(webView.url?.absoluteString))\"}\n"
@@ -531,10 +536,10 @@ public typealias LoginSink = @convention(c) (UnsafePointer<CChar>?, UnsafeMutabl
 @_cdecl("naruto_login_dispose") @MainActor public func loginDispose() { embeddedLogin?.disposeEmbedded(); embeddedLogin = nil }
 @_cdecl("naruto_login_focus") @MainActor public func loginFocus() {
     guard let login = embeddedLogin else { return }
-    login.webView?.isHidden = false; login.window?.makeFirstResponder(login.webView)
+    login.setEmbeddedHidden(false); login.window?.makeFirstResponder(login.webView)
 }
-@_cdecl("naruto_login_hide") @MainActor public func loginHide(_ hidden: Bool) { guard let page=embeddedLogin, page.webView?.isHidden != hidden else { return }; if hidden { page.clearCredentialState() }; page.webView?.isHidden = hidden }
-@_cdecl("naruto_login_reload") @MainActor public func loginReload() { embeddedLogin?.clearCredentialState(); embeddedLogin?.webView?.reload() }
+@_cdecl("naruto_login_hide") @MainActor public func loginHide(_ hidden: Bool) { embeddedLogin?.setEmbeddedHidden(hidden) }
+@_cdecl("naruto_login_reload") @MainActor public func loginReload() { embeddedLogin?.reloadPage() }
 @_cdecl("naruto_login_credentials") @MainActor public func loginCredentials(_ json: UnsafePointer<CChar>) { embeddedLogin?.credentialResponse(String(cString: json)) }
 @_cdecl("naruto_login_attached") @MainActor public func loginAttached() -> Bool { embeddedLogin?.webView?.superview != nil }
 @_cdecl("naruto_login_visible") @MainActor public func loginVisible() -> Bool { embeddedLogin?.webView?.superview != nil && embeddedLogin?.webView?.isHidden == false }

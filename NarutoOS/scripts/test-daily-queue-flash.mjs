@@ -1,28 +1,33 @@
+import { prepareQuizSources } from '../tests/quiz-window-flash/sources.mjs';
+import { fixtureDirectory, flashCompiler } from '../tests/helpers/artifacts.mjs';
 import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const speedTest = process.argv.includes('--10x');
-const noReward = process.argv.includes('--no-reward');
-const artifacts = path.join(root, '.test-artifacts',
-  'daily-queue-flash' + (noReward ? '-no-reward' : '') + (speedTest ? '-10x' : ''));
+const { values: options } = parseArgs({ options: {
+  candidate: { type: 'boolean' }, '10x': { type: 'boolean' }, 'no-reward': { type: 'boolean' },
+} });
+const speedTest = options['10x'];
+const noReward = options['no-reward'];
+const artifacts = fixtureDirectory('daily-queue-flash-');
+console.log(options.candidate ? 'candidate' : 'baseline', path.relative(root, artifacts));
+
+const daily = prepareQuizSources(path.join(root, 'flash-patches/cn-daily-wanted'), artifacts, options.candidate);
 const fixture = path.join(root, 'tests/daily-queue-flash');
 const teamFixture = path.join(fixture, 'team-src');
 const quizFixture = path.join(root, 'tests/quiz-window-flash/src');
-const tools = path.join(root, '.test-artifacts/pure-timer-speed-probe/toolchain');
-fs.mkdirSync(artifacts, { recursive: true });
-const java = path.join(tools, 'java/jdk8u504-b01/Contents/Home/bin/java');
+const { java, flex, player, frameworks, speedLibrary } = flashCompiler(root);
 const sharedFixture = path.join(fixture, 'src');
 const compile = (entry, output, sourceRoot = sharedFixture, extraRoots = []) => execFileSync(java, [
-  '-jar', path.join(tools, 'flex/lib/mxmlc.jar'), '-load-config=', '-target-player=11.2',
+  '-jar', flex, '-load-config=', '-target-player=11.2',
   '-swf-version=13', '-debug=true', '-strict=true', '-theme=',
-  '-external-library-path=' + path.join(tools, 'playerglobal/32.0/playerglobal.swc'),
-  '-source-path=' + [...new Set([sourceRoot, sharedFixture, ...extraRoots, path.join(root, 'flash-patches/cn-daily-wanted')])].join(path.delimiter),
+  '-external-library-path=' + player,
+  '-source-path=' + [...new Set([sourceRoot, sharedFixture, ...extraRoots, daily])].join(path.delimiter),
   '-output=' + path.join(artifacts, output),
   path.join(sourceRoot, entry),
-], { cwd: path.join(tools, 'flex/frameworks'), stdio: 'inherit' });
+], { cwd: frameworks, stdio: 'inherit' });
 compile('StrongFixture.as', 'StrongFixture.swf', sharedFixture, [quizFixture]);
 if (!noReward) {
   compile('DailyQueueFixture.as', 'DailyQueueFixture.swf');
@@ -36,7 +41,7 @@ const args = [path.join(fixture, 'runtime.cjs')];
 if (noReward) args.push('--no-reward');
 if (speedTest) {
   Object.assign(electronEnv, {
-    DYLD_INSERT_LIBRARIES: path.join(root, 'assets/game-speed/libgame-speed.dylib'),
+    DYLD_INSERT_LIBRARIES: speedLibrary,
     NARUTO_GSCALE_MODE: 'sites',
     NARUTO_GSCALE_SITES: 'PepperFlashPlayer@1a7143,PepperFlashPlayer@1a70f5',
     NARUTO_GSCALE_RATE: '10',

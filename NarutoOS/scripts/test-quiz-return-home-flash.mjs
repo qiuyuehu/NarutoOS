@@ -1,27 +1,32 @@
+import { prepareQuizSources } from '../tests/quiz-window-flash/sources.mjs';
+import { fixtureDirectory, flashCompiler } from '../tests/helpers/artifacts.mjs';
 import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tools = path.join(root, '.test-artifacts/pure-timer-speed-probe/toolchain');
+const { values: options } = parseArgs({ options: { candidate: { type: 'boolean' } } });
+const { java, flex, player, frameworks } = flashCompiler(root);
 const fixture = path.join(root, 'tests/quiz-return-home-flash');
-const output = path.join(root, '.test-artifacts/quiz-return-home-flash/QuizReturnHomeFixture.swf');
+const artifacts = fixtureDirectory('quiz-return-home-flash-');
+console.log(options.candidate ? 'candidate' : 'baseline', path.relative(root, artifacts));
+
+const output = path.join(artifacts, 'QuizReturnHomeFixture.swf');
 const sources = [
   path.join(fixture, 'src'),
   // Native command/BoxManager stand-ins; the queue, factory, Wanted, and Quiz are production.
   path.join(root, 'tests/wanted-monitor-flash/src'),
   path.join(root, 'tests/player-visibility-flash/src'),
-  path.join(root, 'flash-patches/cn-daily-wanted'),
+  prepareQuizSources(path.join(root, 'flash-patches/cn-daily-wanted'), artifacts, options.candidate),
 ];
-fs.mkdirSync(path.dirname(output), { recursive: true });
-execFileSync(path.join(tools, 'java/jdk8u504-b01/Contents/Home/bin/java'), [
-  '-jar', path.join(tools, 'flex/lib/mxmlc.jar'), '-load-config=', '-target-player=11.2',
+execFileSync(java, [
+  '-jar', flex, '-load-config=', '-target-player=11.2',
   '-swf-version=13', '-debug=true', '-strict=true', '-theme=',
-  '-external-library-path=' + path.join(tools, 'playerglobal/32.0/playerglobal.swc'),
+  '-external-library-path=' + player,
   '-source-path=' + sources.join(path.delimiter), '-output=' + output,
   path.join(fixture, 'src/QuizReturnHomeFixture.as'),
-], { cwd: path.join(tools, 'flex/frameworks'), stdio: 'inherit' });
+], { cwd: frameworks, stdio: 'inherit' });
 
 const env = { ...process.env, QUIZ_RETURN_HOME_SWF: output };
 delete env.ELECTRON_RUN_AS_NODE;

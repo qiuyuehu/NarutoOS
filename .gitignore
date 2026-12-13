@@ -12,6 +12,8 @@ release/
 __pycache__/
 /源码备份/
 /开发文档/
+/工作记录/
+/PROJECT_INDEX.md
 
 # Local-only planning and personal workspace (never push).
 /Flash运行环境调查.md

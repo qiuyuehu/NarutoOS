@@ -14,14 +14,14 @@ await build({ entryPoints: ['src/main/navigation.ts', 'src/preload/game.ts'], ou
 await build({ entryPoints: ['src/main/weekly-localization-worker.ts'], outfile: dist('prototype/weekly-localization-worker.js'), bundle: true, platform: 'node', target: 'node12' });
 await build({ entryPoints: ['src/main/hud-local-adapter-worker.ts'], outfile: dist('prototype/hud-local-adapter-worker.js'), bundle: true, platform: 'node', target: 'node12' });
 await build({ entryPoints: ['src/renderer/app.ts'], outfile: dist('renderer/app.js'), bundle: true, platform: 'browser', target: 'chrome87', sourcemap: true, define: { __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync('package.json', 'utf8')).version) } });
-await cp('src/renderer/index.html', dist('renderer/index.html'));
-await cp('assets/app-icon.png', dist('renderer/app-icon.png'));
-await cp('src/renderer/style.css', dist('renderer/style.css'));
-await cp('src/renderer/lobby.css', dist('renderer/lobby.css'));
-for (const region of ['br', 'cn']) {
-  await cp(`assets/zhiyan-launcher-${region}.png`, dist(`renderer/zhiyan-${region}.png`));
-  const extension = region === 'br' ? 'png' : 'webp';
-  await cp(`assets/launcher-v9/art-${region}.${extension}`, dist(`renderer/lobby-art-${region}.${extension}`));
+const cover = readFileSync('src/renderer/index.html', 'utf8')
+  .replace('<!--paw-symbols-->', () => readFileSync('assets/launcher-paw/symbols.svg', 'utf8'))
+  .replace('<!--paw-keyboard-->', () => readFileSync('assets/launcher-paw/keyboard.svg', 'utf8'));
+await writeFile(dist('renderer/index.html'), cover);
+await writeFile(dist('renderer/book.css'), ['book', 'choices', 'forms', 'cache'].map(name => readFileSync(`src/renderer/${name}.css`, 'utf8')).join('\n'));
+for (const name of ['style', 'lobby', 'roster']) await cp(`src/renderer/${name}.css`, dist(`renderer/${name}.css`));
+for (const name of ['zhiyan', 'avatar', 'honey']) {
+  await cp(`assets/launcher-paw/${name}.png`, dist(`renderer/${name === 'avatar' ? 'zhiyan-avatar' : name}.png`));
 }
 // The helper runs natively on this Mac, independent of the Intel Electron host.
 const source = await stat('native/Keychain.swift');

@@ -6,13 +6,14 @@ import lzma
 from pathlib import Path
 import re
 import subprocess
-import sys
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from urllib.parse import urlsplit
 
 from naruto_swf import decode_game_swf
+from assist_publish import load_prebuilt_module, publish_modules, swf_path
+from patch_provenance import PatchBuild, bundled, inputs, toolchain
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / 'flash-patches/cn-daily-wanted.json'
@@ -231,8 +232,10 @@ def main():
         parser.error('需至少提供 --hud、--cn-hud-target、--br-hud 或 --br-hud-target')
     with tempfile.TemporaryDirectory(prefix='daily-wanted-', dir=ARTIFACTS) as tmp:
         work = Path(tmp)
-        helpers = compile_assistant(work)
-        register_args = []
+        evidence = PatchBuild(toolchain(TOOLS, FLEX_TOOLS))
+        helpers = None
+        compiled_digest = None
+        prepared = []
         inventory_updates = {}
         for region, hud_files, spec_path in builds:
             spec_data = json.loads(spec_path.read_text())
@@ -260,14 +263,18 @@ def main():
             region_work = work / region
             region_work.mkdir()
             for target in targets:
-                output = region_work / target['file']
+                output = region_work / swf_path(target['file'])
+                if target['region'] != region:
+                    raise ValueError('日常补丁区服与清单不符')
+                (validate_br_hud_target if region == 'br' else validate_cn_hud_target)(target['build'], target['url'])
+                before = inputs(spec_data['id'], target)
                 base = originals.get(target['baseSha256'])
                 if base is None:
                     # An incremental build retains the verified bundled sibling target.
                     assets = ROOT / 'assets/assists'
                     manifest = json.loads((assets / 'manifest.json').read_text())
                     registered = next((entry for module in manifest['modules']
-                                       for entry in module['targets']
+                                       if module['id'] == spec_data['id'] for entry in module['targets']
                                        if all(entry.get(k) == v for k, v in target.items())), None)
                     if registered is None:
                         raise ValueError(f"Missing original HUD for {target['build']}")
@@ -277,9 +284,15 @@ def main():
                     output.parent.mkdir(parents=True, exist_ok=True)
                     output.write_bytes(data)
                 else:
+                    if helpers is None:
+                        compiled_digest = before['sourceSha256']
+                        helpers = compile_assistant(work)
+                    if before['sourceSha256'] != compiled_digest:
+                        raise ValueError('公共源码在日常编译期间变化，需重建')
                     target_work = region_work / target['build']
                     target_work.mkdir()
                     build_hud(target_work, base, output, helpers, region)
+                evidence.add(spec_data['id'], target, before, base, output.read_bytes())
             register_spec = spec_path
             if candidate_inputs:
                 spec_data['targets'] = targets
@@ -288,13 +301,18 @@ def main():
                 register_spec = generated_spec
                 if args.update_asset:
                     inventory_updates[spec_path] = spec_data
-            register_args.extend(['--prebuilt-module', register_spec, region_work])
-        subprocess.run([sys.executable, ROOT / 'scripts/prepare-assist.py', *register_args,
-                        *(['--update-asset'] if args.update_asset else [])], check=True)
+            prepared.append(load_prebuilt_module(register_spec, region_work))
+        destinations = [ARTIFACTS / 'assists']
+        if args.update_asset:
+            destinations.append(ROOT / 'assets/assists')
+        publish_modules(prepared, destinations)
         for spec_path, spec_data in inventory_updates.items():
             staged = spec_path.with_suffix('.json.tmp')
             staged.write_text(json.dumps(spec_data, indent=2) + '\n', encoding='utf-8')
             staged.replace(spec_path)
+        evidence.publish(ARTIFACTS / 'provenance')
+        if args.update_asset:
+            evidence.publish(bundled())
 
 
 if __name__ == '__main__':

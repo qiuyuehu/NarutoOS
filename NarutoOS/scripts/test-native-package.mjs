@@ -1,3 +1,4 @@
+import { fixtureDirectory } from '../tests/helpers/artifacts.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
@@ -6,7 +7,7 @@ import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
 const project=path.resolve(import.meta.dirname,'..'),record=JSON.parse(fs.readFileSync('release/latest-native-package.json')),
   expectedVersion=JSON.parse(fs.readFileSync('package.json','utf8')).version;
-const app=process.argv.slice(2).find(arg=>arg!=='--')||record.app,root=fs.mkdtempSync(path.join(project,'.test-artifacts/native-core-package-check-'));
+const app=process.argv.slice(2).find(arg=>arg!=='--')||record.app,root=fixtureDirectory('native-core-package-check-');
 const executable=path.join(app,'Contents/MacOS/Naruto OS'),socket=`/tmp/naruto-c-${process.getuid()}-${crypto.createHash('sha256').update(root).digest('hex').slice(0,16)}.sock`;
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 const pause=ms=>new Promise(r=>setTimeout(r,ms));

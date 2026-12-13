@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import net from 'node:net';
+import { decodeJSON, mayStartCore, requestCore } from '../src/prototype/core-transport.cjs';
 import crypto from 'node:crypto';
 import {spawn} from 'node:child_process';
 const project=path.resolve(import.meta.dirname,'..');
@@ -13,8 +13,42 @@ const catalog=JSON.parse(fs.readFileSync(path.join(source,'account-profiles.json
 if(catalog.version!==1||!Array.isArray(catalog.profiles)||catalog.pendingDeletes?.length)throw Error('旧档案格式异常或仍在清理，未同步');
 const token=JSON.parse(fs.readFileSync(path.join(root,'capabilities.json'),'utf8')).center;
 const socket='/tmp/naruto-c-'+process.getuid()+'-'+crypto.createHash('sha256').update(root).digest('hex').slice(0,16)+'.sock';
-function request(command,payload={}){return new Promise((resolve,reject)=>{const client=net.createConnection(socket);let data='';const timer=setTimeout(()=>{client.destroy();reject(Error('核心同步超时'))},10000);client.on('error',()=>{clearTimeout(timer);reject(Error('请先打开新版启动中心'))});client.on('connect',()=>client.write(JSON.stringify({v:1,role:'center',token,command,payload})+'\n'));client.on('data',bytes=>{data+=bytes;if(!data.includes('\n'))return;clearTimeout(timer);client.end();try{const r=JSON.parse(data.split('\n')[0]);if(!r.ok)throw Error(r.message||'核心未接受同步');resolve(r.value)}catch(e){reject(e)}})})}
-function readPasswords(){return new Promise((resolve,reject)=>{const child=spawn(path.join(project,'dist/native/keychain'),[],{stdio:['pipe','pipe','ignore']});let output='';const timer=setTimeout(()=>{child.kill();reject(Error('钥匙串读取超时'))},60000);child.on('error',()=>{clearTimeout(timer);reject(Error('钥匙串组件不可用'))});child.stdout.on('data',b=>output+=b);child.on('close',()=>{clearTimeout(timer);try{const r=JSON.parse(output);if(!r.ok)throw Error();const records=JSON.parse(r.value);if(!Array.isArray(records))throw Error();resolve(records)}catch{reject(Error('旧密码库读取失败，原资料保留'))}});child.stdin.end(JSON.stringify({action:'read',service:'cn.youye.naruto-os.credentials'}))})}
+async function request(command, payload = {}) {
+  try { return await requestCore(socket, { v: 1, role: 'center', token, command, payload }, { timeout: 10000 }); }
+  catch (error) {
+    if (mayStartCore(error)) throw Error('请先打开新版启动中心');
+    throw error;
+  }
+}
+function readPasswords() {
+  return new Promise((resolve, reject) => {
+    const child = spawn(path.join(project, 'dist/native/keychain'), [], { stdio: ['pipe', 'pipe', 'ignore'] });
+    const parts = [];
+    let settled = false;
+    const timer = setTimeout(() => { finish(Error('钥匙串读取超时')); child.kill(); }, 60000);
+    function finish(error, records) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (error) reject(error);
+      else resolve(records);
+    }
+    child.on('error', () => finish(Error('钥匙串组件不可用')));
+    child.stdin.on('error', () => finish(Error('钥匙串请求失败')));
+    child.stdout.on('data', part => { if (!settled) parts.push(part); });
+    child.on('close', code => {
+      if (settled) return;
+      try {
+        const reply = decodeJSON(Buffer.concat(parts));
+        if (code !== 0 || !reply.ok) throw Error();
+        const records = JSON.parse(reply.value);
+        if (!Array.isArray(records)) throw Error();
+        finish(null, records);
+      } catch { finish(Error('旧密码库读取失败，原资料保留')); }
+    });
+    child.stdin.end(JSON.stringify({ action: 'read', service: 'cn.youye.naruto-os.credentials' }));
+  });
+}
 const credentials=await readPasswords();
 const snapshot=await request('snapshot');
 const result=await request('catalog.importLocal',{requestId:crypto.randomUUID(),revision:snapshot.revision,profiles:catalog.profiles,selectedByRegion:catalog.selectedByRegion,deletedIds:catalog.deletedIds,credentials});

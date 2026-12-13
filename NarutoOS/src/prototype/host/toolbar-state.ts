@@ -71,7 +71,7 @@ type ToolbarStateInput = {
   shutdown: { stopping: boolean; state: ExitState };
   muted: boolean;
   speed: { available: boolean; rate: number; allowRaise: boolean };
-  preferences: Pick<Preferences, 'language' | 'theme' | 'titleBarColor'>;
+  preferences: Pick<Preferences, 'language' | 'theme'>;
   loginActive: boolean;
   visibleSave: { username: string; update: boolean; saveFailed?: boolean } | undefined;
   tabs: ToolbarRow[];
@@ -89,13 +89,13 @@ export function buildToolbarState({
 }: ToolbarStateInput) {
   return {
     notice, noticeKind, stopping: shutdown.stopping, exitState: shutdown.state, muted, speed,
-    preferences: { language: preferences.language, theme: preferences.theme, titleBarColor: preferences.titleBarColor },
+    preferences: { language: preferences.language, theme: preferences.theme },
     loginActive,
     savePrompt: visibleSave ? { username: visibleSave.username, update: visibleSave.update, failed: !!visibleSave.saveFailed } : null,
     tabs,
     failedPage: active && ['failed', 'crashed'].includes(active.state) && !loginVisible ? { id: active.id, state: active.state, region: active.region } : null,
     refresh,
-    recovery: operation?.stage === 'confirming' && activeId === operation.candidateId ? { candidateId: operation.candidateId } : null,
+    recovery: operation?.stage === 'confirming' && operation.candidateId && activeId === operation.candidateId ? { candidateId: operation.candidateId } : null,
     tasks: Array.from(tasks).filter(task => !['cancelled', 'closed'].includes(task.status))
       .map(task => ({ ...task, active: loginVisible ? operation?.profileId === task.profileId : activeId === task.tabId })),
   };

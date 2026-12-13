@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="press-strip" viewBox="0 0 620 168" width="620" height="168" fill="#171815">
+                <defs>
+                  <pattern id="press-dot" width="4" height="4" patternTransform="rotate(26)" patternUnits="userSpaceOnUse">
+                    <circle r="1.08" cx="2" cy="2"/>
+                  </pattern>
+                  <pattern id="press-dense" width="3.5" height="3.5" patternTransform="rotate(-38)" patternUnits="userSpaceOnUse">
+                    <circle cx="1.75" cy="1.75" r="1.25"/>
+                  </pattern>
+                  <pattern id="press-line" width="4.3" height="5" patternTransform="rotate(28)" patternUnits="userSpaceOnUse">
+                    <path d="M0 0V5" stroke="#171815" stroke-width="2.7"/>
+                  </pattern>
+                  <clipPath id="press-slot"><rect x="-101" y="-41" width="202" height="84"/></clipPath>
+                  <g id="press-cap" stroke="#141512" stroke-linejoin="round">
+                    <path d="M-34-24L-32-30H29Q34-30 34-23L38 33Q39 44 31 45L-32 44Q-40 44-38 32Z" fill="#787973" stroke-width="4.4"/>
+                    <path d="M-34 23H34L37 40H-37Z" fill="url(#press-line)" stroke="none"/>
+                    <path d="M-33 27L30 28L35 31L31 40L29 33L-33 32ZM-32 37H20L-32 40" stroke="none"/>
+                    <path d="M-33-23Q-33-30-27-30L27-30Q33-30 33-24L34 23Q34 29 28 29L-27 29Q-34 29-34 22Z" fill="#fffdf4" stroke-width="3.8"/>
+                    <path d="M-30 2L-22-24L17-26L-25-26Q-30-26-30-20ZM-30 14L-24-10L-23 15L-5 24H-24Q-31 24-30 19ZM19 24L28 12L29 20Q29 24 23 24Z" fill="url(#press-dot)" stroke="none"/>
+                    <path d="M-30 6L-27-20L-21-25L13-26H-26Q-30-25-30-21ZM21 24L27 22L28 14L29 22Z" stroke="none"/>
+                  </g>
+                </defs>
+                <!-- Light falls on the top edge of a cropped keyboard. -->
+                <rect width="620" height="168" fill="#fffdf3"/>
+                <path d="M0 58L210 2L0 168ZM134-1H256L66 90L88 40Z M353 99L620-15V168H313Z" fill="url(#press-dot)"/>
+                <path d="M0 75L170 9L0 99ZM44 64L153 12L147 21ZM0 53L76 46L0 60ZM102 20L158 0L138 0ZM113 0L83 16L129 0Z"/>
+                <path d="M12 164L217-34L437-29L483 103L117 190Z"/>
+                <g transform="translate(320 61) rotate(-10.5) skewX(8)">
+                  <path d="M-338-57H106L104 95H-320Z"/>
+                  <g transform="translate(-54 -79)">
+                    <use href="#press-cap" x="-164"/><use href="#press-cap" x="-82"/>
+                    <use href="#press-cap"/><use href="#press-cap" x="81"/>
+                    <use href="#press-cap" x="111" transform="scale(1.45 1)"/>
+                  </g>
+                  <use href="#press-cap" x="-297"/><use href="#press-cap" x="-215"/>
+                  <use href="#press-cap" x="-133"/>
+                  <!-- A Q and a heart on the two caps next to Return. -->
+                  <path fill-rule="evenodd" d="M-227 0Q-227-14-215-14Q-202-14-202 0Q-202 6-205 9L-201 14L-207 16L-210 12Q-212 13-216 13Q-227 13-227 0ZM-220 0Q-220 8-215 8L-214 7L-217 4L-212 2L-210 5Q-209 3-209 0Q-209-9-215-9Q-220-9-220 0Z"/>
+                  <path d="M-133 13C-138 9-148 2-148-5C-148-13-138-16-133-8C-128-16-118-13-118-5C-118 2-128 9-133 13Z"/>
+                  <path d="M-326 52H108L105 110H-325Z"/>
+                  <g transform="translate(1 81)">
+                    <use href="#press-cap" x="-296"/><use href="#press-cap" x="-214"/>
+                    <use href="#press-cap" x="-132"/><use href="#press-cap" x="-27" transform="scale(1.78 1)"/>
+                    <use href="#press-cap" x="64"/>
+                  </g>
+                  <path d="M-124 48H103V51H-113ZM100-60L103-35V34L101 15Z" fill="#fffbee"/>
+                  <g clip-path="url(#press-slot)">
+                    <g class="press-key">
+                      <path d="M-91-19L-95 33Q-97 45-87 45H86Q96 45 95 35L91-20Z" fill="#bc711e" stroke="#10120f" stroke-width="5"/>
+                      <path d="M-92 23H92V42H-94Z" fill="url(#press-line)"/>
+                      <path d="M-92 26L92 20L93 30L-93 34ZM-82 39L81 36L-43 41Z"/>
+                      <path d="M-90-21Q-90-31-83-31L82-31Q90-31 90-23L91 19Q91 29 83 29L-82 30Q-92 30-91 22Z" fill="#ffbd2d" stroke="#090b08" stroke-width="4.3"/>
+                      <path d="M-86-16Q-86-25-79-25L80-26L72-24L-76-21L-85-12ZM82-23L86-20L86 2L84-16ZM60 24L84 21L81 24Z" fill="#fff3bb"/>
+                      <path d="M-81 5Q-39 13 11-4Q3 22-19 26L-79 26Q-86 24-85 18Z" fill="url(#press-dot)" opacity=".68"/>
+                      <path d="M64-18H75V5Q75 10 69 10H36L45 18H31L13 5L31-9H45L35 0H64Z"/>
+                      <path d="M-88 19L-70 26L-28 26H-82Z M84 1L82 19L86 12Z"/>
+                    </g>
+                  </g>
+                </g>
+                <!-- The ink fans out from the contact point. -->
+                <path d="M439-8H518L448 27L538-1H573L457 35L644 0V29L481 48L623 42L632 56L461 62L648 99H482L448 81Z"/>
+                <path fill="url(#press-dense)" d="M461 34L599-8H620V25ZM468 64L620 70V104Z"/>
+                <path d="M497 22L586-4H615ZM461 41L617 14L628 18ZM477 55L622 44L629 54ZM485 67L624 79L640 87Z" fill="#fffdf5"/>
+                <path d="M480 34L623-7V5ZM470 46L625 28L623 35ZM501 39L615 21V24ZM484 53L628 42V52ZM490 58L632 57V63ZM465 66L620 74V78ZM484 76L584 89L604 99Z"/>
+                <path d="M-4 129L83 94L-8 136ZM-4 152L105 124L0 161Z"/>
+                <path d="M0 124L69 101L0 120ZM0 149L134 117L0 141Z" fill="#fffdf3"/>
+                <path fill="#fffcf3" d="M0-80H238L164 0Q106 56 0 70Z"/>
+                <path fill="url(#press-dot)" d="M0 56Q105 46 146 0H164Q106 56 0 70Z"/>
+                <path d="M0 70Q106 56 164 0Q110 57 0 71Z"/>
+                <!-- A soft tuxedo sleeve and three rounded toes. -->
+                <g class="press-paw">
+                  <g transform="translate(267 52) rotate(-31)">
+                    <path d="M-53-113Q-39-50-45-15L-44-5L-49 3L-42 0Q-45 19-36 29Q-33 42-17 41Q-5 51 9 43Q27 46 35 29Q43 20 40 4L46 6L39-11L45-12Q37-23 40-88L34-134Z" fill="#131412" stroke="#fffdf5" stroke-width="7"/>
+                    <path d="M-52-111Q-38-50-45-15L-44-5L-49 3L-42 0Q-46 16-38 27Q-34 42-17 41Q-6 53 10 43Q28 46 36 29Q44 15 40 4L46 6L39-11L45-12Q37-23 40-88L34-134Z" fill="#fffdf5" stroke="#131412" stroke-width="4.7"/>
+                    <path d="M-52-114L35-114L38-39Q35-32 42-16L36-18Q36-14 38-5L30-17Q19-24 14-21L8-17L5-22L-8-16L-9-21Q-20-16-23-6L-26-9L-31-2L-32-10L-41 0L-39-9L-45-5L-43-19Z"/>
+                    <path d="M-40-21L-35-8L-30-30L-36-17L-39-49ZM-4-47L1-26L2-34L9-27L3-42L3-35ZM18-27L27-21L26-38L33-20L29-47Z" fill="#61625e"/>
+                    <path d="M-36-50L-31-30L-31-40L-26-15L-21-40L-20-18L-10-51L-8-30L3-38L5-29L12-53L11-32L26-45L33-29Z" fill="url(#press-dense)"/>
+                    <path d="M-42 0Q-40 20-27 22Q-16 22-15 15Q-13 30 0 31Q10 32 12 21Q20 37 34 18Q36 34 21 38L12 40Q0 48-16 39Q-33 39-36 28Z" fill="url(#press-dot)"/>
+                    <path d="M-8 12Q-22 24-11 41Q-20 43-21 29Q-20 17-8 12ZM19 13Q9 22 15 40L10 44Q3 21 19 13ZM-35 7Q-31 3-26 4L-36 11ZM28-2L34 7L34 2Z"/>
+                    <path d="M-33-20L-37 2L-31-6L-26-3L-30 0L-32 11L-39 1L-45 0L-42-8Z" fill="url(#press-dot)"/>
+                  </g>
+                </g>
+                <g class="press-click" fill="#ffcb3c" stroke="#151614" stroke-linejoin="miter" stroke-width="2.2">
+                  <path d="M187 35L161 20L168 12L190 31ZM185 44L152 44L154 34L185 40ZM188 54L166 64L161 56L187 50Z"/>
+                </g>
+                <path fill="#fffdf4" d="M476 20Q478 39 495 39Q477 42 476 58Q475 42 458 41Q473 39 476 20Z"/>
+              </svg>

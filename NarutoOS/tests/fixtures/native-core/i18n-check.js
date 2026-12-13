@@ -6,7 +6,7 @@ void (async()=>{
  try{
   await until(()=>window.naruto&&!$('lobby-current').disabled);
   const initial=await window.naruto.state(),selected=initial.selectedProfileId,profiles=JSON.stringify(initial.profiles),region=initial.preferences.region;
-  const names={'zh-CN':'设置',en:'Settings','pt-BR':'Ajustes'},titles={'zh-CN':'新建登录档案',en:'New login profile','pt-BR':'Novo perfil de login'};
+  const names={'zh-CN':'设置',en:'Settings','pt-BR':'Ajustes'},titles={'zh-CN':'新建档案',en:'New profile','pt-BR':'Novo perfil'};
   check('first visible page uses native initial language',document.documentElement.lang===initial.preferences.language&&$('settings').getAttribute('aria-label')===names[initial.preferences.language]&&!document.documentElement.classList.contains('interface-pending'));
   await window.naruto.command({type:'settings'});
   await until(()=>!$('settings-panel').hidden);
@@ -45,11 +45,14 @@ void (async()=>{
    for(const page of ['appearance','game','accounts','about']){
     document.querySelector(`[data-settings-page="${page}"]`).click();await pause(20);
     const content=document.querySelector(`[data-settings-content="${page}"]`);
-    const note=$('game-settings-note');
-    check(`${language} ${page}: game settings note visibility`,!!note.getClientRects().length===(page==='game'));
+    const note=$('game-next-heading');
+    check(`${language} ${page}: timing group visibility`,!!note.getClientRects().length===(page==='game'));
     if(page==='game'){
-     check(`${language}: single-line game settings note`,note.offsetHeight===parseFloat(getComputedStyle(note).lineHeight));
-     check(`${language}: game settings note names the mute switch`,note.textContent.includes($('mute-label').textContent));
+     const group=$('game-next-heading');
+     check(language+' no blanket restart claim and exact Flash limitation',
+      !$('game-settings-note')&&$('game-speed-detail').textContent===({'zh-CN':'仅支持 Flash 34','en':'Flash 34 only','pt-BR':'Apenas Flash 34'})[language]);
+     check(language+' game settings heading wraps without clipping',group.getBoundingClientRect().height+0.5>=parseFloat(getComputedStyle(group).lineHeight)&&group.scrollWidth<=group.clientWidth+1&&group.scrollHeight<=group.clientHeight+1);
+     check(`${language}: general group includes mute`,$('game-options-heading').closest('section').contains($('settings-mute')));
     }
     check(`${language} ${page}: no horizontal overflow`,content.scrollWidth<=content.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1);
     for(const control of content.querySelectorAll('button,select')){if(!control.getClientRects().length)continue;const r=control.getBoundingClientRect();check(`${language} ${page}: control fits ${control.id}`,r.width>0&&r.left>=0&&r.right<=innerWidth+1)}

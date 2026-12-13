@@ -1,14 +1,21 @@
-// Existing source fixtures exercise the production queue with synthetic host services.
-function loadTaskQueue() {
-  const esbuild = require('esbuild');
-  const Module = require('node:module');
-  const filename = require('node:path').resolve('src/prototype/host/task-queue.ts');
-  const bundle = esbuild.buildSync({
-    entryPoints: [filename], bundle: true, platform: 'node', format: 'cjs', write: false,
+// Load the real bundled module. Supply platform services only at the process boundary.
+function loadHostModule(name, substitutes = {}, globals = {}) {
+  const filename = require('node:path').resolve('src/prototype/host/' + name + '.ts');
+  const bundle = require('esbuild').buildSync({
+    entryPoints: [filename], bundle: true, platform: 'node', format: 'cjs', write: false, external: ['electron'],
   });
-  const loader = new Module(filename);
-  loader._compile(bundle.outputFiles[0].text, filename);
-  return loader.exports.TaskQueue;
+  const mod = { exports: {} };
+  const load = require('node:vm').compileFunction(bundle.outputFiles[0].text, ['module', 'exports', 'require', ...Object.keys(globals)]);
+  load(mod, mod.exports, id => Object.hasOwn(substitutes, id) ? substitutes[id] : require(id), ...Object.values(globals));
+  return mod.exports;
+}
+
+function loadTaskQueueModule() {
+  return loadHostModule('task-queue');
+}
+
+function loadTaskQueue() {
+  return loadTaskQueueModule().TaskQueue;
 }
 
 function attachTaskQueue(ctx, TaskQueue) {
@@ -39,4 +46,4 @@ function attachTaskQueue(ctx, TaskQueue) {
   return taskQueue;
 }
 
-module.exports = { attachTaskQueue, loadTaskQueue };
+module.exports = { loadHostModule, attachTaskQueue, loadTaskQueue, loadTaskQueueModule };

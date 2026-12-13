@@ -10,14 +10,13 @@ import { ResourceBridgeDiagnostics, type ResourceBridgeDiagnosticOptions, type R
 import { resourceDiagnosticTarget } from './resource-local-diagnostic';
 
 export type { ResourceBridgeDiagnosticEvent, ResourceBridgeDiagnosticOptions, ResourceDiagnosticTarget, ResourceOverrideSource } from './resource-bridge-diagnostics';
+import type { ResourceOverride, ResourceOverrideStatus } from './resource-override';
+export type { ResourceOverride, ResourceOverrideStatus } from './resource-override';
 import type { HudLocalAdapter } from './hud-local-adapter';
 
 export const BATTLE_PATCH_ID = 'naruto-load-manager-gc-v2';
 type BridgeState = { contents: Electron.WebContents; attached: boolean; overrides: number; contexts: Set<number>; busy: boolean; eligible: boolean;
   trackedStatus: ResourceOverrideStatus };
-export type ResourceOverride = { url: string; bytes: Buffer; contentType: string; baseSha256?: string; source?: ResourceOverrideSource;
-  hudLocal?: { cacheHit: boolean; timings: Record<string, number> } };
-export type ResourceOverrideStatus = 'pending' | 'verified' | 'mismatch';
 type ResourceBridgeOptions = { weekly?: WeeklyLocalizationResponses; patchId?: string; observeOnly?: boolean; observeTiming?: boolean; observeNinjaRequests?: boolean;
   entryBaseSha256?: string; entrySource?: ResourceOverrideSource; resourceOverrides?: ResourceOverride[]; cfgxOverrides?: CfgxResource[];
   hudOverride?: (url: string) => ResourceOverride | undefined; hudLocalAdapter?: HudLocalAdapter };

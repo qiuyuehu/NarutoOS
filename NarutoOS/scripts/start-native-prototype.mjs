@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import net from 'node:net';
+import { decodeJSON, mayStartCore, requestCore } from '../src/prototype/core-transport.cjs';
 import electron from 'electron';
 const project = path.resolve(import.meta.dirname, '..');
 const live = process.argv.includes('--live');
@@ -29,24 +29,27 @@ if (direct) env.NARUTO_C_DIRECT = '1'; else delete env.NARUTO_C_DIRECT;
 if (useInstalledData) env.NARUTO_C_DEV_REAL = '1'; else delete env.NARUTO_C_DEV_REAL;
 delete env.ELECTRON_RUN_AS_NODE;
 const socket = `/tmp/naruto-c-${process.getuid()}-${crypto.createHash('sha256').update(root).digest('hex').slice(0, 16)}.sock`;
-function request(command) {
-  return new Promise((resolve, reject) => {
-    const tokens = JSON.parse(fs.readFileSync(path.join(root, 'capabilities.json')));
-    const c = net.createConnection(socket); const timer = setTimeout(() => { c.destroy(); reject(new Error('核心连接超时')); }, 3000); let text = '';
-    c.on('connect', () => c.write(JSON.stringify({ v: 1, role: 'center', token: tokens.center, command, payload: {} }) + '\n'));
-    c.on('error', error => { clearTimeout(timer); reject(error); });
-    c.on('data', data => { text += data; if (text.includes('\n')) { clearTimeout(timer); c.end(); const result = JSON.parse(text.split('\n')[0]); result.ok ? resolve(result.value) : reject(new Error('请求失败')); } });
-  });
+const tokenFile = path.join(root, 'capabilities.json');
+async function request(command) {
+  const tokens = decodeJSON(fs.readFileSync(tokenFile));
+  return requestCore(socket, { v: 1, role: 'center', token: tokens.center, command, payload: {} });
 }
 let existing;
-try {existing=await request('snapshot');} catch {}
+try { existing = await request('snapshot'); }
+catch (error) { if (!mayStartCore(error, tokenFile, socket)) throw error; }
 if (existing && existing.fixture !== (env.NARUTO_C_FIXTURE === '1')) throw new Error('该资料正在运行另一种模式，请先正常退出当前启动器和游戏后重开');
 if (!existing) {
   spawn(path.join(project, 'dist/prototype/native/core'), [], { env, detached: true, stdio: 'ignore' }).unref();
   let ready = false;
-  for (let i = 0; i < 40; i++) { try { await request('snapshot'); ready = true; break; } catch { await new Promise(r => setTimeout(r, 100)); } }
+  for (let i = 0; i < 40; i++) {
+    try { await request('snapshot'); ready = true; break; }
+    catch (error) {
+      if (!mayStartCore(error, tokenFile, socket)) throw error;
+      await new Promise(r => setTimeout(r, 100));
+    }
+  }
   if (!ready) throw new Error('原生核心未启动，请先构建原型');
 }
 await request('center.ensure');
 console.log('已打开C架构开发版；资料目录：' + root);
-console.log(live ? `真实官网模式${direct ? '，游戏会话直连' : '，游戏会话跟随系统代理'}${useInstalledData ? '，沿用安装版账号资料。' : '，使用本地测试资料。'}` : '离线模式：两个合成账号，真实 Flash 样本，无官网访问。');
+console.log(live ? `真实官网模式，游戏会话直连，${useInstalledData ? '沿用安装版账号资料' : direct ? '使用直连专属测试资料' : '使用普通测试资料'}。` : '离线预览，使用隔离合成账号和本地 Flash 样本，无官网访问。');

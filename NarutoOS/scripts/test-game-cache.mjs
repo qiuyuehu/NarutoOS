@@ -1,3 +1,6 @@
+import { coreChildren } from './launcher-run.mjs';
+import { fixtureDirectory } from '../tests/helpers/artifacts.mjs';
+import { createProfile } from '../tests/fixtures/native-core/login-slots.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -10,7 +13,7 @@ import electron from 'electron';
 // End-to-end cache checks against real Electron 11 persistent sessions. All
 // profile data, cookies and cache entries live under one generated test root.
 const project = path.resolve(import.meta.dirname, '..');
-const root = fs.mkdtempSync(path.join(project, '.test-artifacts/native-core-game-cache-'));
+const root = fixtureDirectory('native-core-game-cache-');
 const helper = path.join(project, 'scripts/fixtures/game-cache-electron.js');
 const socket = `/tmp/naruto-c-${process.getuid()}-${crypto.createHash('sha256').update(root).digest('hex').slice(0, 16)}.sock`;
 const env = {
@@ -22,6 +25,8 @@ const env = {
   NARUTO_C_UI_CHECKS: 'cache',
   NARUTO_CACHE_USER_DATA: path.join(root, 'host'),
 };
+delete env.NARUTO_C_AUTO_PROFILES;
+env.NARUTO_C_PREFERRED_LANGUAGES='["zh-CN"]';
 delete env.ELECTRON_RUN_AS_NODE;
 
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -31,16 +36,24 @@ const check = (name, condition) => { assert(condition, name); results.push(name)
 const read = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
 const exec = promisify(execFile);
 const children = [];
+const owned = coreChildren();
 let server;
 let core;
 let hostPID;
 let centerPID;
 let coreError = '';
+const cancellation = new AbortController();
+for (const signal of ['SIGTERM','SIGINT','SIGHUP']) process.on(signal, () => {
+  process.exitCode = 1;
+  cancellation.abort(Error(signal));
+  for (const child of children) if (child !== core && child.exitCode === null && !child.signalCode) child.kill('SIGTERM');
+});
 
 async function until(fn, timeout = 25000) {
   const start = Date.now();
   let last;
   while (Date.now() - start < timeout) {
+    cancellation.signal.throwIfAborted();
     try { const value = await fn(); if (value) return value; } catch (error) { last = error; }
     await pause(100);
   }
@@ -48,13 +61,14 @@ async function until(fn, timeout = 25000) {
 }
 
 function request(command, payload = {}, options = {}) {
+  if (command !== 'snapshot') cancellation.signal.throwIfAborted();
   return new Promise((resolve, reject) => {
     let text = '';
     let token;
     try { token = read('capabilities.json')[options.role || 'center']; }
     catch (error) { reject(error); return; }
     const connection = net.createConnection(socket);
-    const timer = setTimeout(() => { connection.destroy(); reject(new Error(`IPC timeout: ${command}`)); }, 5000);
+    const timer = setTimeout(() => { connection.destroy(); reject(new Error(`IPC timeout: ${command}`)); }, options.timeout ?? 5000);
     connection.on('connect', () => connection.write(JSON.stringify({
       v: 1, role: options.role || 'center', token, command, payload,
     }) + '\n'));
@@ -64,7 +78,8 @@ function request(command, payload = {}, options = {}) {
       clearTimeout(timer);
       connection.end();
       const response = JSON.parse(text.split('\n')[0]);
-      if (!response.ok && !options.allowError) reject(new Error(`${command}: ${response.message || response.code || 'rejected'}`));
+      if (response.ok) owned.remember(core, response.value?.centerPID, response.value?.hostPID);
+      if (!response.ok && !options.allowError) reject(Object.assign(new Error(response.message), {code:response.code}));
       else resolve(options.allowError ? response : response.value);
     });
     connection.on('error', error => { clearTimeout(timer); reject(error); });
@@ -72,6 +87,7 @@ function request(command, payload = {}, options = {}) {
 }
 
 async function runElectron(mode, userData = env.NARUTO_CACHE_USER_DATA) {
+  cancellation.signal.throwIfAborted();
   const child = spawn(electron, [helper, mode], {
     env: { ...env, NARUTO_CACHE_USER_DATA: userData, NARUTO_CACHE_FIXTURE_URL: `http://127.0.0.1:${server.address().port}/` },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -148,19 +164,24 @@ try {
     check(`${id} fixture persisted its login cookie and site storage`, seeded.records[id].cookie.includes(`fixture_login=${id}`) && seeded.records[id].localStorage === `naruto-cache-${id}`);
   }
 
+  cancellation.signal.throwIfAborted();
   core = spawn(path.join(project, 'dist/prototype/native/core'), [], { env, stdio: ['ignore', 'ignore', 'pipe'] });
   children.push(core);
   core.stderr.on('data', chunk => { coreError += chunk; });
   await until(() => fs.existsSync(path.join(root, 'capabilities.json')));
   const initialSnapshot = await request('snapshot');
-  const extraProfile = await request('catalog.create', {
+  const extraProfile = await createProfile(request, {
     requestId: crypto.randomUUID(), revision: initialSnapshot.revision, region: 'br', name: '隔离缓存档案', serverNote: '',
   });
-  check('second same-region profile is registered in the isolated catalog', extraProfile.id === 'br-2');
+  const afterCreation = await request('snapshot');
+  check('pre-existing br-2 is reserved for identity confirmation before any game host starts',
+    afterCreation.hostPID === 0 && afterCreation.profiles.find(p => p.id === 'br-2')?.identityNeedsConfirmation);
+  check('the new profile gets an unused slot', extraProfile.id === 'br-3');
   await request('center.ensure');
   await until(() => {
     if (!fs.existsSync(path.join(root, 'center-view.json'))) return false;
     centerPID = read('center-view.json').pid;
+    owned.remember(core, centerPID);
     return centerPID > 0;
   });
   const initialBr = await until(async () => {
@@ -180,12 +201,12 @@ try {
   check('Core reports per-slot and per-region cache sizes', initialBr.item.bytes >= 48 * 1024 && initialBr2.item.bytes >= 48 * 1024 && initialCn.item.bytes >= 32 * 1024);
 
   const uiResult = await until(() => fs.existsSync(path.join(root, 'ui-check.json')) ? read('ui-check.json') : null, 30000);
-  check('native toolbar click reaches the WK cache panel, which can cancel and confirm a clear', uiResult.ok === true && uiResult.nativeToolbarClick === true && uiResult.before !== '0.0 MiB' && uiResult.after === '0.0 MiB');
+  check('native settings and sidebar clicks reach the WK cache panel, which can cancel and confirm a clear', uiResult.ok === true && uiResult.nativeSettingsCacheClick === true && uiResult.before.endsWith(' MiB') && uiResult.before !== '0.0 MiB' && uiResult.after === '无缓存');
   const afterUIClear = await request('cache.query', {});
   const uiClearedBr = await queryUntil('br-1', 'ready');
   const uiRetainedBr2 = await queryUntil('br-2', 'ready');
   const uiRetainedCn = await queryUntil('cn-1', 'ready');
-  check('WK clear updates only its target in the Core snapshot', uiClearedBr.item.bytes === 0 && uiRetainedBr2.item.bytes >= 48 * 1024 && uiRetainedCn.item.bytes >= 32 * 1024 && afterUIClear.profiles.length === 3);
+  check('WK clear updates only its target in the Core snapshot', uiClearedBr.item.bytes === 0 && uiRetainedBr2.item.bytes >= 48 * 1024 && uiRetainedCn.item.bytes >= 32 * 1024 && afterUIClear.profiles.length === 4);
   assert.deepEqual(uiClearedBr.snapshot.preferences, initialBr.snapshot.preferences);
   check('WK cache management preserves launcher preferences', true);
   const legacyAfterClear = await runElectron('inspect', legacyData);
@@ -227,7 +248,7 @@ try {
   check('Core refuses to clear a profile with an active login task', busyClear.ok === false);
 
   const invalid = await request('cache.clear', { id: 'xx-1' }, { allowError: true });
-  check('unknown profile cache clear is rejected without changing registered profiles', invalid.ok === false && (await request('snapshot')).profiles.length === 3);
+  check('unknown profile cache clear is rejected without changing registered profiles', invalid.ok === false && (await request('snapshot')).profiles.length === 4);
 
   // The other profile is free, so it can be cleared while the BR login remains
   // active. The busy profile's previously measured size remains available.
@@ -343,6 +364,7 @@ try {
   const retriedCn = await queryUntil('cn-1', 'ready');
   check('query can be retried successfully after a host failure', retriedBr.item.bytes === 0 && retriedBr2.item.bytes === 0 && retriedCn.item.bytes === 0 && retry.profiles.some(profile => profile.id === 'cn-1'));
 
+  cancellation.signal.throwIfAborted();
   fs.writeFileSync(path.join(root, 'results.json'), JSON.stringify({ ok: true, results, root }, null, 2));
   console.log('游戏缓存验证资料：' + root);
 } catch (error) {
@@ -354,19 +376,22 @@ try {
   for (const marker of ['fixture-cache-delay', 'fixture-cache-fail-next']) {
     try { fs.unlinkSync(path.join(root, marker)); } catch {}
   }
-  for (const child of children) if (alive(child.pid)) child.kill('SIGTERM');
-  if (centerPID && alive(centerPID)) {
-    // center.ensure spawned this fixture center inside the isolated test root.
-    try { process.kill(centerPID, 'SIGTERM'); } catch {}
+  if (core && core.exitCode === null && !core.signalCode && process.exitCode) {
+    try {
+      const snapshot = await request('snapshot', {}, {timeout:750});
+      centerPID = snapshot.centerPID || centerPID;
+      hostPID = snapshot.hostPID || hostPID;
+    } catch {}
   }
-  if (hostPID && alive(hostPID)) {
-    // Every host PID here was launched by the isolated Core process above.
-    try { process.kill(hostPID, 'SIGTERM'); } catch {}
-  }
+  for (const child of children) if (child !== core && alive(child.pid)) child.kill('SIGTERM');
+  owned.remember(core, centerPID, hostPID);
+  owned.stop();
   if (core && alive(core.pid)) {
     try { process.kill(core.pid, 'SIGTERM'); } catch {}
   }
   for (const child of children) if (alive(child.pid)) {
-    try { await until(() => !alive(child.pid), 5000); } catch { child.kill('SIGKILL'); }
+    const deadline = Date.now() + 5000;
+    while (alive(child.pid) && Date.now() < deadline) await pause(100);
+    if (alive(child.pid)) child.kill('SIGKILL');
   }
 }

@@ -1,3 +1,5 @@
+import { fixtureDirectory } from '../tests/helpers/artifacts.mjs';
+import { createProfile } from '../tests/fixtures/native-core/login-slots.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
@@ -8,8 +10,10 @@ import { promisify } from 'node:util';
 import electron from 'electron';
 const exec = promisify(execFile);
 const project=path.resolve(import.meta.dirname,'..');
-const root=fs.mkdtempSync(path.join(project,'.test-artifacts/native-core-check-'));
+const root=fixtureDirectory('native-core-check-');
 const env={...process.env,NARUTO_C_ROOT:root,NARUTO_C_PROJECT:project,NARUTO_C_ELECTRON:electron,NARUTO_C_FIXTURE:'1',NARUTO_C_UI_CHECKS:process.argv.includes('--maintenance-only')?'0':'1'};delete env.ELECTRON_RUN_AS_NODE;
+delete env.NARUTO_C_AUTO_PROFILES;
+env.NARUTO_C_PREFERRED_LANGUAGES='["zh-CN"]';
 const loginTabs=process.argv.includes('--login-tabs');
 let loginServer;const arrivals=[];
 if(loginTabs){
@@ -30,7 +34,7 @@ async function until(fn,timeout=25000){const start=Date.now();let last;while(Dat
 function request(command,payload={},options={}){
  return new Promise((resolve,reject)=>{let text='';const token=read('capabilities.json')[options.role||'center'];const s=net.createConnection(socket);const timer=setTimeout(()=>{s.destroy();reject(new Error('IPC timeout'))},3500);
  s.on('connect',()=>{s.write(JSON.stringify({v:options.v||1,role:options.role||'center',token:options.bad?'invalid':token,command,payload})+'\n');if(options.drop){s.end();clearTimeout(timer);resolve(null)}});
- s.on('data',d=>{text+=d;if(text.includes('\n')){clearTimeout(timer);s.end();const r=JSON.parse(text.split('\n')[0]);if(!r.ok&&!options.allowError)reject(Error('Request rejected '+command));else resolve(options.allowError?r:r.value)}});s.on('error',e=>{clearTimeout(timer);reject(e)})
+ s.on('data',d=>{text+=d;if(text.includes('\n')){clearTimeout(timer);s.end();const r=JSON.parse(text.split('\n')[0]);if(!r.ok&&!options.allowError)reject(Object.assign(Error('Request rejected '+command+' '+r.code),{code:r.code}));else resolve(options.allowError?r:r.value)}});s.on('error',e=>{clearTimeout(timer);reject(e)})
  })
 }
 const children=[];
@@ -40,6 +44,7 @@ async function sample(label){const s=await request('snapshot');const proc=await 
  const values=[];for(const l of lines){const [pid,ppid,rss,cpu]=l.trim().split(/\s+/);let footprintMiB=null;try{const out=await exec('vmmap',['-summary',pid],{maxBuffer:5e6});const m=out.stdout.match(/Physical footprint:\s+([\d.]+)([KMG])/);if(m)footprintMiB=Number(m[1])*({K:1/1024,M:1,G:1024}[m[2]])}catch{}values.push({pid:+pid,ppid:+ppid,rssKiB:+rss,cpuPercent:+cpu,footprintMiB,role:+pid===s.corePID?'core':+pid===s.centerPID?'center':+pid===s.hostPID?'host':l.includes('--type=gpu-process')?'GPU':l.includes('--type=ppapi')?'PPAPI':l.includes('--type=renderer')?'Renderer':'Utility'})}
  try {const aggregate=await exec('/usr/bin/footprint',[...values.map(v=>String(v.pid)),'--noCategories','--json',path.join(root,label+'-footprint.json')],{maxBuffer:5e6});fs.writeFileSync(path.join(root,label+'-footprint.txt'),aggregate.stdout);}catch(error){fs.writeFileSync(path.join(root,label+'-footprint-unavailable.txt'),String(error.message));}
  const file=path.join(root,'measurements.json');const records=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):[];records.push({label,values});fs.writeFileSync(file,JSON.stringify(records,null,2));return values}
+const receiptsOnly=process.argv.includes('--task-receipts');
 const reconcileOnly=process.argv.includes('--reconcile-only');
 const maintenanceOnly=process.argv.includes('--maintenance-only');
 const uiOnly=process.argv.includes('--ui-only');
@@ -59,6 +64,10 @@ if(historyOnly){
  const serialized=JSON.stringify(historyManagement(legacyHistory));legacyBytes=Buffer.byteLength(serialized);fs.writeFileSync(path.join(root,'management.json'),serialized);
 }
 
+if(receiptsOnly){
+ env.NARUTO_C_ELECTRON=process.execPath;
+ fs.writeFileSync(path.join(root,'management.json'),JSON.stringify({...historyManagement([]),hostPID:process.pid,hostInstance:'synthetic-owner'}));
+}
 if(reconcileOnly)fs.writeFileSync(path.join(root,'management.json'),JSON.stringify({version:1,revision:1,profiles:[{id:'br-1',region:'br',slot:1,generation:1,name:'合成巴西账号'},{id:'cn-1',region:'cn',slot:1,generation:1,name:'合成国服账号'}],preferences:{},batches:[{id:crypto.randomUUID(),items:[{operationId:crypto.randomUUID(),profileId:'br-1',generation:1,status:'failed',accepted:true}]}],hostPID:0}));
 try{
  let blockedBatches;
@@ -78,7 +87,20 @@ try{
   check('partial receipt writes leave management unchanged byte for byte',fs.readFileSync(managementFile).equals(management));
   fs.renameSync(blockedPath,path.join(root,'blocked-receipt-fixture'));
  }
- const firstCore=start('core');corePID=firstCore.pid;await until(()=>request('snapshot'));
+ let currentCore=start('core');corePID=currentCore.pid;await until(()=>request('snapshot'));
+ async function restart({expectFailure=false}={}){
+  if(currentCore.exitCode===null && !currentCore.signalCode){
+   currentCore.kill('SIGTERM');await until(()=>currentCore.signalCode||currentCore.exitCode!==null);
+  }
+  currentCore=start('core');corePID=currentCore.pid;
+  if(expectFailure){
+   let error='';currentCore.stderr.on('data',chunk=>{error+=chunk});
+   await until(()=>currentCore.exitCode!==null || currentCore.signalCode);
+   assert.equal(currentCore.exitCode,1);
+   return error.trim();
+  }
+  await until(async()=>(await request('snapshot')).corePID===corePID);
+ }
  check('core has native management authority and isolated synthetic profiles',(await request('snapshot')).profiles.length===2);
  check('wrong capability is rejected',(await request('snapshot',{}, {bad:true,allowError:true})).ok===false);
  check('wrong protocol major is rejected',(await request('snapshot',{}, {v:2,allowError:true})).ok===false);
@@ -92,12 +114,23 @@ try{
   }
   check('archive retry writes both original receipts and replays the original operation IDs',read('management.json').batches.length===0);
   check('replaying either recovered receipt does not start Host',(await request('snapshot')).hostPID===0);
+ }else if(process.argv.includes('--import-recovery')){
+  const {exerciseImportRecovery}=await import('../tests/fixtures/native-core/import-recovery.mjs');
+  await exerciseImportRecovery({root,request,check,restart});
+ }else if(process.argv.includes('--slots')){
+  const {exerciseSlots}=await import('../tests/fixtures/native-core/login-slots.mjs');
+  try {
+   await exerciseSlots({root,project,request,check,until,restart});
+  } finally {hostPID=(await request('snapshot')).hostPID}
+ }else if(receiptsOnly){
+  const {exerciseReceipts}=await import('../tests/fixtures/native-core/task-receipts.mjs');
+  await exerciseReceipts({root,request,check,restart});
  }else if(loginTabs){
   const center=start('center');second=center.pid;
   await until(()=>arrivals.length===1);
   let state=await request('snapshot');hostPID=state.hostPID;
   check('one unobscured launch click creates exactly one batch',state.batches.length===1 && state.batches[0].items.length===1);
-  await request('catalog.create',{requestId:crypto.randomUUID(),revision:state.revision,region:'br',name:'合成登录乙',serverNote:''});
+  await createProfile(request,{requestId:crypto.randomUUID(),revision:state.revision,region:'br',name:'合成登录乙',serverNote:''});
   await request('batch.start',{requestId:crypto.randomUUID(),profileIds:['br-2']});await until(()=>arrivals.length===2);
   for(const id of ['br-1','br-2','br-1']){
    fs.writeFileSync(path.join(root,'fixture-focus'),id);
@@ -113,6 +146,17 @@ try{
   fs.writeFileSync(path.join(root,'fixture-stop'),'');await until(()=>!alive(hostPID));
  }else if(reconcileOnly){
   const item=(await request('snapshot')).batches[0].items[0];check('orphan failed receipts are terminal even when saved hostPID is zero',item.status==='interrupted'&&item.accepted===false);
+ }else if(process.argv.includes('--edit-guard')){
+  second=start('center',{NARUTO_C_UI_CHECKS:'guard'}).pid;
+  const guard=await until(()=>read('ui-check.json'),35000);
+  hostPID=(await request('snapshot')).hostPID;
+  check('editor and settings survive takeover until released: '+(guard.error||'ok'),guard.ok&&alive(second)&&read('center-view.json').settingsOpen);
+  const receipt=await request('batch.get',{id:guard.id});
+  check('real takeover has auto-close enabled',receipt.found&&receipt.batch.autoClose&&receipt.batch.items.every(item=>item.accepted&&item.status==='ready'));
+  await until(()=>!alive(second));
+  check('fixture exits after settings close and leaves the host running',alive(hostPID));
+  fs.writeFileSync(path.join(root,'fixture-stop'),'');
+  await until(()=>!alive(hostPID));
  }else if(uiOnly){
  const center=start('center');second=center.pid;await until(()=>read('ui-check.json').ok!==undefined,20000);
  check('WK baseline UI draws and operates',read('ui-check.json').ok===true);
@@ -161,7 +205,14 @@ try{
  await until(()=>read('center-view.json').pid===second&&Object.values(read('center-view.json').rows).every(v=>v.includes('ready')));
  check('reopened native center renders both existing ready accounts',alive(second));
  if(!maintenanceOnly){
- await until(()=>read('ui-check.json').ok===true,20000);check('WK center reuses artwork/settings and supports two cross-region UI batches',true);
+ const ui=await until(()=>read('ui-check.json'),20000);
+ check('WK center completes two visible-region launches: '+(ui.error||'ok'),ui.ok===true);
+ assert.notEqual(ui.firstBatch,ui.secondBatch);
+ for(const [id,profile] of [[ui.firstBatch,'br-1'],[ui.secondBatch,'cn-1']]){
+  const receipt=await request('batch.get',{id});
+  assert.deepEqual(receipt.batch.profileIds,[profile]);
+  check('WK launcher submitted only '+profile+' with auto-close off',receipt.batch.id===id&&receipt.batch.autoClose===false);
+ }
  check('WK center draws the original dots and radial lines',read('ui-check.json').background===true);
  check('launcher has no tooltip or decorative status copy',read('ui-check.json').quiet===true);
  check('native launcher drag region is installed',read('center-view.json').dragAreaInstalled===true);
@@ -179,7 +230,7 @@ try{
  check('the centre is revealed by the settings snapshot itself, never by an earlier callback',wakeShows.length===1&&wakeShows[0].includes(' reveal '));
 
  if (!process.env.NARUTO_C_SKIP_MEASURE) await sample('two-accounts-center-reopened');
- const fresh=async(command,payload={})=>{const state=await request('snapshot');return request(command,{requestId:crypto.randomUUID(),revision:state.revision,...payload})};
+ const fresh=async(command,payload={})=>{const state=await request('snapshot');const body={requestId:crypto.randomUUID(),revision:state.revision,...payload};return command==='catalog.create'?createProfile(request,body):request(command,body)};
  const overview=await request('snapshot');
  check('core projects running account count and busy deletion state',overview.runningAccountCount===2&&overview.profiles.every(p=>p.deleteBlockedReason));
  check('core supplies complete C preferences and catalog availability',overview.preferences.theme==='system'&&typeof overview.preferences.autoClose==='boolean'&&overview.canCreateProfile===true);
@@ -228,8 +279,11 @@ try{
  const newerImport={...importPayload,requestId:crypto.randomUUID(),revision:(await request('snapshot')).revision,credentials:[{...importPayload.credentials[0],password:'synthetic-import-newer',updatedAt:'2026-11-06T00:00:00.900Z'}]};await request('catalog.importLocal',newerImport);
  const credential=(await request('credentials.metadata')).records.find(r=>r.username==='synthetic-import-user');check('local import compares fractional timestamps as dates',(await request('credentials.reveal',{id:credential.id})).password==='synthetic-import-newer');await request('credentials.remove',{id:credential.id});
  await fresh('catalog.delete',{id:'br-8'});await until(async()=>!(await request('snapshot')).profiles.some(p=>p.id==='br-8'));
- const before=await request('snapshot');const requestId=before.batches[0].id;
- await request('batch.start',{requestId,profileIds:before.batches[0].profileIds});
+ const before=await request('snapshot');
+ const initialBatch=before.batches.find(b=>b.profileIds.join(',')==='br-1,cn-1'&&b.items.every(i=>i.accepted&&i.status==='ready'));
+ assert(initialBatch,'original cross-region launch must still own both pages');
+ const requestId=initialBatch.id;
+ await request('batch.start',{requestId,profileIds:initialBatch.profileIds});
  check('same request ID returns original batch',(await request('snapshot')).batches.length===before.batches.length);
  const droppedId=crypto.randomUUID();await request('batch.start',{requestId:droppedId,profileIds:['br-1']},{drop:true});await sleep(500);await request('batch.start',{requestId:droppedId,profileIds:['br-1']});await sleep(1200);
  check('lost ACK replay retains one operation and does not duplicate Flash tabs',(await request('snapshot')).batches.filter(b=>b.id===droppedId).length===1&&Object.keys(read('fixture-status.json').ticks).length===2);
@@ -242,10 +296,14 @@ try{
  check('partial batch refusal remains explicit while accepted games continue',alive(hostPID));
 
  const credentialOperation=(await request('snapshot')).batches.flatMap(b=>b.items).find(i=>i.profileId==='br-1'&&i.accepted&&i.status==='ready').operationId;
+ const {exercisePasswordConflicts}=await import('../tests/fixtures/native-core/password-conflicts.mjs');
+ await exercisePasswordConflicts(request,check,credentialOperation,initialBatch.items.find(i=>i.profileId==='cn-1').operationId);
  for(const origin of ['https://passport.narutowebgame.com','https://s776-narutopt.oasgames.com','https://naruto-pt-s776.oasgames.com']){const result=await request('credentials.needsSave',{operationId:credentialOperation,origin,username:'synthetic-policy',password:'synthetic-policy'},{role:'host'});check('core credential policy accepts '+new URL(origin).hostname,result.needed===true);}
 
  for(const origin of ['https://passport.narutowebgame.com','https://s776-narutopt.oasgames.com']){
-  const saved=await request('credentials.stageSave',{operationId:credentialOperation,origin,username:'synthetic-policy-save',password:'synthetic-policy-save'},{role:'host'});
+  const proposal={operationId:credentialOperation,origin,username:'synthetic-policy-save',password:'synthetic-policy-save'};
+  const {expected}=await request('credentials.needsSave',proposal,{role:'host'});
+  const saved=await request('credentials.stageSave',{...proposal,expected},{role:'host'});
   const record=(await request('credentials.metadata')).records.find(r=>r.origin===origin&&r.username==='synthetic-policy-save');
   await request('credentials.edit',{id:record.id,origin,expectedVersion:record.version,username:'synthetic-policy-edit',password:'synthetic-policy-edit'});
   check('accepted credential origin can be saved and edited end to end: '+new URL(origin).hostname,saved.status==='saved'&&(await request('credentials.reveal',{id:record.id})).password==='synthetic-policy-edit');
@@ -261,21 +319,30 @@ try{
  await until(async()=>(await request('snapshot')).centerPID===second);
  check('live center re-registers after core restart',true);
  check('reconciled tasks preserve existing accounts',Object.keys(read('fixture-status.json').ticks).length===2);
- await request('batch.start',{requestId,profileIds:before.batches[0].profileIds});
+ await request('batch.start',{requestId,profileIds:initialBatch.profileIds});
  check('durable request receipts survive core restart',(await request('snapshot')).batches.filter(b=>b.id===requestId).length===1);
  fs.writeFileSync(path.join(root,'fixture-fail-session-write'),'');
  fs.writeFileSync(path.join(root,'fixture-session-cookie'),'');
  await until(()=>read('fixture-status.json').sessionMarkers['br-1']==='synthetic-exit-retry');
  fs.writeFileSync(path.join(root,'fixture-stop'),'');await until(()=>read('fixture-status.json').exitState==='save-failed'&&read('fixture-status.json').toolbar.retryExitVisible);
  check('failed session save keeps a quiescent host without notifying exit',alive(hostPID)&&(await request('snapshot')).hostPID===hostPID);
- const waitingBatch=crypto.randomUUID();await request('batch.start',{requestId:waitingBatch,profileIds:['br-1']});await sleep(900);
- check('save-failed host does not take over newly submitted work',(await request('batch.get',{id:waitingBatch})).batch.items.every(i=>i.status==='pending'&&!i.accepted));
+ await until(async()=>(await request('snapshot')).hostStopping===true);
+ const waitingBatch=crypto.randomUUID();
+ const refusal=await request('batch.start',{requestId:waitingBatch,profileIds:['br-1']},{allowError:true});
+ check('save failure refuses new work without creating a batch',refusal.code==='error.hostStopping'&&!(await request('batch.get',{id:waitingBatch})).found);
+ await sleep(12500);
+ const protectedHost=await request('snapshot');
+ check('failed save survives the registered watchdog threshold',protectedHost.hostPID===hostPID&&protectedHost.hostStopping&&read('fixture-status.json').exitState==='save-failed');
  fs.unlinkSync(path.join(root,'fixture-fail-session-write'));fs.writeFileSync(path.join(root,'fixture-stop'),'');await until(()=>!alive(hostPID),20000);
  check('host retries session saving and exits after storage recovers',true);
- const afterExit=await request('snapshot');check('normal host exit clears instance and marks receipts interrupted',afterExit.hostPID===0&&afterExit.hostInstance==='');
+ const afterExit=await request('snapshot');
+ const finalItems=(await request('batch.get',{id:requestId})).batch.items;
+ assert.deepEqual(finalItems.map(i=>i.operationId),initialBatch.items.map(i=>i.operationId));
+ check('normal host exit clears protection with a terminal receipt for every accepted item',
+  afterExit.hostPID===0&&afterExit.hostInstance===''&&!afterExit.hostStopping&&finalItems.every(i=>['closed','cancelled','interrupted'].includes(i.status)));
  if(fs.existsSync(path.join(root,'fixture-stop')))fs.unlinkSync(path.join(root,'fixture-stop'));
  const hostReceipt=read('host-receipts.json');hostReceipt.window={bounds:{x:100,y:100,width:1030,height:720},maximized:false,fullscreen:false};fs.writeFileSync(path.join(root,'host-receipts.json'),JSON.stringify(hostReceipt));
- const restartBatch=crypto.randomUUID();await request('batch.start',{requestId:restartBatch,profileIds:['br-1']});
+ const restartBatch=waitingBatch;await request('batch.start',{requestId:restartBatch,profileIds:['br-1']});
  await until(()=>{const f=read('fixture-status.json');return f.pid!==hostPID&&f.tasks.some(t=>t.status==='ready')});hostPID=read('fixture-status.json').pid;
  check('same core starts a fresh host after normal shutdown',alive(hostPID));
  check('restarted host reads the session cookie saved by exit retry',read('fixture-status.json').sessionMarkers['br-1']==='synthetic-exit-retry');

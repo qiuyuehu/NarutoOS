@@ -17,6 +17,12 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  let root=ProcessInfo.processInfo.environment["NARUTO_C_ROOT"]!
  let token=ProcessInfo.processInfo.environment["NARUTO_C_TOKEN"]!
  let project=ProcessInfo.processInfo.environment["NARUTO_C_PROJECT"]!
+ var matrixMode: String?
+ var matrixFixture:Bool {matrixMode != nil}
+ var behind:Bool {matrixMode?.hasPrefix("behind") == true}
+ var activationRequests=0
+ var matrixStarted=false
+ var matrixSize:NSSize?
  var window:NSWindow!;var web:WKWebView!;var page:URL!;var fading=false
  func fadeAndTerminate(){
   guard !fading else{return};fading=true
@@ -43,6 +49,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   })
  }
  func showWindow(_ cause:String="userRevealed"){
+  if matrixFixture {return}
   hideGeneration += 1
   hidden=false;hiddenIdle=0;userRevealed=true;fading=false
   if let activity=activity {ProcessInfo.processInfo.endActivity(activity);self.activity=nil}
@@ -52,7 +59,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
  }
  var revision=0;var ownBatch:String?;var timer:Timer?;var refreshing=false;var autoSubmitted=false
- var dirty=false;var managementOpen=false;var pendingWrites=0;var failures=0
+ var dirty=false;var managementOpen=false;var pendingWrites=0;var failures=0;var reportedError:String?
  var hidden=false;var hostPid=0;var hiddenIdle=0;var activity:NSObjectProtocol?
  // The centre is revealed from SIGUSR1 only after a post-signal snapshot has been
  // applied to the page, so a settings intent never flashes the launcher first.
@@ -73,12 +80,12 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   else { try? data.write(to:URL(fileURLWithPath:file)) }
  }
  func applicationDidFinishLaunching(_ notification:Notification){
-  do{lock=try roleLock(root,"center")}catch{logCenter("terminate","role-lock-failed");_ = try? rpc(root,"center",token,"center.ensure");NSApp.terminate(nil);return}
+  do{lock=try roleLock(root,"center")}catch{if matrixFixture {exit(1)};logCenter("terminate","role-lock-failed");_ = try? rpc(root,"center",token,"center.ensure");NSApp.terminate(nil);return}
   let initialState=try? rpc(root,"center",token,"center.open",["pid":getpid()])
+  if matrixFixture && initialState == nil {exit(1)}
   if let preferences=initialState?["preferences"] as? [String:Any] {interfaceLanguage=normalizedLanguage(preferences["language"])} else {interfaceLanguage=startupLanguage()}
   signal(SIGUSR1,SIG_IGN);source=DispatchSource.makeSignalSource(signal:SIGUSR1,queue:.main);source?.setEventHandler{[weak self] in self?.pendingReveal=true;self?.revealRequestedAt=Date();self?.refresh()};source?.resume()
-  let smallCheck=ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"]=="1" && ["launcher","i18n"].contains(ProcessInfo.processInfo.environment["NARUTO_C_UI_CHECKS"] ?? "") && ProcessInfo.processInfo.environment["NARUTO_C_LAUNCHER_SMALL"]=="1"
-  window=NSWindow(contentRect:CenterWindowLayout.initialContentRect(small:smallCheck),styleMask:[.titled,.closable,.miniaturizable,.fullSizeContentView],backing:.buffered,defer:false)
+  window=NSWindow(contentRect:CenterWindowLayout.initialContentRect(),styleMask:[.titled,.closable,.miniaturizable,.fullSizeContentView],backing:.buffered,defer:false)
   updateMenu()
   window.title="Naruto OS";window.titleVisibility = .hidden;window.titlebarAppearsTransparent=true;window.isMovableByWindowBackground=false;window.center();window.delegate=self;window.collectionBehavior=[.fullScreenNone]
   let config=WKWebViewConfiguration();config.websiteDataStore = .nonPersistent();config.userContentController.add(self,name:"narutoCore")
@@ -89,19 +96,26 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   let content=NSView(frame:web.frame)
   window.contentView=content;content.addSubview(web)
   let dragStart: CGFloat = 85
-  // Match the launcher's two 30-point tools, 5-point gap and 10-point right padding.
-  let toolsInset: CGFloat = 30 + 5 + 30 + 10
+  // Leave the cover tools and the widest localized Done bubble clear of the drag overlay.
+  let toolsInset: CGFloat = 190
   let drag=CenterDragArea(frame:NSRect(x:dragStart,y:content.bounds.height-42,
                                     width:max(0,content.bounds.width-dragStart-toolsInset),height:42))
   drag.autoresizingMask=[.width,.minYMargin];content.addSubview(drag)
   page=URL(fileURLWithPath:project+"/dist/prototype/launcher/index.html").standardizedFileURL
   web.loadFileURL(page,allowingReadAccessTo:page.deletingLastPathComponent())
   if let data=try? Data(contentsOf:URL(fileURLWithPath:root+"/center-window.json")),let value=(try? JSONSerialization.jsonObject(with:data)) as? [String:Double],let x=value["x"],let y=value["y"],x.isFinite,y.isFinite{window.setFrameOrigin(NSPoint(x:x,y:y));fitWindow()}
-  window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
+  if matrixMode == "hidden" {window.contentView?.layoutSubtreeIfNeeded()}
+  else if behind {
+   window.ignoresMouseEvents=true
+   window.collectionBehavior.insert(.ignoresCycle)
+   window.orderBack(nil)
+   if !window.isVisible {window.order(.below,relativeTo:0)}
+   guard window.isVisible && !window.isKeyWindow && !NSApp.isActive else {exit(1)}
+  } else {activationRequests+=1;window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)}
   NotificationCenter.default.addObserver(self,selector:#selector(fitWindow),name:NSApplication.didChangeScreenParametersNotification,object:nil)
   alignTrafficLights();
   refresh();timer=Timer.scheduledTimer(withTimeInterval:0.6,repeats:true){[weak self] _ in self?.refresh()}
-  updates.bootstrap(self)
+  if !matrixFixture {updates.bootstrap(self)}
  }
  func updateMenu(){
   if Bundle.main.bundleIdentifier=="cn.youye.naruto-os" || (ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"]=="1" && ProcessInfo.processInfo.environment["NARUTO_C_UI_CHECKS"]=="i18n") {
@@ -117,14 +131,14 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   }
  }
  @objc func fitWindow(){
-  if let window=window{CenterWindowLayout.fitWindow(window)}
+  if let window=window{CenterWindowLayout.fitWindow(window,fixtureSize:matrixSize)}
  }
  func windowDidChangeScreen(_ notification:Notification){fitWindow();alignTrafficLights()}
  func windowDidResize(_ notification:Notification){alignTrafficLights()}
  func windowDidMove(_ notification:Notification){
   try? atomic(["x":window.frame.minX,"y":window.frame.minY],root+"/center-window.json")
  }
- func windowDidBecomeKey(_ notification:Notification){alignTrafficLights()}
+ func windowDidBecomeKey(_ notification:Notification){if behind {exit(1)};alignTrafficLights()}
  func windowDidUpdate(_ notification:Notification){alignTrafficLights()}
  func alignTrafficLights(){
   if let window=window{CenterWindowLayout.alignTrafficLights(in:window)}
@@ -133,16 +147,26 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   guard message.frameInfo.isMainFrame,message.frameInfo.request.url?.standardizedFileURL==page,let body=message.body as? [String:Any],let command=body["command"] as? String else{return}
   let payload=body["payload"] as? [String:Any] ?? [:]
   if command=="ui.state"{dirty=payload["dirty"] as? Bool ?? false;managementOpen=payload["settingsOpen"] as? Bool ?? false;return}
+  if matrixFixture && (["about.open","update.check","batch.start"].contains(command) || (command.hasPrefix("credentials.") && command != "credentials.metadata")) {exit(1)}
   if command=="about.open"{guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return};NSWorkspace.shared.open(URL(string:"https://github.com/qiuyuehu/NarutoOS")!);reply(id,["ok":true,"value":[:]]);return}
   if command=="update.check"{guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return};reply(id,["ok":true,"value":[:]]);DispatchQueue.main.async{self.updates.manualCheck()};return}
   let allowed=["snapshot","preferences.patch","catalog.create","catalog.update","catalog.select","catalog.delete","batch.start","batch.get","cache.query","cache.clear","credentials.metadata","credentials.reveal","credentials.addManual","credentials.edit","credentials.remove"]
   guard allowed.contains(command),let id=body["id"] as? String,UUID(uuidString:id) != nil else{return}
-  if command=="batch.start"{ownBatch=payload["requestId"] as? String;userRevealed=false}
+  if command=="batch.start" {
+   // A previous launch may still be fading out. A new refusal must stay visible.
+   if fading && !hidden {hideGeneration+=1;fading=false;window.alphaValue=1}
+   ownBatch=payload["requestId"] as? String;userRevealed=false
+  }
   pendingWrites+=1
   work.async {
    var reply:[String:Any]
-   do{let result=try rpc(self.root,"center",self.token,command,payload);reply=["ok":true,"value":result]}catch{let message:String;if case ProtoError.failure(let detail)=error{message=detail}else{message=msg("ui.operation_incomplete_refresh_and_retry")};reply=["ok":false,"message":localized(message),"messageRef":message,"code":messageCode(message)]}
-   DispatchQueue.main.async{self.pendingWrites-=1;self.reply(id,reply);self.refresh()}
+   do{let result=try rpc(self.root,"center",self.token,command,payload);reply=["ok":true,"value":result]}catch{if self.matrixFixture {exit(1)};let message:String;if case ProtoError.failure(let detail)=error{message=detail}else{message=msg("ui.operation_incomplete_refresh_and_retry")};reply=["ok":false,"message":localized(message),"messageRef":message,"code":messageCode(message)]}
+   DispatchQueue.main.async{
+    self.pendingWrites-=1;self.reply(id,reply)
+    // A bounded snapshot may trigger a historical receipt lookup. Avoid a
+    // feedback loop by leaving further read-only checks to the existing timer.
+    if command != "batch.get" {self.refresh()}
+   }
   }
  }
  func reply(_ id:String,_ object:[String:Any]){
@@ -151,15 +175,27 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  }
  func refresh(){
   if refreshing{return};refreshing=true
+  let batchID=ownBatch
   work.async{
-   var payload:[String:Any]=["pid":getpid()];if let batch=self.ownBatch{payload["batchId"]=batch}
+   var payload:[String:Any]=["pid":getpid()];if let batch=batchID{payload["batchId"]=batch}
    let started=Date()
-   let state=try? rpc(self.root,"center",self.token,"center.open",payload)
+   let reply=Result {try rpc(self.root,"center",self.token,"center.open",payload)}
    DispatchQueue.main.async{
     self.refreshing=false
-    guard let state=state else{
-     self.failures+=1
+    guard case .success(let state)=reply else{
+     if self.matrixFixture {exit(1)}
+     guard case .failure(ProtoError.failure(let detail))=reply else{return}
      if self.pendingReveal{self.pendingReveal=false;self.revealRequestedAt=nil;self.showWindow()}
+     if messageCode(detail) != "error.coreDisconnected" {
+      self.failures=0
+      if self.reportedError != detail && self.window.attachedSheet == nil {
+       self.reportedError=detail
+       let alert=NSAlert();alert.messageText=localized(detail)
+       alert.beginSheetModal(for:self.window,completionHandler:nil)
+      }
+      return
+     }
+     self.failures+=1
      if self.failures==3 || self.failures%20==0 {let process=Process();process.executableURL=URL(fileURLWithPath:self.project+"/dist/prototype/native/core");process.environment=ProcessInfo.processInfo.environment;process.standardInput=FileHandle.nullDevice;process.standardOutput=FileHandle.nullDevice;process.standardError=FileHandle.nullDevice;try? process.run()}
      return
     }
@@ -167,7 +203,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
     // Core stored with it; started is captured right before the rpc, so a poll that
     // began after the signal is guaranteed to carry the intent.
     if self.pendingReveal && self.revealRequestedAt != nil && started < self.revealRequestedAt! {self.refresh();return}
-    self.failures=0
+    self.failures=0;self.reportedError=nil
     // This snapshot is the first one guaranteed to carry the wake's intent, so only
     // its paint may reveal the window. Consume the pending reveal here, not at JS
     // completion, so a failure to run the page script cannot leave the wake stuck.
@@ -212,76 +248,6 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
    work.async{_ = try? rpc(self.root,"center",self.token,"batch.start",["requestId":id,"profileIds":auto.split(separator:",").map(String.init)])}
   }
  }
- func webView(_ webView:WKWebView,didFinish navigation:WKNavigation!){
-  let checkMode=ProcessInfo.processInfo.environment["NARUTO_C_UI_CHECKS"] ?? ""
-  let checksByMode=["1":"center-check.js","launcher":"launcher-check.js","login-tabs":"login-tabs-check.js",
-                    "i18n":"i18n-check.js","cache":"game-cache-check.js"]
-  guard ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"]=="1",let checkFile=checksByMode[checkMode],
-        ProcessInfo.processInfo.environment["NARUTO_C_AUTO_PROFILES"]==nil else{return}
-  if let script=try? String(contentsOfFile:project+"/tests/fixtures/native-core/"+checkFile,encoding:.utf8){webView.evaluateJavaScript(script,completionHandler:nil)}
-  if checkMode=="cache" { clickCacheToolbarForFixture() }
-  var checks=0
-  Timer.scheduledTimer(withTimeInterval:0.5,repeats:true){timer in
-   checks+=1;if checks>120{timer.invalidate();return}
-   webView.evaluateJavaScript("JSON.stringify(window.__uiTestOutcome||null)"){value,error in
-    guard let text=value as? String,text != "null",let data=text.data(using:.utf8),let result=try? JSONSerialization.jsonObject(with:data) else{return}
-    try? atomic(result,self.root+"/ui-check.json");timer.invalidate()
-    self.web.takeSnapshot(with:nil){image,error in
-     guard let data=image?.tiffRepresentation,let bitmap=NSBitmapImageRep(data:data),let png=bitmap.representation(using:.png,properties:[:]) else{return}
-     try? png.write(to:URL(fileURLWithPath:self.root+"/ui-center.png"))
-    }
-   }
-  }
- }
- private func clickCacheToolbarForFixture(){
-  web.evaluateJavaScript("""
-   JSON.stringify(Object.fromEntries([...document.querySelectorAll('.tools button, .drag-space')].flatMap(node => {
-     const {x,y,width,height}=node.getBoundingClientRect();
-     if (!node.id) return [['drag-space', [[x+width/2, document.querySelector('.chrome').getBoundingClientRect().height/2]]]];
-     if (!width || !height) return [];
-     const points=[[x+width/2,y+height/2]];
-     points.push([x+1,y+1],[x+width-1,y+1],[x+1,y+height-1],[x+width-1,y+height-1]);
-     return [[node.id,points]];
-   })))
-   """){[weak self] value,_ in
-   guard let self=self else{return}
-   func report(_ result:String){
-    guard let encoded=try? JSONEncoder().encode(result), let literal=String(data:encoded,encoding:.utf8) else{return}
-    self.web.evaluateJavaScript("window.__cacheNativeClick = \(literal)",completionHandler:nil)
-   }
-   guard let text=value as? String, let encoded=text.data(using:.utf8),
-         let points=try? JSONDecoder().decode([String:[[Double]]].self,from:encoded),
-         let cacheCenter=points["game-cache"]?.first,
-         points["settings"] != nil, points["drag-space"] != nil, let content=self.window.contentView else {
-    report("Missing title bar hit-test coordinates");return
-   }
-   func location(_ point:[Double])->NSPoint {
-    self.web.convert(NSPoint(x:point[0],y:self.web.isFlipped ? point[1] : self.web.bounds.height-point[1]),to:nil)
-   }
-   for (id,samples) in points {
-    for sample in samples {
-     let point=location(sample)
-     let hit=content.hitTest(content.superview?.convert(point,from:nil) ?? point)
-     if id=="drag-space" {
-      guard hit is CenterDragArea else {report("Title bar no longer drags");return}
-     } else {
-      guard let target=hit, target===self.web || target.isDescendant(of:self.web) else {
-       report("Native title bar intercepts \(id)");return
-      }
-     }
-    }
-   }
-   for type in [NSEvent.EventType.leftMouseDown,.leftMouseUp] {
-    guard let event=NSEvent.mouseEvent(with:type,location:location(cacheCenter),modifierFlags:[],
-      timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:self.window.windowNumber,
-      context:nil,eventNumber:0,clickCount:1,pressure:type == .leftMouseDown ? 1 : 0) else {
-     report("Could not create cache click");return
-    }
-    self.window.sendEvent(event)
-   }
-   report("ok")
-  }
- }
  func webView(_ webView:WKWebView,decidePolicyFor navigationAction:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void){decisionHandler(navigationAction.request.url?.standardizedFileURL==page ? .allow:.cancel)}
  func webView(_ webView:WKWebView,createWebViewWith configuration:WKWebViewConfiguration,for navigationAction:WKNavigationAction,windowFeatures:WKWindowFeatures)->WKWebView?{nil}
  var hasUnfinishedEditsOrSaves:Bool { dirty || pendingWrites>0 }
@@ -310,6 +276,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  // callback. Resync the internal state, otherwise the idle timer keeps counting and
  // terminates a centre the user is looking at.
  func applicationDidBecomeActive(_ notification:Notification){
+  if matrixFixture && matrixMode != "reuse" {logCenter("unexpected-activation");exit(1)}
   guard window != nil else{return}
   // Only resync the flag the user can observe. Testing window visibility here would
   // let activate -> showWindow -> activate recurse if the flag lags a frame behind.
@@ -317,6 +284,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  }
  func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool{ !hidden }
  func applicationShouldTerminate(_ sender:NSApplication)->NSApplication.TerminateReply{
+  if matrixFixture {return .terminateNow}
   // The update handoff already asked the host to save and exit; the centre must
   // terminate instead of being converted into a hide.
   if updateTerminating { logCenter("terminate","update-handoff"); return .terminateNow }
@@ -326,4 +294,16 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  }
  func applicationWillTerminate(_ n:Notification){logCenter("will-terminate","hidden=\(hidden) hostPid=\(hostPid)");timer?.invalidate();web?.configuration.userContentController.removeScriptMessageHandler(forName:"narutoCore");if lock>=0{_ = try? rpc(root,"center",token,"center.closed",["pid":getpid()]);close(lock)}}
 }
-@main struct LauncherMain{static func main(){let app=NSApplication.shared;app.setActivationPolicy(.regular);do{try configurePackagedCenter()}catch{let alert=NSAlert();alert.messageText=localized(msg("ui.naruto_os_could_not_start"));if case ProtoError.failure(let detail)=error{alert.informativeText=localized(detail)}else{alert.informativeText=localized(msg("ui.check_the_app_and_startup_data_then"))};alert.runModal();return};let delegate=Center();app.delegate=delegate;app.run()}}
+@main struct LauncherMain{static func main(){let mode=Center.validateMatrixFixture()
+ let app=NSApplication.shared
+ if mode=="hidden" {
+  if app.activationPolicy() != .prohibited {_ = app.setActivationPolicy(.prohibited)}
+  guard app.activationPolicy() == .prohibited else {exit(1)}
+  _ = NotificationCenter.default.addObserver(forName:NSWindow.didChangeOcclusionStateNotification,object:nil,queue:nil){ note in
+   if let window=note.object as? NSWindow,window.isVisible {exit(1)}
+  }
+ } else if mode?.hasPrefix("behind")==true {
+  if app.activationPolicy() != .accessory {_ = app.setActivationPolicy(.accessory)}
+  guard app.activationPolicy() == .accessory && !app.isActive else {exit(1)}
+ } else {app.setActivationPolicy(.regular)}
+ do{try configurePackagedCenter()}catch{if mode != nil {exit(1)};let alert=NSAlert();alert.messageText=localized(msg("ui.naruto_os_could_not_start"));if case ProtoError.failure(let detail)=error{alert.informativeText=localized(detail)}else{alert.informativeText=localized(msg("ui.check_the_app_and_startup_data_then"))};alert.runModal();return};let delegate=Center();delegate.matrixMode=mode;app.delegate=delegate;app.run()}}

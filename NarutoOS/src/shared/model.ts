@@ -35,10 +35,25 @@ export type CredentialAddResult =
   | { status: 'confirm-update'; id: string; version: string }
   | { status: 'stale' };
 export interface SavePrompt { tabId: string; username: string; origin: string; update: boolean }
+export type BriefPhase = 'visible' | 'fading';
+export type RestartSetting = 'localization' | 'assistsEnabled' | 'gameSpeed' | 'flash';
+export interface LaunchState {
+  success?: BriefPhase;
+  phase: 'idle' | 'submitting' | 'unknown' | 'pending' | 'accepted' | 'partial' | 'rejected' | 'failed';
+  requestId?: string;
+  blocked: boolean;
+  selectedIds: string[];
+  pendingIds: string[];
+  notice: string;
+}
 export interface AppState {
+  launch: LaunchState;
   tabs: TabInfo[]; activeId: string | null; preferences: Preferences; settingsOpen: boolean;
   prompt: SavePrompt | null; recovery: { originalId: string; candidateId: string } | null;
   refresh: { enabled: boolean; label: string };
+  gameFeedback?: { restart: RestartSetting[]; unavailable: string };
+  entryNotice?: BriefPhase;
+  refreshPending?: boolean;
   flash: { version: string; available: boolean }; localizationActive: boolean; assistsActive: boolean; speedActive: boolean; notice: string;
   profiles: Array<{ id: string; region: Region; name: string; serverNote: string; identityNeedsConfirmation: boolean;
     cleanupStatus: 'deleting' | 'pending' | null; cleanupStage: string; deleteBlockedReason: string; cacheBusy?: boolean }>;
@@ -46,22 +61,24 @@ export interface AppState {
   selectedProfileId: string | null; profileDiscovery: 'idle' | 'loading' | 'ready' | 'failed';
   profileError: string; canCreateProfile: boolean; profilePickerOpen: boolean; profilePickerIntent: 'select' | 'open';
 }
-export type Command =
-  | { type: 'new' | 'profile-start' | 'home' | 'refresh' | 'mute' | 'settings' | 'dismiss-prompt' | 'save-password' | 'profiles-picker' | 'profiles-close-picker' | 'profiles-retry' | 'open-github' | 'check-update' }
-  | { type: 'region'; value: Region }
-  | { type: 'language'; value: Language }
+export type TabCommand =
+  | { type: 'refresh' | 'dismiss-prompt' | 'save-password' }
   | { type: 'select' | 'close' | 'complete-recovery' | 'cancel-recovery'; id: string }
-  | { type: 'profile-select' | 'profile-open' | 'profile-edit'; id: string }
+  | { type: 'rename'; id: string; name: string };
+export type CenterCommand =
+  | { type: 'new' | 'profile-start' | 'home' | 'mute' | 'settings' | 'profiles-picker' | 'profiles-close-picker' | 'profiles-retry' | 'open-github' | 'check-update' }
+  | { type: 'region'; value: Region }
+  | { type: 'profile-toggle' | 'profile-select'; id: string }
+  | { type: 'profiles-all' | 'profiles-clear' }
+  | { type: 'language'; value: Language }
+  | { type: 'profile-open'; id: string }
   | { type: 'profile-delete'; id: string }
   | { type: 'cache-query' }
   | { type: 'cache-clear'; id: string }
   | { type: 'profile-create'; name: string; serverNote: string }
   | { type: 'profile-update'; id: string; name: string; serverNote: string }
-  | { type: 'rename'; id: string; name: string }
   | { type: 'flash'; version: '34' | '31' }
   | { type: 'theme'; value: Theme }
-  | { type: 'title-color'; value: string | null }
-  | { type: 'lobby-background'; value: string | null }
   | { type: 'lobby-motion'; value: boolean }
   | { type: 'localization'; value: boolean }
   | { type: 'assists'; value: boolean }
@@ -69,6 +86,7 @@ export type Command =
   | { type: 'quality'; value: FlashQuality }
   | { type: 'cn-entry'; value: CnEntry }
   | { type: 'overlay'; shown: boolean };
+export type Command = CenterCommand | TabCommand;
 export interface ShellAPI {
   state(): Promise<AppState>;
   command(command: Command): Promise<void | boolean>;

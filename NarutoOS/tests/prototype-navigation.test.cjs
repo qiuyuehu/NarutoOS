@@ -1,37 +1,190 @@
-const {attachTaskQueue,loadTaskQueue}=require('./helpers/host-task-queue.cjs');
-const TaskQueue=loadTaskQueue();
-const i18n=require('./helpers/i18n.cjs');
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript');
-const ast=ts.createSourceFile('host.ts',fs.readFileSync('src/prototype/host/main.ts','utf8'),ts.ScriptTarget.Latest,true);let handler,paint,runtimeChanged;const helpers=[];
-function visit(node){if(ts.isFunctionDeclaration(node)&&['refreshState','foregroundLogin','visibleTabs'].includes(node.name?.text))helpers.push(node);if(ts.isFunctionDeclaration(node)&&node.name?.text==='paint')paint=node;if(ts.isFunctionDeclaration(node)&&node.name?.text==='runtimeChanged')runtimeChanged=node;if(ts.isCallExpression(node)&&node.expression.getText(ast)==='ipcMain.handle'&&node.arguments[0]?.getText(ast)==="'prototype:command'")handler=node.arguments[1];ts.forEachChild(node,visit)}visit(ast);
-const toolbarState={};
-const toolbarSource=fs.readFileSync('src/prototype/host/toolbar-state.ts','utf8');
-vm.runInNewContext(ts.transpileModule(toolbarSource,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS}}).outputText,
- {exports:toolbarState,require(id){assert.equal(id,'../../shared/i18n');return i18n}});
-const speedOff={...toolbarState,speed:{applySpeed(){},toolbarState:()=>({available:false,rate:1,allowRaise:false})},lastToolbarState:undefined};
-const compile=source=>ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2020}}).outputText;
-function fixture(operation,tabs){const calls=[],wc={},task={operationId:'op',profileId:'br-1',tabId:'old'};const ctx={loginPages:new Map(),foregroundLogin:()=>undefined,noticeKind:'info',clearNotice(){},recoveryQueue:[],report(){},hostShutdown:{stopping:false,state:'running'},win:{webContents:wc},tasks:new Map([['op',task]]),games:{tabs},login:{operation,focus:()=>calls.push('native-focus')},navigation:{selectGame:id=>calls.push('game:'+id),selectLogin:id=>calls.push('login:'+id)},paint:()=>{}};Object.assign(ctx,i18n);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(compile('var handler='+handler.getText(ast)),ctx);return {calls,run:()=>ctx.handler({sender:wc},{type:'focus',id:'op'})}}
-test('recovery account reopens native login instead of focusing original game',async()=>{const f=fixture({profileId:'br-1',stage:'login',tabId:'login'},[{id:'old',profileId:'br-1'}]);await f.run();assert.deepEqual(f.calls,['login:login','native-focus'])});
-test('recovery account focuses candidate when it exists',async()=>{const f=fixture({profileId:'br-1',stage:'confirming',tabId:'new',candidateId:'new'},[{id:'old',profileId:'br-1'},{id:'new',profileId:'br-1'}]);await f.run();assert.deepEqual(f.calls,['game:new'])});
-test('ordinary tab resolves the current instance even when receipt tabId is stale',async()=>{const f=fixture(undefined,[{id:'current',profileId:'br-1'}]);await f.run();assert.deepEqual(f.calls,['game:current'])});
-test('candidate game remains visible during confirming',()=>{const operation={profileId:'br-1',stage:'confirming',tabId:'new',candidateId:'new'};const ctx={loginPages:new Map(),foregroundLogin:()=>undefined,noticeKind:'info',clearNotice(){},recoveryQueue:[],report(){},hostShutdown:{stopping:false,state:'running'},executing:undefined,executingRecovery:false,recoveryAwait:false,games:{tabs:[],layout(){}},win:{isDestroyed:()=>false,webContents:{send(){}}},navigation:{syncOperation(){},isLoginForeground:()=>true},login:{operation,hide(){}},notice:'',prefs:{},pendingSave:undefined,visibleTabs:()=>[],refreshState:()=>({enabled:false,label:'刷新'}),tasks:new Map()};Object.assign(ctx,i18n,speedOff);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(compile(paint.getText(ast)),ctx);ctx.paint();assert.equal(ctx.games.hidden,false)});
+const { attachTaskQueue, loadTaskQueue, loadHostModule } = require('./helpers/host-task-queue.cjs');
+const TaskQueue = loadTaskQueue();
+const { createHostToolbar } = loadHostModule('host-toolbar');
+const test = require('node:test');
+const assert = require('node:assert/strict');
 
-test('runtime events settle only finished recoveries and advance once',async()=>{for(const [awaiting,operation,recovery,release]of [[false,undefined,true,true],[true,undefined,true,false],[false,{stage:'confirming'},true,false],[false,undefined,false,false]]){let advances=0;const owner={profileId:'br-1'};const ctx={loginPages:new Map(),foregroundLogin:()=>undefined,noticeKind:'info',clearNotice(){},recoveryQueue:[],report(){},hostShutdown:{stopping:false,state:'running'},executing:owner,executingRecovery:recovery,recoveryAwait:awaiting,games:{tabs:[]},win:{isDestroyed:()=>false},login:{operation,busy:!!operation},tasks:new Map(),paint(){},executeNext(){advances++}};Object.assign(ctx,i18n,speedOff);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(helpers.map(n=>compile(n.getText(ast))).join('\n')+'\n'+compile(runtimeChanged.getText(ast)),ctx);ctx.runtimeChanged();ctx.runtimeChanged();await Promise.resolve();assert.equal(ctx.taskQueue.active===undefined,release);assert.equal(advances,release?1:0)}});
+function fixture(operation, tabs = [], options = {}) {
+  const calls = [];
+  const task = { operationId: 'op', profileId: 'br-1', tabId: 'old', status: 'ready' };
+  const wc = { send: (_channel, value) => { ctx.state = value; } };
+  const ctx = {
+    loginPages: new Map(), hostShutdown: { stopping: false, state: 'running' },
+    win: { webContents: wc, isDestroyed: () => false }, prefs: {}, passwordSave: {},
+    tasks: new Map([['op', task]]), recoveryQueue: [], fixture: false,
+    speed: { applySpeed() {}, toolbarState: () => ({ available: false, rate: 1, allowRaise: false }) },
+    games: { tabs, layout() {}, refresh: id => calls.push('reload:' + id) },
+    login: {
+      operation, hide() {}, focus: () => calls.push('native-focus'),
+      refresh: () => calls.push('login-refresh'),
+      completeRecovery(id) { calls.push('complete:' + id); return true; },
+      cancelRecovery: async id => calls.push('cancel:' + id),
+    },
+    navigation: {
+      isLoginForeground: () => !ctx.games.active,
+      selectGame: id => calls.push('game:' + id), selectLogin: id => calls.push('login:' + id),
+    },
+    executeNext: () => calls.push('execute'),
+    ...options,
+  };
+  attachTaskQueue(ctx, TaskQueue);
+  const toolbar = createHostToolbar(ctx);
+  const run = (type, id) => toolbar.handler({ sender: wc }, { type, id });
+  return { ctx, calls, toolbar, run };
+}
 
-function refreshFixture(operation,active){const calls=[],wc={},task={operationId:'op',profileId:'br-1',status:'ready'};const ctx={loginPages:new Map(),foregroundLogin:()=>undefined,noticeKind:'info',clearNotice(){},recoveryQueue:[],report(){},hostShutdown:{stopping:false,state:'running'},fixture:false,win:{webContents:wc},tasks:new Map([['op',task]]),recoveryQueue:[],notice:'',login:{operation,refresh:()=>calls.push('login-refresh'),completeRecovery:id=>{calls.push('complete:'+id);return true},cancelRecovery:async id=>calls.push('cancel:'+id)},games:{active,activeId:active?.id,tabs:active?[active]:[],refresh:id=>calls.push('reload:'+id)},navigation:{isLoginForeground:()=>!active},executeNext:()=>calls.push('execute'),paint(){},executing:task,executingRecovery:true,recoveryAwait:false};Object.assign(ctx,i18n,toolbarState);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(helpers.map(n=>compile(n.getText(ast))).join('\n')+'\n'+compile('var handler='+handler.getText(ast)),ctx);return {ctx,calls,run:(type='refresh',id)=>ctx.handler({sender:wc},{type,id})}}
-test('refresh targets foreground game while another account is logging in',async()=>{const f=refreshFixture({stage:'login',profileId:'br-2',tabId:'login'},{id:'A',region:'br'});await f.run();assert.deepEqual([...f.ctx.recoveryQueue],['A']);assert.equal(f.calls.includes('login-refresh'),false);await f.run();assert.equal(f.ctx.recoveryQueue.length,1)});
-test('foreground login refreshes in place and CN keeps ordinary reload',async()=>{const a=refreshFixture({stage:'login',tabId:'login'});await a.run();assert.deepEqual(a.calls,['login-refresh']);const b=refreshFixture(undefined,{id:'cn',region:'cn'});await b.run();assert.deepEqual(b.calls,['reload:cn'])});
-test('loading and confirming candidates and original cannot requeue recovery',async()=>{for(const stage of ['loading','confirming'])for(const original of [false,true]){const f=refreshFixture({stage,originalId:'old',candidateId:'new',tabId:'new'},{id:original?'old':'new',region:'br',...(!original?{recoveryStage:stage}:{})});await f.run();assert.equal(f.ctx.recoveryQueue.length,0)}});
-test('confirmation actions reject background and stale candidate identities',async()=>{for(const type of ['complete','cancel-recovery']){const operation={stage:'confirming',profileId:'br-1',tabId:'new',candidateId:'new'};const f=refreshFixture(operation,{id:'other',region:'br'});await f.run(type,'new');assert.equal(f.calls.length,0);f.ctx.games.activeId='new';await f.run(type,'stale');assert.equal(f.calls.length,0);await f.run(type,'new');assert.equal(f.calls[0],type==='complete'?'complete:new':'cancel:new')}});
-test('recovery runtime binds candidate state and returns to original after cancellation',()=>{for(const stage of ['loading','confirming']){const task={operationId:'op',profileId:'br-1',status:'ready',tabId:'old',recoveryOriginalId:'old'};const ctx={recoveryQueue:[],executingRecovery:false,clearNotice(){},games:{tabs:[{id:'old',profileId:'br-1',state:'ready'},{id:'new',profileId:'br-1',state:'loading'}]},win:{isDestroyed:()=>false},executing:task,login:{operation:{profileId:'br-1',stage,tabId:'new'}},tasks:new Map([['op',task]]),paint(){}};Object.assign(ctx,i18n,speedOff);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(helpers.map(n=>compile(n.getText(ast))).join('\n')+'\n'+compile(runtimeChanged.getText(ast)),ctx);ctx.runtimeChanged();assert.equal(task.tabId,'new');assert.equal(task.status,stage==='loading'?'loading':'ready');ctx.login.operation=undefined;ctx.games.tabs.pop();ctx.runtimeChanged();assert.equal(task.tabId,'old');assert.equal(task.status,'ready')}});
-test('recovery controls follow only the foreground candidate',()=>{let state;const operation={stage:'confirming',profileId:'br-1',candidateId:'new',tabId:'new'};const ctx={loginPages:new Map(),foregroundLogin:()=>undefined,noticeKind:'info',clearNotice(){},recoveryQueue:[],report(){},hostShutdown:{stopping:false,state:'running'},win:{isDestroyed:()=>false,webContents:{send:(_channel,value)=>{state=value}}},games:{tabs:[],activeId:'other',layout(){}},navigation:{syncOperation(){},isLoginForeground:()=>false},login:{operation,hide(){}},notice:'',prefs:{},pendingSave:undefined,tasks:new Map(),visibleTabs:()=>[],refreshState:()=>({enabled:false})};Object.assign(ctx,i18n,speedOff);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(compile(paint.getText(ast)),ctx);ctx.paint();assert.equal(state.recovery,null);ctx.games.activeId='new';ctx.paint();assert.equal(state.recovery.candidateId,'new')});
+test('toolbar rejects other senders, unknown commands, missing and spurious identities', async () => {
+  const { toolbar, calls, run } = fixture();
+  await assert.rejects(toolbar.handler({ sender: {} }, { type: 'focus', id: 'old' }));
+  for (const args of [['profile-delete', 'old'], ['unknown'], ['focus'], ['cancel', 3], ['refresh', 'old']]) {
+    await assert.rejects(run(...args));
+  }
+  assert.deepEqual(calls, []);
+});
 
-test('new notices replace old timers and all expire after five seconds',()=>{const nodes=[];function find(n){if(ts.isFunctionDeclaration(n)&&['report','clearNotice'].includes(n.name?.text))nodes.push(n);ts.forEachChild(n,find)}find(ast);let now=0,seq=0;const timers=new Map(),ctx={notice:'',noticeKind:'info',noticeScope:'',noticeTimer:undefined,paint(){},setTimeout:(fn,delay)=>{const id=++seq;timers.set(id,{fn,at:now+delay});return id},clearTimeout:id=>timers.delete(id)};Object.assign(ctx,i18n);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(nodes.map(n=>compile(n.getText(ast))).join('\n'),ctx);const advance=ms=>{now+=ms;for(const [id,timer]of timers)if(timer.at<=now){timers.delete(id);timer.fn()}};ctx.report('已静音','info');advance(4999);assert.equal(ctx.notice,'已静音');advance(1);assert.equal(ctx.notice,'');ctx.report('已保存','info');ctx.report('保存失败','error');advance(4999);assert.equal(ctx.notice,'保存失败');assert.equal(ctx.noticeKind,'error');ctx.clearNotice('connection');assert.equal(ctx.notice,'保存失败');advance(1);assert.equal(ctx.notice,'')});
+test('recovery account reopens native login instead of focusing original game', async () => {
+  const f = fixture({ profileId: 'br-1', stage: 'login', tabId: 'login' }, [{ id: 'old', profileId: 'br-1' }]);
+  await f.run('focus', 'op');
+  assert.deepEqual(f.calls, ['login:login', 'native-focus']);
+});
+test('recovery account focuses candidate when it exists', async () => {
+  const f = fixture({ profileId: 'br-1', stage: 'confirming', tabId: 'new', candidateId: 'new' },
+    [{ id: 'old', profileId: 'br-1' }, { id: 'new', profileId: 'br-1' }]);
+  await f.run('focus', 'op');
+  assert.deepEqual(f.calls, ['game:new']);
+});
+test('ordinary tab resolves the current instance even when receipt tabId is stale', async () => {
+  const f = fixture(undefined, [{ id: 'current', profileId: 'br-1' }]);
+  await f.run('focus', 'op');
+  assert.deepEqual(f.calls, ['game:current']);
+});
+test('candidate stays visible during confirmation and its controls follow only the foreground candidate', () => {
+  const { ctx, toolbar } = fixture({ profileId: 'br-1', stage: 'confirming', candidateId: 'new', tabId: 'new' });
+  ctx.games.activeId = 'other';
+  toolbar.paint();
+  assert.equal(ctx.games.hidden, false);
+  assert.equal(ctx.state.recovery, null);
+  ctx.games.activeId = 'new';
+  toolbar.paint();
+  assert.equal(ctx.state.recovery.candidateId, 'new');
+});
 
-test('cancelled recovery waits for candidate teardown before releasing ownership',()=>{
- const task={operationId:'op',profileId:'br-1',tabId:'candidate',status:'ready',recoveryOriginalId:'original'};
- const ctx={recoveryQueue:[],executing:task,executingRecovery:true,recoveryAwait:false,login:{busy:true},games:{tabs:[{id:'original',state:'failed'},{id:'candidate',state:'ready'}]},tasks:new Map([['op',task]]),win:{isDestroyed:()=>false},clearNotice(){},paint(){},executeNext(){}};
- Object.assign(ctx,i18n,speedOff);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(helpers.map(n=>compile(n.getText(ast))).join('\n')+'\n'+compile(runtimeChanged.getText(ast)),ctx);
- ctx.runtimeChanged();assert.equal(ctx.taskQueue.active,task);assert.equal(task.recoveryOriginalId,'original');
- ctx.games.tabs.pop();ctx.login.busy=false;ctx.runtimeChanged();assert.equal(task.tabId,'original');assert.equal(ctx.taskQueue.active,undefined);assert.equal(task.status,'failed');
+test('runtime events settle only finished recoveries and advance once', async () => {
+  for (const [awaiting, operation, recovery, release] of [
+    [false, undefined, true, true], [true, undefined, true, false],
+    [false, { stage: 'confirming' }, true, false], [false, undefined, false, false],
+  ]) {
+    const { ctx, calls, toolbar } = fixture(operation, [], {
+      executing: { profileId: 'br-1' }, executingRecovery: recovery, recoveryAwait: awaiting,
+    });
+    ctx.login.busy = !!operation;
+    toolbar.runtimeChanged();
+    toolbar.runtimeChanged();
+    await Promise.resolve();
+    assert.equal(ctx.taskQueue.active === undefined, release);
+    assert.equal(calls.length, release ? 1 : 0);
+  }
+});
+
+function refreshFixture(operation, active) {
+  const f = fixture(operation, active ? [active] : [], {
+    executing: { operationId: 'op', profileId: 'br-1', status: 'ready' }, executingRecovery: true, recoveryAwait: false,
+  });
+  Object.assign(f.ctx.games, { active, activeId: active?.id });
+  return f;
+}
+
+test('refresh targets foreground game while another account is logging in', async () => {
+  const f = refreshFixture({ stage: 'login', profileId: 'br-2', tabId: 'login' }, { id: 'A', region: 'br' });
+  await f.run('refresh');
+  assert.deepEqual(f.ctx.recoveryQueue, ['A']);
+  assert.equal(f.calls.includes('login-refresh'), false);
+  await f.run('refresh');
+  assert.equal(f.ctx.recoveryQueue.length, 1);
+});
+test('foreground login refreshes in place and CN keeps ordinary reload', async () => {
+  const a = refreshFixture({ stage: 'login', tabId: 'login' });
+  await a.run('refresh');
+  assert.deepEqual(a.calls, ['login-refresh']);
+  const b = refreshFixture(undefined, { id: 'cn', region: 'cn' });
+  await b.run('refresh');
+  assert.deepEqual(b.calls, ['reload:cn']);
+});
+test('loading and confirming candidates and original cannot requeue recovery', async () => {
+  for (const stage of ['loading', 'confirming']) for (const original of [false, true]) {
+    const f = refreshFixture({ stage, originalId: 'old', candidateId: 'new', tabId: 'new' },
+      { id: original ? 'old' : 'new', region: 'br', ...(!original ? { recoveryStage: stage } : {}) });
+    await f.run('refresh');
+    assert.deepEqual(f.ctx.recoveryQueue, []);
+  }
+});
+test('confirmation actions reject background and stale candidate identities', async () => {
+  for (const type of ['complete', 'cancel-recovery']) {
+    const operation = { stage: 'confirming', profileId: 'br-1', tabId: 'new', candidateId: 'new' };
+    const f = refreshFixture(operation, { id: 'other', region: 'br' });
+    await f.run(type, 'new');
+    assert.equal(f.calls.length, 0);
+    f.ctx.games.activeId = 'new';
+    await f.run(type, 'stale');
+    assert.equal(f.calls.length, 0);
+    await f.run(type, 'new');
+    assert.equal(f.calls[0], type === 'complete' ? 'complete:new' : 'cancel:new');
+  }
+});
+test('recovery runtime binds candidate state and returns to original after cancellation', () => {
+  for (const stage of ['loading', 'confirming']) {
+    const task = { operationId: 'op', profileId: 'br-1', status: 'ready', tabId: 'old', recoveryOriginalId: 'old' };
+    const { ctx, toolbar } = fixture({ profileId: 'br-1', stage, tabId: 'new' },
+      [{ id: 'old', profileId: 'br-1', state: 'ready' }, { id: 'new', profileId: 'br-1', state: 'loading' }],
+      { executing: task, tasks: new Map([['op', task]]) });
+    toolbar.runtimeChanged();
+    assert.equal(task.tabId, 'new');
+    assert.equal(task.status, stage === 'loading' ? 'loading' : 'ready');
+    ctx.login.operation = undefined;
+    ctx.games.tabs.pop();
+    toolbar.runtimeChanged();
+    assert.equal(task.tabId, 'old');
+    assert.equal(task.status, 'ready');
+  }
+});
+
+test('new notices replace old timers and all expire after five seconds', () => {
+  let now = 0, seq = 0;
+  const timers = new Map();
+  const clock = {
+    setTimeout(fn, delay) { const id = ++seq; timers.set(id, { fn, at: now + delay }); return id; },
+    clearTimeout(id) { timers.delete(id); },
+  };
+  const toolbar = loadHostModule('host-toolbar', {}, clock).createHostToolbar(fixture().ctx);
+  const advance = ms => {
+    now += ms;
+    for (const [id, timer] of timers) if (timer.at <= now) { timers.delete(id); timer.fn(); }
+  };
+  toolbar.report('已静音', 'info');
+  advance(4999); assert.equal(toolbar.notice, '已静音');
+  advance(1); assert.equal(toolbar.notice, '');
+  toolbar.report('已保存', 'info');
+  toolbar.report('保存失败', 'error');
+  advance(4999);
+  assert.equal(toolbar.notice, '保存失败');
+  assert.equal(toolbar.noticeKind, 'error');
+  toolbar.clearNotice('connection');
+  assert.equal(toolbar.notice, '保存失败');
+  advance(1); assert.equal(toolbar.notice, '');
+});
+
+test('cancelled recovery waits for candidate teardown before releasing ownership', () => {
+  const task = { operationId: 'op', profileId: 'br-1', tabId: 'candidate', status: 'ready', recoveryOriginalId: 'original' };
+  const { ctx, toolbar } = fixture(undefined, [{ id: 'original', state: 'failed' }, { id: 'candidate', state: 'ready' }],
+    { executing: task, executingRecovery: true, recoveryAwait: false, tasks: new Map([['op', task]]) });
+  ctx.login.busy = true;
+  toolbar.runtimeChanged();
+  assert.equal(ctx.taskQueue.active, task);
+  assert.equal(task.recoveryOriginalId, 'original');
+  ctx.games.tabs.pop();
+  ctx.login.busy = false;
+  toolbar.runtimeChanged();
+  assert.equal(task.tabId, 'original');
+  assert.equal(ctx.taskQueue.active, undefined);
+  assert.equal(task.status, 'failed');
 });

@@ -1,10 +1,11 @@
 import { createExitGuard, type ExitState } from './exit-guard';
 
-type UpdateHandoffState = 'confirming' | 'cancelled' | 'saving' | 'save-failed' | 'closed';
+import type { HandoffPhase as UpdateHandoffState } from './client';
 
 interface ShutdownActions {
   confirmExit: () => Promise<boolean> | undefined;
-  stopPolling: () => void;
+  poll: () => void;
+  stopPolling: () => void | Promise<void>;
   prepareExit: () => Promise<void>;
   saveSessions: () => Promise<void>;
   acknowledgeExit: () => Promise<unknown>;
@@ -19,10 +20,23 @@ export function createShutdown(actions: ShutdownActions) {
   let exitAttempt: Promise<void> | undefined;
   let exitPrepared = false;
   let updateHandoffRequested = false;
+  let handoffReport = Promise.resolve();
   const exitGuard = createExitGuard(actions.exit);
 
-  async function reportUpdateHandoff(phase: UpdateHandoffState) {
-    try { await actions.sendUpdateHandoff(phase); } catch { /* The centre aborts on timeout. */ }
+  function transition(next: Exclude<ExitState, 'closed'>) {
+    state = next;
+    // Tell Core immediately when it must withhold or resume work. Keep the
+    // periodic heartbeat running through the dialog, saving and any retries.
+    actions.poll();
+  }
+
+  function reportUpdateHandoff(phase: UpdateHandoffState) {
+    // Each RPC uses a separate socket. Keep a late progress report from
+    // overwriting a cancellation or a save failure.
+    handoffReport = handoffReport.then(async () => {
+      try { await actions.sendUpdateHandoff(phase); } catch { /* The centre aborts on timeout. */ }
+    });
+    return handoffReport;
   }
 
   function endUpdateHandoff(phase: 'cancelled' | 'save-failed') {
@@ -34,7 +48,7 @@ export function createShutdown(actions: ShutdownActions) {
   function requestUpdateHandoff() {
     if (updateHandoffRequested || state === 'closed') return;
     updateHandoffRequested = true;
-    void reportUpdateHandoff('confirming');
+    void reportUpdateHandoff(state === 'saving' ? 'saving' : 'confirming');
     void shutdown();
   }
 
@@ -48,19 +62,21 @@ export function createShutdown(actions: ShutdownActions) {
   async function performShutdown() {
     const firstAttempt = state === 'running';
     if (firstAttempt) {
-      state = 'confirming';
-      const confirmation = actions.confirmExit();
-      if (confirmation && !await confirmation.catch(() => false)) {
-        state = 'running';
-        exitGuard.clear();
+      transition('confirming');
+      let confirmed = false;
+      try {
+        const confirmation = actions.confirmExit();
+        confirmed = !confirmation || await confirmation;
+      } catch { /* A failed dialog must leave the games open. */ }
+      if (!confirmed) {
+        transition('running');
         actions.paint();
         endUpdateHandoff('cancelled');
         return;
       }
     }
 
-    state = 'saving';
-    if (firstAttempt) actions.stopPolling();
+    transition('saving');
     actions.paint();
     if (updateHandoffRequested) void reportUpdateHandoff('saving');
     exitGuard.arm(() => state);
@@ -70,17 +86,21 @@ export function createShutdown(actions: ShutdownActions) {
         exitPrepared = true;
       }
       await actions.saveSessions();
-      try { await actions.acknowledgeExit(); } catch { /* A dead host is reconciled on the next connection. */ }
-      if (updateHandoffRequested) await reportUpdateHandoff('closed');
-      state = 'closed';
-      exitGuard.clear();
-      actions.exit();
     } catch {
-      state = 'save-failed';
       exitGuard.clear();
+      transition('save-failed');
       actions.showSaveFailure();
       endUpdateHandoff('save-failed');
+      return;
     }
+    exitGuard.clear();
+    await handoffReport;
+    // Drain polls before host.closed retires this instance. That single ACK
+    // also records a successful update handoff in Core.
+    await actions.stopPolling();
+    try { await actions.acknowledgeExit(); } catch { /* A dead host is reconciled on the next connection. */ }
+    state = 'closed';
+    actions.exit();
   }
 
   return {

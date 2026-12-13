@@ -1,4 +1,4 @@
-import { msg } from '../../shared/i18n';
+import { CredentialOffers } from './game-credentials';
 import type { SavedTab } from '../../shared/model';
 import type { GameSessions } from '../../main/game';
 import type { LoginSessions } from '../../main/login-sessions';
@@ -20,14 +20,6 @@ type Dependencies = {
   activeTask: () => Task | undefined;
   poll: () => Promise<void>;
   core: typeof core;
-};
-
-type CredentialOffer = {
-  origin: string;
-  ids: string[];
-  expires: number;
-  operationId: string;
-  offerId: string;
 };
 
 // Independent initial logins can coexist. A recovery keeps its original tab
@@ -65,28 +57,23 @@ export class HostLogin {
   private createPage(owner?: Task) {
     const { window, games, sessions, navigation, binary, report, fixtureEntry, changed, activeTask, poll, core } = this.deps;
     const fixture = fixtureEntry ? { fixture: fixtureEntry + (owner?.profileId ?? '') } : undefined;
-    const offers = new Map<string, CredentialOffer>();
+    // One offer per WebLogin. Request numbers restart on navigation, and recovery reuses this page.
+    const offers = new CredentialOffers(core);
+    const taskForPage = () => owner ?? activeTask();
     return new WebLogin(window, games, sessions, navigation, binary, report, fixture, changed, () => {}, () => window.focus(), {
-      list: async (id, origin, query) => {
-        const task = owner ?? activeTask();
+      list: async (page, origin, query, current) => {
+        const task = taskForPage();
         if (!task || credentialOrigin(origin) !== origin) return [];
+        const valid = () => current() && taskForPage() === task;
         await poll();
-        const result = await core('credentials.list', { operationId: task.operationId, origin });
-        const records = result.records.filter((record: { username: string }) => record.username.toLowerCase().includes(query.toLowerCase()));
-        offers.set(id, {
-          origin, ids: records.map((record: { id: string }) => record.id),
-          expires: Date.now() + 30000, operationId: task.operationId, offerId: result.offerId,
-        });
-        return records;
+        if (!valid()) return [];
+        return offers.list('login', task.operationId, origin, query, valid, page);
       },
-      select: async (id, origin, recordId) => {
-        const offer = offers.get(id);
-        offers.delete(id);
-        if (!offer || offer.expires < Date.now() || offer.origin !== origin || !offer.ids.includes(recordId)
-          || (owner ?? activeTask())?.operationId !== offer.operationId) {
-          throw new Error(msg('ui.selection_expired'));
-        }
-        return core('credentials.select', { operationId: offer.operationId, origin, id: recordId, offerId: offer.offerId });
+      select: async (page, origin, recordId) => {
+        const task = taskForPage();
+        const selected = await offers.select('login', task?.operationId, origin, recordId, page);
+        if (taskForPage() !== task) throw new Error('login-task-changed');
+        return selected;
       },
     }, !!owner);
   }

@@ -1,14 +1,14 @@
-const i18n=require('../dist/web-login-test/shared/i18n.js');
 // Real Electron toolbar + BrowserViews + embedded WK recovery, synthetic website only.
 const {app,BrowserWindow,ipcMain}=require('electron');
-const fs=require('fs'),path=require('path'),vm=require('vm'),ts=require('typescript'),{createServer}=require('http');
+const fs=require('fs'),path=require('path'),{createServer}=require('http');
 const {GameSessions}=require('../dist/web-login-test/main/game.js');
 const {WebLogin}=require('../dist/web-login-test/main/web-login.js');
 const {Navigation}=require('../dist/web-login-test/main/navigation.js');
 const {LoginSessions}=require('../dist/web-login-test/main/login-sessions.js');
 const {attachTaskQueue}=require('./helpers/host-task-queue.cjs');
 const {TaskQueue}=require('../dist/web-login-test/prototype/host/task-queue.js');
-const toolbarState=require('../dist/web-login-test/prototype/host/toolbar-state.js');
+const {createHostToolbar}=require('../dist/web-login-test/prototype/host/host-toolbar.js');
+const {registerGameIPC}=require('../dist/web-login-test/prototype/host/game-credentials.js');
 const {createSpeedCoordinator,SPEED_RETRY_MS}=require('../dist/web-login-test/prototype/host/speed-coordinator.js');
 app.setPath('userData',process.env.NARUTO_REFRESH_CHECK_ROOT);
 app.on('window-all-closed',()=>{});
@@ -22,12 +22,13 @@ app.whenReady().then(async()=>{
   server=createServer((req,res)=>{res.setHeader('Content-Type','text/html');if(req.url==='/'){res.end('<script>location.href="/pt/serverlist/s776"</script>')}else if(req.url==='/pt/serverlist/s776'){res.end('<iframe src="/game"></iframe>')}else if(req.url==='/disconnect'){res.writeHead(302,{Location:'/forbidden'});res.end()}else if(req.url==='/forbidden'){res.statusCode=403;res.end('Forbidden')}else res.end('<title>Synthetic game</title><a id="disconnect" href="/disconnect">disconnect</a>')});
   await new Promise(r=>server.listen(0,'127.0.0.1',r));const fixture=`http://127.0.0.1:${server.address().port}/`;
   win=new BrowserWindow({show:false,width:1100,height:760,webPreferences:{preload:path.resolve('dist/prototype/host-preload.js'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
-  const ast=ts.createSourceFile('host.ts',fs.readFileSync('src/prototype/host/main.ts','utf8'),ts.ScriptTarget.Latest,true);const sources=[];
-  const names=['clearNotice','report','visibleTabs','foregroundLogin','paint','runtimeChanged','refreshState','openSpeedMenu'];
-  function visit(n){if(ts.isFunctionDeclaration(n)&&names.includes(n.name?.text))sources.push(n.getText(ast));if(ts.isCallExpression(n)&&n.expression.getText(ast)==='ipcMain.handle'&&n.arguments[0]?.getText(ast)==="'prototype:command'")sources.push('var handler='+n.arguments[1].getText(ast));ts.forEachChild(n,visit)}visit(ast);
-  const ctx={lastToolbarState:undefined,loginPages:new Map(),noticeTimer:undefined,noticeKind:'info',noticeScope:'',setTimeout,clearTimeout,win,hostShutdown:{stopping:false,state:'running'},fixture:false,prefs:{},notice:'',tasks:new Map(),queue:[],recoveryQueue:[],executing:undefined,executionIdle:undefined,executingRecovery:false,recoveryAwait:false,pendingSave:undefined,paint(){}};Object.assign(ctx,i18n,toolbarState);attachTaskQueue(ctx,TaskQueue);vm.createContext(ctx);vm.runInContext(ts.transpileModule(sources.join('\n'),{compilerOptions:{target:ts.ScriptTarget.ES2020}}).outputText,ctx);
+  const ctx={loginPages:new Map(),win,hostShutdown:{stopping:false,state:'running'},fixture:false,prefs:{},tasks:new Map(),
+    recoveryQueue:[],passwordSave:{get prompt(){return ctx.pendingSave}}};
+  attachTaskQueue(ctx,TaskQueue);
+  const {runtimeChanged,handler,paint,report}=createHostToolbar(ctx);
+  Object.assign(ctx,{runtimeChanged,handler,paint,report});
   const sessions=new LoginSessions(async action=>action==='read'?'[]':'',()=>{});
-  games=new GameSessions(win,()=>ctx.runtimeChanged(),message=>{ctx.notice=message;ctx.paint()},undefined,false,sessions);
+  games=new GameSessions(win,()=>ctx.runtimeChanged(),ctx.report,undefined,false,sessions);
   const navigation=new Navigation(games);ctx.games=games;ctx.navigation=navigation;
   let speedTime=SPEED_RETRY_MS,verifiedContents,menu;
   const speedSaves=[],speedPushes=[];
@@ -39,8 +40,10 @@ app.whenReady().then(async()=>{
     report:ctx.report,paint:ctx.paint,hostEvent(){},
   });
   ctx.Menu={buildFromTemplate(items){menu=items;return {popup(){}}}};
-  login=new WebLogin(win,games,sessions,navigation,path.resolve('dist/native/embedded-login.node'),message=>{ctx.notice=message;ctx.paint()},{fixture,visible:false},()=>ctx.runtimeChanged());ctx.login=login;
-  ipcMain.handle('prototype:command',(event,input)=>ctx.handler(event,input));ipcMain.handle('game:quality',()=>({ok:true,value:'high'}));ipcMain.handle('game:form-state',()=>({ok:true}));
+  login=new WebLogin(win,games,sessions,navigation,path.resolve('dist/native/embedded-login.node'),ctx.report,{fixture,visible:false},()=>ctx.runtimeChanged());ctx.login=login;
+  ipcMain.handle('prototype:command',ctx.handler);
+  registerGameIPC({ipcMain,games,tasks:ctx.tasks,passwordSave:ctx.passwordSave,stopping:false,
+    prefs:{quality:'high',language:'zh-CN'},core:async()=>{throw Error('Unexpected credential request')}});
   await win.loadFile(path.resolve('dist/prototype/toolbar.html'));
   const profile=sessions.acquireSlot('br',1);await profile.ready;
   const original=games.create({id:'original',region:'br',name:'synthetic',profileId:'br-1'},fixture+'game',profile);
@@ -48,6 +51,30 @@ app.whenReady().then(async()=>{
   navigation.selectGame(original.id);await games.waitForReady(original.id);ctx.runtimeChanged();
   const ui=code=>win.webContents.executeJavaScript(code);
   await until(async()=>await ui('document.querySelectorAll(".tab").length===1'));
+  // Drive the real toolbar handler with a synthetic save failure. The BrowserView must
+  // still receive its first content row at the bottom of the expanded chrome.
+  const checkTop=async(top,label)=>{
+    await until(()=>ui(`document.getElementById('save-prompt').hidden===${top===42}`));
+    const bounds=original.view.getBounds();
+    check(label,bounds.x===0&&bounds.y===top&&bounds.height+top===win.getContentSize()[1]&&
+      await ui(`document.querySelector('${top===42?'.chrome':'#save-prompt'}').getBoundingClientRect().bottom===${top}`));
+  };
+  await checkTop(42,'game starts at the title bar edge');
+  ctx.pendingSave={username:'synthetic',tabId:original.id};
+  let attempts=0;
+  ctx.passwordSave.save=async()=>{
+    if(++attempts===1)ctx.pendingSave.saveFailed=true;
+    else ctx.pendingSave=undefined;
+    ctx.paint();
+  };
+  ctx.paint();
+  await checkTop(86,'save prompt moves the visible game down by 44px');
+  await ui("document.getElementById('save').click()");
+  await until(()=>ui("document.getElementById('save').textContent.includes('重试')"));
+  await checkTop(86,'failed save preserves the game edge');
+  await ui("document.getElementById('save').click()");
+  await checkTop(42,'successful retry restores the visible game without a gap');
+  check('both save clicks reach the host',attempts===2);
   const speedLabel=()=>ui('document.getElementById("speed").textContent');
   const openSpeedMenu=async()=>{
     menu=undefined;

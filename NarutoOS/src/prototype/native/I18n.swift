@@ -106,6 +106,10 @@ func localized(_ value:String,_ params:[String:String]=[:],_ language:String?=ni
     let key=messageCode(value),locale=normalizedLanguage(language ?? interfaceLanguage)
     var merged=messageParameters(value)
     for (name,text) in params { merged[name]=text }
-    guard let template=messageCatalog[key]?[locale] ?? messageCatalog[key]?["zh-CN"] else { return "[\(key)]" }
+    guard let template=messageCatalog[key]?[locale] ?? messageCatalog[key]?["zh-CN"] else {
+        // Startup may fail before the installed translation catalog is readable.
+        if key == "ui.naruto_os_could_not_start" { return "Naruto OS 启动失败" }
+        return "[\(key)]"
+    }
     return replacePlaceholders(template,merged)
 }

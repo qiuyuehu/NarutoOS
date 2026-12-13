@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import { execFile, execFileSync, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdirSync, mkdtempSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -13,17 +13,18 @@ mkdirSync('.test-artifacts', { recursive: true });
 const directory = mkdtempSync(path.resolve('.test-artifacts/web-login-'));
 const scopeCheck = path.join(directory, 'cookie-scope-check');
 execFileSync('/usr/bin/xcrun', ['swiftc', '-parse-as-library', '-D', 'NARUTO_EMBEDDED', ...webLoginSources,
-  'tests/web-login-cookie-scope.swift', 'tests/web-login-credential-picker.swift', '-o', scopeCheck], { stdio: 'inherit' });
+  'tests/web-login-cookie-scope.swift', 'tests/web-login-credential-picker.swift', 'tests/web-login-picker-actions.swift', '-o', scopeCheck], { stdio: 'inherit' });
 execFileSync(scopeCheck, [], { stdio: 'inherit' });
+const form = readFileSync('tests/fixtures/web-login-picker.html');
 const pickerPage = createServer((_req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end('<!doctype html><form><input name="username" value="synthetic"><input type="password" name="password"></form>');
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(form);
 });
 try {
   pickerPage.listen(0, '127.0.0.1');
   await once(pickerPage, 'listening');
   const { stdout } = await promisify(execFile)(scopeCheck, ['--credential-picker',
-    `http://127.0.0.1:${pickerPage.address().port}/pt/serverlist`], { timeout: 20000 });
+    `http://127.0.0.1:${pickerPage.address().port}/pt/serverlist`], { env: { ...process.env, NARUTO_PICKER_REPORT: directory }, timeout: 40000, killSignal: 'SIGKILL' });
   console.log(stdout.trim());
 } finally {
   pickerPage.close();

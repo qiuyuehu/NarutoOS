@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 
 from naruto_swf import decode_game_swf
+from patch_provenance import PatchBuild, activity_targets, bundled, inputs, toolchain
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / '.test-artifacts/battle-memory-analysis/tools'
@@ -26,6 +27,12 @@ def main():
     jar = TOOLS / 'ffdec/ffdec.jar'
     if not java.is_file() or not jar.is_file():
         raise SystemExit(f'FFDec 工具未准备好: {TOOLS}')
+    evidence = PatchBuild(toolchain(TOOLS))
+    planned = dict(spec, file=spec['outputFile'], patchedSha256=None)
+    if spec.get('localizationPatches'):
+        planned.update(localizedFile=spec['outputFile'].replace('.swf', '.zh-CN.swf'), localizedSha256=None,
+                       localizationOnlyFile=spec['outputFile'].replace('.swf', '.zh-CN-only.swf'), localizationOnlySha256=None)
+    before = {variant: inputs(variant, target) for variant, target in activity_targets(planned)}
     output_dir = ROOT / f".test-artifacts/activity-assist-{spec['version']}"
     output_dir.mkdir(parents=True, exist_ok=True)
     # A fresh staging directory prevents old or unrelated .as files entering a build.
@@ -48,7 +55,7 @@ def main():
         original.write_bytes(base)
         output = work / spec['outputFile']
         result = subprocess.run([str(java), '-Djava.awt.headless=true', '-jar', str(jar),
-                                 '-importScript', str(original), str(output), str(merged)],
+                                 '-onerror', 'abort', '-importScript', str(original), str(output), str(merged)],
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         (output_dir / 'compile.log').write_text(result.stdout)
         print(result.stdout[-4000:])
@@ -79,7 +86,7 @@ def main():
             localized_file = spec['outputFile'].replace('.swf', '.zh-CN.swf')
             localized_output = work / localized_file
             result = subprocess.run([str(java), '-Djava.awt.headless=true', '-jar', str(jar),
-                                     '-importScript', str(output), str(localized_output), str(localized_sources)],
+                                     '-onerror', 'abort', '-importScript', str(output), str(localized_output), str(localized_sources)],
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             (output_dir / 'compile-localized.log').write_text(result.stdout)
             print(result.stdout[-4000:])
@@ -94,15 +101,19 @@ def main():
             localization_only_file = spec['outputFile'].replace('.swf', '.zh-CN-only.swf')
             localization_only_output = work / localization_only_file
             result = subprocess.run([str(java), '-Djava.awt.headless=true', '-jar', str(jar),
-                                     '-importScript', str(original), str(localization_only_output), str(localized_sources)],
+                                     '-onerror', 'abort', '-importScript', str(original), str(localization_only_output), str(localized_sources)],
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             (output_dir / 'compile-localization-only.log').write_text(result.stdout)
             print(result.stdout[-4000:])
             if result.returncode or not localization_only_output.is_file():
                 raise SystemExit(result.returncode or 'FFDec 未生成仅汉化活动插件')
             localization_only_data = localization_only_output.read_bytes()
+            if len({data, localized_data, localization_only_data}) != 3:
+                raise ValueError('活动辅助、合包和仅汉化产物必须各自独立')
             receipt.update(localizationOnlyFile=localization_only_file,
                            localizationOnlySha256=hashlib.sha256(localization_only_data).hexdigest())
+        for variant, target in activity_targets(receipt):
+            evidence.add(variant, target, before[variant], base, (work / target['file']).read_bytes())
         # Publish only after successful import; existing resources survive failed builds.
         destinations = [output_dir]
         if args.update_asset:
@@ -123,6 +134,9 @@ def main():
             manifest = destination / 'manifest.json.tmp'
             manifest.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
             manifest.replace(destination / 'manifest.json')
+        evidence.publish(ROOT / '.test-artifacts/provenance')
+        if args.update_asset:
+            evidence.publish(bundled())
         print(f"统一活动辅助: {output_dir / spec['outputFile']}")
         print(f"SHA256: {receipt['patchedSha256']}")
 

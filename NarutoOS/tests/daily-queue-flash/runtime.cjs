@@ -164,8 +164,8 @@ app.whenReady().then(async () => {
       return;
     }
 
-    const choose = (action, server, option = 'strong') => win.webContents.executeJavaScript(
-      `document.getElementById('fixture').selection(${JSON.stringify(action)},${server},${JSON.stringify(option)})`);
+    const choose = (action, server, option = 'strong', role = 0) => win.webContents.executeJavaScript(
+      `document.getElementById('fixture').selection(${JSON.stringify(action)},${server},${JSON.stringify(option)},${role})`);
     const reloadFixture = async () => {
       await win.loadURL(host);
       for (let i = 0; i < 100; i++) {
@@ -199,6 +199,24 @@ app.whenReady().then(async () => {
     assert.equal(await choose('open', 1), unchecked);
     await choose('close', 1);
     console.log('PASS checked and unchecked choices survive a game reload and stay scoped to the role');
+
+    const quizServer = 762;
+    for (const [open, other] of [['open', 'openBR'], ['openBR', 'open']]) {
+      await reloadFixture();
+      assert.equal(await choose(open, quizServer, 'quiz'), unchecked);
+      assert.equal(await choose('toggle', quizServer, 'quiz'), checked);
+      await reloadFixture();
+      assert.equal(await choose(open, quizServer, 'quiz', 1), unchecked);
+      await reloadFixture();
+      assert.equal(await choose(open, quizServer + 1, 'quiz'), unchecked);
+      await reloadFixture();
+      assert.equal(await choose(other, quizServer, 'quiz'), unchecked);
+      await reloadFixture();
+      assert.equal(await choose(open, quizServer, 'quiz'), checked);
+      assert.equal(await choose('toggle', quizServer, 'quiz'), unchecked);
+    }
+    await reloadFixture();
+    console.log('PASS CN and BR quiz selections survive HUD reload without crossing roles or regions');
 
     const regionalRole = 761;
     const savedItemIds = [10190675, 10190903, 10190904, 10191227, 10191229, 10191226, 10190602, 10800057];

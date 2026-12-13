@@ -1,0 +1,27 @@
+/* The heading stays in the sheet while long capacity lists scroll independently. */
+#game-cache-panel {outline:none;position:static;display:flex;flex-direction:column;max-height:calc(84.5cqh - 40px);animation:enter .24s ease-out both}
+.cache-head,.book-regions,.cache-row {display:flex;align-items:center}
+.cache-head {flex:none;justify-content:space-between;gap:23px;min-height:47px;padding:0 4px 12px 0;border-bottom:2px solid var(--ink)}
+.cache-list {overflow:auto;min-height:0;scrollbar-width:thin}
+.cache-row {min-height:70px;gap:15px;padding:8px 6px;border-bottom:1px solid var(--rule)}
+.cache-row-info {flex:1;min-width:0}
+.cache-region {display:none}
+.cache-profile-name {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;font-weight:650}
+.cache-row-size {font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cache-row-status,.cache-status {color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.cache-status:not(:empty) {padding:12px 0}
+.cache-status.error,.cache-row-status.error {color:#ad3722}
+[data-theme=dark] :is(.cache-status,.cache-row-status).error {color:#ffa898}
+.cache-row-actions {max-width:24%}
+.cache-row-actions:empty {display:none}
+.cache-row-actions button {white-space:normal}
+[data-theme=dark] .cache-head {border-color:#eeb25396}
+[data-theme=dark] .cache-head .icon {color:#ffca64}
+@container frame (max-width:890px) {
+  .cache-head {gap:12px;padding-bottom:8px;min-height:39px;flex-wrap:wrap}
+  .cache-head .book-action {font-size:13px;padding:5px 10px}
+  .book-regions button {font-size:13px;padding:4px 8px}
+  .cache-row {min-height:53px;gap:10px;padding-block:5px}
+  .cache-profile-name {font-size:15px}
+  .cache-row-size,.cache-row-status {font-size:12px}
+}
