@@ -1,25 +1,41 @@
-<p align="center">
-  <img src="NarutoOS/assets/app-icon.png" width="96" alt="Naruto OS 图标">
-</p>
+<p align="center">简体中文 · <a href="README.en.md">English</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
 <h1 align="center">Naruto OS</h1>
 
-<p align="center">我为 Mac 做了一个《火影忍者 Online》启动器，支持国服和巴西服。</p>
+<p align="center">为 Mac 打造的《火影忍者 Online》启动器</p>
 
-<p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center">支持国服与巴西服 · 内置 Flash · 免费使用</p>
 
-<p align="center">
-  <a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>下载最新版本</strong></a> ·
-  <a href="#安装与使用">安装说明</a> ·
-  <a href="NarutoOS/README.md#运行">从源码运行</a> ·
-  <a href="https://github.com/qiuyuehu/NarutoOS/issues">反馈问题</a>
-</p>
+<p align="center"><a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>下载 macOS 版</strong></a>　·　<a href="#下载">安装指南</a>　·　<a href="https://github.com/qiuyuehu/NarutoOS/releases">更新记录</a></p>
 
-![Naruto OS 启动页](NarutoOS/docs/images/launcher.jpg)
+![浅色模式下的国服启动页](NarutoOS/docs/images/launcher.jpg)
+
+## 选好账号，一起出发
+
+点开账号列表，勾选想一起启动的账号。选中三个时，「出发」就会变成「出发 × 3」。点一下，三个账号会在同一个窗口里分别打开。
+
+![深色模式下选中三个巴西服账号](NarutoOS/docs/images/accounts.jpg)
+
+用 `⌃Tab` 切换账号。后台标签继续运行，只有当前标签播放声音。每个账号单独保存登录状态，直到你退出登录或官网会话过期。
+
+## 游戏设置
+
+按 `⌘,` 打开设置。启动器会记住你选的画质。玩巴西服时，还可以为部分常用界面开启中文翻译。
+
+<details>
+<summary>查看设置与活动辅助</summary>
+
+![画质、国服入口与 Flash 版本](NarutoOS/docs/images/settings.jpg)
+
+- **Flash 版本**可选 31 或 34，重启游戏后生效。
+- **达摩辅助**适用于国服周末达摩挑战和巴西服元旦祭达摩。手动开局，再点「完成本轮」即可接着打完当前局。下一局仍由你开始。
+- **忍术训练**支持两种活动形式，每次点击完成一组结印。每天的三组需要分别操作。
+
+</details>
 
 ## 下载
 
-前往 **[GitHub Releases](https://github.com/qiuyuehu/NarutoOS/releases)**，在发布版本的 **Assets** 中下载 macOS 应用安装包。免费使用，应用包内置 Flash，日常使用无需安装 Node.js 或开发工具。
+打开 [最新发布页](https://github.com/qiuyuehu/NarutoOS/releases/latest)，在 **Assets** 中选择安装包。
 
 在苹果菜单的「关于本机」查看芯片，然后选择对应的 ZIP。
 
@@ -32,32 +48,12 @@
 
 ## 安装与使用
 
-1. 下载应用包。ZIP 解压后，将 **Naruto OS.app** 拖入「应用程序」；若提供 DMG，打开后将应用拖入「应用程序」。
+1. 解压 ZIP，将 **Naruto OS.app** 拖入「应用程序」。
 2. 打开 Naruto OS。Apple Silicon Mac 如提示安装 Rosetta，按系统提示完成安装。
 3. 在主页选择国服或巴西服，新建账号档案，点击「出发」。
-4. 在官网页面登录并选择服务器。以后使用同一档案打开，即可继续使用保存的登录状态；官网会话过期或主动注销后需要重新登录。
+4. 在官网页面登录并选择服务器。
 
 应用目前采用本地签名，未做 Apple 公证。首次打开遇到系统拦截时，请核对下载来源，并参照 [Apple 的应用打开说明](https://support.apple.com/zh-cn/102445)处理。
-
-开发环境准备和源码运行见[开发说明](NarutoOS/README.md#运行)。
-
-## 功能
-
-- **国服与巴西服**：在同一个启动器中选择入口。
-- **登录状态保留**：每个账号档案单独保存登录状态；下次打开该档案时可以继续使用，直到游戏会话过期或主动退出。
-- **独立账号档案**：每个档案各自保存登录信息，账号之间互不影响，也可以填写区服备注。
-- **多账号标签**：把常用账号放在同一个窗口，切换时不用反复登录。后台标签保持运行，声音只从当前标签播放。
-- **画质选择与记忆**：低、中、高三档可选，启动器会记住上次的选择。
-- **Flash 版本选择**：支持 Flash 31 / 34，切换后重新启动游戏生效。
-- **巴西服部分汉化**：覆盖部分高频使用场景，在设置中开启。
-- **达摩辅助**：国服周末轮换到达摩挑战、或巴西服开放元旦祭达摩时，手动开局，再点「完成本轮」即可接着打完当前局。下一局仍由你开始。
-
-<details>
-<summary>查看游戏设置截图</summary>
-
-![Naruto OS 游戏设置](NarutoOS/docs/images/settings.jpg)
-
-</details>
 
 ## 常用操作
 
@@ -87,8 +83,6 @@
 
 - [安装与源码运行](NarutoOS/README.md#运行)
 - [开发说明与专项检查](NarutoOS/README.md)
-
-源码位于 `NarutoOS/`。启动管理界面使用 Swift，Flash 游戏宿主使用 Intel Electron；Apple Silicon 上通过 Rosetta 执行。
 
 ## 开源协议
 

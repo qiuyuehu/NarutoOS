@@ -1,21 +1,37 @@
-<p align="center">
-  <img src="NarutoOS/assets/app-icon.png" width="96" alt="Naruto OS app icon">
-</p>
-
-<p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="README.md">简体中文</a> · English · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
 <h1 align="center">Naruto OS</h1>
 
-<p align="center">A macOS launcher for Naruto Online, with support for the China and Brazil servers.</p>
+<p align="center">A Naruto Online launcher for Mac</p>
 
-<p align="center">
-  <a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>Download for macOS</strong></a> ·
-  <a href="#download-and-installation">Installation</a> ·
-  <a href="NarutoOS/README.md#运行">Run from source</a> ·
-  <a href="https://github.com/qiuyuehu/NarutoOS/issues">Report an issue</a>
-</p>
+<p align="center">Play on the China or Brazil servers. Naruto OS is free and includes Flash.</p>
 
-![Naruto OS launcher](NarutoOS/docs/images/launcher.jpg)
+<p align="center"><a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>Download for macOS</strong></a>　·　<a href="#download-and-installation">Installation</a>　·　<a href="https://github.com/qiuyuehu/NarutoOS/releases">Release notes</a></p>
+
+![China server in light mode](NarutoOS/docs/images/launcher.en.jpg)
+
+## Launch multiple accounts at once
+
+Select three profiles and the button changes to **Launch × 3**. Click once to open each account in its own tab in the same window.
+
+![Three Brazil profiles selected in dark mode](NarutoOS/docs/images/accounts.en.jpg)
+
+Press `⌃Tab` to switch accounts. Background tabs keep running, but only the active tab plays audio. Each profile stays signed in until you sign out or its session expires.
+
+## Game settings
+
+Press `⌘,` to open Settings. The launcher remembers your graphics quality. On the Brazil server, you can also enable Chinese translations for selected screens.
+
+<details>
+<summary>View settings and event assists</summary>
+
+![Graphics quality, China server entry and Flash version](NarutoOS/docs/images/settings.en.jpg)
+
+- **Flash versions**: Choose Flash 31 or 34. Restart the game for the change to take effect.
+- **Damo assist**: Available when Damo is in the Chinese weekend rotation or the Brazilian New Year event. Start a round yourself, then click **完成本轮** (Finish round) to finish it from your current progress. The next round stays manual.
+- **Ninjutsu Training assist**: Supports two activity variants. Each click completes one hand-seal sequence; run the three daily sequences separately.
+
+</details>
 
 ## Download and Installation
 
@@ -28,16 +44,7 @@ Unzip the download and drag **Naruto OS.app** into Applications. Flash is includ
 
 The app is locally signed and has not been notarized by Apple. If macOS blocks it on first launch, confirm that the app came from this repository, then follow [Apple's instructions](https://support.apple.com/en-us/102445) to open it.
 
-## Features
-
-- **China and Brazil servers**: Choose a server in the launcher to get started.
-- **Account profiles**: Each profile keeps its own login session and can include a server note. Sign in again if a session expires or you log out.
-- **Multiple account tabs**: Keep frequently used accounts in one window and switch without signing in again. Audio plays only from the active tab.
-- **Remembered graphics quality**: Choose low, medium, or high; the launcher remembers your last selection.
-- **Flash versions**: Choose Flash 31 or 34. Restart the game for the change to take effect.
-- **Brazil server localization**: Selected frequently used screens are translated into Chinese. Enable it in Settings.
-- **Damo assist**: Available when Damo is in the Chinese weekend rotation or the Brazilian New Year event. Start a round yourself, then click **完成本轮** (Finish round) to finish it from your current progress. The next round stays manual.
-- **Ninjutsu Training assist**: Supports two activity variants. Each click completes one hand-seal sequence; run the three daily sequences separately.
+[Run from source](NarutoOS/README.md#运行) · [Report an issue](https://github.com/qiuyuehu/NarutoOS/issues)
 
 ## License and Disclaimer
 

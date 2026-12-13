@@ -1,21 +1,37 @@
-<p align="center">
-  <img src="NarutoOS/assets/app-icon.png" width="96" alt="Ícone do Naruto OS">
-</p>
-
-<p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · Português (Brasil)</p>
 
 <h1 align="center">Naruto OS</h1>
 
-<p align="center">Criei um launcher para Naruto Online no macOS, com suporte aos servidores da China e do Brasil.</p>
+<p align="center">Um launcher de Naruto Online para Mac</p>
 
-<p align="center">
-  <a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>Baixar para macOS</strong></a> ·
-  <a href="#download-e-instalação">Instalação</a> ·
-  <a href="NarutoOS/README.md#运行">Executar a partir do código</a> ·
-  <a href="https://github.com/qiuyuehu/NarutoOS/issues">Relatar um problema</a>
-</p>
+<p align="center">Jogue nos servidores do Brasil ou da China. O Naruto OS é gratuito e já inclui o Flash.</p>
 
-![Tela inicial do Naruto OS](NarutoOS/docs/images/launcher.jpg)
+<p align="center"><a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>Baixar para macOS</strong></a>　·　<a href="#download-e-instalação">Como instalar</a>　·　<a href="https://github.com/qiuyuehu/NarutoOS/releases">Histórico de versões</a></p>
+
+![Servidor do Brasil no modo claro](NarutoOS/docs/images/launcher.pt-BR.jpg)
+
+## Abra várias contas de uma vez
+
+Selecione três perfis e o botão muda para **Jogar × 3**. Com um clique, cada conta abre em uma aba da mesma janela.
+
+![Três perfis do Brasil selecionados no modo escuro](NarutoOS/docs/images/accounts.pt-BR.jpg)
+
+Use `⌃Tab` para alternar entre contas. As outras abas continuam rodando, mas só a aba ativa reproduz áudio. Cada perfil mantém o login até você sair ou a sessão expirar.
+
+## Ajustes do jogo
+
+Pressione `⌘,` para abrir os ajustes. O launcher lembra a qualidade gráfica escolhida. No servidor brasileiro, você também pode ativar a tradução de algumas telas para o chinês.
+
+<details>
+<summary>Ver ajustes e assistentes de eventos</summary>
+
+![Qualidade gráfica, acesso ao servidor chinês e versão do Flash](NarutoOS/docs/images/settings.pt-BR.jpg)
+
+- **Versões do Flash**: escolha o Flash 31 ou 34. Reinicie o jogo para aplicar a alteração.
+- **Assistente do Damo**: disponível quando o Damo aparece na rotação de fim de semana do servidor chinês ou no evento de Ano-Novo do servidor brasileiro. Inicie a rodada e clique em **完成本轮** (Concluir rodada) para terminar os golpes restantes. A próxima rodada começa só quando você quiser.
+- **Assistente de Treinamento de Ninjutsu**: compatível com duas variantes da atividade. Cada clique conclui uma sequência de selos manuais; execute separadamente as três sequências diárias.
+
+</details>
 
 ## Download e instalação
 
@@ -28,16 +44,7 @@ Descompacte o ZIP e arraste **Naruto OS.app** para a pasta Aplicativos. O Flash 
 
 O app é assinado localmente, mas ainda não passou pela notarização da Apple. Se o macOS bloquear a primeira abertura, confirme que o app veio deste repositório e siga as [instruções da Apple](https://support.apple.com/pt-br/102445) para abri-lo.
 
-## Recursos
-
-- **Servidores da China e do Brasil**: escolha o servidor no launcher para começar.
-- **Perfis de conta**: cada perfil mantém sua própria sessão de login e pode incluir uma observação sobre o servidor. Se a sessão expirar ou você sair da conta, basta fazer login novamente.
-- **Várias abas de conta**: mantenha as contas que usa com frequência na mesma janela e alterne entre elas sem fazer login de novo. O áudio é reproduzido somente na aba ativa.
-- **Qualidade gráfica memorizada**: escolha entre baixa, média e alta; o launcher guarda a última opção selecionada.
-- **Versões do Flash**: escolha o Flash 31 ou 34. Reinicie o jogo para aplicar a alteração.
-- **Tradução para o servidor do Brasil**: algumas telas usadas com frequência estão traduzidas para chinês. Ative a opção em Ajustes.
-- **Assistente do Damo**: disponível quando o Damo aparece na rotação de fim de semana do servidor chinês ou no evento de Ano-Novo do servidor brasileiro. Inicie a rodada e clique em **完成本轮** (Concluir rodada) para terminar os golpes restantes. A próxima rodada começa só quando você quiser.
-- **Assistente de Treinamento de Ninjutsu**: compatível com duas variantes da atividade. Cada clique conclui uma sequência de selos manuais; execute separadamente as três sequências diárias.
+[Executar a partir do código-fonte](NarutoOS/README.md#运行) · [Relatar um problema](https://github.com/qiuyuehu/NarutoOS/issues)
 
 ## Licença e aviso
 
