@@ -35,16 +35,23 @@ struct HostAuthority {
     private var instance = ""
     private var child: Process?
     let executable: String
+    private let kernelPath: String?
 
     init(executable: String) {
-        self.executable = URL(fileURLWithPath: executable).resolvingSymlinksInPath().path
+        self.executable = executable
+        // proc_pidpath keeps /private. Foundation can shorten /private/var to /var.
+        // Resolve only the configured path, never reinterpret a running process's path.
+        kernelPath = realpath(executable, nil).flatMap { path in
+            defer { free(path) }
+            return String(validatingUTF8: path)
+        }
     }
 
     mutating func spawned(_ process: Process) {
         child = process
         let initial = HostIdentity.read(process.processIdentifier)
         // A wrapper may still be executing before exec replaces its image.
-        identity = initial?.executable == executable ? initial : nil
+        identity = initial?.executable == kernelPath ? initial : nil
         instance = ""
     }
 
@@ -56,7 +63,7 @@ struct HostAuthority {
         } else {
             guard peer == pid else { return false }
         }
-        guard let current = read(pid), current.executable == executable,
+        guard let current = read(pid), current.executable == kernelPath,
               identity == nil || identity == current else { return false }
         identity = current
         self.instance = instance
@@ -66,7 +73,7 @@ struct HostAuthority {
     func signal(_ signal: Int32, pid: Int32, instance: String,
                 read: (Int32) -> HostIdentity? = HostIdentity.read,
                 send: (Int32, Int32) -> Int32 = Darwin.kill) -> Bool {
-        guard let identity = identity, identity.pid == pid, identity.executable == executable,
+        guard let identity = identity, identity.pid == pid, identity.executable == kernelPath,
               self.instance == instance, child?.isRunning ?? !instance.isEmpty,
               read(pid) == identity else { return false }
         return send(pid, signal) == 0

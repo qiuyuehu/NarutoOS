@@ -2,7 +2,37 @@ import Foundation
 import Darwin
 
 @main struct HostIdentityCheck {
-    static func main() {
+    static func checkTemporaryHost(in directory: URL) throws {
+        let file = directory.appendingPathComponent("游戏 Host-" + UUID().uuidString)
+        try FileManager.default.copyItem(at: URL(fileURLWithPath: "/bin/cat"), to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let process = Process(), input = Pipe()
+        process.executableURL = file
+        process.standardInput = input
+        try process.run()
+        defer {
+            input.fileHandleForWriting.closeFile()
+            process.waitUntilExit()
+        }
+        let pid = process.processIdentifier
+        var owner = HostAuthority(executable: file.path)
+        owner.spawned(process)
+        precondition(owner.signal(0, pid: pid, instance: ""))
+        precondition(owner.register(pid: pid, instance: "test", expected: "", peer: nil))
+        var recovered = HostAuthority(executable: file.resolvingSymlinksInPath().path)
+        precondition(recovered.register(pid: pid, instance: "test", expected: "test", peer: pid))
+        precondition(recovered.signal(0, pid: pid, instance: "test"))
+        var wrong = HostAuthority(executable: "/bin/cat")
+        precondition(!wrong.register(pid: pid, instance: "test", expected: "test", peer: pid))
+    }
+
+    static func main() throws {
+        try checkTemporaryHost(in: URL(fileURLWithPath: "/private/tmp"))
+        try checkTemporaryHost(in: FileManager.default.temporaryDirectory)
+        let missing = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path
+        var unknown = HostAuthority(executable: missing)
+        let unverifiable = HostIdentity(pid: 501, executable: missing, seconds: 600, microseconds: 2)
+        precondition(!unknown.register(pid: 501, instance: "test", expected: "", peer: 501, read: { _ in unverifiable }))
         var authority = HostAuthority(executable: "/bin/sh")
         let host = HostIdentity(pid: 501, executable: authority.executable, seconds: 600, microseconds: 2)
         let reused = HostIdentity(pid: 501, executable: host.executable, seconds: 600, microseconds: 3)

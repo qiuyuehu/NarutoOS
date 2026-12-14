@@ -88,6 +88,39 @@ test('Host refuses incomplete replies and cross-profile or cross-generation work
   }
 });
 
+test('connection notice distinguishes the first handshake from an established Host', async () => {
+  const { createHostPolling } = loadHostModule('host-poll', { electron: {}, fs: {} });
+  const notices = [];
+  let offline = true;
+  const polling = createHostPolling({
+    root: '/synthetic', profiles: [], hostShutdown: { stopping: false },
+    storage: { cacheJobs: { cacheResults: [] }, applyDeletions: () => false, dispatch() {} },
+    taskQueue: { taskReports: [], dropAcknowledged() {}, updateProfiles() {}, registerTasks() {}, executeNext() {} },
+    win: { isVisible: () => true }, runtime: () => ({ slots: [] }),
+    core: async () => {
+      if (offline) throw Error('synthetic disconnect');
+      return { profiles: [], tasks: [] };
+    },
+    report(message) { notices.push(messageCode(message)); },
+    clearNotice(scope) { notices.push(scope); },
+    runtimeChanged() {}, persist() {}, applyPreferences() {}, paint() {}, registered() {},
+  });
+  try {
+    await polling.start();
+    assert.deepEqual(notices, []);
+    await polling.poll();
+    offline = false;
+    await polling.poll();
+    offline = true;
+    await polling.poll();
+    await polling.poll();
+    assert.deepEqual(notices, ['ui.game_window_connecting', 'connection', 'ui.reconnecting_existing_games_can_keep_running']);
+  } finally {
+    offline = false;
+    await polling.stop();
+  }
+});
+
 test('polling applies only committed terminal receipts, retains failed sends and withholds work while stopping', async () => {
   const f = wire();
   const { createHostPolling } = loadHostModule('host-poll', { electron: {}, fs: {} });

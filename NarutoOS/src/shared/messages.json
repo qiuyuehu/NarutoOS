@@ -889,6 +889,11 @@
     "en": "This window lost control of the game. Re-enter from the launch center.",
     "pt-BR": "Esta janela perdeu o controle do jogo. Entre novamente pela central."
   },
+  "ui.game_window_connecting": {
+    "zh-CN": "正在连接游戏窗口，若连接失败，请回到启动中心重试",
+    "en": "Connecting to the game window. If the connection fails, retry from the launcher.",
+    "pt-BR": "Conectando à janela do jogo. Se a conexão falhar, tente novamente pelo inicializador."
+  },
   "ui.reconnecting_existing_games_can_keep_running": {
     "zh-CN": "正在重新连接，已有游戏可继续运行",
     "en": "Reconnecting. Existing games can keep running.",

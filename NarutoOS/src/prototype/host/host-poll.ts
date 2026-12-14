@@ -128,7 +128,10 @@ export function createHostPolling(services: GameServices) {
         setTimeout(() => { if (!hostShutdown.stopping && !registered && failures >= 10) app.exit(0); }, 600);
         return;
       }
-      if (!hostShutdown.stopping && failures >= 2) report(msg('ui.reconnecting_existing_games_can_keep_running'),'error','connection');
+      if (!hostShutdown.stopping && failures >= 2) {
+        const notice = registered ? msg('ui.reconnecting_existing_games_can_keep_running') : msg('ui.game_window_connecting');
+        report(notice, 'error', 'connection');
+      }
       if ((failures === 3 || failures % 20 === 0) && mayStartCore(error)) {
         spawn(path.join(project, 'dist/prototype/native/core'), [], { env: process.env, detached: true, stdio: 'ignore' }).unref();
       }
