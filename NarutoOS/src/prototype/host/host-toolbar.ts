@@ -95,7 +95,7 @@ export function createHostToolbar(services: Services) {
     const loginVisible = !!operation && operation.stage === 'login' && navigation.isLoginForeground(operation.tabId, operation);
     const visibleSave = passwordSave.prompt;
     games.top=42+(visibleSave?44:0);
-    games.hidden = loginVisible; for(const page of loginPages.values())page.hide(page!==foreground); login?.hide(login!==foreground); games.layout();
+    games.hidden = loginVisible; for(const page of loginPages.values())page.hide(page!==foreground); login?.hide(login!==foreground); games.layout(true);
     const state = buildToolbarState({
       notice, noticeKind, shutdown: hostShutdown, muted: games.muted, speed: speed.toolbarState(), preferences: prefs,
       loginActive: !!login?.operation, visibleSave, tabs: visibleTabs(),

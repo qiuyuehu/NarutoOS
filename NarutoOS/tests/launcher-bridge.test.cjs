@@ -60,7 +60,8 @@ function fixture(batches = [], initial = {}) {
     all() { return api.command({ type: 'profiles-all' }); },
     clear() { return api.command({ type: 'profiles-clear' }); },
     region(value) { return api.command({ type: 'region', value }); },
-    publish(batches, extras = {}) { window.__narutoSnapshot({ ...snapshot, batches, ...view(extras) }); },
+    subscribe: api.onState,
+    publish(batches, extras = {}) { return window.__narutoSnapshot({ ...snapshot, batches, ...view(extras) }); },
     snapshot(extras = {}) { return { ...snapshot, ...view(extras) }; },
     reply(index, value) { window.__narutoResponse(calls[index].id, { ok: true, value }); },
     fail(index, messageRef) { window.__narutoResponse(calls[index].id, { ok: false, messageRef }); },
@@ -469,13 +470,34 @@ test('a late snapshot resolves a missing receipt without relaunching the old sel
   assert.equal(f.calls.length, 3);
 });
 
+test('only a ready renderer can acknowledge a complete snapshot for idle reuse', async () => {
+  const f = fixture();
+  assert.equal(f.publish([]), false);
+  let renders = 0;
+  const unsubscribe = f.subscribe(() => { renders++; });
+  assert.equal(f.publish([]), true);
+  assert.equal(f.publish([], { hostPID: 18, centerIntent: { id: 'open', page: 'settings' } }), true);
+  assert.equal((await f.app()).settingsOpen, true);
+  assert.equal(renders, 2);
+  assert.equal(f.publish([], { revision: -1 }), false);
+  const write = f.create();
+  assert.equal(f.publish([]), false);
+  f.fail(0, 'offline');
+  await tick();
+  f.reply(1, f.snapshot());
+  await assert.rejects(write);
+  unsubscribe();
+  assert.equal(f.publish([]), false);
+});
+
 test('an older pending batch outside the snapshot window is checked before release', async () => {
   const f = fixture();
+  f.subscribe(() => {});
   const first = f.start();
   f.reply(0, f.batch(0, pending('br-1')));
   await first;
-  f.publish([]);
-  f.publish([]);
+  assert.equal(f.publish([]), false);
+  assert.equal(f.publish([]), false);
   assert.equal(f.calls.length, 2);
   assert.equal(f.calls[1].command, 'batch.get');
   assert.equal(f.calls[1].payload.id, f.calls[0].payload.requestId);
@@ -483,9 +505,10 @@ test('an older pending batch outside the snapshot window is checked before relea
   f.fail(1, 'offline');
   await tick();
   assert.equal(await f.start(), false);
-  f.publish([]);
+  assert.equal(f.publish([]), false);
   f.reply(2, { found: true, batch: f.batch(0, ready('br-1')) });
   await tick();
+  assert.equal(f.publish([]), true);
   const fresh = f.start();
   assert.notEqual(f.calls[3].payload.requestId, f.calls[0].payload.requestId);
   f.reply(3, f.batch(3, ready('br-1')));
@@ -514,6 +537,7 @@ test('a fresh WebView respects pending profiles missing from the bounded receipt
 
 test('pending discovery preserves the request and a confirmed creation survives a failed refresh', async () => {
   const f=fixture([], {revision:9});
+  f.subscribe(() => {});
   const created=f.create();
   assert.equal(f.calls[0].command,'catalog.create');
   f.fail(0,msg('error.slotsPending'));
@@ -525,7 +549,14 @@ test('pending discovery preserves the request and a confirmed creation survives 
   assert.equal(f.calls[2].command,'snapshot');
   f.fail(2,msg('ui.message_too_large'));
   await created;
+  assert.equal(f.publish([], {revision:9}), false);
   assert.equal(f.calls.length,3);
+  const retry=f.create();
+  assert.equal(f.calls[3].command,'snapshot');
+  f.reply(3,f.snapshot({revision:10}));
+  await retry;
+  assert.equal(f.publish([], {revision:10}), true);
+  assert.equal(f.calls.length,4);
 });
 
 test('capacity refusal remains visible after lookup, but a committed batch wins', async () => {

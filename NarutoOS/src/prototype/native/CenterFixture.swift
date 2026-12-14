@@ -3,6 +3,12 @@ import WebKit
 import CryptoKit
 
 extension Center {
+ func recordFixtureView(_ state:[String:Any]) {
+  var rows=[String:String]()
+  for profile in state["profiles"] as? [[String:Any]] ?? [] {let id=profile["id"] as! String;let status=profile["runtimeStatus"] as? String ?? localized(msg("ui.not_started"));rows[id]="\(profile["name"] as! String) · \(id) · \(status)"}
+  try? atomic(["pid":getpid(),"hostPID":state["hostPID"] ?? 0,"rows":rows,"width":window.frame.width,"height":window.frame.height,"engine":"WKWebView","language":interfaceLanguage,"menuTitles":NSApp.mainMenu?.items.flatMap{$0.submenu?.items.map{$0.title} ?? []} ?? [],"settingsOpen":managementOpen,"dragAreaInstalled":window.contentView?.subviews.contains(where:{$0 is CenterDragArea}) == true,"trafficLightCenters":CenterWindowLayout.trafficLightCenters(in:window),"integratedTitlebar":window.styleMask.contains(.fullSizeContentView) && window.titleVisibility == .hidden],root+"/center-view.json")
+ }
+
  // Validate before NSApplication initialization. A packaged app always uses its normal startup.
  static func validateMatrixFixture() -> String? {
   guard Bundle.main.bundleIdentifier != "cn.youye.naruto-os" else {return nil}
@@ -25,6 +31,7 @@ extension Center {
   return mode
  }
  func webView(_ webView:WKWebView,didFinish navigation:WKNavigation!){
+  delivery.navigation(ready: true)
   let checkMode=ProcessInfo.processInfo.environment["NARUTO_C_UI_CHECKS"] ?? ""
   let checksByMode=["1":"center-check.js","launcher":"launcher-check.js","login-tabs":"login-tabs-check.js",
                     "i18n":"i18n-check.js","cache":"game-cache-check.js","guard":"edit-guard.js"]

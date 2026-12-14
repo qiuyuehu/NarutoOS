@@ -17,6 +17,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  let root=ProcessInfo.processInfo.environment["NARUTO_C_ROOT"]!
  let token=ProcessInfo.processInfo.environment["NARUTO_C_TOKEN"]!
  let project=ProcessInfo.processInfo.environment["NARUTO_C_PROJECT"]!
+ let recordsFixtureView = ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"] == "1"
  var matrixMode: String?
  var matrixFixture:Bool {matrixMode != nil}
  var behind:Bool {matrixMode?.hasPrefix("behind") == true}
@@ -65,6 +66,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  // applied to the page, so a settings intent never flashes the launcher first.
  // snapshotReveals marks the one paint that owns the reveal: its completion handler
  // captured the flag at paint time, so an older snapshot's late callback cannot show.
+ var delivery = CenterSnapshotDelivery()
  var pendingReveal=false;var revealRequestedAt:Date?;var snapshotReveals=false
  // A user who brings the launch centre back is using it on purpose; do not hide it again
  // for the same batch. hideGeneration invalidates an in-flight fade-out animation.
@@ -114,7 +116,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   } else {activationRequests+=1;window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)}
   NotificationCenter.default.addObserver(self,selector:#selector(fitWindow),name:NSApplication.didChangeScreenParametersNotification,object:nil)
   alignTrafficLights();
-  refresh();timer=Timer.scheduledTimer(withTimeInterval:0.6,repeats:true){[weak self] _ in self?.refresh()}
+  refresh();timer=Timer.scheduledTimer(withTimeInterval:0.6,repeats:true){[weak self] _ in self?.refresh(periodic: true)}
   if !matrixFixture {updates.bootstrap(self)}
  }
  func updateMenu(){
@@ -157,11 +159,13 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
    if fading && !hidden {hideGeneration+=1;fading=false;window.alphaValue=1}
    ownBatch=payload["requestId"] as? String;userRevealed=false
   }
+  delivery.invalidate()
   pendingWrites+=1
   work.async {
    var reply:[String:Any]
    do{let result=try rpc(self.root,"center",self.token,command,payload);reply=["ok":true,"value":result]}catch{if self.matrixFixture {exit(1)};let message:String;if case ProtoError.failure(let detail)=error{message=detail}else{message=msg("ui.operation_incomplete_refresh_and_retry")};reply=["ok":false,"message":localized(message),"messageRef":message,"code":messageCode(message)]}
    DispatchQueue.main.async{
+    self.delivery.invalidate()
     self.pendingWrites-=1;self.reply(id,reply)
     // A bounded snapshot may trigger a historical receipt lookup. Avoid a
     // feedback loop by leaving further read-only checks to the existing timer.
@@ -173,19 +177,28 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   guard let data=try? json([id,object]),let text=String(data:data,encoding:.utf8) else{return}
   web.evaluateJavaScript("window.__narutoResponse?.(...\(text))",completionHandler:nil)
  }
- func refresh(){
+ private let pollNotice = CenterPollNotice(labelWithString: "")
+ func refresh(periodic: Bool = false){
   if refreshing{return};refreshing=true
   let batchID=ownBatch
   work.async{
    var payload:[String:Any]=["pid":getpid()];if let batch=batchID{payload["batchId"]=batch}
    let started=Date()
-   let reply=Result {try rpc(self.root,"center",self.token,"center.open",payload)}
+   let reply=Result {try rpcWithFrame(self.root,"center",self.token,"center.open",payload)}
    DispatchQueue.main.async{
     self.refreshing=false
     guard case .success(let state)=reply else{
      if self.matrixFixture {exit(1)}
-     guard case .failure(ProtoError.failure(let detail))=reply else{return}
+     guard case .failure(ProtoError.failure(let detail))=reply else{
+      _ = self.pollNotice.receive(periodic: periodic, code: nil)
+      return
+     }
      if self.pendingReveal{self.pendingReveal=false;self.revealRequestedAt=nil;self.showWindow()}
+     if self.pollNotice.receive(periodic: periodic, code: messageCode(detail), message: localized(detail)) {
+      self.failures=0
+      if let content = self.window.contentView { self.pollNotice.presentIfNeeded(in: content) }
+      return
+     }
      if messageCode(detail) != "error.coreDisconnected" {
       self.failures=0
       if self.reportedError != detail && self.window.attachedSheet == nil {
@@ -199,6 +212,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
      if self.failures==3 || self.failures%20==0 {let process=Process();process.executableURL=URL(fileURLWithPath:self.project+"/dist/prototype/native/core");process.environment=ProcessInfo.processInfo.environment;process.standardInput=FileHandle.nullDevice;process.standardOutput=FileHandle.nullDevice;process.standardError=FileHandle.nullDevice;try? process.run()}
      return
     }
+    _ = self.pollNotice.receive(periodic: periodic, code: nil)
     // A poll already in flight when the centre was signalled may predate the intent
     // Core stored with it; started is captured right before the rpc, so a poll that
     // began after the signal is guaranteed to carry the intent.
@@ -209,11 +223,11 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
     // completion, so a failure to run the page script cannot leave the wake stuck.
     self.snapshotReveals=self.pendingReveal
     if self.pendingReveal{self.pendingReveal=false;self.revealRequestedAt=nil}
-    self.paint(state)
+    self.paint(state.value, frame: state.frame, periodic: periodic)
    }
   }
  }
- func paint(_ state:[String:Any]){
+ func paint(_ state:[String:Any], frame: Data, periodic: Bool){
   revision=state["revision"] as? Int ?? 0
   hostPid=(state["runtime"] as? [String:Any])?["cacheOnly"] as? Bool == true ? 0 : (state["hostPID"] as? Int ?? 0)
   // Keep the centre alive after the game window closes. It used to terminate itself
@@ -222,17 +236,18 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   hiddenIdle=0
   let language=normalizedLanguage((state["preferences"] as? [String:Any])?["language"])
   if language != interfaceLanguage {interfaceLanguage=language;updateMenu()}
-  if let text=String(data:(try? json(state)) ?? Data(),encoding:.utf8){
+  if let ticket = delivery.begin(frame, force: !periodic || snapshotReveals || pendingWrites > 0),
+     let bytes = try? json(state),
+     let text = String(data: bytes, encoding: .utf8) {
    let reveals=snapshotReveals
-   web.evaluateJavaScript("window.__narutoSnapshot?.(\(text))",completionHandler:{[weak self] _,_ in
+   web.evaluateJavaScript("window.__narutoSnapshot?.(\(text))",completionHandler:{[weak self] result,error in
     guard let self=self else{return}
+    self.delivery.finish(ticket, bytes: frame, accepted: error == nil && result as? Bool == true)
     if reveals{self.snapshotReveals=false;self.showWindow("reveal")}
    })
   }
   let batches=state["batches"] as? [[String:Any]] ?? []
-  var rows=[String:String]()
-  for profile in state["profiles"] as? [[String:Any]] ?? [] {let id=profile["id"] as! String;let status=profile["runtimeStatus"] as? String ?? localized(msg("ui.not_started"));rows[id]="\(profile["name"] as! String) · \(id) · \(status)"}
-  try? atomic(["pid":getpid(),"hostPID":state["hostPID"] ?? 0,"rows":rows,"width":window.frame.width,"height":window.frame.height,"engine":"WKWebView","language":interfaceLanguage,"menuTitles":NSApp.mainMenu?.items.flatMap{$0.submenu?.items.map{$0.title} ?? []} ?? [],"settingsOpen":managementOpen,"dragAreaInstalled":window.contentView?.subviews.contains(where:{$0 is CenterDragArea}) == true,"trafficLightCenters":CenterWindowLayout.trafficLightCenters(in:window),"integratedTitlebar":window.styleMask.contains(.fullSizeContentView) && window.titleVisibility == .hidden],root+"/center-view.json")
+  if recordsFixtureView { recordFixtureView(state) }
   if let id=ownBatch,let batch=batches.first(where:{$0["id"] as? String==id}){
    let all=batch["items"] as! [[String:Any]]
    let accepted=all.allSatisfy{$0["accepted"] as? Bool==true}
@@ -248,6 +263,10 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
    work.async{_ = try? rpc(self.root,"center",self.token,"batch.start",["requestId":id,"profileIds":auto.split(separator:",").map(String.init)])}
   }
  }
+ func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { delivery.navigation(ready: false) }
+ func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { delivery.navigation(ready: false) }
+ func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { delivery.navigation(ready: false) }
+ func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { delivery.navigation(ready: false) }
  func webView(_ webView:WKWebView,decidePolicyFor navigationAction:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void){decisionHandler(navigationAction.request.url?.standardizedFileURL==page ? .allow:.cancel)}
  func webView(_ webView:WKWebView,createWebViewWith configuration:WKWebViewConfiguration,for navigationAction:WKNavigationAction,windowFeatures:WKWindowFeatures)->WKWebView?{nil}
  var hasUnfinishedEditsOrSaves:Bool { dirty || pendingWrites>0 }

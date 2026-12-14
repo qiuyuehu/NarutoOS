@@ -203,19 +203,20 @@ import Darwin
     guard result==0 else { throw ProtoError.failure("bind") };chmod(sock,0o600);listen(server,16)
     defer {close(server);unlink(sock)}
     try atomic(["pid":getpid(),"socket":sock],root+"/core-runtime.json")
-    while true {
+    // Drain Foundation temporaries on idle ticks, successful requests and errors alike.
+    func serveOne() throws -> Bool {
         try host.tick()
         var descriptor = pollfd(fd: server, events: Int16(POLLIN), revents: 0)
         if !alive(centerPID) && !alive(host.pid) && !host.hasCacheWork && Date().timeIntervalSince(lastActivity) > 8 {
             logEvent("core-idle-exit", "pid=\(getpid())")
-            break
+            return false
         }
-        if poll(&descriptor,1,500)<=0 {continue}
-        let client=accept(server,nil,nil);if client<0 {continue}
+        if poll(&descriptor,1,500)<=0 {return true}
+        let client=accept(server,nil,nil);if client<0 {return true}
         defer {close(client)}
         var uid:uid_t=0;var gid:gid_t=0
-        guard getpeereid(client,&uid,&gid)==0 && uid==getuid() else {continue}
-        guard (try? configureSocket(client, seconds:2)) != nil else {continue}
+        guard getpeereid(client,&uid,&gid)==0 && uid==getuid() else {return true}
+        guard (try? configureSocket(client, seconds:2)) != nil else {return true}
         let started = Date()
         defer { host.requestFinished(started: started) }
         do {
@@ -230,6 +231,8 @@ import Darwin
             try? writeLine(client, ["ok": false, "message": localized(message, "zh-CN"),
                                     "messageRef": message, "code": messageCode(message)])
         }
+        return true
     }
+    while try autoreleasepool(invoking: serveOne) {}
  }
 }

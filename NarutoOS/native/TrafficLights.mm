@@ -1,12 +1,10 @@
-// Electron 11 exposes position but not size. Scale the existing AppKit controls,
-// keeping their native targets, tracking, accessibility and full-screen behavior.
+// Keep AppKit in control of drawing, sizing and hit testing on every display.
 #import <AppKit/AppKit.h>
 #import <objc/runtime.h>
 #include <node_api.h>
 #include <cstring>
 #include <cmath>
 
-static char OriginalBounds;
 static NSWindow* Window(napi_env env, napi_callback_info info) {
   size_t argc = 1, length = 0; napi_value arg; void* bytes = nullptr; bool buffer = false;
   napi_get_cb_info(env, info, &argc, &arg, nullptr, nullptr);
@@ -25,12 +23,6 @@ static NSArray<NSButton*>* Buttons(NSWindow* window) {
   NSButton* zoom = [window standardWindowButton:NSWindowZoomButton];
   return close && minimize && zoom ? @[close, minimize, zoom] : @[];
 }
-static bool RectNear(NSRect a, NSRect b) {
-  // AppKit round-trips through scaled coordinates; tiny floating-point drift
-  // must not cause perpetual frame notifications or redraws.
-  return std::abs(a.origin.x-b.origin.x)<.01 && std::abs(a.origin.y-b.origin.y)<.01 &&
-    std::abs(a.size.width-b.size.width)<.01 && std::abs(a.size.height-b.size.height)<.01;
-}
 static bool Layout(NSWindow* window) {
     NSArray<NSButton*>* buttons = Buttons(window);
     // Full-screen controls belong to the system's revealed menu bar.
@@ -38,24 +30,15 @@ static bool Layout(NSWindow* window) {
     if (applied) {
       NSUInteger index = 0;
       for (NSButton* button in buttons) {
-        NSValue* original = objc_getAssociatedObject(button, &OriginalBounds);
-        if (!original) {
-          original = [NSValue valueWithRect:button.bounds];
-          objc_setAssociatedObject(button, &OriginalBounds, original, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        }
-        NSRect bounds = original.rectValue;
-        // Measured Electron 11 widget: 14×16pt bounds, 12pt colored circle.
-        // Resize the drawing as well as the frame: changing frame alone leaves
-        // the circle at 12pt. Always reuse the original bounds, never compound.
-        CGFloat scale = 14.0 / MAX(1.0, bounds.size.width - 2.0);
-        NSSize size = NSMakeSize(bounds.size.width * scale, bounds.size.height * scale);
+        // Changing frame size relative to bounds scales the native button artwork.
+        // Translate in the superview instead, including after a screen change.
         NSView* content = window.contentView;
         CGFloat centerY = content.isFlipped ? 21 : NSHeight(content.bounds) - 21;
-        NSRect frame = NSMakeRect(21 + index * 22 - size.width / 2, centerY - size.height / 2, size.width, size.height);
-        NSRect target = [button.superview convertRect:frame fromView:content];
-        // Notifications include our own changes; identical geometry must be a no-op.
-        if (!RectNear(button.frame, target)) button.frame = target;
-        if (!RectNear(button.bounds, bounds)) button.bounds = bounds;
+        NSPoint center = [button.superview convertPoint:NSMakePoint(21 + index * 22, centerY) fromView:content];
+        NSRect frame = button.frame;
+        if (std::abs(NSMidX(frame) - center.x) >= .01 || std::abs(NSMidY(frame) - center.y) >= .01) {
+          [button setFrameOrigin:NSMakePoint(center.x - NSWidth(frame) / 2, center.y - NSHeight(frame) / 2)];
+        }
         index++;
       }
     }
@@ -104,7 +87,7 @@ static char LayoutKeeper;
     for (id token in keeper.tokens) [NSNotificationCenter.defaultCenter removeObserver:token];
     [keeper.tokens removeAllObjects]; keeper.views = nil;
   }]];
-  for (NSString* name in @[NSWindowDidBecomeKeyNotification, NSWindowDidResignKeyNotification, NSWindowDidResizeNotification, NSWindowDidExitFullScreenNotification])
+  for (NSString* name in @[NSWindowDidBecomeKeyNotification, NSWindowDidResignKeyNotification, NSWindowDidResizeNotification, NSWindowDidChangeScreenNotification, NSWindowDidChangeBackingPropertiesNotification, NSWindowDidExitFullScreenNotification])
     [self.tokens addObject:[center addObserverForName:name object:self.window queue:nil usingBlock:^(NSNotification* note) { [weakSelf schedule]; }]];
 }
 - (void)schedule {

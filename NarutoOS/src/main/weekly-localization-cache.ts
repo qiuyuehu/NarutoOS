@@ -21,7 +21,11 @@ function convertInWorker(file: string, input: Buffer, rules: WeeklyRules): Promi
     });
     worker.once('message', result => {
       if (result.error) reject(new Error(result.error));
-      else resolve({ body: Buffer.from(result.body), report: result.report, timings: result.timings });
+      else {
+        const bytes: Uint8Array = result.body;
+        const body = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        resolve({ body, report: result.report, timings: result.timings });
+      }
     });
   });
 }
@@ -70,17 +74,27 @@ export class WeeklyLocalizationCache {
     const writeStart = now();
     const temp = `${file}.${randomBytes(12).toString('hex')}.tmp`;
     let cacheWriteFailed = false;
+    let created = false;
     try {
       const metadata = Buffer.from(JSON.stringify({ key, outputDigest: sha(result.body).toString('hex'), report: result.report }));
       const length = Buffer.alloc(4);
       length.writeUInt32BE(metadata.length);
-      const payload = Buffer.concat([length, metadata, result.body]);
+      // Hash the original envelope in order without allocating two body-sized copies.
+      const checksum = createHash('sha256').update(length).update(metadata).update(result.body).digest();
+      const header = Buffer.concat([checksum, length, metadata]);
       await fs.mkdir(this.directory, { recursive: true, mode: 0o700 });
-      await fs.writeFile(temp, Buffer.concat([sha(payload), payload]), { mode: 0o600, flag: 'wx' });
+      const handle = await fs.open(temp, 'wx', 0o600);
+      created = true;
+      try {
+        await handle.writeFile(header);
+        await handle.writeFile(result.body);
+      } finally {
+        await handle.close();
+      }
       await fs.rename(temp, file);
     } catch {
       cacheWriteFailed = true;
-      await fs.unlink(temp).catch(() => {});
+      if (created) await fs.unlink(temp).catch(() => {});
     }
     return { ...result, cache, cacheWriteFailed, timings: { ...result.timings, cacheReadMs: workerStart - start,
       workerTotalMs: writeStart - workerStart, cacheWriteMs: now() - writeStart } };

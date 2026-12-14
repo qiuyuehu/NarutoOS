@@ -17,7 +17,7 @@ mkdirSync(moduleCache, { recursive: true });
 const targets = [
   ['core', ['Transport.swift', 'I18n.swift', 'Management.swift', 'ManagementValidation.swift', 'BatchHistory.swift', 'GameCache.swift', 'HostIdentity.swift', 'LoginSlots.swift',
     'CoreProtocol.swift', 'CoreState.swift', 'GameSpeedArtifact.swift', 'HostLifecycle.swift', 'ProfileCatalog.swift', 'BatchCoordinator.swift', 'Core.swift']],
-  ['center', ['Transport.swift', 'I18n.swift', ...updateSourceFiles, 'UpdateProgressPanel.swift', 'UpdateReconciliation.swift', 'UpdateUI.swift', 'Management.swift', 'ManagementValidation.swift', 'Packaged.swift', 'CenterWindowLayout.swift', 'CenterFixture.swift', 'Center.swift']],
+  ['center', ['Transport.swift', 'I18n.swift', ...updateSourceFiles, 'UpdateProgressPanel.swift', 'UpdateReconciliation.swift', 'UpdateUI.swift', 'Management.swift', 'ManagementValidation.swift', 'Packaged.swift', 'CenterWindowLayout.swift', 'CenterSnapshot.swift', 'CenterFixture.swift', 'Center.swift']],
   ['updater', ['Transport.swift', 'I18n.swift', ...updateSourceFiles, 'Updater.swift']]
 ];
 const executables = {};

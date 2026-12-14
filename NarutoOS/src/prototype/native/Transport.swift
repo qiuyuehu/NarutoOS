@@ -103,6 +103,13 @@ func writeLine(_ fd: Int32, _ value: Any, limit: Int = requestFrameLimit) throws
 }
 
 func rpc(_ root: String, _ role: String, _ token: String, _ command: String, _ payload: [String:Any] = [:]) throws -> [String:Any] {
+    try rpcWithFrame(root, role, token, command, payload).value
+}
+
+// Keep the validated frame for byte-for-byte comparison. Only the decoded
+// value may be serialized into a WebKit script.
+func rpcWithFrame(_ root: String, _ role: String, _ token: String, _ command: String,
+                  _ payload: [String:Any]) throws -> (value: [String:Any], frame: Data) {
     let request = try frame(["v":protocolVersion,"role":role,"token":token,"command":command,
                              "payload":payload,"responseLimit":responseFrameLimit], limit:requestFrameLimit)
     let fd = try connectSocket(root); defer { close(fd) }
@@ -118,7 +125,7 @@ func rpc(_ root: String, _ role: String, _ token: String, _ command: String, _ p
         throw ProtoError.failure(messageCode(detail) == "error.coreDisconnected" ? msg("ui.request_was_not_accepted") : detail)
     }
     guard let value = response["value"] as? [String:Any] else { throw ProtoError.failure(msg("ui.invalid_response")) }
-    return value
+    return (value, bytes)
 }
 @_silgen_name("proc_pidpath")
 private func c_proc_pidpath(_ pid: Int32, _ buffer: UnsafeMutableRawPointer?, _ buffersize: UInt32) -> Int32

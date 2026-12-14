@@ -53,3 +53,36 @@ import AppKit
         }
     }
 }
+
+// Only the timer's center.open may defer a timeout to the next scheduled poll.
+@MainActor final class CenterPollNotice: NSTextField {
+    private var timeouts = 0
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    func receive(periodic: Bool, code: String?, message: String = "") -> Bool {
+        guard periodic, code == "error.coreTimeout" else {
+            timeouts = 0
+            removeFromSuperview()
+            return false
+        }
+        timeouts += 1
+        if timeouts == 3 {
+            stringValue = message
+            alignment = .center
+            drawsBackground = true
+            backgroundColor = .controlBackgroundColor
+            textColor = .labelColor
+            sizeToFit()
+            frame.size.width += 20
+        }
+        return true
+    }
+
+    func presentIfNeeded(in content: NSView) {
+        guard timeouts >= 3, superview == nil else { return }
+        setFrameOrigin(NSPoint(x: (content.bounds.width - frame.width) / 2, y: 12))
+        autoresizingMask = [.minXMargin, .maxXMargin, .maxYMargin]
+        content.addSubview(self)
+    }
+}

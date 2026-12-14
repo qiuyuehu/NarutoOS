@@ -10,7 +10,7 @@ import { isCenterCommand, isSnapshot, validReply, type CenterMethod, type Center
 declare global { interface Window {
   webkit: { messageHandlers: { narutoCore: { postMessage(message: object): void } } };
   __narutoInitialState?: unknown;
-  __narutoSnapshot(value: unknown): void;
+  __narutoSnapshot(value: unknown): boolean;
   __narutoResponse(id: string, result: unknown): void;
 } }
 const browser = window;
@@ -140,7 +140,7 @@ browser.__narutoSnapshot=value=>{
   if (!isSnapshot(value)) {
     snapshotInvalid = true;
     emit();
-    return;
+    return false;
   }
   snapshotInvalid = false;
   snapshot=value;setLanguage(value.preferences?.language);applyLanguage();
@@ -152,6 +152,10 @@ browser.__narutoSnapshot=value=>{
   }
   for(const launches of Object.values(launchesByRegion))launches.observe(value.batches || []);
   emit();
+  // Native may skip identical polls only after a live renderer has consumed
+  // this state. Missing historical receipts depend on observe running again.
+  return listeners.size > 0 && !refreshPending && !pending.size &&
+    Object.values(launchesByRegion).every(launches => !launches.needsObservation);
 };
 if(browser.__narutoInitialState)browser.__narutoSnapshot(browser.__narutoInitialState);
 const mutationIds=new Map<string,{requestId:string;revision:number;confirmed?:unknown}>();

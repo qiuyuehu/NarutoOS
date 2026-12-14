@@ -59,8 +59,12 @@ function measure<T>(timings: ConversionTimings, phase: keyof ConversionTimings, 
   }
 }
 
-function inflateComplete(input: Buffer): Buffer {
-  const result = inflateSync(input, { info: true }) as unknown as {
+function inflateComplete(input: Buffer, expectedSize?: number): Buffer {
+  // For our own deflate output the exact size is known. One extra byte lets
+  // zlib finish without allocating another chunk and concatenating the result.
+  const chunkSize = expectedSize && expectedSize >= 16384 && expectedSize < 16 * 1024 * 1024
+    ? expectedSize + 1 : undefined;
+  const result = inflateSync(input, { info: true, chunkSize }) as unknown as {
     buffer: Buffer;
     engine: { bytesWritten: number };
   };
@@ -190,6 +194,6 @@ export function convertWeeklyResource(
   report.skipped = report.reviews.length;
   if (!report.rewritten) return { body: input, report, timings };
   const body = measure(timings, "deflate", () => deflateSync(patch.data));
-  measure(timings, "verify", () => patch.verify(inflateComplete(body)));
+  measure(timings, "verify", () => patch.verify(inflateComplete(body, patch.data.length)));
   return { body, report, timings };
 }

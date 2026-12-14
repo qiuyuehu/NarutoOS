@@ -18,6 +18,7 @@ export class GameSessions {
   top = CHROME_HEIGHT;
   cnEntry: CnEntry = 'qq';
   readonly lifecycle = new GameLifecycle();
+  private lastLayout?: { target: BrowserView | null; top: number; width: number; height: number };
   private inspectNextGame = false;
   private refreshIntents = new Map<number, ReturnType<typeof setTimeout>>();
   private sessionCleanup = new Map<number, () => void>();
@@ -45,6 +46,7 @@ export class GameSessions {
     } });
     const tab: GameTab = { ...saved, region, entry: initialURL, state: 'loading', title: msg('ui.naruto_online'), view, generation: 0, profile };
     this.tabs.push(tab);
+    this.lastLayout = undefined;
     this.window.addBrowserView(view);
     view.setBounds({ x: -10000, y: this.top, width: 1280, height: 700 });
     view.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1c1c1c' : '#f5f5f5');
@@ -263,18 +265,23 @@ export class GameSessions {
     for (const tab of this.tabs) if (!tab.view.webContents.isDestroyed()) tab.view.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1c1c1c' : '#f5f5f5');
   }
   syncAudio() { for (const tab of this.tabs) if (!tab.view.webContents.isDestroyed()) tab.view.webContents.setAudioMuted(this.muted || tab.id !== this.activeId); }
-  layout() {
+  layout(reuse = false) {
     const active = this.active;
     const target = !this.hidden && active && !['crashed', 'failed'].includes(active.state) ? active.view : null;
     const [width, height] = this.window.getContentSize();
-    // Keep native views attached: detaching and reattaching a BrowserView on
-    // recent macOS can leave Electron 11 with an unpainted native surface.
+    // Only toolbar paints reuse geometry. Direct layout calls repair native drift.
+    const last = this.lastLayout;
+    if (reuse && last && last.target === target && last.top === this.top &&
+        last.width === width && last.height === height) return;
+    // Keep views attached to avoid blank surfaces on Electron 11.
     for (const tab of this.tabs) {
       const next = { x: tab.view === target ? 0 : -10000, y: this.top, width, height: Math.max(0, height - this.top) };
       const previous = tab.view.getBounds();
       if (Object.keys(next).some(key => next[key as keyof typeof next] !== previous[key as keyof typeof next])) tab.view.setBounds(next);
     }
-    if (target && this.window.getBrowserViews().slice(-1)[0] !== target) this.window.setTopBrowserView(target);
+    // Electron 11 may enumerate in insertion order even after raising a view.
+    if (target && (!reuse || last?.target !== target)) this.window.setTopBrowserView(target);
+    this.lastLayout = { target, top: this.top, width, height };
   }
   private clearRefreshIntent(id: number) {
     const timer = this.refreshIntents.get(id);
@@ -303,6 +310,7 @@ export class GameSessions {
     const [tab] = this.tabs.splice(index, 1);
     this.clearRefreshIntent(tab.view.webContents.id);
     this.releaseSession(tab.view.webContents.id);
+    this.lastLayout = undefined;
     this.window.removeBrowserView(tab.view);
     if (!tab.view.webContents.isDestroyed()) tab.view.webContents.stop();
     // Electron 11's public typings omit destroy(), although WebContents implements it.

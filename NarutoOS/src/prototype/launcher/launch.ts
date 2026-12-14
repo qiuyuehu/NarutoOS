@@ -66,6 +66,10 @@ export class LaunchRequests {
     };
   }
 
+  get needsObservation() {
+    return this.busy || !!this.unresolved || this.pending.size > 0 || this.querying.size > 0;
+  }
+
   observe(batches: Batch[]) {
     for (const batch of batches) {
       if (this.latest && matches(batch, this.latest)) this.receive(batch);
