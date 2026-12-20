@@ -85,16 +85,27 @@ export function auditIndex(root, local = false) {
   const errors = [];
   const tracked = new Set(local ? [] : execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf8'}).split('\0').filter(Boolean));
   const publicEntries = entries.filter(file => file === 'NarutoOS/README.md' || tracked.has(file));
-  const guides = [...tracked].filter(file => guide.test(file));
+  // Local project indexes may reference documentation intentionally excluded from Git.
+  const localDocs = new Set();
+  function collectLocalDocs(dir) {
+    if (!fs.existsSync(path.join(root, dir)) || fs.lstatSync(path.join(root, dir)).isSymbolicLink()) return;
+    for (const entry of fs.readdirSync(path.join(root, dir), {withFileTypes: true})) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) collectLocalDocs(file);
+      else if (entry.isFile()) localDocs.add(file);
+    }
+  }
+  if (!local && tracked.has(index)) collectLocalDocs('NarutoOS/docs');
+  const guides = [...new Set([...tracked, ...localDocs])].filter(file => guide.test(file));
   const directories = new Set();
-  for (const file of tracked) {
+  for (const file of [...tracked, ...localDocs]) {
     for (let dir = path.dirname(file); dir !== '.'; dir = path.dirname(dir)) directories.add(dir);
   }
   const read = file => fs.readFileSync(path.join(root, file), 'utf8');
   const base = fs.realpathSync(root);
   function available(file) {
     if (local && !file.startsWith(archive + '/') && file !== '工作区' && !entries.includes(file)) return false;
-    if (!local && !tracked.has(file) && !directories.has(file)) return false;
+    if (!local && !tracked.has(file) && !localDocs.has(file) && !directories.has(file)) return false;
     if (file.startsWith('../') || file === '..' || path.isAbsolute(file)) return false;
     // Never follow links into a different checkout or private data directory.
     const full = path.join(base, file);

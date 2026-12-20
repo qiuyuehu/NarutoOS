@@ -8,13 +8,9 @@
 
 <p align="center"><a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>下载 macOS 版</strong></a>　·　<a href="#下载">安装指南</a>　·　<a href="https://github.com/qiuyuehu/NarutoOS/releases">更新记录</a></p>
 
-![浅色模式下的国服启动页](NarutoOS/docs/images/launcher.jpg)
-
 ## 选好账号，一起出发
 
 点开账号列表，勾选想一起启动的账号。选中三个时，「出发」就会变成「出发 × 3」。点一下，三个账号会在同一个窗口里分别打开。
-
-![深色模式下选中三个巴西服账号](NarutoOS/docs/images/accounts.jpg)
 
 用 `⌃Tab` 切换账号。后台标签继续运行，只有当前标签播放声音。每个账号单独保存登录状态，直到你退出登录或官网会话过期。
 
@@ -24,8 +20,6 @@
 
 <details>
 <summary>查看设置与活动辅助</summary>
-
-![画质、国服入口与 Flash 版本](NarutoOS/docs/images/settings.jpg)
 
 - **Flash 版本**可选 31 或 34，重启游戏后生效。
 - **达摩辅助**适用于国服周末达摩挑战和巴西服元旦祭达摩。手动开局，再点「完成本轮」即可接着打完当前局。下一局仍由你开始。
