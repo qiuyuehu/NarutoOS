@@ -10,7 +10,7 @@ buildSync({
   outdir, outExtension: { '.js': '.cjs' }, bundle: true, platform: 'node', format: 'cjs', target: 'node12',
 });
 const { createExitGuard } = require(path.join(outdir, 'exit-guard.cjs'));
-const { createShutdown } = require(path.join(outdir, 'shutdown.cjs'));
+const { confirmGameExit, createShutdown } = require(path.join(outdir, 'shutdown.cjs'));
 
 test('the 60 second fallback only applies to a save that is still pending', t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
@@ -178,3 +178,31 @@ test('time spent confirming does not count towards the forced save deadline', as
   t.mock.timers.tick(1);
   assert.deepEqual(events, ['prepare', 'exit']);
 });
+
+for (const mode of ['packaged', 'missing', 'decode error']) {
+  test('quit confirmation keeps cancellation and save protection with icon mode ' + mode, async t => {
+    const project = path.join(outdir, 'Naruto OS.app/Contents/Resources/app');
+    const icon = { isEmpty: () => mode === 'missing' };
+    const paths = [], dialogs = [];
+    const images = { createFromPath(file) {
+      paths.push(file);
+      if (mode === 'decode error') throw Error('invalid image');
+      return icon;
+    } };
+    const dialog = { showMessageBox(options) {
+      dialogs.push(options);
+      return Promise.resolve({ response: dialogs.length - 1 });
+    } };
+    const { host, events } = fixture(t, { confirmExit: () => confirmGameExit(project, images, dialog) });
+    await host.shutdown();
+    assert.equal(host.state, 'running');
+    assert.deepEqual(events, []);
+    await host.shutdown();
+    assert.deepEqual(events, ['prepare', 'save', 'stop', 'host.closed', 'exit']);
+    const file = path.join(project, 'assets/game-icon.png');
+    assert.deepEqual(paths, [file, file]);
+    const expected = { message: '确定退出全部游戏？', buttons: ['取消', '退出'], cancelId: 0 };
+    if (mode === 'packaged') expected.icon = icon;
+    assert.deepEqual(dialogs, [expected, expected]);
+  });
+}

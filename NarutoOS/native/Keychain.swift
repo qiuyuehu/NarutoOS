@@ -10,7 +10,7 @@ func output(_ value: [String: Any]) {
 do {
     let input = FileHandle.standardInput.readDataToEndOfFile()
     let request = try JSONDecoder().decode(Request.self, from: input)
-    guard request.service == "cn.youye.naruto-os.credentials" || request.service == "cn.youye.naruto-os.sessions" || request.service.hasPrefix("cn.youye.naruto-os.test.") else {
+    guard request.service == "cn.youye.naruto-os.sessions" || request.service.hasPrefix("cn.youye.naruto-os.test.sessions.") else {
         output(["ok": false, "code": "invalid-service"]); exit(1)
     }
     let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
@@ -57,7 +57,7 @@ do {
             status = SecItemAdd(item as CFDictionary, nil)
         }
         output(["ok": status == errSecSuccess, "code": Int(status)])
-    } else if request.action == "delete-test" && request.service.hasPrefix("cn.youye.naruto-os.test.") {
+    } else if request.action == "delete-test" && request.service.hasPrefix("cn.youye.naruto-os.test.sessions.") {
         let status = SecItemDelete(query as CFDictionary)
         output(["ok": status == errSecSuccess || status == errSecItemNotFound])
     } else { output(["ok": false, "code": "invalid-action"]) }

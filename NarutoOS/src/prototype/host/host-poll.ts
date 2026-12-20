@@ -5,7 +5,7 @@ import crypto from 'crypto';
 import { messageCode, msg } from '../../shared/i18n';
 import type { Preferences } from '../../shared/model';
 import type { HostRuntime, Profile } from '../../shared/contracts/host';
-import type { LoginSlotDiscovery } from '../../main/login-sessions';
+import type { LoginSessions, LoginSlotDiscovery } from '../../main/login-sessions';
 import { mayStartCore } from '../core-transport.cjs';
 import { GameCacheJobDispatcher } from './cache-manager';
 import type { core } from './client';
@@ -19,11 +19,18 @@ type PollServices = {
   root: string; core: typeof core; hostEvent: (kind: string, detail: Record<string, unknown>) => void;
 };
 
-export function startCacheOnly({ root, core, hostEvent }: PollServices) {
+export function startCacheOnly({ root, core, hostEvent, sessions }: PollServices & { sessions: LoginSessions }) {
   const instance = crypto.randomBytes(16).toString('hex');
   let quitting = false;
-  app.once('before-quit', () => { quitting = true; });
-  const cacheJobs = new GameCacheJobDispatcher({ root, fixture: process.env.NARUTO_C_FIXTURE === '1', isClosing: () => quitting });
+  app.on('before-quit', event => {
+    if (cacheJobs.cacheActiveClears.length) {
+      event.preventDefault();
+      if (quitting) return;
+      void cacheJobs.idle.then(() => app.quit());
+    }
+    quitting = true;
+  });
+  const cacheJobs = new GameCacheJobDispatcher({ root, sessions, fixture: process.env.NARUTO_C_FIXTURE === '1', isClosing: () => quitting });
   hostEvent('cache-only-start', { windowCount: BrowserWindow.getAllWindows().length });
   const poll = async () => {
     try {
@@ -34,9 +41,9 @@ export function startCacheOnly({ root, core, hostEvent }: PollServices) {
         tasks: [], cacheResults: sentResults, cacheActiveClears: cacheJobs.cacheActiveClears,
       });
       cacheJobs.acknowledge(sentResults, new Set(response.cacheJobs.map(job => job.requestId)));
-      if (response.openGameHost) { app.quit(); return; }
-      cacheJobs.dispatch(response.cacheJobs);
-    } catch { app.quit(); }
+      if (response.openGameHost) { if (!cacheJobs.hasWork) app.quit(); return; }
+      if (!quitting) cacheJobs.dispatch(response.cacheJobs);
+    } catch { if (!cacheJobs.cacheActiveClears.length) app.quit(); }
     finally { if (!quitting) setTimeout(poll, 500); }
   };
   void poll();

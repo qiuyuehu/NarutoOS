@@ -12,15 +12,15 @@ export type PendingTask = TaskIdentity & { profile: Profile; status: 'pending' }
 export type TaskReport = Readonly<TaskIdentity & { status: HostStatus }>;
 export type TaskAck = TaskReport & { instance: string; status: 'closed' | 'cancelled' };
 export type GameCacheJob = {
-  requestId: string; profileId: string; region: Region; slot: number; action: 'query' | 'clear';
+  requestId: string; profileId: string; region: Region; slot: number; action: 'query' | 'clear'; clearLoginSession?: boolean;
 };
-export type GameCacheResult =
+export type GameCacheResult = { loginSessionCleared?: true } & (
   | { requestId: string; ok: true; bytes: number; failureStage?: never }
-  | { requestId: string; ok: false; failureStage: 'clear' | 'size'; bytes?: never };
+  | { requestId: string; ok: false; failureStage: 'clear' | 'session' | 'size'; bytes?: never });
 
 export type HostRuntime = {
   preferences: Preferences; localizationActive: boolean; assistsEnabled: boolean; assistsActive: boolean;
-  speedActive: boolean; assists: object | null; flash: '31' | '34'; loginOperation: object | null;
+  speedActive: boolean; rate?: number; assists: object | null; flash: '31' | '34'; loginOperation: object | null;
   slotDiscovery: 'idle' | 'pending' | 'ready' | 'failed'; slots: string[];
 };
 type Heartbeat = {
@@ -52,12 +52,14 @@ export function isCacheRequestId(input: unknown): input is string {
 }
 export function isGameCacheJob(input: unknown): input is GameCacheJob {
   return isObject(input) && isCacheRequestId(input.requestId) && partition(input, input.profileId) &&
-    (input.action === 'query' || input.action === 'clear');
+    (input.action === 'query' || input.action === 'clear') &&
+    (input.clearLoginSession === undefined || (input.clearLoginSession === false || input.action === 'clear' && input.clearLoginSession === true));
 }
 export function isGameCacheResult(input: unknown): input is GameCacheResult {
   return isObject(input) && isCacheRequestId(input.requestId) &&
+    (input.loginSessionCleared === undefined || input.loginSessionCleared === true && (input.ok === true || input.failureStage === 'size')) &&
     (input.ok === true ? (input.bytes === 0 || positive(input.bytes)) && input.failureStage === undefined :
-      input.ok === false && input.bytes === undefined && (input.failureStage === 'clear' || input.failureStage === 'size'));
+      input.ok === false && input.bytes === undefined && (input.failureStage === 'clear' || input.failureStage === 'session' || input.failureStage === 'size'));
 }
 
 function isProfile(value: unknown): value is Profile {

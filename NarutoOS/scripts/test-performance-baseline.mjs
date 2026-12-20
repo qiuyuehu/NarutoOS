@@ -12,9 +12,13 @@ import metrics from '../tests/helpers/performance.cjs';
 const { pause, usage, pressure, delta } = metrics;
 const project = process.cwd(), long = process.argv.includes('--long');
 assert(!(process.argv.includes('--games') && process.argv.includes('--center')));
-assert(process.argv.slice(2).every(arg=>['--long','--games','--center','--full-draw','--four'].includes(arg)));
-const fullDraw = process.argv.includes('--full-draw'), four = process.argv.includes('--four');
-assert(!(fullDraw||four) || process.argv.includes('--games'));
+assert(process.argv.slice(2).every(arg=>['--long','--games','--center','--scenes','--flash-only','--full-draw','--four'].includes(arg)));
+const scenes = process.argv.includes('--scenes');
+const flashOnly=process.argv.includes('--flash-only');
+assert(!flashOnly || scenes);
+if(scenes)assert(process.argv.slice(2).every(x=>['--long','--scenes','--four','--flash-only'].includes(x)));
+const fullDraw = scenes || process.argv.includes('--full-draw'), four = process.argv.includes('--four');
+assert(scenes || !(fullDraw||four) || process.argv.includes('--games'));
 const env = { PATH:process.env.PATH, HOME:process.env.HOME, TMPDIR:process.env.TMPDIR };
 const base = fixtureDirectory('native-core-perf-');
 env.PERF_METER = process.env.PERF_METER = path.join(base,'measure');
@@ -28,20 +32,22 @@ console.log(path.relative(project,file));
 const save = () => fs.writeFileSync(file,JSON.stringify(report,null,2));
 save();
 
-function game(count, round) {
+function game(count, round, scenario) {
   const root = fixtureDirectory('native-core-perf-');
   const outfile = path.join(root,'main/performance.cjs');
   buildSync({ entryPoints:['tests/performance-window.cjs'], outfile, platform:'node', bundle:true,
     target:'node12',external:['electron'] });
   fs.mkdirSync(path.join(root,'preload'));
   fs.copyFileSync('dist/preload/game.js',path.join(root,'preload/game.js'));
-  const child=spawnSync(electron,[outfile],{stdio:'inherit',timeout:long?1500000:60000,
-    env:{...env,PERF_ROOT:root,PERF_FULL_DRAW:fullDraw?'1':'0',PERF_TABS:String(count),PERF_LONG:long?'1':'0',PERF_REVERSE:String(round%2)}});
+  report.current.root=path.basename(root);save();
+  const start=performance.now();
+  const child=spawnSync(electron,[outfile,'-ApplePersistenceIgnoreState','YES'],{stdio:'inherit',timeout:long?1500000:120000,
+    env:{...env,HOME:root,CFFIXED_USER_HOME:root,PERF_REOPEN:!long || round===2?'1':'0',PERF_SCENE:scenario,PERF_ROOT:root,PERF_FULL_DRAW:fullDraw?'1':'0',PERF_TABS:String(count),PERF_LONG:long?'1':'0',PERF_REVERSE:String(round%2)}});
   assert.equal(child.status,0,'Electron fixture failed '+(child.signal || child.error || ''));
   const result=JSON.parse(fs.readFileSync(path.join(root,'game.json')));
   assert(result.complete);
   console.log({count,round,...result.summary});
-  return { round,...result };
+  return { round,wallSeconds:(performance.now()-start)/1000,...result };
 }
 
 // Instrument private source copies only. Fail closed if the production hooks move.
@@ -49,7 +55,7 @@ function compileCenter() {
   const native='src/prototype/native/';
   const files=['Transport.swift','I18n.swift',...updateSourceFiles,'UpdateProgressPanel.swift',
     'UpdateReconciliation.swift','UpdateUI.swift','Management.swift','ManagementValidation.swift',
-    'Packaged.swift','CenterWindowLayout.swift','CenterSnapshot.swift','CenterFixture.swift','Center.swift'];
+    'Packaged.swift','CenterWindowLayout.swift','CenterSnapshot.swift','CenterFixture.swift','Diagnostics.swift', 'DiagnosticArchive.swift', 'DiagnosticPanel.swift', 'CenterMenu.swift', 'Center.swift'];
   const paths=files.map(name=>{
     let source=fs.readFileSync(native+name,'utf8');
     function insert(marker, code) {
@@ -159,16 +165,28 @@ async function center(round) {
 }
 
 try {
-  if(!process.argv.includes('--games')){
+  if(!scenes && !process.argv.includes('--games')){
     compileCenter();
     for(let i=0;i<3;i++){report.centers.push(await center(i));save();}
   }
   if(!process.argv.includes('--center')){
-    for(const count of (four?[4]:[1,2,4]))for(let i=0;i<3;i++){
+    const counts=four?[4]:[1,2,4];
+    const rounds=scenes && !long?[0]:[0,1,2];
+    const kinds=flashOnly?['flash']:['blank','animation','flash'];
+    const cases=scenes
+      ? rounds.flatMap(i=>kinds.flatMap(scenario=>counts.map(count=>({i,scenario,count}))))
+      : counts.flatMap(count=>rounds.map(i=>({i,scenario:'legacy',count})));
+    for(const {i,scenario,count} of cases){
+      assert.equal(execFileSync('/usr/bin/pmset',['-g','batt'],{encoding:'utf8'}).split('\n')[0],report.power);
       const p=pressure();
       assert(p.query===0 && p.level<4 && p.freePercent>15 && p.swapMiB<report.initial.swapMiB+512,'memory pressure');
-      report.current={count,round:i,pressure:p};save();
-      report.games.push(game(count,i));delete report.current;save();
+      report.current={scenario,count,round:i,pressure:p};save();console.log(report.current);
+      const sample=game(count,i,scenario);
+      report.games.push(sample);save();
+      assert.equal(sample.scale,report.games[0].scale);
+      assert.deepEqual(sample.size,report.games[0].size);
+      assert.equal(execFileSync('/usr/bin/pmset',['-g','batt'],{encoding:'utf8'}).split('\n')[0],report.power);
+      delete report.current;save();
     }
   }
   launcherBuild(project,build);

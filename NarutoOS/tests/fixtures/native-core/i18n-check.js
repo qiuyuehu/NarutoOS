@@ -36,7 +36,7 @@ void (async()=>{
   window.naruto.command=async command=>{if(command.type==='language')throw Error('synthetic-save-blocked');return original(command)};
   const selector=$('language-select');selector.value='en';selector.dispatchEvent(new Event('change',{bubbles:true}));
   await until(()=>!selector.disabled&&!$('toast').hidden);
-  check('failed save retains original language',selector.value==='zh-CN'&&document.documentElement.lang==='zh-CN'&&$('toast').textContent==='synthetic-save-blocked');
+  check('failed save retains original language',selector.value==='zh-CN'&&document.documentElement.lang==='zh-CN'&&$('toast-message').textContent==='synthetic-save-blocked');
   window.naruto.command=original;
   let rejected=false;try{await original({type:'language',value:'invalid'})}catch{rejected=true}
   check('invalid new language rejected',rejected&&(await window.naruto.state()).preferences.language==='zh-CN');

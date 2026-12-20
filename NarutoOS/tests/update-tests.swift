@@ -212,6 +212,25 @@ import Darwin
         let fatArch = machOArchitectures(fatPath)
         check("fat header detects arm64", fatArch.contains("arm64"))
         check("fat header detects x86_64", fatArch.contains("x86_64"))
+        var fat64 = Data(fat.prefix(8))
+        fat64[3] = 0xBF
+        for cpu: UInt32 in [0x0100_000C, 0x0100_0007] {
+            fat64.append(contentsOf: entry(cpu, 0).prefix(8))
+            fat64.append(Data(count: 24))
+        }
+        let tableURL = URL(fileURLWithPath: fatPath)
+        do {
+            try fat64.write(to: tableURL)
+            check("fat64 detects both architectures", machOArchitectures(fatPath) == ["arm64", "x86_64"])
+            for (table, size) in [(fat, 20), (fat64, 32)] {
+                for remaining in [0, 4, size - 1] {
+                    try table.prefix(8 + size + remaining).write(to: tableURL)
+                    check("reject truncated \(size)-byte entry with \(remaining) bytes", machOArchitectures(fatPath).isEmpty)
+                }
+            }
+        } catch {
+            check("write FAT fixtures", false)
+        }
         try? FileManager.default.removeItem(atPath: fatPath)
         let thinBigEndianPath = FileManager.default.temporaryDirectory.path + "/naruto-be-" + UUID().uuidString
         try? Data([0xFE, 0xED, 0xFA, 0xCE, 0x01, 0x00, 0x00, 0x0C]).write(to: URL(fileURLWithPath: thinBigEndianPath))

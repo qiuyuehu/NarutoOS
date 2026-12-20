@@ -27,3 +27,32 @@ function delta(start, end, ms) {
   return end.map((row, i) => ({ role: row.role, secondsPerMinute: (row.cpuSeconds - start[i].cpuSeconds) * 60000 / ms }));
 }
 module.exports = { pause, pressure, usage, delta };
+
+// Process footprint is not a measure of texture bytes. Group the toolbar with
+// renderers and keep raw PID samples so shared plugins are counted only once.
+function groups(rows) {
+  const result = {};
+  for (const row of rows) {
+    const label = row.role === 'Pepper Plugin' ? 'Plugin' :
+      /^(game\d+|toolbar|Tab|Renderer)$/.test(row.role) ? 'Renderer' :
+      ['Host','GPU'].includes(row.role) ? row.role : 'Other';
+    const group = result[label] ||= { count:0, footprintMiB:0, cpuSeconds:0 };
+    group.count++;
+    group.footprintMiB += row.footprintMiB;
+    group.cpuSeconds += row.cpuSeconds;
+  }
+  return result;
+}
+
+function breakdown(sample) {
+  const first=groups(sample.start), last=groups(sample.end);
+  const points=(sample.samples.length ? sample.samples.map(s=>s.processes) : [sample.end]).map(groups);
+  for(const [key,group] of Object.entries(last)){
+    group.secondsPerMinute=(group.cpuSeconds-first[key].cpuSeconds)*60000/sample.elapsed;
+    const values=points.map(p=>p[key].footprintMiB).sort((a,b)=>a-b);
+    group.medianMiB=(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2;
+  }
+  return last;
+}
+module.exports.groups=groups;
+module.exports.breakdown=breakdown;

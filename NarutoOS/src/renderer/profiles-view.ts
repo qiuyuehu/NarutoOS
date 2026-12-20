@@ -36,7 +36,7 @@ export function createProfilesView({ api, command, openDialog }: Dependencies) {
     void openDialog({ afterSave: () => focusSavedProfile(savedId), title: create ? msg('ui.new_profile') : msg('cover.edit'), label: msg('ui.profile_name'), value: profile?.name ?? '',
       dialogKind: 'profile', regionLabel: REGIONS[target].label, focusInput: create ? 'name' : 'serverNote',
       serverNote: profile?.serverNote ?? '', serverNoteLabel: msg('ui.usual_server_note'), submit: create ? msg('ui.create') : msg('common.save'),
-      action: async (name, _password, serverNote) => {
+      action: async (name, serverNote) => {
         if (create && target !== region) throw new Error(msg('ui.operation_incomplete'));
         const previousIds = new Set(latestProfileState?.profiles.map(item => item.id));
         if (create) await api.command({ type: 'profile-create', name, serverNote });

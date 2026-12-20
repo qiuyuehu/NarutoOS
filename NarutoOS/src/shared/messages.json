@@ -1,13 +1,124 @@
 {
+  "diag.missing": {"zh-CN":"暂无","en":"unavailable","pt-BR":"indisponível"},
+  "diag.title": {
+    "zh-CN": "诊断与反馈",
+    "en": "Diagnostics & feedback",
+    "pt-BR": "Diagnóstico e feedback"
+  },
+  "diag.scope": {
+    "zh-CN": "仅在本机生成 ZIP，包含系统和版本、功能开关、近期事件及进程 CPU 和物理内存。不含账号、网址或截图，不会上传。请选择问题类型。",
+    "en": "Local ZIP only. Includes OS, version, settings, recent events, CPU and physical memory. No accounts, URLs, screenshots or uploads. Choose an issue.",
+    "pt-BR": "ZIP local com sistema, versão, opções, eventos recentes, CPU e memória física. Sem contas, endereços, capturas ou envio. Escolha o problema."
+  },
+  "diag.other": {
+    "zh-CN": "其他",
+    "en": "Other",
+    "pt-BR": "Outro"
+  },
+  "diag.blackScreen": {
+    "zh-CN": "黑屏",
+    "en": "Black screen",
+    "pt-BR": "Tela preta"
+  },
+  "diag.frozen": {
+    "zh-CN": "卡死",
+    "en": "Frozen",
+    "pt-BR": "Travamento"
+  },
+  "diag.login": {
+    "zh-CN": "登录",
+    "en": "Login",
+    "pt-BR": "Login"
+  },
+  "diag.unexpectedExit": {
+    "zh-CN": "异常退出",
+    "en": "Unexpected exit",
+    "pt-BR": "Encerramento inesperado"
+  },
+  "diag.memory": {
+    "zh-CN": "内存",
+    "en": "Memory",
+    "pt-BR": "Memória"
+  },
+  "diag.export": {
+    "zh-CN": "导出 ZIP",
+    "en": "Export ZIP",
+    "pt-BR": "Exportar ZIP"
+  },
+  "diag.running": {
+    "zh-CN": "游戏宿主运行中",
+    "en": "Game host running",
+    "pt-BR": "Processo do jogo ativo"
+  },
+  "diag.idle": {
+    "zh-CN": "游戏宿主未连接",
+    "en": "Game host disconnected",
+    "pt-BR": "Processo do jogo desconectado"
+  },
+  "diag.start": {
+    "zh-CN": "增强调试 10 分钟",
+    "en": "Debug for 10 min",
+    "pt-BR": "Depurar por 10 min"
+  },
+  "diag.stop": {
+    "zh-CN": "停止增强调试",
+    "en": "Stop debugging",
+    "pt-BR": "Parar depuração"
+  },
+  "diag.clear": {
+    "zh-CN": "清理诊断记录",
+    "en": "Clear diagnostics",
+    "pt-BR": "Limpar diagnóstico"
+  },
+  "diag.close": {
+    "zh-CN": "关闭",
+    "en": "Close",
+    "pt-BR": "Fechar"
+  },
+  "diag.confirm": {
+    "zh-CN": "清理本次和上次诊断记录？已导出的 ZIP 和其他日志会保留。",
+    "en": "Clear current and previous diagnostics? Exported ZIPs and other logs will remain.",
+    "pt-BR": "Limpar o diagnóstico atual e anterior? Arquivos ZIP e outros registros serão mantidos."
+  },
+  "diag.cancel": {
+    "zh-CN": "已取消，可重试。",
+    "en": "Cancelled. You can retry.",
+    "pt-BR": "Cancelado. Tente novamente."
+  },
+  "diag.done": {
+    "zh-CN": "已保存到所选文件夹。",
+    "en": "Saved in the selected folder.",
+    "pt-BR": "Salvo na pasta selecionada."
+  },
+  "diag.failed": {
+    "zh-CN": "操作失败，请检查目录和权限后重试。",
+    "en": "Failed. Check folder permissions and retry.",
+    "pt-BR": "Falha. Confira as permissões da pasta e tente novamente."
+  },
+  "diag.on": {
+    "zh-CN": "增强调试已开启，每 10 秒采样。",
+    "en": "Debugging enabled. Sampling every 10 seconds.",
+    "pt-BR": "Depuração ativa. Amostras a cada 10 segundos."
+  },
+  "diag.off": {
+    "zh-CN": "已恢复每分钟采样。",
+    "en": "Back to one sample per minute.",
+    "pt-BR": "Uma amostra por minuto novamente."
+  },
+  "diag.cleared": {
+    "zh-CN": "已清理诊断记录。",
+    "en": "Diagnostics cleared.",
+    "pt-BR": "Diagnóstico limpo."
+  },
+  "diag.history": {
+    "zh-CN": "历史记录读写失败，诊断信息可能不完整。",
+    "en": "History unavailable. Diagnostics may be incomplete.",
+    "pt-BR": "Histórico indisponível. O diagnóstico pode estar incompleto."
+  },
   "ui.saved_refresh_pending": {
     "zh-CN": "已保存，等待刷新。请重试读取。",
     "en": "Saved. Refresh to load your changes.",
     "pt-BR": "Salvo. Atualize para carregar as alterações."
-  },
-  "cover.remove": {
-    "zh-CN": "账号：{name}\n网站：{site}\n下次登录时需重新输入密码。",
-    "en": "Account: {name}\nWebsite: {site}\nYou’ll need to enter your password again the next time you sign in.",
-    "pt-BR": "Conta: {name}\nSite: {site}\nVocê precisará digitar a senha novamente no próximo login."
   },
   "cover.display": {
     "zh-CN": "显示与动效",
@@ -79,20 +190,10 @@
     "en": "Select up to 20 profiles per launch.",
     "pt-BR": "Selecione até 20 perfis por vez."
   },
-  "error.importPartiallySaved": {
-    "zh-CN": "密码已保存，但档案写入失败。请修复存储问题后用相同资料重试。",
-    "en": "Passwords were saved, but profiles could not be written. Check storage and retry with the same data.",
-    "pt-BR": "As senhas foram salvas, mas os perfis não. Verifique o armazenamento e tente de novo com os mesmos dados."
-  },
   "error.managementField": {
     "zh-CN": "管理资料中的 {p0} 无效，原文件已保留。",
     "en": "Invalid management field {p0}. The original file was kept.",
     "pt-BR": "Campo de gerenciamento inválido em {p0}. O arquivo original foi preservado."
-  },
-  "ui.password_save_conflict": {
-    "zh-CN": "密码记录已变化或提示已过期，请重新提交登录后确认保存。",
-    "en": "The password changed or the prompt expired. Sign in again to confirm saving.",
-    "pt-BR": "A senha mudou ou o aviso expirou. Entre novamente para confirmar o salvamento."
   },
   "error.slotsPending": {
     "zh-CN": "正在检查历史登录槽位，请完成钥匙串授权后重试。",
@@ -140,9 +241,9 @@
     "pt-BR": "Excluir perfil de login"
   },
   "ui.delete_local_cookies_website_data_and_login": {
-    "zh-CN": "将清除{p0}「{p1}」在本机保存的 Cookie、网站数据和会话登录快照。不会注销官网账号，已保存的密码会保留。此操作无法撤销。",
-    "en": "Delete local cookies, website data and login snapshots for “{p1}” on {p0}? The website account and saved passwords will remain. This cannot be undone.",
-    "pt-BR": "Excluir cookies, dados de sites e sessões locais de “{p1}” em {p0}? A conta no site e as senhas salvas serão mantidas. Esta ação é irreversível."
+    "zh-CN": "将清除{p0}「{p1}」在本机保存的 Cookie、网站数据和会话登录快照。不会注销官网账号。此操作无法撤销。",
+    "en": "Delete local cookies, website data and login snapshots for “{p1}” on {p0}? The website account will remain. This cannot be undone.",
+    "pt-BR": "Excluir cookies, dados de sites e sessões locais de “{p1}” em {p0}? A conta no site será mantida. Esta ação é irreversível."
   },
   "ui.delete_profile": {
     "zh-CN": "删除档案",
@@ -309,16 +410,6 @@
     "en": "Mute all ⇧⌘M",
     "pt-BR": "Silenciar tudo ⇧⌘M"
   },
-  "ui.the_password_for_in_keychain": {
-    "zh-CN": "{p0} {p1} 的密码到钥匙串？",
-    "en": "{p0} the password for {p1} in Keychain?",
-    "pt-BR": "{p0} a senha de {p1} nas Chaves?"
-  },
-  "ui.update": {
-    "zh-CN": "更新",
-    "en": "Update",
-    "pt-BR": "Atualizar"
-  },
   "ui.game_display_stopped": {
     "zh-CN": "游戏画面已停止",
     "en": "Game display stopped",
@@ -349,110 +440,15 @@
     "en": "Reading…",
     "pt-BR": "Lendo…"
   },
-  "ui.no_accounts_yet": {
-    "zh-CN": "暂无已保存的密码",
-    "en": "No saved passwords",
-    "pt-BR": "Nenhuma senha salva"
-  },
-  "ui.update_saved_password": {
-    "zh-CN": "更新已保存密码？",
-    "en": "Update saved password?",
-    "pt-BR": "Atualizar senha salva?"
-  },
-  "ui.already_has_a_record_on_confirm_to": {
-    "zh-CN": "“{p0}”在{p1}已有记录。确认后会用当前输入替换旧密码。",
-    "en": "“{p0}” already has a record on {p1}. Confirm to replace its password with the one entered.",
-    "pt-BR": "“{p0}” já tem um registro em {p1}. Confirme para substituir a senha pela informada."
-  },
-  "ui.confirm_update": {
-    "zh-CN": "确认更新",
-    "en": "Confirm update",
-    "pt-BR": "Confirmar atualização"
-  },
   "common.cancel": {
     "zh-CN": "取消",
     "en": "Cancel",
     "pt-BR": "Cancelar"
   },
-  "ui.this_password_record_changed_while_you_were": {
-    "zh-CN": "这条密码记录在确认期间发生了变化。请再次确认是否用当前输入覆盖。",
-    "en": "This password record changed while you were confirming. Confirm again to replace it with the entered password.",
-    "pt-BR": "Este registro foi alterado durante a confirmação. Confirme novamente para substituí-lo pela senha informada."
-  },
-  "ui.the_original_record_was_deleted_cancel_and": {
-    "zh-CN": "原记录已被删除，请取消后重新新增。",
-    "en": "The original record was deleted. Cancel and add it again.",
-    "pt-BR": "O registro original foi excluído. Cancele e adicione novamente."
-  },
-  "ui.this_site_already_has_the_same_password": {
-    "zh-CN": "该网站已保存相同密码",
-    "en": "This site already has the same password saved",
-    "pt-BR": "Este site já tem a mesma senha salva"
-  },
-  "ui.password_updated": {
-    "zh-CN": "密码已更新",
-    "en": "Password updated",
-    "pt-BR": "Senha atualizada"
-  },
-  "ui.no_login_sites_are_available_for_adding": {
-    "zh-CN": "当前没有可新增密码的登录站点",
-    "en": "No login sites are available for adding a password",
-    "pt-BR": "Nenhum site de login disponível para adicionar senha"
-  },
-  "ui.add_saved_password": {
-    "zh-CN": "新增已保存密码",
-    "en": "Add saved password",
-    "pt-BR": "Adicionar senha salva"
-  },
-  "ui.username": {
-    "zh-CN": "用户名",
-    "en": "Username",
-    "pt-BR": "Nome de usuário"
-  },
-  "ui.this_site": {
-    "zh-CN": "该网站",
-    "en": "this site",
-    "pt-BR": "este site"
-  },
-  "ui.password_records_changed_reopen_the_form": {
-    "zh-CN": "密码记录已变化，请重新打开新增表单",
-    "en": "Password records changed. Reopen the form.",
-    "pt-BR": "Os registros de senha mudaram. Reabra o formulário."
-  },
-  "ui.saved_to_macos_keychain": {
-    "zh-CN": "已保存到 macOS 钥匙串",
-    "en": "Saved to macOS Keychain",
-    "pt-BR": "Salvo nas Chaves do macOS"
-  },
-  "ui.show": {
-    "zh-CN": "查看密码",
-    "en": "Show password",
-    "pt-BR": "Mostrar senha"
-  },
-  "ui.hide": {
-    "zh-CN": "隐藏密码",
-    "en": "Hide password",
-    "pt-BR": "Ocultar senha"
-  },
-  "ui.modify": {
-    "zh-CN": "修改",
-    "en": "Modify",
-    "pt-BR": "Alterar"
-  },
-  "ui.edit_saved_account": {
-    "zh-CN": "编辑已保存的账号和密码",
-    "en": "Edit saved username and password",
-    "pt-BR": "Editar usuário e senha salvos"
-  },
   "ui.account": {
     "zh-CN": "账号",
     "en": "Account",
     "pt-BR": "Conta"
-  },
-  "ui.delete_this_saved_account": {
-    "zh-CN": "删除已保存的密码？",
-    "en": "Delete saved password?",
-    "pt-BR": "Excluir senha salva?"
   },
   "ui.usual_server_note": {
     "zh-CN": "常用区服备注",
@@ -664,11 +660,6 @@
     "en": "China",
     "pt-BR": "China"
   },
-  "ui.record_no_longer_exists": {
-    "zh-CN": "记录已不存在",
-    "en": "Record no longer exists",
-    "pt-BR": "O registro não existe mais"
-  },
   "ui.starting": {
     "zh-CN": "正在启动…",
     "en": "Starting…",
@@ -713,16 +704,6 @@
     "zh-CN": "取消恢复",
     "en": "Cancel recovery",
     "pt-BR": "Cancelar recuperação"
-  },
-  "ui.retry_save": {
-    "zh-CN": "重试保存",
-    "en": "Retry save",
-    "pt-BR": "Tentar salvar novamente"
-  },
-  "ui.the_password_for": {
-    "zh-CN": "{p0} {p1} 的密码？",
-    "en": "{p0} the password for {p1}?",
-    "pt-BR": "{p0} a senha de {p1}?"
   },
   "ui.queued": {
     "zh-CN": "等待启动",
@@ -834,30 +815,10 @@
     "en": "Re-entering…",
     "pt-BR": "Entrando novamente…"
   },
-  "ui.selection_expired": {
-    "zh-CN": "选择已失效",
-    "en": "Selection expired",
-    "pt-BR": "Seleção expirada"
-  },
-  "ui.page_changed": {
-    "zh-CN": "页面已变化",
-    "en": "Page changed",
-    "pt-BR": "A página mudou"
-  },
-  "ui.task_ended": {
-    "zh-CN": "任务已结束",
-    "en": "Task ended",
-    "pt-BR": "Tarefa encerrada"
-  },
   "ui.invalid_game_request": {
     "zh-CN": "游戏请求无效",
     "en": "Invalid game request",
     "pt-BR": "Solicitação de jogo inválida"
-  },
-  "ui.invalid_query": {
-    "zh-CN": "查询无效",
-    "en": "Invalid query",
-    "pt-BR": "Consulta inválida"
   },
   "ui.recovery_incomplete_the_original_tab_was_kept": {
     "zh-CN": "恢复未完成，原标签保留",
@@ -903,16 +864,6 @@
     "zh-CN": "知道了",
     "en": "OK",
     "pt-BR": "OK"
-  },
-  "ui.password_saved": {
-    "zh-CN": "密码已保存",
-    "en": "Password saved",
-    "pt-BR": "Senha salva"
-  },
-  "ui.password_not_saved_retry_or_skip_for": {
-    "zh-CN": "密码未保存，可重试或暂不保存",
-    "en": "Password not saved. Retry or skip for now.",
-    "pt-BR": "Senha não salva. Tente novamente ou ignore por enquanto."
   },
   "ui.muted": {
     "zh-CN": "已静音",
@@ -1108,6 +1059,21 @@
     "zh-CN": "关闭启动中心",
     "en": "Close launch center",
     "pt-BR": "Fechar central de inicialização"
+  },
+  "ui.show_launch_center": {
+    "zh-CN": "显示启动中心",
+    "en": "Show Launch Center",
+    "pt-BR": "Mostrar central de inicialização"
+  },
+  "ui.preferences_menu": {
+    "zh-CN": "偏好设置…",
+    "en": "Preferences…",
+    "pt-BR": "Preferências…"
+  },
+  "ui.quit_naruto_os": {
+    "zh-CN": "退出 Naruto OS",
+    "en": "Quit Naruto OS",
+    "pt-BR": "Sair do Naruto OS"
   },
   "ui.quit_launch_center": {
     "zh-CN": "退出启动中心",
@@ -1344,16 +1310,6 @@
     "en": "Stale exit request",
     "pt-BR": "Solicitação de saída expirada"
   },
-  "ui.no_valid_login_task": {
-    "zh-CN": "无有效登录任务",
-    "en": "No valid login task",
-    "pt-BR": "Nenhuma tarefa de login válida"
-  },
-  "ui.invalid_save_task": {
-    "zh-CN": "保存任务无效",
-    "en": "Invalid save task",
-    "pt-BR": "Tarefa de gravação inválida"
-  },
   "ui.command_or_role_is_not_available": {
     "zh-CN": "命令或角色未开放",
     "en": "Command or role is not available",
@@ -1398,51 +1354,6 @@
     "zh-CN": "名称需为1–40字，备注最多40字",
     "en": "Name must be 1–40 characters; note up to 40",
     "pt-BR": "O nome deve ter de 1 a 40 caracteres; a nota, até 40"
-  },
-  "ui.password_vault_could_not_be_read_original": {
-    "zh-CN": "密码库读取失败；原内容保留",
-    "en": "Password vault could not be read. Original contents were kept.",
-    "pt-BR": "Falha ao ler o cofre de senhas. O conteúdo original foi mantido."
-  },
-  "ui.password_could_not_be_saved_to_keychain": {
-    "zh-CN": "密码未能保存到钥匙串",
-    "en": "Password could not be saved to Keychain",
-    "pt-BR": "Não foi possível salvar a senha nas Chaves"
-  },
-  "ui.invalid_password_update_time": {
-    "zh-CN": "密码更新时间无效",
-    "en": "Invalid password update time",
-    "pt-BR": "Data de atualização da senha inválida"
-  },
-  "ui.invalid_legacy_password_data_format": {
-    "zh-CN": "旧密码资料格式无效",
-    "en": "Invalid legacy password data format",
-    "pt-BR": "Formato dos dados antigos de senha inválido"
-  },
-  "ui.invalid_site": {
-    "zh-CN": "站点无效",
-    "en": "Invalid site",
-    "pt-BR": "Site inválido"
-  },
-  "ui.invalid_username_or_password": {
-    "zh-CN": "账号密码无效",
-    "en": "Invalid username or password",
-    "pt-BR": "Usuário ou senha inválido"
-  },
-  "ui.record_was_deleted_reopen_the_password_list": {
-    "zh-CN": "记录已删除，请重新打开密码列表",
-    "en": "Record was deleted. Reopen the password list.",
-    "pt-BR": "O registro foi excluído. Reabra a lista de senhas."
-  },
-  "ui.this_site_already_has_an_account_with": {
-    "zh-CN": "该网站已保存同名账号",
-    "en": "This site already has an account with this username",
-    "pt-BR": "Este site já tem uma conta com este nome de usuário"
-  },
-  "ui.password_record_changed_reopen_it_before_saving": {
-    "zh-CN": "密码记录已更新，请重新打开编辑后再保存",
-    "en": "Password record changed. Reopen it before saving.",
-    "pt-BR": "O registro de senha mudou. Reabra antes de salvar."
   },
   "ui.app_files_are_incomplete_please_reinstall": {
     "zh-CN": "应用文件不完整，请重新安装",
@@ -1583,11 +1494,6 @@
     "zh-CN": "设置",
     "en": "Settings",
     "pt-BR": "Ajustes"
-  },
-  "ui.not_now": {
-    "zh-CN": "暂不",
-    "en": "Not now",
-    "pt-BR": "Agora não"
   },
   "ui.complete_switch": {
     "zh-CN": "完成切换",
@@ -1759,30 +1665,10 @@
     "en": "Recheck old login slots",
     "pt-BR": "Verificar espaços antigos de login"
   },
-  "ui.saved_passwords_qr_login_recommended_for_china": {
-    "zh-CN": "已保存的密码（国服推荐扫码登录）",
-    "en": "Saved passwords (QR login recommended for China)",
-    "pt-BR": "Senhas salvas (QR recomendado para a China)"
-  },
-  "ui.add": {
-    "zh-CN": "新增",
-    "en": "Add",
-    "pt-BR": "Adicionar"
-  },
-  "ui.login_site": {
-    "zh-CN": "登录站点",
-    "en": "Login site",
-    "pt-BR": "Site de login"
-  },
   "ui.note": {
     "zh-CN": "备注",
     "en": "Note",
     "pt-BR": "Nota"
-  },
-  "ui.password": {
-    "zh-CN": "密码",
-    "en": "Password",
-    "pt-BR": "Senha"
   },
   "ui.window_mode": {
     "zh-CN": "窗口模式",
@@ -1849,26 +1735,6 @@
     "en": "Host running · {count} accounts",
     "pt-BR": "Jogo em execução · {count} contas"
   },
-  "password.savePrompt": {
-    "zh-CN": "保存 {username} 的密码？",
-    "en": "Save the password for {username}?",
-    "pt-BR": "Salvar a senha de {username}?"
-  },
-  "password.updatePrompt": {
-    "zh-CN": "更新 {username} 的密码？",
-    "en": "Update the password for {username}?",
-    "pt-BR": "Atualizar a senha de {username}?"
-  },
-  "password.saveKeychainPrompt": {
-    "zh-CN": "保存 {username} 的密码到钥匙串？",
-    "en": "Save the password for {username} in Keychain?",
-    "pt-BR": "Salvar a senha de {username} nas Chaves?"
-  },
-  "password.updateKeychainPrompt": {
-    "zh-CN": "更新 {username} 的密码到钥匙串？",
-    "en": "Update the password for {username} in Keychain?",
-    "pt-BR": "Atualizar a senha de {username} nas Chaves?"
-  },
   "launch.unknown": {
     "zh-CN": "上次启动结果未知。再次点击将先核对回执。",
     "en": "The last launch result is unknown. Click again to check its receipt first.",
@@ -1903,16 +1769,6 @@
     "zh-CN": "钥匙串数据格式异常",
     "en": "Invalid Keychain data format",
     "pt-BR": "Formato inválido dos dados das Chaves"
-  },
-  "error.accountSite": {
-    "zh-CN": "账号或网站信息无效",
-    "en": "Invalid account or site information",
-    "pt-BR": "Informações de conta ou site inválidas"
-  },
-  "error.accountMissing": {
-    "zh-CN": "账号已不存在",
-    "en": "Account no longer exists",
-    "pt-BR": "A conta não existe mais"
   },
   "error.loginSlot": {
     "zh-CN": "账号登录槽位无效",
@@ -1979,75 +1835,10 @@
     "en": "Request incomplete",
     "pt-BR": "Solicitação incompleta"
   },
-  "password.savedAccounts": {
-    "zh-CN": "已保存的账号",
-    "en": "Saved accounts",
-    "pt-BR": "Contas salvas"
-  },
-  "password.caption": {
-    "zh-CN": "NARUTO OS · 已保存的账号",
-    "en": "NARUTO OS · Saved accounts",
-    "pt-BR": "NARUTO OS · Contas salvas"
-  },
-  "password.fillHint": {
-    "zh-CN": "选择后填充，不会自动登录",
-    "en": "Select to fill. Login remains manual.",
-    "pt-BR": "Selecione para preencher. O login continua manual."
-  },
-  "password.noMatch": {
-    "zh-CN": "没有匹配的已保存账号",
-    "en": "No matching saved accounts",
-    "pt-BR": "Nenhuma conta salva correspondente"
-  },
-  "password.none": {
-    "zh-CN": "尚无已保存账号，登录后可选择保存",
-    "en": "No saved accounts yet. You can save one after logging in.",
-    "pt-BR": "Nenhuma conta salva. Você poderá salvar após o login."
-  },
   "error.loginComponent": {
     "zh-CN": "登录组件未能加载，请刷新页面重试。",
     "en": "Login component failed to load. Refresh and retry.",
     "pt-BR": "Falha ao carregar o login. Atualize e tente novamente."
-  },
-  "error.passwordRead": {
-    "zh-CN": "读取已保存账号失败，请检查钥匙串后重试",
-    "en": "Could not read saved accounts. Check Keychain and retry.",
-    "pt-BR": "Falha ao ler contas salvas. Verifique as Chaves e tente novamente."
-  },
-  "error.passwordSelection": {
-    "zh-CN": "账号已失效，请重新选择",
-    "en": "Account selection expired. Select again.",
-    "pt-BR": "A seleção da conta expirou. Selecione novamente."
-  },
-  "password.trigger": {
-    "zh-CN": "已保存账号",
-    "en": "Saved accounts",
-    "pt-BR": "Contas salvas"
-  },
-  "password.siteAccounts": {
-    "zh-CN": "当前网站的已保存账号",
-    "en": "Saved accounts for this site",
-    "pt-BR": "Contas salvas deste site"
-  },
-  "password.currentSite": {
-    "zh-CN": "当前网站",
-    "en": "This site",
-    "pt-BR": "Este site"
-  },
-  "password.reading": {
-    "zh-CN": "正在读取钥匙串…",
-    "en": "Reading Keychain…",
-    "pt-BR": "Lendo Chaves…"
-  },
-  "password.noMatchShort": {
-    "zh-CN": "没有匹配的账号",
-    "en": "No matching accounts",
-    "pt-BR": "Nenhuma conta correspondente"
-  },
-  "password.noneSite": {
-    "zh-CN": "这个网站还没有保存账号",
-    "en": "No accounts saved for this site",
-    "pt-BR": "Nenhuma conta salva neste site"
   },
   "login.title": {
     "zh-CN": "Naruto OS · 巴西服登录",
@@ -2739,10 +2530,35 @@
     "en": "Clearing…",
     "pt-BR": "Limpando…"
   },
+  "cache.sessionOption": {
+    "zh-CN": "同时清除登录状态，下次需要重新登录",
+    "en": "Also sign out. You’ll need to sign in again.",
+    "pt-BR": "Encerrar também a sessão. Será preciso entrar novamente."
+  },
+  "cache.sessionFailed": {
+    "zh-CN": "缓存已清除，登录状态清除失败。请勾选后重试。",
+    "en": "Cache cleared. Sign-out failed. Select the option and retry.",
+    "pt-BR": "Cache limpo. Falha ao sair. Marque a opção e tente novamente."
+  },
+  "cache.sessionIncomplete": {
+    "zh-CN": "未确认清除登录状态，请重试。",
+    "en": "Sign-out was not confirmed. Try again.",
+    "pt-BR": "Saída não confirmada. Tente novamente."
+  },
+  "cache.sessionDone": {
+    "zh-CN": "登录状态已清除",
+    "en": "Signed out",
+    "pt-BR": "Sessão encerrada"
+  },
+  "cache.sessionSizeFailed": {
+    "zh-CN": "已清除缓存和登录状态，容量查询失败。",
+    "en": "Cache cleared and signed out. Size unavailable.",
+    "pt-BR": "Cache limpo e sessão encerrada. Tamanho indisponível."
+  },
   "ui.confirm_clear_game_cache": {
-    "zh-CN": "清理「{p0}」的游戏缓存？登录档案、已保存的账号和密码、登录状态及设置都会保留。下次进入游戏时会重新下载部分资源。",
-    "en": "Clear the game cache for “{p0}”? Your login profile, saved accounts and passwords, session and settings will be kept. Some resources will download again the next time you play.",
-    "pt-BR": "Limpar o cache do jogo de “{p0}”? O perfil de login, as contas e senhas salvas, a sessão e as configurações serão mantidos. Alguns recursos serão baixados novamente na próxima vez que você jogar."
+    "zh-CN": "清理「{p0}」的游戏缓存？档案及设置都会保留。下次进入游戏时会重新下载部分资源。",
+    "en": "Clear the game cache for “{p0}”? Your profile and settings will be kept. Some resources will download again next time.",
+    "pt-BR": "Limpar o cache do jogo de “{p0}”? O perfil e as configurações serão mantidos. Alguns recursos serão baixados novamente."
   },
   "ui.game_cache_operation_failed": {
     "zh-CN": "缓存操作失败，请重试。",
@@ -2773,16 +2589,6 @@
     "zh-CN": "操作",
     "en": "Action",
     "pt-BR": "Ação"
-  },
-  "cover.passwords": {
-    "zh-CN": "已保存的密码",
-    "en": "Saved passwords",
-    "pt-BR": "Senhas salvas"
-  },
-  "cover.hint": {
-    "zh-CN": "国服推荐扫码登录",
-    "en": "Use QR sign-in for China",
-    "pt-BR": "Na China, prefira entrar por QR Code"
   },
   "cover.help": {
     "zh-CN": "只在选人时提醒你，不会切换游戏区服。",

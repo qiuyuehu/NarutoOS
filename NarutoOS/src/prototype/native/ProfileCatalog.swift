@@ -119,11 +119,11 @@ struct ProfileCatalog {
         return previous
     }
 
-    mutating func importLocal(_ payload: CoreRecord, request: String, revision: Int, vault: CoreVault) throws
-        -> (receipt: CoreRecord, credentials: [CoreRecord]?) {
+    mutating func importLocal(_ payload: CoreRecord, request: String, revision: Int) throws
+        -> CoreRecord {
         guard managementInteger(payload["revision"]) == revision, managementInteger(revision + 1) != nil,
               let incoming = payload["profiles"] as? [CoreRecord], incoming.count <= 1000,
-              let passwords = payload["credentials"] as? [CoreRecord], passwords.count <= 1000
+              payload["credentials"] == nil || (payload["credentials"] as? [Any])?.isEmpty == true
         else { throw ProtoError.failure(msg("ui.invalid_import_format_or_revision")) }
         var seen = Set<String>()
         for profile in incoming {
@@ -150,11 +150,11 @@ struct ProfileCatalog {
             else { throw ProtoError.failure(msg("ui.imported_slot_is_duplicate_deleted_or_invalid")) }
             for id in values where profile(id) == nil && !deleted.contains(id) { deleted.append(id) }
         }
-        let imported = try vault.mergedImport(passwords)
+        // Keep the v1 receipt readable by previous releases without querying the old store.
         let receipt: CoreRecord = ["command": CoreCommand.importLocal.rawValue, "profiles": incoming.count,
-                                   "credentialsChanged": imported.changed, "credentialsTotal": imported.records.count]
+                                   "credentialsChanged": 0, "credentialsTotal": 0]
         mutations[request] = receipt
-        return (receipt, imported.changed > 0 ? imported.records : nil)
+        return receipt
     }
 
     mutating func restore(_ names: [String], root: String) throws -> Bool {

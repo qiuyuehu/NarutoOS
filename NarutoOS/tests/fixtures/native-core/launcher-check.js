@@ -25,6 +25,10 @@ void (async()=>{
   await until(()=>window.__launcherScreenshotCaptured===request);
   result.screenshots??=[];result.screenshots.push(name);
  }
+ function onlySettingsDiagnostics(){
+  const entries=document.querySelectorAll('[data-i18n="diag.title"]');
+  return entries.length===1&&entries[0].closest('button')===$('diagnostics')&&!!$('diagnostics');
+ }
  progress('loaded');
  function check(name,value){if(!value)throw Error(name);result[name]=true;progress(name)}
  try{
@@ -80,6 +84,18 @@ void (async()=>{
    await $('lobby-current').click();await until(()=>$('profile-deck').hidden===false);await capture('picker');
    $('lobby-current').click();await until(()=>$('profile-deck').hidden);
    $('settings').click();await until(()=>$('settings-panel').hidden===false);
+   check('settings is the only diagnostics entry',onlySettingsDiagnostics());
+   const diagnosticsHandler=window.webkit.messageHandlers.narutoCore,send=diagnosticsHandler.postMessage;
+   let opens=0;
+   try{
+    diagnosticsHandler.postMessage=message=>{
+     if(message.command==='diagnostics.open'){opens++;return}
+     return send.call(diagnosticsHandler,message);
+    };
+    $('diagnostics').click();
+    check('settings opens diagnostics once',opens===1);
+   }finally{diagnosticsHandler.postMessage=send}
+   check('diagnostics is reachable',fits($('diagnostics')) && $('diagnostics').textContent.trim().length>0);
    check('all settings tabs visible',Array.from(document.querySelectorAll('[data-settings-page]')).every(node=>fits(node)&&node.getBoundingClientRect().bottom<=innerHeight));
    const done=$('close-settings'),bounds=done.getBoundingClientRect(),caption=document.createRange();
    caption.selectNodeContents(done);
@@ -271,7 +287,7 @@ void (async()=>{
   check('settings wraps forward to the first chapter',document.activeElement===firstChapter);
   await capture('settings');
   await about();
-  const accountLists=[$('profile-list'),$('credentials')], qualityControl=$('quality-select'),originalQuality=qualityControl.value;
+  const profileList=$('profile-list'), qualityControl=$('quality-select'),originalQuality=qualityControl.value;
   document.querySelector('[data-settings-page="appearance"]').click();await until(()=>!document.querySelector('[data-settings-content="appearance"]').hidden);
 
   const originalAppearance=(await window.naruto.state()).preferences;
@@ -302,7 +318,7 @@ void (async()=>{
   await window.naruto.command({type:'theme',value:originalAppearance.theme});
 
   document.querySelector('[data-settings-page="accounts"]').click();await until(()=>!document.querySelector('[data-settings-content="accounts"]').hidden);
-  check('settings categories reuse live account lists',accountLists[0]===$('profile-list')&&accountLists[1]===$('credentials'));
+  check('settings categories reuse live account lists',profileList===$('profile-list')&&!$('credentials')&&!$('credential-create')&&!$('edit-password'));
   document.querySelector('[data-settings-page="game"]').click();await until(()=>!document.querySelector('[data-settings-content="game"]').hidden);
   check('settings category switch preserves controls and input state',qualityControl===$('quality-select')&&qualityControl.value===originalQuality);
   document.querySelector('[data-settings-page="accounts"]').click();await until(()=>!document.querySelector('[data-settings-content="accounts"]').hidden);
@@ -320,6 +336,7 @@ void (async()=>{
   const originalProfileCount=profileCount();
   const profileLabel='隔离档案检查'+Date.now(),updatedProfileLabel=profileLabel+'已编辑';
   $('profile-create').click();await until(()=>$('dialog-backdrop').hidden===false);
+  check('profile editor consumes repeated Enter',!$('edit-name').dispatchEvent(repeatEnter()));
   check('new profile focuses name',document.activeElement===$('edit-name'));await capture('profile-create');
   const savedCommand=window.naruto.command;
   let finishCreate,createCalls=0;
@@ -376,133 +393,6 @@ void (async()=>{
   await until(()=>{const row=Array.from(document.querySelectorAll('#profile-list .profile-row[data-id]')).find(item=>item.textContent.includes(updatedProfileLabel));return !row||['deleting','pending'].includes(row.dataset.cleanup)});
   check('dynamic profile add edit and delete update the live list',profileCount()===originalProfileCount||!!document.querySelector('#profile-list .profile-row[data-cleanup]'));
   await window.naruto.command({type:'profile-select',id:first.id});await until(async()=>(await window.naruto.state()).selectedProfileId===first.id);
-  $('credential-create').click();await until(()=>$('dialog-backdrop').hidden===false);
-  check('credential sites are readable and localized',Array.from($('credential-site').options).map(o=>o.textContent).join(',')==='巴西服,国服');
-  check('editor consumes repeated Enter',!$('edit-name').dispatchEvent(repeatEnter()));
-  await capture('credential-new');
-  const addCredential=window.naruto.addCredential;
-  try {
-   window.naruto.addCredential=async()=>({status:'confirm-update',id:'conflict',version:'fixture'});
-   $('edit-name').value='ui-check-account';$('edit-password').value='ui-check-secret';$('dialog-save').click();
-   await until(()=>$('edit-password').hidden&&!$('dialog-description').hidden&&!$('dialog-cancel').disabled);
-   check('conflicting credentials clear the secret field before confirmation',$('edit-password').value===''&&$('dialog-description').textContent.includes('ui-check-account'));
-   await capture('credential-conflict');
-   $('dialog-cancel').click();await until(()=>$('dialog-backdrop').hidden);
-  } finally {window.naruto.addCredential=addCredential}
-  $('credential-create').click();await until(()=>!$('dialog-backdrop').hidden);
-  $('edit-name').value='ui-check-account';$('edit-password').value='ui-check-secret';$('dialog-save').click();
-  await until(()=>document.querySelector('#credentials .credential .credential-name')?.textContent==='ui-check-account');
-  let credentialRow=document.querySelector('#credentials .credential');
-  credentialRow.scrollIntoView({block:'center'});await capture('credential-masked');
-  const revealButton=credentialRow.querySelector('.credential-actions button');revealButton.click();
-  await until(()=>credentialRow.querySelector('.credential-password')?.textContent==='ui-check-secret');
-  revealButton.click();await until(()=>!credentialRow.querySelector('.credential-password'));
-  check('credential password reveal and hide work',true);
-{
-  check('eye keeps translated title and graphic after renders',revealButton.title==='查看密码'&&!!revealButton.querySelector('svg'));
-  revealButton.click();await until(()=>credentialRow.querySelector('.credential-password'));
-  window.dispatchEvent(new Event('blur'));
-  check('blur conceals a revealed password',!credentialRow.querySelector('.credential-password'));
-  window.dispatchEvent(new Event('focus'));
-  const originalReveal=window.naruto.reveal;
-  window.naruto.reveal=async()=>{throw Error('已取消授权')};
-  revealButton.click();await until(()=>!revealButton.disabled&&$('toast').textContent==='已取消授权');
-  check('authorization cancellation leaves no secret or editor',!credentialRow.querySelector('.credential-password')&&$('dialog-backdrop').hidden);
-  let endBlur;
-  window.naruto.reveal=()=>new Promise(resolve=>{endBlur=resolve});
-  revealButton.click();await until(()=>!!endBlur);
-  window.dispatchEvent(new Event('blur'));endBlur('synthetic');await until(()=>!revealButton.disabled);
-  check('authorization returning while blurred leaves credentials concealed',!credentialRow.querySelector('.credential-password'));
-  window.dispatchEvent(new Event('focus'));
-  window.naruto.reveal=originalReveal;
-  const originalCredentials=window.naruto.credentials;
-  const accountPage=document.querySelector('[data-settings-page="accounts"]');
-  const gamePage=document.querySelector('[data-settings-page="game"]');
-  let releaseReveal;
-  window.naruto.reveal=()=>new Promise(resolve=>{releaseReveal=resolve;});
-  credentialRow.querySelector('.credential-actions button').click();
-  await until(()=>typeof releaseReveal==='function');
-  gamePage.click();await until(()=>!document.querySelector('[data-settings-content="game"]').hidden);
-  releaseReveal('stale-secret');
-  await pause(80);
-  check('credential reveal authorization cannot render after leaving accounts',
-    document.querySelectorAll('.credential-password').length===0&&credentialRow.closest('#credentials')===null);
-  accountPage.click();await until(()=>!document.querySelector('[data-settings-content="accounts"]').hidden);
-  await until(()=>!!document.querySelector('#credentials .credential'));
-  credentialRow=document.querySelector('#credentials .credential');
-
-  // Force the 20-second hide callback without waiting twenty seconds.
-  window.naruto.reveal=originalReveal;
-  const originalSetTimeout=window.setTimeout;
-  let expireCredential;
-  window.setTimeout=(callback,delay,...args)=>delay===20000?(expireCredential=callback,0):originalSetTimeout(callback,delay,...args);
-  credentialRow.querySelector('.credential-actions button').click();
-  await until(()=>credentialRow.querySelector('.credential-password')?.textContent==='ui-check-secret');
-  expireCredential();
-  check('credential reveal expires at twenty seconds',!credentialRow.querySelector('.credential-password'));
-  window.setTimeout=originalSetTimeout;
-
-  // Editing also needs a fresh authorization; leaving during it must not open a password dialog.
-  let releaseEditReveal;
-  window.naruto.reveal=()=>new Promise(resolve=>{releaseEditReveal=resolve;});
-  credentialRow.querySelectorAll('.credential-actions button')[1].click();
-  await until(()=>typeof releaseEditReveal==='function');
-  gamePage.click();await until(()=>!document.querySelector('[data-settings-content="game"]').hidden);
-  releaseEditReveal('late-edit-secret');
-  await pause(80);
-  check('credential edit authorization cannot open after leaving accounts',
-    $('dialog-backdrop').hidden&&$('edit-password').value==='');
-  accountPage.click();await until(()=>!document.querySelector('[data-settings-content="accounts"]').hidden);
-  await until(()=>!!document.querySelector('#credentials .credential'));
-  credentialRow=document.querySelector('#credentials .credential');
-  window.naruto.reveal=originalReveal;
-
-  // A confirmed edit followed by a failed list read closes as saved and never repeats the write.
-  const originalEdit=window.naruto.edit;
-  let editWrites=0,failCredentialRead=true;
-  window.naruto.edit=async(...args)=>{editWrites++;return originalEdit(...args);};
-  window.naruto.credentials=async()=>{if(failCredentialRead){failCredentialRead=false;throw Error('synthetic refresh failure');}return originalCredentials();};
-  credentialRow.querySelectorAll('.credential-actions button')[1].click();
-  await until(()=>$('dialog-backdrop').hidden===false);
-  $('edit-name').value='ui-check-account';$('edit-password').value='ui-check-secret-after-save';$('dialog-save').click();
-  await until(()=>$('dialog-backdrop').hidden&&$('toast').textContent.length>0);
-  check('confirmed credential edit does not repeat after refresh failure',editWrites===1&&!!document.querySelector('#credentials .vault-empty.error'));
-  $('reload-credentials').click();
-  await until(()=>!!document.querySelector('#credentials .credential'));
-  credentialRow=document.querySelector('#credentials .credential');
-  window.naruto.edit=originalEdit;window.naruto.credentials=originalCredentials;
-}
-
-  credentialRow.querySelectorAll('.credential-actions button')[1].click();await until(()=>$('dialog-backdrop').hidden===false);
-  check('new credential editor dismisses the previous operation notice',$('toast').hidden);
-  await capture('credential-edit');
-  $('edit-name').value='   ';$('dialog-save').click();
-  await until(()=>$('dialog-error').textContent&&!$('dialog-save').disabled);
-  await capture('credential-error');
-  check('credential save failure keeps the editor and its original row',!$('dialog-backdrop').hidden&&credentialRow.querySelector('.credential-name').textContent==='ui-check-account');
-  $('dialog-cancel').click();await until(()=>$('dialog-backdrop').hidden);
-  check('cancelling a failed credential edit clears the secret without saving',$('edit-password').value===''&&credentialRow.querySelector('.credential-name').textContent==='ui-check-account');
-  credentialRow.querySelectorAll('.credential-actions button')[1].click();await until(()=>$('dialog-backdrop').hidden===false);
-  const longAccount='ui-check-account  edited'+'a'.repeat(140);
-  $('edit-name').value=longAccount;$('edit-password').value='ui-check-secret-updated';$('dialog-save').click();
-  await until(()=>document.querySelector('#credentials .credential .credential-name')?.textContent===longAccount);
-  credentialRow=document.querySelector('#credentials .credential');credentialRow.querySelector('.credential-actions button').click();
-  await until(()=>credentialRow.querySelector('.credential-password')?.textContent==='ui-check-secret-updated');
-  check('credential edit retains password display behavior',true);
-  const removePassword=credentialRow.querySelectorAll('.credential-actions button')[2];
-  removePassword.click();await until(()=>!$('dialog-backdrop').hidden);
-  check('remove confirmation does not show an earlier success',$('toast').hidden);
-  const removeCopy=$('dialog-description'),site=document.querySelector('.credential-site-heading').textContent;
-  check('password removal identifies the whole account and site before the consequence',
-   $('dialog-title').textContent==='删除已保存的密码？'&&removeCopy.textContent==='账号：'+longAccount+'\n网站：'+site+'\n下次登录时需重新输入密码。'&&
-   getComputedStyle(removeCopy).whiteSpace==='pre-wrap'&&removeCopy.scrollWidth<=removeCopy.clientWidth+1&&
-   $('edit-form').scrollHeight<=$('edit-form').clientHeight+1&&$('dialog-save').getBoundingClientRect().bottom<=innerHeight);
-  await capture('credential-remove');
-  $('dialog-cancel').click();await until(()=>$('dialog-backdrop').hidden);
-  check('cancel leaves the saved password record available',credentialRow.isConnected&&!removePassword.disabled);
-  removePassword.click();await until(()=>!$('dialog-backdrop').hidden);$('dialog-save').click();
-  await until(()=>!document.querySelector('#credentials .credential'));
-  check('credential list deletion works',true);
   document.querySelector('[data-settings-page="game"]').click();qualityControl.value=originalQuality==='low'?'medium':'low';
   qualityControl.dispatchEvent(new Event('change',{bubbles:true}));
   await until(async()=>(await window.naruto.state()).preferences.quality===qualityControl.value);
@@ -568,7 +458,7 @@ void (async()=>{
   await capture('entry-expired');
   await window.naruto.command({type:'cn-entry',value:oldEntry});
   const theme=$('theme-select'),invalid=document.createElement('option');invalid.value='invalid-theme';theme.append(invalid);theme.value='invalid-theme';theme.dispatchEvent(new Event('change',{bubbles:true}));
-  await until(()=>!$('toast').hidden);check('errorFeedbackVisible',getComputedStyle($('toast')).display!=='none'&&$('toast').textContent.length>0);
+  await until(()=>!$('toast').hidden);check('errorFeedbackVisible',getComputedStyle($('toast')).display!=='none'&&$('toast-message').textContent.length>0);
   await until(()=>$('toast').hidden);invalid.remove();
   $('close-settings').click();await until(()=>$('settings-panel').hidden);
   // Cache UI uses synthetic per-profile snapshots so this native WK test never
@@ -620,6 +510,7 @@ void (async()=>{
    rejectAll=true;start.click();
    await until(()=>!start.disabled&&sent.length===3);
    check('a fully rejected batch keeps its reason visible',feedback.textContent.includes(second.name)&&feedback.textContent.includes('模拟缓存清理'));
+   check('rejected launch has no lobby diagnostics',onlySettingsDiagnostics());
    await capture('rejected');
    $('lobby-current').click();
    option(second.id).click();option(first.id).click();option(second.id).click();
@@ -628,8 +519,9 @@ void (async()=>{
  }
  async function unknownReceipt(){
   const handler=window.webkit.messageHandlers.narutoCore,post=handler.postMessage;
-  const requests=[];let lookups=0;
+  const requests=[];let lookups=0,opened=0;
   handler.postMessage=message=>{
+   if(message.command==='diagnostics.open'){opened++;return}
    if(message.command==='batch.start'){
     requests.push(message.payload.requestId);
     if(requests.length===1)return window.__narutoResponse(message.id,{ok:false,message:'fixture offline'});
@@ -646,14 +538,19 @@ void (async()=>{
    $('open-game').click();
    await until(async()=> (await window.naruto.state()).launch.phase==='unknown');
    check('unknown receipt keeps original request and feedback',(await window.naruto.state()).launch.requestId===requests[0]&&!$('profile-launch-status').hidden);
+   check('unknown receipt leaves diagnostics in settings',onlySettingsDiagnostics()&&opened===0);
    await capture('unknown');
    $('open-game').click();
    await until(async()=> (await window.naruto.state()).launch.phase==='accepted');
    check('unknown retry queries receipt and uses original ID',lookups===2&&requests.length===2&&requests[0]===requests[1]);
    const feedback=$('profile-launch-status');
    check('full success is acknowledged once',feedback.textContent==='已启动 2 个账号');
+   check('accepted launch has no lobby diagnostics',onlySettingsDiagnostics());
    await capture('multi-success');
    $('settings').click();
+   await until(()=>!$('settings-panel').hidden);
+   $('diagnostics').click();
+   check('settings opens diagnostics once',opened===1);
    check('success stays out of settings',$('settings-feedback').hidden);
    $('close-settings').click();
    check('going home does not replay success',feedback.hidden);
@@ -675,7 +572,7 @@ void (async()=>{
    document.querySelector('[data-settings-page="about"]').click();
    for(const id of ['about-github','about-check-update']){
     $('toast').hidden=true;$(id).click();
-    await until(()=>!$('toast').hidden&&$('toast').textContent.includes('fixture unavailable'));
+    await until(()=>!$('toast').hidden&&$('toast-message').textContent.includes('fixture unavailable'));
    }
    check('about uses the native commands with isolated feedback',seen.join(',')==='about.open,update.check'&&/\d+\.\d+/.test($('about-version').textContent));
   }finally{handler.postMessage=post}
@@ -730,13 +627,13 @@ async function testGameCacheUI(){
     if(message.command==='snapshot'){
      window.__narutoResponse(message.id,{ok:true,value:JSON.parse(JSON.stringify(testSnapshot))});return;
     }
-    cacheCalls.push({type:'clear',id:message.payload.id,requestId:message.payload.requestId,revision:message.payload.revision});clearAttempt++;
+    cacheCalls.push({type:'clear',id:message.payload.id,clearLoginSession:message.payload.clearLoginSession,requestId:message.payload.requestId,revision:message.payload.revision});clearAttempt++;
     if(clearAttempt===4){window.__narutoResponse(message.id,{ok:false,message:'请求被拒，档案正在使用'});return}
     if(clearAttempt===2){
      testSnapshot.gameCache=testSnapshot.gameCache.map(row=>row.profileId===eligibleId?{profileId:eligibleId,status:'error',error:'模拟清理失败',errorAction:'clear'}:row);
      publish();window.__narutoResponse(message.id,{ok:false,message:'模拟清理失败'});return;
     }
-    testSnapshot.gameCache=testSnapshot.gameCache.map(row=>row.profileId===message.payload.id?{...row,status:'clearing'}:row);publish();
+    testSnapshot.gameCache=testSnapshot.gameCache.map(row=>row.profileId===message.payload.id?{...row,status:'clearing',clearLoginSession:message.payload.clearLoginSession}:row);publish();
     if(clearAttempt===5){window.__narutoResponse(message.id,{ok:true,value:JSON.parse(JSON.stringify(testSnapshot))});return}
     void (async()=>{
      if(clearAttempt===1)await new Promise(resolve=>{finishClear=resolve});
@@ -763,9 +660,9 @@ async function testGameCacheUI(){
     document.querySelectorAll('#game-cache-list .cache-row-size')[1].textContent==='4.0 MiB');
    const rowFor=id=>document.querySelector(`#game-cache-list [data-profile-id="${id}"]`);
    const busyRow=rowFor(busyId),eligibleRow=rowFor(eligibleId),emptyRow=rowFor(emptyId);
-   check('busy cache row explains blocker and disables clear while zero-byte row is empty and disabled',
+   check('busy cache row explains blocker and disables clear while zero-byte row permits sign-out',
     busyRow.textContent.includes('该档案有游戏、登录或排队任务')&&busyRow.querySelector('[data-cache-action="clear"]').disabled&&
-    emptyRow.textContent.split('无缓存').length===2&&!emptyRow.textContent.includes('MiB')&&emptyRow.querySelector('[data-cache-action="clear"]').disabled);
+    emptyRow.textContent.split('无缓存').length===2&&!emptyRow.textContent.includes('MiB')&&!emptyRow.querySelector('[data-cache-action="clear"]').disabled);
    const cacheTab=region=>document.querySelector('[data-cache-region="'+region+'"]');
    cacheTab(baseProfiles[1].region).click();
    check('cache and accounts share the current region',(await window.naruto.state()).preferences.region===baseProfiles[1].region);
@@ -780,10 +677,13 @@ async function testGameCacheUI(){
    clear.focus();clear.click();await until(()=>$('dialog-backdrop').hidden===false);
    const save=$('dialog-save'),cancel=$('dialog-cancel');
    check('clear confirmation names the target profile and explains redownload',
-    $('dialog-description').textContent.includes('重新下载部分资源')&&$('dialog-description').textContent.includes('已保存的账号和密码')&&$('dialog-description').textContent.includes(eligibleRow.querySelector('.cache-region').textContent+' · '+eligibleRow.querySelector('.cache-profile-name').textContent));
+    $('dialog-description').textContent.includes('重新下载部分资源')&&!$('dialog-description').textContent.includes('密码')&&$('dialog-description').textContent.includes(eligibleRow.querySelector('.cache-region').textContent+' · '+eligibleRow.querySelector('.cache-profile-name').textContent));
    await capture('cache-confirm');
+   const sessionOption=$('clear-login-session');
+   check('sign-out is optional and initially unchecked',!sessionOption.hidden&&!sessionOption.checked);
+   sessionOption.click();sessionOption.focus();
    pressKey('Tab',true);check('clear confirmation traps backward focus',document.activeElement===save);
-   pressKey('Tab');check('clear confirmation traps forward focus',document.activeElement===cancel);
+   pressKey('Tab');check('clear confirmation traps forward focus',document.activeElement===sessionOption);
    pressKey('Escape');await until(()=>$('dialog-backdrop').hidden);
    check('Escape cancels confirmation, restores row focus and sends no clear command',
     document.activeElement===clear&&cacheCalls.filter(call=>call.type==='clear').length===0);
@@ -791,6 +691,7 @@ async function testGameCacheUI(){
    check('explicit modal cancel leaves cache calls unchanged and restores focus',
     cacheCalls.filter(call=>call.type==='clear').length===0&&document.activeElement===clear);
    clear.click();await until(()=>$('dialog-backdrop').hidden===false);
+   check('reopened confirmation resets sign-out',!sessionOption.checked);
    const pressButtonEnter=button=>{const event=new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true});button.dispatchEvent(event);if(!event.defaultPrevented)button.click()};
    save.focus();pressButtonEnter(save);
    await until(()=>finishClear&&save.disabled);
@@ -800,9 +701,9 @@ async function testGameCacheUI(){
    const firstClearCall=cacheCalls.find(call=>call.type==='clear');
    check('confirmed clear reports busy lifecycle and uses the bridge mutation envelope',
     rowFor(eligibleId).querySelector('[data-cache-action="clear"]').disabled&&cacheCalls.filter(call=>call.type==='clear').length===1&&
-    firstClearCall.id===eligibleId&&typeof firstClearCall.requestId==='string'&&typeof firstClearCall.revision==='number');
+    firstClearCall.id===eligibleId&&firstClearCall.clearLoginSession===false&&typeof firstClearCall.requestId==='string'&&typeof firstClearCall.revision==='number');
    await until(()=>rowFor(eligibleId).querySelector('.cache-row-size')?.textContent==='无缓存'&&
-    rowFor(eligibleId).querySelector('[data-cache-action=clear]').disabled&&$('dialog-backdrop').hidden);
+    !rowFor(eligibleId).querySelector('[data-cache-action=clear]').disabled&&$('dialog-backdrop').hidden);
    check('successful clear refreshes actual size and marks the cache empty',true);
    await capture('cache-empty');
    testSnapshot.gameCache.find(row=>row.profileId===eligibleId).bytes=1;publish();
@@ -829,8 +730,9 @@ async function testGameCacheUI(){
     !cancel.disabled&&!$('dialog-backdrop').hidden&&$('toast').hidden&&currentAction().dataset.cacheAction==='clear'&&
     rowFor(eligibleId).querySelector('.cache-row-size').textContent==='1.0 MiB');
    await capture('cache-refused');
+   sessionOption.click();
    save.click();await until(()=>$('dialog-backdrop').hidden);
-   check('accepted retry closes and returns focus to an enabled action',clearAttempt===5&&
+   check('accepted retry closes and returns focus to an enabled action',clearAttempt===5&&cacheCalls.at(-1).clearLoginSession===true&&
     document.activeElement===$('game-cache-refresh')&&rowFor(eligibleId).textContent.includes('清理中'));
    testSnapshot.gameCache=testSnapshot.gameCache.map(row=>row.profileId===eligibleId?
     {profileId:eligibleId,status:'error',error:'后台清理失败',errorAction:'clear'}:row);publish();

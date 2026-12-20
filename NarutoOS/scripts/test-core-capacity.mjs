@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { REQUEST_LIMIT, RESPONSE_LIMIT, requestCore } from '../src/prototype/core-transport.cjs';
 import { frame, wire, isolated } from '../tests/fixtures/native-core/capacity.mjs';
@@ -19,38 +18,6 @@ function verifyProfiles(result, profiles) {
     expected.delete(id);
   }
   assert.equal(expected.size, 0);
-}
-
-async function credentials({ root, envelope, request, probe }) {
-  const service = 'cn.youye.naruto-os.test.native-core.credentials.' + path.basename(root);
-  assert(/^cn\.youye\.naruto-os\.test\.native-core\.credentials\.native-core-capacity-[A-Za-z0-9]+$/.test(service));
-  const records = Array.from({ length: 260 }, (_, i) => ({
-    id: randomUUID(), origin: 'https://huoying.qq.com',
-    username: '合成账号'.repeat(75) + i, password: 'fixture-only', updatedAt: '2026-01-01T00:00:00Z',
-  }));
-  // Use the actual Core as writer and reader to avoid cross-executable
-  // Keychain permission prompts and exercise the normal import limits.
-  try {
-    for (let i=0; i<records.length; i+=130) {
-      const {revision}=await request('snapshot');
-      const receipt=await request('catalog.importLocal',{
-        revision,requestId:randomUUID(),profiles:[],credentials:records.slice(i,i+130),
-      });
-      assert.equal(receipt.credentialsChanged,130);
-    }
-    const result = await request('credentials.metadata');
-    assert.equal(result.records.length, records.length);
-    assert(result.records.every(record => !('password' in record) && typeof record.version === 'string'));
-    assert.deepEqual(result.records.map(r => r.username), records.map(r => r.username));
-    const { reply, bytes } = await probe(envelope('credentials.metadata'), RESPONSE_LIMIT);
-    assert(reply.ok && bytes > REQUEST_LIMIT);
-    console.log('credentials.metadata', { records: records.length, bytes });
-  } finally {
-    // Keep ownership in the same signed process. The helper cannot always
-    // remove a Keychain item created by a separately compiled Core.
-    for (const {id} of records) await request('credentials.remove',{id});
-    assert.deepEqual((await request('credentials.metadata')).records, []);
-  }
 }
 
 await isolated(null, async context => {
@@ -185,7 +152,6 @@ await isolated(null, async ({ envelope, request, probe }) => {
     {importBytes,workBytes:pending.bytes,reportBytes,ackBytes:bytes});
 });
 
-await isolated(null, credentials);
 
 // A fixed-width ID, slot, name and note make each additional record the
 // same size. Use one actual Swift snapshot to choose the two boundary cases.

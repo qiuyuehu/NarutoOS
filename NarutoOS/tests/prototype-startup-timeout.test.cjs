@@ -8,7 +8,7 @@ const logs=[],start=Date.now();
 const ctx={Promise,Error,setTimeout:(fn,ms)=>{assert.ok(ms===30000||ms===5000,`unexpected timer: ${ms}`);if(ms===5000){const timer=setTimeout(fn,ms);timer.unref();return timer}return setTimeout(fn,60)},clearTimeout,console,fixture:false,shutting:false,executing:undefined,executingRecovery:false,recoveryAwait:false,recoveryQueue:[],queue:[task],tasks:new Map([['old',task]]),login:{busy:false},loginPages:new Map(),win:{isDestroyed:()=>false,show(){},focus(){}},noticeScope:'',noticeKind:'info',noticeTimer:undefined,notice:'',paint(){},persist(){},executeNext(){},core:async()=>({profiles:[profile]}),navigation:{selectGame(){}},games:{tabs:[],lifecycle:life,create(saved){const tab={...saved,state:'loading'};this.tabs.push(tab);ctx.runtimeChanged();return tab},close(id){this.tabs=this.tabs.filter(t=>t.id!==id);ctx.runtimeChanged();}}};
 Object.assign(ctx,{
   speed:{applySpeed(){},toolbarState:()=>({available:false,rate:1,allowRaise:false})},
-  hostEvent(){},passwordSave:{},prefs:{},hostShutdown:{state:'running',stopping:false}
+  hostEvent(){},prefs:{},hostShutdown:{state:'running',stopping:false}
 });
 ctx.win.webContents={send(){}};
 ctx.login.hide=()=>{};

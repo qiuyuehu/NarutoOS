@@ -190,7 +190,9 @@ final class HostLifecycle {
             else { throw ProtoError.failure(msg("ui.profile_no_longer_exists")) }
             try requireIdle(id)
             guard profile["deleting"] as? Bool != true else { throw ProtoError.failure(msg("ui.this_profile_has_game_login_or_queued")) }
-            cache.enqueue(profile, .clear)
+            guard let login = managementBoolean(request.payload["clearLoginSession"] ?? false)
+            else { throw ProtoError.failure(msg("ui.game_cache_operation_failed")) }
+            cache.enqueue(profile, .clear, clearLoginSession: login)
         } else {
             for profile in catalog.profiles where profile["deleting"] as? Bool != true { cache.enqueue(profile, .query) }
         }

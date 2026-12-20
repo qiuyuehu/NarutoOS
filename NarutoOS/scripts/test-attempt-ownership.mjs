@@ -1,5 +1,5 @@
 import { fixtureDirectory } from '../tests/helpers/artifacts.mjs';
-// Real Swift core + Electron host. All profiles, pages and credentials are synthetic.
+// Real Swift core + Electron host. All profiles, pages and sessions are synthetic.
 import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
@@ -134,32 +134,6 @@ try{
  await until(()=>{const f=read('fixture-status.json');hostPID=f.pid;return f.tasks.some(t=>t.operationId===seed.items[0].operationId&&t.status==='ready')});
  renderer=await debug(rendererPort,t=>t.type==='page'&&t.url.endsWith('/toolbar.html'));main=await debug(mainPort,()=>true);
  await until(async()=>(await request('batch.get',{id:seed.id})).batch.items[0].status==='ready');
- await request('credentials.addManual',{siteId:'br',username:'synthetic-edit-race',password:'synthetic-old'});const initial=(await request('credentials.metadata')).records.find(r=>r.username==='synthetic-edit-race');
- const change={operationId:seed.items[0].operationId,origin:initial.origin,username:initial.username,password:'synthetic-new'};
- const unsigned=await request('credentials.stageSave',change,'host');
- check('an unversioned game save cannot alter a credential',unsigned.status==='stale'&&
-   (await request('credentials.reveal',{id:initial.id})).password==='synthetic-old');
- const offer=await request('credentials.needsSave',change,'host');
- const save=await request('credentials.stageSave',{...change,expected:offer.expected},'host');
- check('an approved game save uses the exact version read by the prompt',
-   offer.needed&&offer.update&&offer.expected.id===initial.id&&offer.expected.version===initial.version&&save.status==='saved');
- const repeated=await request('credentials.stageSave',{...change,expected:offer.expected},'host');
- check('repeating a successful game save after a lost reply is harmless',repeated.status==='unchanged');
- const create={...change,username:'synthetic-new-delete-race'};
- const firstPrompt=await request('credentials.needsSave',create,'host');
- const confirmed={...create,expected:firstPrompt.expected};
- const initialSave=await request('credentials.stageSave',confirmed,'host');
- const createdItem=(await request('credentials.metadata')).records.find(r=>r.username===create.username);
- await request('credentials.remove',{id:createdItem.id});
- const afterDelete=await request('credentials.stageSave',confirmed,'host');
- check('a lost first-save reply cannot restore a credential deleted in the meantime',
-   initialSave.status==='saved'&&afterDelete.status==='stale'&&
-   !(await request('credentials.metadata')).records.some(r=>r.username===create.username));
- let rejected=false;try{await request('credentials.edit',{id:initial.id,origin:initial.origin,username:initial.username,password:'synthetic-old',expectedVersion:initial.version})}catch{rejected=true}
- check('stale center edit cannot overwrite newer game password',rejected&&(await request('credentials.reveal',{id:initial.id})).password==='synthetic-new');
- let missingRejected=false;try{await request('credentials.edit',{id:initial.id,origin:initial.origin,username:initial.username,password:'synthetic-unversioned'})}catch{missingRejected=true}
- check('unversioned edit is rejected without overwriting the record',missingRejected&&(await request('credentials.reveal',{id:initial.id})).password==='synthetic-new');
- const latest=(await request('credentials.metadata')).records.find(r=>r.id===initial.id);await request('credentials.edit',{id:initial.id,origin:initial.origin,username:initial.username,password:'synthetic-fresh',expectedVersion:latest.version});check('fresh center edit still saves', (await request('credentials.reveal',{id:initial.id})).password==='synthetic-fresh');
  holdNext(m=>m.command==='snapshot');const old=await request('batch.start',{requestId:crypto.randomUUID(),profileIds:['br-1']});
  await until(()=>gate.held?.ready);const held=gate.held;
  await renderer.eval(`document.querySelector('[data-tab-id="${old.items[0].operationId}"] .tab-close').click()`);

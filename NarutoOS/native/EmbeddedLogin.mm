@@ -8,7 +8,6 @@ void naruto_login_select(uintptr_t);
 bool naruto_login_open(void*,const char*,void(*)(const char*,void*),void*);
 void naruto_login_close(); void naruto_login_dispose(); void naruto_login_focus();
 void naruto_login_hide(bool); void naruto_login_reload(); bool naruto_login_attached();
-void naruto_login_credentials(const char*);
 bool naruto_login_visible();
 }
 static std::map<uintptr_t,napi_threadsafe_function> sinks;
@@ -52,24 +51,14 @@ static napi_value Close(napi_env env,napi_callback_info info) {Select(env,info);
 static napi_value Dispose(napi_env env,napi_callback_info info) {auto id=Select(env,info);naruto_login_dispose();auto it=sinks.find(id);if(it!=sinks.end()){napi_release_threadsafe_function(it->second,napi_tsfn_release);sinks.erase(it);}return nullptr;}
 static napi_value Focus(napi_env env,napi_callback_info info) {Select(env,info);naruto_login_focus();return nullptr;}
 static napi_value Reload(napi_env env,napi_callback_info info) {Select(env,info);naruto_login_reload();return nullptr;}
-static napi_value Credentials(napi_env env,napi_callback_info info) {
-  Select(env,info); size_t n=1,size=0; napi_value value; napi_valuetype type;
-  napi_get_cb_info(env,info,&n,&value,nullptr,nullptr);
-  if(n!=1 || napi_typeof(env,value,&type)!=napi_ok || type!=napi_string || napi_get_value_string_utf8(env,value,nullptr,0,&size)!=napi_ok || size>65536) {
-    napi_throw_error(env,nullptr,"登录账号请求无效"); return nullptr;
-  }
-  char* json=(char*)malloc(size+1);
-  if(!json || napi_get_value_string_utf8(env,value,json,size+1,&size)!=napi_ok) { free(json); napi_throw_error(env,nullptr,"登录账号请求失败"); return nullptr; }
-  naruto_login_credentials(json); free(json); return nullptr;
-}
 static napi_value Hide(napi_env env,napi_callback_info info) {Select(env,info);size_t n=1;napi_value v;bool b=false;napi_get_cb_info(env,info,&n,&v,nullptr,nullptr);if(n==1)napi_get_value_bool(env,v,&b);naruto_login_hide(b);return nullptr;}
 static napi_value Measure(napi_env env,napi_callback_info info) {Select(env,info);napi_value v;napi_get_boolean(env,naruto_login_attached(),&v);return v;}
 static napi_value Windows(napi_env env,napi_callback_info) {napi_value v;napi_create_uint32(env,(uint32_t)NSApp.windows.count,&v);return v;}
 static napi_value Visible(napi_env env,napi_callback_info info) {Select(env,info);napi_value v;napi_get_boolean(env,naruto_login_visible(),&v);return v;}
 static void Bind(napi_env env,napi_value exports,uintptr_t id) {
-  napi_property_descriptor methods[]={{"open",0,Open,0,0,0,napi_default,0},{"close",0,Close,0,0,0,napi_default,0},{"dispose",0,Dispose,0,0,0,napi_default,0},{"focus",0,Focus,0,0,0,napi_default,0},{"hide",0,Hide,0,0,0,napi_default,0},{"reload",0,Reload,0,0,0,napi_default,0},{"attached",0,Measure,0,0,0,napi_default,0},{"respond",0,Credentials,0,0,0,napi_default,0}};
+  napi_property_descriptor methods[]={{"open",0,Open,0,0,0,napi_default,0},{"close",0,Close,0,0,0,napi_default,0},{"dispose",0,Dispose,0,0,0,napi_default,0},{"focus",0,Focus,0,0,0,napi_default,0},{"hide",0,Hide,0,0,0,napi_default,0},{"reload",0,Reload,0,0,0,napi_default,0},{"attached",0,Measure,0,0,0,napi_default,0}};
   for(auto& method:methods) method.data=reinterpret_cast<void*>(id);
-  napi_define_properties(env,exports,8,methods);
+  napi_define_properties(env,exports,sizeof(methods)/sizeof(methods[0]),methods);
   napi_value fn;napi_create_function(env,"windows",NAPI_AUTO_LENGTH,Windows,nullptr,&fn);napi_set_named_property(env,exports,"windows",fn);
   napi_create_function(env,"visible",NAPI_AUTO_LENGTH,Visible,reinterpret_cast<void*>(id),&fn);napi_set_named_property(env,exports,"visible",fn);}
 static napi_value Create(napi_env env,napi_callback_info){napi_value obj;napi_create_object(env,&obj);Bind(env,obj,++nextId);return obj;}

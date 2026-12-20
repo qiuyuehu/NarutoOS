@@ -1,6 +1,24 @@
+import path from 'path';
+import type { Dialog, NativeImage, MessageBoxOptions } from 'electron';
+import { msg, resolveText } from '../../shared/i18n';
 import { createExitGuard, type ExitState } from './exit-guard';
 
 import type { HandoffPhase as UpdateHandoffState } from './client';
+
+export async function confirmGameExit(project: string, images: Pick<typeof NativeImage, 'createFromPath'>, dialog: Pick<Dialog, 'showMessageBox'>) {
+  const options: MessageBoxOptions = {
+    message: resolveText(msg('ui.quit_all_games_173')),
+    buttons: [resolveText(msg('common.cancel')), resolveText(msg('ui.quit'))],
+    cancelId: 0,
+  };
+  try {
+    const icon = images.createFromPath(path.join(project, 'assets/game-icon.png'));
+    if (!icon.isEmpty()) options.icon = icon;
+  } catch {
+    // The development tree may lack the packaged icon. Keep confirmation available.
+  }
+  return (await dialog.showMessageBox(options)).response === 1;
+}
 
 interface ShutdownActions {
   confirmExit: () => Promise<boolean> | undefined;

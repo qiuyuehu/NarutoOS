@@ -202,23 +202,7 @@
 #notice:disabled { opacity: 1; cursor: default; }
 .tools .small { font-size: 11px; padding: 3px 7px; white-space: nowrap; }
 .tools .quiet, #exit-fullscreen, #dismiss { color: var(--text); }
-#save-prompt {
-  position: absolute;
-  top: 42px;
-  left: 0;
-  right: 0;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 16px;
-  font-size: 11px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-#save-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #placeholder { position: absolute; inset: 42px 0 0; height: auto; }
-.chrome.has-save + #placeholder { top: 86px; }
 @media (max-width: 800px) {
   #notice { max-width: 150px; }
   #tabs { min-width: 130px; }

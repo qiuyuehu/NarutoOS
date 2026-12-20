@@ -63,7 +63,7 @@ function mergeCookieChanges(base: Cookie[], changes: Map<string, CookieChange>):
 export class LoginSessions {
   private profiles = new Map<string, Profile>();
   private deleting = new Set<string>();
-  private blockedDeletes = new Set<string>();
+  private blockedDeletes = new Map<string, 'profile' | 'session'>();
   private stored?: Promise<StoredCookies>;
   private failedRead?: Promise<StoredCookies>;
   private serialized?: string;
@@ -136,16 +136,25 @@ export class LoginSessions {
     return this.lease(partition, profile);
   }
 
+  async clearLoginSession(region: Region, slot: number, clearCache?: () => Promise<void>) {
+    return this.clearPartition(region, slot, true, () => {}, clearCache);
+  }
+
   async clearProfile(region: Region, slot: number, onStage: (stage: string) => void = () => {}) {
+    return this.clearPartition(region, slot, false, onStage);
+  }
+
+  private async clearPartition(region: Region, slot: number, loginOnly: boolean, onStage: (stage: string) => void, clearCache?: () => Promise<void>) {
     if ((region !== 'br' && region !== 'cn') || !Number.isSafeInteger(slot) || slot < 1) throw new Error(msg('error.loginSlot'));
     const partition = `persist:naruto-${region}-${slot}`;
     if (this.deleting.has(partition)) throw new Error(msg('error.cleanupWait'));
     const profile = this.profiles.get(partition);
     if ((profile?.leases ?? 0) > 0) throw new Error(msg('error.finishLoginFirst'));
 
-    // Keep the partition unavailable after any partial failure. The profile metadata
-    // remains pending until every cleanup stage has succeeded and the user retries.
-    this.blockedDeletes.add(partition);
+    // Hold the partition before the first await, including the HTTP cache step.
+    // A failed deletion must never be unblocked by the narrower session cleanup.
+    if (loginOnly && this.blockedDeletes.get(partition) === 'profile') throw new Error(msg('error.cleanupFirst'));
+    if (!loginOnly) this.blockedDeletes.set(partition, 'profile');
     this.deleting.add(partition);
     if (profile) {
       this.cancelTimer(profile);
@@ -157,8 +166,17 @@ export class LoginSessions {
         if ((this.profiles.get(partition)?.leases ?? 0) > 0) throw new Error(msg('error.loginBusy'));
         onStage(stage);
         const target = profile?.session ?? session.fromPartition(partition);
-        await target.clearStorageData();
-        await target.clearCache();
+        if (loginOnly) {
+          await clearCache?.();
+          // Validate the shared snapshot before removing any login cookies.
+          await this.read();
+          this.blockedDeletes.set(partition, 'session');
+          await target.clearStorageData({ storages: ['cookies'] });
+          await target.cookies.flushStore();
+        } else {
+          await target.clearStorageData();
+          await target.clearCache();
+        }
         target.flushStorageData();
 
         // Drop all in-memory cookie snapshots before attempting the Keychain write.
@@ -197,6 +215,7 @@ export class LoginSessions {
     let released = false;
     return { partition, session: current.session, ready: current.ready, updateCookies: change => {
       const task = this.enqueue(async () => {
+        if (released || this.profiles.get(partition) !== current || this.deleting.has(partition)) throw new Error('profile-not-active');
         this.cancelTimer(current);
         const before = await current.session.cookies.get({ session: true });
         current.session.cookies.removeListener('changed', current.changed);
@@ -392,7 +411,7 @@ export class LoginSessions {
   async flush() {
     const entries = Array.from(this.profiles.entries()).filter(([partition]) => !this.deleting.has(partition) && !this.blockedDeletes.has(partition));
     for (const [, profile] of entries) this.cancelTimer(profile);
-    if (!entries.length) return;
+    if (!entries.length) return this.queue;
     const task = this.enqueue(async () => {
       await this.persist(entries);
       const current = () => entries.filter(([partition, profile]) => this.profiles.get(partition) === profile && !this.deleting.has(partition) && !this.blockedDeletes.has(partition));

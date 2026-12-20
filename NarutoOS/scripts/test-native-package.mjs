@@ -1,4 +1,5 @@
 import { fixtureDirectory } from '../tests/helpers/artifacts.mjs';
+import { unregisterCopy } from './local-app-registration.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
@@ -20,6 +21,7 @@ try{
  execFileSync('/usr/bin/codesign',['--verify','--deep','--strict',app]);check('complete native application signature is valid',true);
  const get=(file,key)=>execFileSync('/usr/bin/plutil',['-extract',key,'raw','-o','-',file],{encoding:'utf8'}).trim();
  check('outer app is the native center at '+expectedVersion,get(path.join(app,'Contents/Info.plist'),'CFBundleExecutable')==='Naruto OS'&&get(path.join(app,'Contents/Info.plist'),'CFBundleShortVersionString')===expectedVersion);
+ check('status item template matches artwork',fs.readFileSync(path.join(app,'Contents/Resources/menu-bar-template.png')).equals(fs.readFileSync(path.join(project,'assets/menu-bar-template.png'))));
  const activityDirectory=path.join(app,'Contents/Resources/app/assets/activity-assist-9.40Build300');
  const activityManifest=JSON.parse(fs.readFileSync(path.join(project,'assets/activity-assist-9.40Build300/manifest.json'),'utf8'));
  const activity=path.join(activityDirectory,activityManifest.file);
@@ -39,14 +41,21 @@ try{
  await request('batch.start',{requestId:crypto.randomUUID(),profileIds:['br-1','cn-1']});
  await until(()=>{const s=read('fixture-status.json');host=s.pid;return s.tasks.filter(t=>t.status==='ready').length===2&&Object.values(s.quality).filter(q=>q==='HIGH').length===2});
  const running=read('fixture-status.json');check('packaged game runs both real synthetic Flash instances',running.packaged&&running.appName==='Naruto OS 游戏'&&running.executable.startsWith(game));
+ await until(()=>read('diagnostic-current.json').some(row=>row.event==='sample'&&row.host&&row.plugin&&row.renderer&&row.gpu&&row.core&&row.flash==='34'));
+ check('packaged diagnostics capture game and native roles',true);
  process.kill(center,'SIGTERM');await until(()=>!alive(center));center=undefined;
  const ticks=read('fixture-status.json').ticks['br-1'];await until(()=>read('fixture-status.json').ticks['br-1']>ticks);check('closing center leaves the independent game running',true);
  fs.writeFileSync(path.join(root,'fixture-open-center'),'');await until(()=>{const c=read('center-view.json');return c.pid!==proc.pid&&alive(c.pid)});center=read('center-view.json').pid;
  const command=execFileSync('ps',['-p',String(center),'-o','comm='],{encoding:'utf8'}).trim();check('game reopens the packaged native center',command===executable);
- await request('credentials.metadata');check('isolated packaged credential store remains readable',true);
+ check('diagnostics survive Center restart',read('diagnostic-prior.json').some(row=>row.plugin));
+ await assert.rejects(request('credentials.metadata'));check('retired command is refused by packaged Core',true);
  fs.writeFileSync(path.join(root,'fixture-stop'),'');await until(()=>!alive(host));host=undefined;check('packaged game saves and exits normally',true);
  process.kill(center,'SIGTERM');await until(()=>!alive(center));center=undefined;
  await until(()=>!alive(core));core=undefined;check('packaged core exits once the app is idle',true);
  fs.writeFileSync(path.join(root,'results.json'),JSON.stringify({ok:true,results,app},null,2));
 }catch(error){fs.writeFileSync(path.join(root,'results.json'),JSON.stringify({ok:false,results,error:String(error)},null,2));console.error(error);process.exitCode=1}
-finally{for(const pid of [center,host,core])if(pid&&alive(pid))try{process.kill(pid,'SIGTERM')}catch{};console.log('应用包验收：'+root)}
+finally{
+ for(const pid of [center,host,core])if(pid&&alive(pid))try{process.kill(pid,'SIGTERM')}catch{}
+ console.log('应用包验收：'+root);
+ if(fs.existsSync(app))unregisterCopy(project,app);
+}

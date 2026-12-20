@@ -2,12 +2,118 @@ import Foundation
 
 @main struct CookieScopeCheck {
     @MainActor static func main() {
-        if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--credential-picker" {
-            CredentialPickerCheck.run(URL(string: CommandLine.arguments[2])!)
+        if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--recent-server" {
+            RecentServerCheck.run(URL(string: CommandLine.arguments[2])!)
             return
         }
+        if CommandLine.arguments[1...].first == "--home-retry" {
+            RecentServerCheck.runRetry(CommandLine.arguments.dropFirst(2).map { value in
+                let pair = value.split(separator: "=", maxSplits: 1)
+                return (String(pair[0]), URL(string: String(pair[1]))!)
+            })
+            return
+        }
+        let navigation = NSObject()
+        let lost = NSError(domain: NSURLErrorDomain, code: NSURLErrorNetworkConnectionLost)
+        let entry = URL(string: "https://naruto.narutowebgame.com/pt/serverlist")!
+        func initial() -> HomeRetry {
+            var retry = HomeRetry()
+            retry.arm(navigation, entry: entry)
+            retry.action(URLRequest(url: entry), main: true)
+            retry.start(navigation)
+            return retry
+        }
+        var retry = initial()
+        precondition(!retry.consume(NSObject(), lost))
+        precondition(retry.consume(navigation, lost))
+        retry.arm(navigation, entry: entry)
+        precondition(!retry.response(navigation, url: entry, status: 403))
+        precondition(!retry.consume(navigation, lost))
+        retry = initial()
+        precondition(retry.response(navigation, url: entry, status: 403))
+        precondition(!retry.consume(navigation, lost))
+        precondition(!retry.takeRefresh(navigation, url: entry))
+        retry = initial()
+        precondition(!retry.consume(navigation, NSError(domain: NSURLErrorDomain, code: NSURLErrorCancelled)))
+        precondition(!retry.consume(navigation, lost))
+        retry = initial()
+        precondition(!retry.response(NSObject(), url: entry, status: 403))
+        precondition(retry.response(navigation, url: entry, status: 403))
+        retry.commit(navigation, url: entry)
+        precondition(retry.takeRefresh(navigation, url: entry))
+        precondition(!retry.takeRefresh(navigation, url: entry))
+        for status in [200, 401, 429, 500] {
+            retry = initial()
+            precondition(!retry.response(navigation, url: entry, status: status))
+            precondition(!retry.response(navigation, url: entry, status: 403))
+        }
+        for other in [entry.appendingPathComponent("s1"), URL(string:"https://invalid.example/pt/serverlist")!] {
+            retry = initial()
+            precondition(!retry.response(navigation, url: other, status: 403))
+        }
+        retry = initial()
+        retry.start(NSObject())
+        precondition(!retry.response(navigation, url: entry, status: 403))
+        retry = initial()
+        var post = URLRequest(url: entry)
+        post.httpMethod = "POST"
+        retry.action(post, main: true)
+        precondition(!retry.response(navigation, url: entry, status: 403))
+        retry = initial()
+        precondition(retry.response(navigation, url: entry, status: 403))
+        precondition(!retry.response(navigation, url: entry, status: 403))
+        retry.commit(navigation, url: entry)
+        precondition(!retry.takeRefresh(navigation, url: entry))
+        print("PASS initial navigation ownership and shared network/403 retry budget")
+        let login = WebLoginPrototype()
+        let home = "https://naruto.narutowebgame.com/pt/serverlist"
+        for status in [200, 403] {
+            precondition(login.documentSignal(URL(string: home), status: status) == "home-" + String(status))
+            precondition(login.documentSignal(URL(string: home + "/s123?token=SECRET"), status: status) == "server-" + String(status))
+        }
+        precondition(login.documentSignal(URL(string: "https://invalid.example/pt/serverlist"), status: 403) == nil)
+        precondition(login.documentSignal(URL(string: home), status: 404) == nil)
+        var bridge = LoginDiagnostics()
+        let id = String(repeating: "a", count: 32)
+        let event = ["type":"diagnostic", "documentId":id, "code":"session-403"]
+        precondition(bridge.accept(["type":"ready", "documentId":id]) == nil)
+        precondition(bridge.accept(event) == "session-403")
+        precondition(bridge.accept(event.merging(["code":"home-403"]) { _, new in new }) == nil)
+        precondition(bridge.accept(event.merging(["url":"SECRET"]) { _, new in new }) == nil)
+        bridge = LoginDiagnostics()
+        precondition(bridge.accept(["type":"ready", "documentId":String(repeating: "b", count: 32)]) == nil)
+        precondition(bridge.accept(event) == nil)
+        let hint = ["generation":bridge.generation, "code":"auth-403"]
+        precondition(bridge.pageHint(["generation":bridge.generation, "code":"handoff"]) == nil)
+        precondition(bridge.pageHint(hint) == "page-hint-auth-403")
+        precondition(bridge.pageHint(hint) == nil)
+        bridge = LoginDiagnostics()
+        precondition(bridge.pageHint(hint) == nil)
+        checkLoginTimeout()
         checkExportScope()
         checkSeedDecode()
+    }
+
+    @MainActor private static func checkLoginTimeout() {
+        func scheduled(_ login: WebLoginPrototype) -> [TimeInterval] {
+            var delays: [TimeInterval] = []
+            login.scheduleLoginTimeout { delays.append($0) }
+            return delays
+        }
+        func embedded(_ json: String) -> [TimeInterval] {
+            let login = WebLoginPrototype()
+            login.configureEmbedded(try! JSONSerialization.jsonObject(with: Data(json.utf8)) as! [String: Any])
+            return scheduled(login)
+        }
+        precondition(embedded(#"{"waitForUser":true}"#).isEmpty)
+        precondition(embedded(#"{"waitForUser":false}"#) == [900])
+        precondition(embedded("{}") == [900])
+        let command = WebLoginPrototype()
+        command.arguments = ["WebLogin"]
+        precondition(scheduled(command) == [30])
+        command.arguments.append("--bridge")
+        precondition(scheduled(command) == [900])
+        print("PASS interactive login skips the total timeout, restore and standalone commands retain deadlines")
     }
 
     private static func checkExportScope() {

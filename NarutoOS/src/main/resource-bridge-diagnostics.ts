@@ -1,6 +1,18 @@
 import { isBrazilLoginPage } from '../shared/brazil-login';
 import type { Region } from '../shared/model';
 
+// Network supplies lifecycle events only. Replacement bodies are read via
+// Fetch.getResponseBody, independently of the per-page Network body cache.
+export async function enableNetworkEvents(debug: Pick<Electron.Debugger, 'sendCommand'>) {
+  try {
+    await debug.sendCommand('Network.enable', { maxTotalBufferSize: 65536, maxResourceBufferSize: 16384 });
+  } catch {
+    // Older CDP backends can reject optional parameters. Let the caller
+    // preserve its existing required vs. best-effort observation policy.
+    await debug.sendCommand('Network.enable');
+  }
+}
+
 export type ResourceOverrideSource = { moduleId: string; region: Region; build?: string; variant?: string };
 export type ResourceDiagnosticTarget = { target: string; source: ResourceOverrideSource };
 export type ResourceDiagnosticOutcome = 'applied' | 'original-mismatch' | 'original-unreadable' | 'replacement-failed' | 'network-error';

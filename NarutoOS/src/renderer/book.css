@@ -37,7 +37,7 @@ body { container:frame / size; height:100vh; }
 }
 .settings-nav::before {opacity:.16;mask-image:linear-gradient(145deg,#000,transparent 25%,transparent 55%,#000 78%)}
 #book-signature {position:absolute;top:11cqh;left:12%;width:76%;transform:rotate(-6deg);--ink:#fffdf4;--paper:#171815}
-#book-chapters {position:absolute;top:22cqh;inset-inline:0;display:grid;gap:1.3cqh}
+#book-chapters {position:absolute;top:19cqh;inset-inline:0;display:grid;gap:.7cqh}
 #book-chapters button {
   display:flex;align-items:center;text-align:left;gap:10px;padding:0 15% 0 21%;min-height:7cqh;
   color:#edece6;font-weight:630;font-size:17px;letter-spacing:.06em;isolation:isolate;
@@ -215,7 +215,5 @@ body { container:frame / size; height:100vh; }
 .edition > div {display:grid;grid-template-columns:auto auto;gap:0 10px;align-items:baseline}
 .edition > div small:first-child {grid-column:1/-1}
 #settings-panel .book-action {line-height:1.3}
-#settings-panel .section-head:has(.qr-hint) {gap:12px;flex-wrap:wrap}
-.qr-hint {margin-left:auto;color:var(--muted);font-size:13px}
-.section-head:has(.qr-hint) .section-tools {margin:0}
 .settings-open #toast {left:61.4%;max-width:65%;border:0;border-radius:0;padding:11px 20px;background:var(--ink);color:var(--paper);box-shadow:3px 4px var(--accent);font-size:15px;pointer-events:none;font-weight:620}
+#book-chapters #diagnostics {letter-spacing:0;font-size:15px;line-height:1.1}

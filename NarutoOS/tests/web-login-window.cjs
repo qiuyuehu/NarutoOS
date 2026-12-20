@@ -21,7 +21,8 @@ function check(name, value) { checks.push({ name, ok: !!value }); console.log(`$
 app.whenReady().then(async () => {
   const watchdog = setTimeout(() => app.exit(1), 50000);
   try {
-    for (const channel of ['game:form-state', 'game:candidates', 'game:submitted']) ipcMain.handle(channel, () => ({ ok: true, value: channel === 'game:candidates' ? [] : null }));
+    ipcMain.handle('game:language', () => 'zh-CN');
+    ipcMain.handle('game:quality', () => ({ ok: true, value: 'high' }));
     let mode = phase === 'seed' ? 'login' : 'resume', roots = [], gameRequests = [], idle = 0, authRequests = 0, blocked = phase === 'seed';
     let readyGate, holdNextReady = false, failNextReady = false, gameEntryStatus = 0;
     server = createServer((req, res) => {

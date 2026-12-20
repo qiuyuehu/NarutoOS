@@ -6,12 +6,11 @@ import { msg, setLanguage } from '../shared/i18n';
 import { svg } from './icons';
 import { installFocusModality } from './focus';
 import { createDialog } from './dialog';
-import { createCredentialsView } from './credentials-view';
 import { createAppearanceView } from './appearance-view';
 import { createProfilesView } from './profiles-view';
 import { bindBook } from './book';
 import { LobbyView } from './lobby';
-import { AppState, Command, Preferences, REGIONS, CHROME_HEIGHT, SAVE_PROMPT_HEIGHT, CnEntry } from '../shared/model';
+import { AppState, Command, Preferences, REGIONS, CHROME_HEIGHT, CnEntry } from '../shared/model';
 installFocusModality();
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 function fitSettingSelect(select: HTMLSelectElement) {
@@ -34,34 +33,28 @@ const cachePanelOpen = () => !!latest?.settingsOpen && activeSettingsPage === 'c
 
 let savedToast = false;
 let toastTimer: ReturnType<typeof setTimeout>;
+function openDiagnostics() { window.webkit?.messageHandlers.narutoCore.postMessage({command:'diagnostics.open'}); }
+$('diagnostics').addEventListener('click',openDiagnostics);
 function toast(message: string) {
   savedToast = message === msg('cover.saved');
   $('toast').classList.toggle('profile-saved', savedToast);
   setText($('status-text'), message); $('status-text').parentElement!.hidden = false;
-  setText($('toast'), message); $('toast').hidden = false;
+  setText($('toast-message'), message); $('toast').hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; if (latest) render(latest); }, savedToast ? 1900 : 5000);
 }
 async function command(input: Command): Promise<void | boolean> { try { return await api.command(input); } catch (error) { if (latest) render(latest); toast((error as Error).message); return false; } }
 const { renderGameCache, refreshGameCache, clearFromDialog } = createCacheView(api, command, () => latest, confirmClearGameCache);
 const lobby = new LobbyView(command);
 const appearance = createAppearanceView(command, fitSettingSelect);
-const { openDialog, closeDialog, handleKey, replaceDialogAction } = createDialog(
+const { openDialog, closeDialog, handleKey } = createDialog(
   async shown => {
     if (shown) {
-      credentials.conceal();
       $('toast').hidden = true;
       await api.command({ type: 'overlay', shown: true });
     } else await command({ type: 'overlay', shown: false });
   },
   restoreDialogFocus,
 );
-const credentials = createCredentialsView({
-  api,
-  isSettingsOpen: () => !!latest?.settingsOpen && activeSettingsPage === 'accounts',
-  openDialog,
-  replaceDialogAction,
-  toast,
-});
 const profiles = createProfilesView({ api, command, openDialog });
 
 function render(state: AppState) {
@@ -126,12 +119,9 @@ function render(state: AppState) {
   $('game-cache').setAttribute('aria-expanded', String(cachePanelOpen()));
   $('game-cache-panel').hidden = !cachePanelOpen();
   renderGameCache(state);
-  const showSavePrompt = !!state.prompt && !state.settingsOpen;
-  $('save-prompt').hidden = !showSavePrompt;
-  if (state.prompt) { setText($('save-text'), msg(state.prompt.update ? 'password.updateKeychainPrompt' : 'password.saveKeychainPrompt', { username: state.prompt.username })); setText($('save-password'), state.prompt.update ? msg('ui.update') : msg('common.save')); }
   const showRecoveryPrompt = !!state.recovery && !state.settingsOpen;
   $('recovery-prompt').hidden = !showRecoveryPrompt;
-  $('recovery-prompt').style.top = `${CHROME_HEIGHT + (showSavePrompt ? SAVE_PROMPT_HEIGHT : 0)}px`;
+  $('recovery-prompt').style.top = `${CHROME_HEIGHT}px`;
   // Keep the cover beneath the sliding settings sheet without exposing its controls.
   $('lobby').hidden = !!active;
   $('lobby').inert = state.settingsOpen;
@@ -157,13 +147,12 @@ function render(state: AppState) {
   ($('quality-select') as HTMLSelectElement).value = state.preferences.quality;
   ($('cn-entry-select') as HTMLSelectElement).value = state.preferences.cnEntry ?? 'qq';
   ($('flash-select') as HTMLSelectElement).value = state.preferences.flash;
-  if (state.settingsOpen && !settingsWasOpen) { if (activeSettingsPage === 'accounts') void credentials.load();
+  if (state.settingsOpen && !settingsWasOpen) {
     if (cachePanelOpen()) void refreshGameCache();
     document.querySelector<HTMLButtonElement>('[data-settings-page][aria-current]')?.focus({preventScroll:true}); }
   if (!state.settingsOpen && settingsWasOpen) {
     if (savedToast) $('toast').hidden = true;
     $('settings').focus();
-    credentials.close();
     if (!$('dialog-backdrop').hidden) void closeDialog();
   }
   settingsWasOpen = state.settingsOpen;
@@ -174,10 +163,7 @@ function selectSettingsPage(page: string | undefined) {
   if (page !== 'game' && page !== 'appearance' && page !== 'accounts' && page !== 'about' && page !== 'cache') return;
   if (!$('dialog-backdrop').hidden) return;
   const changed = activeSettingsPage !== page;
-  if (changed && activeSettingsPage === 'accounts') {
-    credentials.close();
-    if (savedToast) $('toast').hidden = true;
-  }
+  if (changed && activeSettingsPage === 'accounts' && savedToast) $('toast').hidden = true;
   if (changed && page === 'cache') previousPage = activeSettingsPage;
   activeSettingsPage = page;
   const heading = document.querySelector<HTMLElement>('.book-heading')!;
@@ -193,7 +179,6 @@ function selectSettingsPage(page: string | undefined) {
   }
   $('settings-main').scrollTop = 0;
   $('game-cache').setAttribute('aria-expanded',String(cachePanelOpen()));
-  if (changed && page === 'accounts') void credentials.load();
   if (cachePanelOpen()) {
     $('game-cache-panel').focus();
     void refreshGameCache();
@@ -205,14 +190,14 @@ function closeCachePanel() {
 }
 async function confirmClearGameCache(profile: AppState['profiles'][number]) {
   await openDialog({
-    title: msg('ui.clear_game_cache'), label: '', hideInput: true, dangerSubmit: true,
+    title: msg('ui.clear_game_cache'), offerSessionClear: true, label: '', hideInput: true, dangerSubmit: true,
     submit: msg('ui.clear_game_cache'), dialogKind: 'danger', regionLabel: REGIONS[profile.region].label,
     description: msg('ui.confirm_clear_game_cache', { p0: `${REGIONS[profile.region].label} · ${profile.name}` }),
     action: async () => {
       setText($('dialog-error'), '');
       $('dialog-save').setAttribute('aria-live', 'polite');
       setText($('dialog-save'), msg('ui.clearing_game_cache'));
-      try { return await clearFromDialog(profile.id); }
+      try { return await clearFromDialog(profile.id, ($('clear-login-session') as HTMLInputElement).checked); }
       finally { $('dialog-save').removeAttribute('aria-live'); setText($('dialog-save'), msg('ui.clear_game_cache')); }
     },
   });
@@ -264,9 +249,8 @@ profiles.bind();
 bindBook();
 bindChoices();
 bind('settings-refresh','profiles-retry');
-bind('settings', 'settings'); bind('close-settings', 'settings'); bind('save-password', 'save-password'); bind('dismiss-password', 'dismiss-prompt');
+bind('settings', 'settings'); bind('close-settings', 'settings');
 $('game-cache-refresh').addEventListener('click', () => void refreshGameCache());
-credentials.bind();
 $('complete-recovery').addEventListener('click', () => { if (latest?.recovery) void command({ type: 'complete-recovery', id: latest.recovery.candidateId }); });
 $('cancel-recovery').addEventListener('click', () => { if (latest?.recovery) void command({ type: 'cancel-recovery', id: latest.recovery.candidateId }); });
 $('flash-select').addEventListener('change', event => void command({ type: 'flash', version: (event.target as HTMLSelectElement).value as '34' | '31' }));

@@ -7,7 +7,8 @@ import { pathToFileURL } from 'node:url';
 const artifacts = 'NarutoOS/.test-artifacts';
 const areas = new Map([
   ['.git', 'Git 历史'],
-  ['开发文档', '开发资料与历史工作区'],
+  ['工作记录', '本机工作记录与历史归档'],
+  ['工作区', '独立工程与素材'],
   ['源码备份', '源码备份'],
   ['历史资料', '历史资料'],
   ['.claude/scratch', '本机工作资料'],

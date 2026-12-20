@@ -65,7 +65,7 @@ export async function reconcileCookies(ses: Session, seed: Cookie[], snapshot: C
 }
 
 type CancelIntent = 'restore-original' | 'closed-original' | 'exit';
-type Attempt = { saved: SavedTab; task: Promise<void>; cancelled: boolean; completed?: boolean; completing?: boolean; stage: RecoveryStage; cancelIntent?: CancelIntent; foregroundAtCancel?: boolean; selectionVersionAtCancel?: number; originalSelected?: boolean; handle?: ReturnType<typeof startEmbeddedLogin>; replacesTabId?: string; replacementTabId?: string };
+type Attempt = { restoring: boolean; saved: SavedTab; task: Promise<void>; cancelled: boolean; completed?: boolean; completing?: boolean; stage: RecoveryStage; cancelIntent?: CancelIntent; foregroundAtCancel?: boolean; selectionVersionAtCancel?: number; originalSelected?: boolean; handle?: ReturnType<typeof startEmbeddedLogin>; replacesTabId?: string; replacementTabId?: string };
 export class WebLogin {
   private pending?: Attempt;
   private stopping = false;
@@ -94,7 +94,7 @@ export class WebLogin {
   get operation() {
     const p = this.pending;
     if (!p || p.cancelled || p.completed || p.completing) return undefined;
-    return { tabId: p.replacementTabId ?? p.saved.id, stage: p.stage, recovering: !!p.replacesTabId,
+    return { restoring: p.restoring, tabId: p.replacementTabId ?? p.saved.id, stage: p.stage, recovering: !!p.replacesTabId,
       ...(p.saved.profileId ? { profileId: p.saved.profileId } : {}),
       ...(p.replacesTabId ? { originalId: p.replacesTabId } : {}),
       ...(p.replacementTabId ? { candidateId: p.replacementTabId } : {}) };
@@ -105,10 +105,7 @@ export class WebLogin {
     private test?: { fixture: string; visible?: boolean; timeout?: number }, private changed: () => void = () => {},
     private diagnostic: (code: string) => void = () => {},
     private readonly onForegroundHandoff: () => void = () => {},
-    private readonly credentials?: {
-      list(page: number, origin: string, query: string, current: () => boolean): Promise<Array<{ id: string; username: string }>>;
-      select(page: number, origin: string, id: string): Promise<{ username: string; password: string }>;
-    }, private readonly independent = false) {
+    private readonly independent = false) {
     this.games.lifecycle.on('changed', this.onGameChanged);
     this.games.lifecycle.on('closed', this.onGameClosed);
   }
@@ -153,12 +150,18 @@ export class WebLogin {
     }
     const region = saved.region === 'cn' ? 'cn' : 'br';
     const profile = retainedProfile ?? (profileSlot === undefined ? this.profiles.acquire(region) : this.profiles.acquireSlot(region, profileSlot));
-    const attempt: Attempt = { saved, task: Promise.resolve(), cancelled: false, stage: 'login', ...replacement };
+    const attempt: Attempt = { restoring: true, saved, task: Promise.resolve(), cancelled: false, stage: 'login', ...replacement };
     this.pending = attempt;
-    this.changed();
     attempt.task = (async () => {
       let transferred = false;
+      let fallback: ReturnType<typeof setTimeout> | undefined;
+      const requireInteraction = () => {
+        if (this.pending !== attempt || attempt.cancelled || !attempt.restoring || attempt.stage !== 'login') return;
+        attempt.restoring = false;
+        this.changed();
+      };
       try {
+        this.changed();
         await profile.ready;
         if (attempt.cancelled) return;
         const all = await profile.session.cookies.get({});
@@ -169,14 +172,26 @@ export class WebLogin {
             await reconcileCookies(ses, seed, snapshot, this.test?.fixture);
             if (this.independent) seed = (await ses.cookies.get({})).filter(c => this.test ? c.domain?.replace(/^\./, '') === '127.0.0.1' : allowedDomain(c.domain!));
           }),
-          onCredentialQuery: this.credentials?.list,
-          onCredentialSelect: this.credentials?.select,
           onStatus: code => {
+            if (attempt.cancelled || this.pending !== attempt) return;
+            if (code.endsWith('-403') || code.startsWith('HTTP_') || code === 'br-resume-manual') requireInteraction();
+            if (code === 'br-resume-open' || code === 'HANDOFF_RECEIVED') {
+              clearTimeout(fallback);
+              if (code === 'br-resume-open') fallback = setTimeout(requireInteraction, 2000);
+              attempt.restoring = true;
+              this.changed();
+            }
+            if (code.startsWith('br-')) {
+              this.diagnostic(code);
+              return;
+            }
             this.diagnostic('WEB_LOGIN_' + code);
             if (code.startsWith('HTTP_')) this.report(attempt.replacesTabId
               ? msg('ui.the_login_server_page_returned_follow_its', { p0: code.slice(5) })
               : msg('ui.the_website_returned_check_the_network_and', { p0: code.slice(5) }));
           } });
+        // Allow the recent-server observer to settle before labelling a transient form.
+        fallback = setTimeout(requireInteraction, 2000);
         attempt.handle = handle;
         handle.hide(!this.taskIsForeground(attempt));
         const handoff = await handle.result;
@@ -187,6 +202,7 @@ export class WebLogin {
           attempt.replacementTabId = saved.id;
           this.changed();
         }
+        this.diagnostic('br-handoff');
         const tab = this.games.create(saved, handoff.url, profile);
         transferred = true;
         if (attempt.replacesTabId) tab.recoveryStage = 'loading';
@@ -220,6 +236,7 @@ export class WebLogin {
             : msg('ui.getting_a_new_entry_did_not_complete')
           : msg('ui.brazil_login_incomplete_reopen_the_login_window'));
       } finally {
+        clearTimeout(fallback);
         if (!transferred) profile.release();
         if (this.pending === attempt && (attempt.cancelled || !attempt.replacesTabId || attempt.stage !== 'confirming')) this.pending = undefined;
         this.changed();

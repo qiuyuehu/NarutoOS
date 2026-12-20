@@ -162,6 +162,29 @@ app.whenReady().then(async () => {
       games.close(deletedProfile.id); await until(() => login.leaseCount('br', 7) === 0); await login.clearProfile('br', 7);
     }
     games.destroy(); await login.flush();
+    for (const region of ['br', 'cn']) for (const slot of [31, 32]) {
+      const id = region + '-' + slot;
+      const lease = login.acquireSlot(region, slot);
+      await lease.ready;
+      const page = new BrowserWindow({ show: false, webPreferences: { session: lease.session, sandbox: true } });
+      await page.loadURL(url);
+      if (phase === 'seed') {
+        for (const persistent of [false, true]) await lease.session.cookies.set({
+          url: origin, name: persistent ? 'remember' : 'temporary', value: id,
+          ...(persistent ? { expirationDate: Date.now() / 1000 + 3600 } : {}),
+        });
+        await page.webContents.executeJavaScript("localStorage.setItem('preference','kept')");
+      } else {
+        const kept = phase === 'restore' || slot === 32;
+        const values = await lease.session.cookies.get({});
+        check(id + ' cookies after restart ' + phase, kept ? values.length === 2 && values.every(c => c.value === id) : !values.length);
+        check(id + ' preference survives', await page.webContents.executeJavaScript("localStorage.getItem('preference')") === 'kept');
+      }
+      page.destroy();
+      lease.release();
+      if (phase === 'restore' && slot === 31) await login.clearLoginSession(region, slot);
+    }
+    await login.flush();
     check('saving and restoring reports no errors', reports === 0);
     if (phase === 'cleared') {
       let writes = 0, deniedReports = 0;

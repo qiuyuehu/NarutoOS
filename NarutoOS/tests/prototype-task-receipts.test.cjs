@@ -274,3 +274,38 @@ test('stopping waits for the running poll and prevents queued or new polls from 
   await poll();
   assert.deepEqual(events, ['started', 'finished', 'stopped']);
 });
+
+test('waiting CN page releases dispatch and late completion cannot change cancelled aliases', async () => {
+  const { queue, services, tabs } = fixture();
+  const gate = hold();
+  services.games.waitForReady = id => id === tabs[0].id ? gate.wait : Promise.resolve();
+  queue.registerTasks([task('A', a), task('alias', a), task('B', b)]);
+  const work = queue.executeNext();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(tabs.length, 2);
+  await queue.cancel(queue.tasks.get('alias'));
+  gate.release();
+  await work;
+  assert.deepEqual(queue.taskReports.map(t => t.status), ['closed', 'closed', 'ready']);
+  assert.equal(tabs.length, 1);
+});
+
+test('an exception before tab creation releases exactly one acquired slot', async () => {
+  const { services, open } = fixture();
+  let acquired = 0, released = 0;
+  services.sessions = { acquireSlot() { acquired++; return { release() { released++; } }; } };
+  services.games.create = () => { throw Error('synthetic creation failure'); };
+  assert.equal((await open('A', a)).status, 'failed');
+  assert.deepEqual([acquired, released], [1, 1]);
+});
+
+test('timeout followed by a replay before poll still owns only one loading page', async () => {
+  const { services, open, tabs } = fixture();
+  services.games.waitForReady = async () => {
+    tabs[0].state = 'loading';
+    throw Error('game-tab-timeout');
+  };
+  await open('A', a);
+  await open('replay', a);
+  assert.equal(tabs.length, 1);
+});

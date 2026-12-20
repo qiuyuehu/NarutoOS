@@ -5,10 +5,11 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { domains, specials, units } from './tests-registry.mjs';
 
-const guide = /^NarutoOS\/docs\/(开发指南|架构设计)\/.+\.md$/;
+const guide = /^NarutoOS\/docs\/[^/]+\.md$/;
 const index = '项目索引.md';
-const localIndex = '开发文档/README.md';
-const plans = '开发文档/火影启动器资料/文档/开发方案';
+const archive = '工作记录/历史归档/原开发文档';
+const localIndex = archive + '/README.md';
+const plans = archive + '/火影启动器资料/文档/开发方案';
 const entries = ['AGENTS.md', index, 'NarutoOS/README.md'];
 
 // The maintained guides use inline Markdown links and ATX headings. Ignore examples in code.
@@ -83,7 +84,7 @@ function checkPlans(root, targets, text, errors) {
 export function auditIndex(root, local = false) {
   const errors = [];
   const tracked = new Set(local ? [] : execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf8'}).split('\0').filter(Boolean));
-  const publicEntries = entries.filter(file => file === "NarutoOS/README.md" || tracked.has(file));
+  const publicEntries = entries.filter(file => file === 'NarutoOS/README.md' || tracked.has(file));
   const guides = [...tracked].filter(file => guide.test(file));
   const directories = new Set();
   for (const file of tracked) {
@@ -92,7 +93,7 @@ export function auditIndex(root, local = false) {
   const read = file => fs.readFileSync(path.join(root, file), 'utf8');
   const base = fs.realpathSync(root);
   function available(file) {
-    if (local && !file.startsWith('开发文档/') && !entries.includes(file)) return false;
+    if (local && !file.startsWith(archive + '/') && file !== '工作区' && !entries.includes(file)) return false;
     if (!local && !tracked.has(file) && !directories.has(file)) return false;
     if (file.startsWith('../') || file === '..' || path.isAbsolute(file)) return false;
     // Never follow links into a different checkout or private data directory.
@@ -113,7 +114,7 @@ export function auditIndex(root, local = false) {
         if (!available(target)) throw Error(local ? '路径无效' : '未跟踪或路径无效');
         if (local && fragment && target !== localIndex && !entries.includes(target) && !target.startsWith(plans + '/')) throw Error('超出本机文档核验范围');
         if (fragment && (!target.endsWith('.md') || !anchors(read(target)).has(fragment))) throw Error('锚点无效');
-        if (file === index || file === localIndex || (!tracked.has(index) && file === "NarutoOS/README.md")) targets.add(target);
+        if (file === index || file === localIndex || (!tracked.has(index) && file === 'NarutoOS/README.md')) targets.add(target);
       } catch (error) { errors.push(file + ' → ' + url + ' ' + error.message); }
     }
   }

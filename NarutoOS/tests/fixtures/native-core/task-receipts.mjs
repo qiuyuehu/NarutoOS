@@ -158,7 +158,7 @@ export async function exerciseReceipts({ root, request, check, restart }) {
   const deniedLogin = await host('credentials.list', {
     operationId: refused.items[0].operationId, origin: 'https://naruto.narutowebgame.com',
   }, true);
-  assert.equal(deniedLogin.code, 'ui.no_valid_login_task');
+  assert.equal(deniedLogin.code, 'ui.command_or_role_is_not_available');
   assert.deepEqual((await poll([])).tasks, []);
   check('all-rejected receipts cannot mask an active profile or authorize login', true);
   const partial = { requestId: randomUUID(), profileIds: ['br-1', 'unknown-profile'] };

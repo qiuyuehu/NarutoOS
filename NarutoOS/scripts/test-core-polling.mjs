@@ -54,3 +54,15 @@ assert.match(failure.slice(0, timeout), /if self\.pendingReveal\s*\{\s*self\.pen
 assert.match(failure.slice(timeout), /presentIfNeeded[^\n]*\n\s*return\s*\}/);
 assert.equal(center.match(/refresh\(periodic: true\)/g)?.length, 1);
 assert.match(center, /Timer\.scheduledTimer[^\n]*refresh\(periodic: true\)/);
+
+// The menu belongs to the single locked Center. Never install one for UI fixtures.
+const menu = readFileSync('src/prototype/native/CenterMenu.swift', 'utf8');
+assert.equal(center.match(/installStatusItem\(\)/g)?.length, 1);
+assert.match(menu, /guard !matrixFixture, !recordsFixtureView, statusItem == nil/);
+assert.match(menu, /image\.isTemplate = true/);
+assert.match(menu, /rightMouseUp else \{showWindow\(\);return\}/);
+assert.match(center, /if window\.isMiniaturized \{window\.deminiaturize\(nil\)\}/);
+assert.deepEqual([...menu.slice(menu.indexOf('func statusMenu')).matchAll(/#selector\((\w+)/g)].map(m => m[1]),
+  ['revealCenter', 'openSettings', 'checkForUpdates', 'NSApplication']);
+assert.match(menu, /ui\.quit_naruto_os.*NSApplication\.terminate/);
+assert.match(center, /if hostPid != 0 && !recordsFixtureView \{\s*if !hidden [^\n]+\s*return \.terminateCancel/);

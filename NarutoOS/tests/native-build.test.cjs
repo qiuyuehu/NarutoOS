@@ -16,6 +16,32 @@ function write(file, value) {
   fs.writeFileSync(file, value);
 }
 
+test('重复安装先注销旧登记再注册，验包只注销本工程的副本', async t => {
+  const { unregisterCopy, refreshInstalled } = await import('../scripts/local-app-registration.mjs');
+  const root = fs.realpathSync(fixture(t));
+  const target = '/Applications/Naruto OS.app';
+  const build = path.join(root, 'release/builds.noindex/current/Naruto OS.app');
+  const backup = path.join(root, 'release/installation-backups.noindex/old/Naruto OS.app');
+  const other = path.join(root, 'release/builds.noindex-other/current/Naruto OS.app');
+  for (const app of [build, backup, other]) fs.mkdirSync(app, { recursive: true });
+  const link = path.join(root, 'release/builds.noindex/link');
+  fs.symlinkSync(path.dirname(other), link);
+  let entries = [target, target, build, backup, other];
+  const run = (flag, app) => {
+    if (flag === '-u') entries = entries.filter(item => item !== app);
+    else { assert.equal(flag, '-f'); entries.push(app); }
+  };
+  for (const app of [target, other, path.join(link, 'Naruto OS.app')])
+    unregisterCopy(root, app, assert.fail);
+  unregisterCopy(root, build, run);
+  assert.deepEqual(entries, [target, target, backup, other]);
+  unregisterCopy(root, backup, run);
+  refreshInstalled(target, run);
+  refreshInstalled(target, run);
+  assert.deepEqual(entries, [other, target]);
+  assert.throws(() => refreshInstalled(target, flag => { if (flag === '-f') throw Error('registration failed'); }), /registration failed/);
+});
+
 test('普通构建失败不复用旧件或半成品，开发和装配都保持 1 倍', async t => {
   const { beginNativeBuild, currentGameSpeed, stageGameSpeed } = await import('../scripts/game-speed-artifact.mjs');
   const root = fixture(t);
@@ -78,7 +104,9 @@ test('预检后重建拒绝混装另一批次，即使组件摘要相同', async
 test('启动页资源缺失、空文件与内嵌资源截断均拒绝', async t => {
   const { launcherFiles, transformLauncherHtml, validateLauncherFiles } = await import('../scripts/launcher-html-check.mjs');
   const root = fixture(t);
-  const source = fs.readFileSync(path.join(__dirname, '../src/renderer/index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../src/renderer/index.html'), 'utf8')
+    .replace('<!--paw-symbols-->', () => fs.readFileSync(path.join(__dirname, '../assets/launcher-paw/symbols.svg'), 'utf8'))
+    .replace('<!--paw-keyboard-->', () => fs.readFileSync(path.join(__dirname, '../assets/launcher-paw/keyboard.svg'), 'utf8'));
   const html = transformLauncherHtml(source, 'data:image/png;base64,QQ==');
   for (const name of launcherFiles) {
     if (name !== 'bridge.js') write(path.join(root, name), name === 'index.html' ? html : 'fixture');

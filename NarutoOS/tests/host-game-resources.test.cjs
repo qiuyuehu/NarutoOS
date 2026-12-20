@@ -226,3 +226,30 @@ test('resource summary records missing requested packs without exposing installa
   assert.ok(!JSON.stringify(missing.localResources).includes(profile));
   assert.deepEqual(missing.diagnosticTargets, []);
 });
+
+for (const speed of [false, true]) {
+  test('Network budget rejection retries once without parameters, speed=' + speed, async t => {
+    const {load} = fixture(t);
+    const {bridge, speedOverrides} = load(project, {localization:true, assists:true, speed}, () => {});
+    for (const unavailable of [false,true]) {
+      const debug = new EventEmitter(), calls = [], events = [];
+      let detached = false;
+      debug.attach = () => {};
+      debug.detach = () => { detached = true; };
+      debug.sendCommand = async (method, params) => {
+        calls.push({method,params});
+        if (method === 'Network.enable' && (params || unavailable)) throw Error('unsupported');
+      };
+      const page = Object.assign(new EventEmitter(), {id:Number(unavailable)+1, debugger:debug, getURL:()=> 'about:blank',
+        session:{webRequest:{onHeadersReceived(){}}}});
+      const attached = bridge.attach(page,speedOverrides.get('br'),{onEvent:e=>events.push(e)});
+      if (speed && unavailable) await assert.rejects(attached,/unsupported/);
+      else await attached;
+      assert.deepEqual(calls.filter(c=>c.method==='Network.enable').map(c=>c.params),
+        [{maxTotalBufferSize:65536,maxResourceBufferSize:16384},undefined]);
+      assert.equal(detached,speed && unavailable);
+      assert.equal(calls.filter(c=>c.method==='Fetch.enable').length,detached?0:1);
+      if (!detached) assert.equal(events.find(e=>e.kind==='observation')?.outcome,unavailable?'unavailable':'active');
+    }
+  });
+}

@@ -4,13 +4,12 @@ import type { WebLogin } from '../../main/web-login';
 import { isObject } from '../../shared/contracts/common';
 import { msg, resolveText } from '../../shared/i18n';
 import type { Preferences } from '../../shared/model';
-import type { PasswordSave } from './password-save';
 import type { createShutdown } from './shutdown';
 import type { createSpeedCoordinator } from './speed-coordinator';
 import type { TaskQueue } from './task-queue';
 import { buildToolbarState, toolbarRefreshState, toolbarTabs } from './toolbar-state';
 
-const simple = ['center', 'settings', 'refresh', 'open-udon-wiki', 'mute', 'speed', 'save', 'dismiss',
+const simple = ['center', 'settings', 'refresh', 'open-udon-wiki', 'mute', 'speed',
   'retry-exit', 'notice-details', 'fullscreen-exit'] as const;
 const targeted = ['focus', 'cancel', 'complete', 'cancel-recovery', 'retry'] as const;
 type ToolbarCommand = { type: typeof simple[number]; id?: never } | { type: typeof targeted[number]; id: string };
@@ -30,7 +29,7 @@ type Services = {
   win: Electron.BrowserWindow; Menu: typeof Electron.Menu; dialog: Electron.Dialog; shell: Electron.Shell;
   games: GameSessions; navigation: Navigation; login: WebLogin; loginPages: ReadonlyMap<string, WebLogin>;
   speed: ReturnType<typeof createSpeedCoordinator>; taskQueue: TaskQueue; hostShutdown: ReturnType<typeof createShutdown>;
-  passwordSave: PasswordSave; prefs: Preferences; fixture: boolean; openCenter: (settings?: boolean) => Promise<void>;
+  prefs: Preferences; fixture: boolean; openCenter: (settings?: boolean) => Promise<void>;
 };
 
 export function createHostToolbar(services: Services) {
@@ -88,17 +87,16 @@ export function createHostToolbar(services: Services) {
   }
   let lastToolbarState: string | undefined;
   function paint() {
-    const { games, navigation, login, loginPages, passwordSave, hostShutdown, speed, prefs, taskQueue: { tasks } } = services;
+    const { games, navigation, login, loginPages, hostShutdown, speed, prefs, taskQueue: { tasks } } = services;
     if (!games || win.isDestroyed()) return;
     const foreground = foregroundLogin();
     const operation = foreground?.operation ?? login?.operation;
     const loginVisible = !!operation && operation.stage === 'login' && navigation.isLoginForeground(operation.tabId, operation);
-    const visibleSave = passwordSave.prompt;
-    games.top=42+(visibleSave?44:0);
+    games.top=42;
     games.hidden = loginVisible; for(const page of loginPages.values())page.hide(page!==foreground); login?.hide(login!==foreground); games.layout(true);
     const state = buildToolbarState({
       notice, noticeKind, shutdown: hostShutdown, muted: games.muted, speed: speed.toolbarState(), preferences: prefs,
-      loginActive: !!login?.operation, visibleSave, tabs: visibleTabs(),
+      loginActive: !!login?.operation, tabs: visibleTabs(),
       active: games.active, activeId: games.activeId, loginVisible, operation, refresh: refreshState(), tasks: tasks.values(),
     });
     const serialized = JSON.stringify(state);
@@ -109,7 +107,7 @@ export function createHostToolbar(services: Services) {
 
   async function handler(event: Electron.IpcMainInvokeEvent, input: unknown) {
     if (event.sender !== win.webContents || !validCommand(input)) throw new Error(msg('ui.command_or_role_is_not_available'));
-    const { loginPages, taskQueue, hostShutdown, login, navigation, games, fixture, passwordSave, openCenter, dialog, shell } = services;
+    const { loginPages, taskQueue, hostShutdown, login, navigation, games, fixture, openCenter, dialog, shell } = services;
     const { tasks } = taskQueue;
     const ownPage = input.id && loginPages.get(input.id);
     if(ownPage && !hostShutdown.stopping && (input.type==='focus'||input.type==='cancel')){
@@ -121,8 +119,6 @@ export function createHostToolbar(services: Services) {
     if(input.type==='notice-details'){if(notice)await dialog.showMessageBox({message:resolveText(notice),buttons:[resolveText(msg('ui.ok'))]});return;}
     if(input.type==='retry-exit'){await hostShutdown.shutdown();return;}
     if(hostShutdown.stopping)return;
-    if (input.type === 'save') { await passwordSave.save(); return; }
-    if (input.type === 'dismiss') { passwordSave.dismiss(); paint(); return; }
     if(input.type==='cancel-recovery') {
       const operation=login.operation;const owner=taskQueue.active;
       if(!operation||!owner||operation.profileId!==owner.profileId||operation.stage!=='confirming'||input.id!==operation.candidateId||games.activeId!==operation.candidateId)return;
@@ -199,4 +195,12 @@ export function createHostToolbar(services: Services) {
     get noticeKind() { return noticeKind; },
     reload() { lastToolbarState = undefined; paint(); },
   };
+}
+
+export function registerGameIPC({ ipcMain, games, preferences }: {
+  ipcMain: Electron.IpcMain; games: GameSessions; preferences: () => Preferences;
+}) {
+  ipcMain.handle('game:language', event => games.fromSender(event.sender.id) ? preferences().language : 'zh-CN');
+  ipcMain.handle('game:quality', event => games.fromSender(event.sender.id)
+    ? { ok: true, value: preferences().quality } : { ok: false, message: msg('ui.invalid_game_request') });
 }

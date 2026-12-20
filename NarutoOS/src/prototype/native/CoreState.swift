@@ -27,7 +27,6 @@ typealias CoreSnapshot = (CoreContents) -> CoreRecord
 
 final class CoreState {
     let tokens: [String: String]
-    let vault: CoreVault
     let slots: SlotDiscovery
     let initialHost: HostReservation
     private let root: String
@@ -59,7 +58,6 @@ final class CoreState {
             tokens = ["center": UUID().uuidString + UUID().uuidString, "host": UUID().uuidString + UUID().uuidString]
             try atomic(tokens, capabilities)
         }
-        vault = CoreVault(root, tokens["center"]!)
         slots = SlotDiscovery(root: root, project: project)
         initialHost = HostReservation(state)
         var preferences = state["preferences"] as! CoreRecord
@@ -128,15 +126,10 @@ final class CoreState {
         var next = current
         next.revision += 1
         if command == .importLocal {
-            let imported = try next.catalog.importLocal(payload, request: id, revision: current.revision, vault: vault)
+            let imported = try next.catalog.importLocal(payload, request: id, revision: current.revision)
             try checkResponseCapacity(snapshot(next))
-            if let records = imported.credentials { try vault.write(records) }
-            do { try commit(next, host: host.reservation) }
-            catch {
-                if imported.credentials != nil { throw ProtoError.failure(msg("error.importPartiallySaved")) }
-                throw error
-            }
-            return imported.receipt
+            try commit(next, host: host.reservation)
+            return imported
         }
         guard managementInteger(payload["revision"]) == current.revision else { throw ProtoError.failure(msg("error.profileConflict")) }
         let receipt = try next.catalog.apply(command, payload: payload, request: id, slots: { try self.slots.available(host) }) { target in

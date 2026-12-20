@@ -1,4 +1,4 @@
-const { app, BrowserWindow, session, ipcMain, Menu } = require('electron');
+const { app, BrowserWindow, session, Menu } = require('electron');
 const { startLogin } = require('./webkit-handoff.cjs');
 const path = require('path');
 const directory = process.env.NARUTO_WEBKIT_DIRECTORY;
@@ -21,8 +21,6 @@ app.whenReady().then(async () => {
     { label: '编辑', submenu: [{ role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
     { label: '游戏', submenu: [{ label: '刷新', accelerator: 'CmdOrCtrl+R', click: () => games?.refresh() }] }
   ]));
-  // The ordinary preload has no access to the real account vault in this prototype.
-  for (const channel of ['game:form-state', 'game:candidates', 'game:submitted']) ipcMain.handle(channel, () => ({ ok: true, value: channel === 'game:candidates' ? [] : null }));
   login = startLogin(process.env.NARUTO_WEBKIT_HELPER, { onReady: () => console.log('现代登录页面已就绪。登录并选择区服后，会打开 Flash 游戏窗口。') });
   try {
     const handoff = await login.result;

@@ -9,6 +9,18 @@ let passes = 0;
 const check = (name, fn) => { fn(); passes += 1; console.log('PASS ' + name); };
 
 check('built launcher HTML and resources pass validation', () => validateLauncherFiles(project + 'dist/prototype/launcher'));
+check('release entry points exclude retired password management', () => {
+  const retired = /credentials\.(metadata|reveal|addManual|edit|remove|list|select|needsSave|stageSave)|game:(candidates|choose|submit)|narutoCredentials|naruto_login_credentials|LoginCredential(Script|Bridge|Layout)|CoreVault|credential-create|edit-password|save-prompt|password\.(savePrompt|trigger)|cn\.youye\.naruto-os\.(credentials|test\.native-core\.credentials)/;
+  for (const file of [
+    'prototype/launcher/index.html', 'prototype/launcher/app.js', 'prototype/launcher/bridge.js',
+    'prototype/host.js', 'prototype/host-preload.js', 'prototype/toolbar.html', 'prototype/toolbar.js',
+    'preload/game.js', 'shared/messages.json', 'prototype/native/core', 'prototype/native/center',
+    'native/keychain', 'native/libnaruto-login.dylib', 'native/embedded-login.node',
+  ]) {
+    const content = fs.readFileSync(project + 'dist/' + file).toString('latin1');
+    assert(!retired.test(content), file + ' contains a retired password entry point');
+  }
+});
 const template = fs.readFileSync(project + 'dist/renderer/index.html', 'utf8');
 for (const [step, marker] of [
   ['样式', '</head>'], ['Bridge', '<script src="app.js"></script>'], ['状态栏', '<div class="lobby-status-area">'],

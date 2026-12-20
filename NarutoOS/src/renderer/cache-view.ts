@@ -20,11 +20,11 @@ export function createCacheView(
     if (state) renderGameCache(state);
   }
   let confirming: string | undefined;
-  async function clearFromDialog(id: string) {
+  async function clearFromDialog(id: string, clearLoginSession: boolean) {
     confirming = id;
     // A refusal belongs to the open dialog. Accepted jobs report later via the row.
     try {
-      if (await api.command({ type: 'cache-clear', id }) === false) throw new Error(msg('ui.game_cache_operation_failed'));
+      if (await api.command({ type: 'cache-clear', id, clearLoginSession }) === false) throw new Error(msg('ui.game_cache_operation_failed'));
     }
     finally { confirming = undefined; renderCurrent(); }
   }
@@ -96,12 +96,12 @@ export function createCacheView(
           }
           setText(size, cacheSize(item.bytes));
         } else {
-          setText(detail, profile.cleanupStatus ? msg('ui.cleanup_is_not_finished') : profile.cacheBusy ? msg('ui.this_profile_has_game_login_or_queued') : '');
+          setText(detail, profile.cleanupStatus ? msg('ui.cleanup_is_not_finished') : profile.cacheBusy ? msg('ui.this_profile_has_game_login_or_queued') : item.loginSessionCleared ? msg('cache.sessionDone') : '');
           setText(size, item.bytes === 0 ? msg('ui.game_cache_empty') : cacheSize(item.bytes));
         }
         const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'quiet small';
         setText(clear, msg('ui.clear_game_cache'));
-        clear.disabled = item.status === 'clearing' || !!profile.cacheBusy || !!profile.cleanupStatus || typeof item.bytes !== 'number' || item.bytes <= 0 || cacheQueryPending;
+        clear.disabled = item.status === 'clearing' || !!profile.cacheBusy || !!profile.cleanupStatus || typeof item.bytes !== 'number' || cacheQueryPending;
         clear.dataset.cacheAction = 'clear';
         if (item.status !== 'clearing' && (profile.cacheBusy || profile.cleanupStatus)) {
           setAttr(clear, 'title', profile.cleanupStatus ? msg('ui.cleanup_is_not_finished') : msg('ui.game_cache_profile_busy'));

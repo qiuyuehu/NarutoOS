@@ -21,6 +21,7 @@ function loadTaskQueue() {
 function attachTaskQueue(ctx, TaskQueue) {
   const taskQueue = new TaskQueue({
     get games() { return ctx.games; },
+    get sessions() { return ctx.sessions ?? { acquireSlot: () => ({ release() {} }) }; },
     get login() { return ctx.login; },
     get loginPages() { return ctx.loginPages; },
     get navigation() { return ctx.navigation; },
@@ -35,7 +36,6 @@ function attachTaskQueue(ctx, TaskQueue) {
     shutdown: () => ctx.shutdown?.(),
     focusExisting: id => ctx.focusExisting?.(id),
     hostEvent: (...args) => ctx.hostEvent?.(...args),
-    clearPendingSave: task => ctx.clearPendingSave?.(task),
   });
   // Seed existing fixture states without exposing production setters.
   for (const field of ['tasks', 'queue', 'recoveryQueue', 'executing', 'executingRecovery', 'recoveryAwait', 'executionIdle']) {

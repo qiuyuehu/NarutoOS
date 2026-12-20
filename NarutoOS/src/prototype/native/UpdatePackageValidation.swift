@@ -39,9 +39,9 @@ func machOArchitectures(_ path: String) -> Set<String> {
         let count = Int(be32(4))
         let entrySize = bigMagic == 0xCAFE_BABF ? 32 : 20
         guard count > 0, count <= 32 else { return [] }
+        guard data.count >= 8 + entrySize * count else { return [] }
         for index in 0..<count {
             let offset = 8 + entrySize * index
-            guard offset + 4 <= data.count else { break }
             if let value = name(be32(offset)) { result.insert(value) }
         }
         return result

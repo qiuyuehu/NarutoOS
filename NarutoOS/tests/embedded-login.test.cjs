@@ -5,14 +5,9 @@ const { setImmediate: drain } = require('node:timers/promises');
 const { loadHostModule } = require('./helpers/host-task-queue.cjs');
 
 const origin = 'https://naruto.narutowebgame.com';
-const first = { requestId: 'p1', page: 1, documentId: 'a'.repeat(32) };
-const reloaded = { ...first, page: 3, documentId: 'b'.repeat(32) };
-const account = { id: 'c'.repeat(32), username: 'Synthetic' };
-const selected = { username: account.username, password: 'synthetic-only' };
-const offer = offerId => ({ offerId, records: [account] });
 
-function fixture(t, { rejectReplies = 0, fixtureEntry, poll = async () => {} } = {}) {
-  const opened = [], requests = [], restored = [];
+function fixture(t, { fixtureEntry, diagnostic, create, report = () => assert.fail('unexpected login failure') } = {}) {
+  const opened = [], restored = [];
   // The addon's default route is reused on recovery. create() assigns a distinct route.
   function route() {
     let target, hidden = false;
@@ -20,39 +15,27 @@ function fixture(t, { rejectReplies = 0, fixtureEntry, poll = async () => {} } =
       open(_handle, _options, send) {
         const emit = value => send(JSON.stringify(value));
         target = {
-          replies: [], emit,
-          query: ref => emit({ type: 'credential-query', origin, query: 'Syn', ...ref }),
-          select: ref => emit({ type: 'credential-select', origin, id: account.id, ...ref }),
+          emit, config: JSON.parse(_options),
         };
         opened.push(target);
         return true;
-      },
-      respond(json) {
-        if (rejectReplies > 0) { rejectReplies--; throw Error('native channel rejected reply'); }
-        target.replies.push(JSON.parse(json));
       },
       hide(value) { hidden = value; }, reload() {}, visible: () => !!target && !hidden,
       close() { queueMicrotask(() => target.emit({ type: 'cancelled' })); },
       dispose() { target = undefined; },
     };
   }
-  const { HostLogin } = loadHostModule('host-login', { 'fixture.node': { ...route(), create: route } });
+  const { HostLogin, loginDiagnostic } = loadHostModule('host-login', { 'fixture.node': { ...route(), create: route } });
   const original = {
     id: 'original', region: 'br', profile: { partition: 'fixture' },
     view: { webContents: { isDestroyed: () => false } },
   };
-  const profile = () => ({ session: { cookies: { get: async () => [] } }, release() {} });
-  let active = { operationId: 'recover' };
+  const profile = () => ({ session: { cookies: { get: async () => [] } }, updateCookies(fn) { return fn(this.session); }, release() {} });
   const host = new HostLogin({
-    binary: 'fixture.node', fixtureEntry, window: { isDestroyed: () => false, getNativeWindowHandle: () => Buffer.alloc(8) },
-    games: { lifecycle: new EventEmitter(), tabs: [original] }, sessions: { acquireSlot: profile, retain: profile },
-    navigation: { selectLogin() {}, isLoginForeground: () => true, restoreOriginal(id) { restored.push(id); return true; } },
-    changed() {}, report() { assert.fail('unexpected login failure'); }, poll, activeTask: () => active,
-    core(command, payload) {
-      const gate = Promise.withResolvers();
-      requests.push({ ...gate, command, payload });
-      return gate.promise;
-    },
+    binary: 'fixture.node', fixtureEntry, diagnostic: diagnostic && loginDiagnostic(diagnostic), window: { isDestroyed: () => false, getNativeWindowHandle: () => Buffer.alloc(8) },
+    games: { lifecycle: new EventEmitter(), tabs: [original], create }, sessions: { acquireSlot: profile, retain: profile },
+    navigation: { handoffGame: () => false, selectLogin() {}, isLoginForeground: () => true, restoreOriginal(id) { restored.push(id); return true; } },
+    changed() {}, report,
   });
   t.after(() => host.close());
   async function start(id) {
@@ -64,230 +47,210 @@ function fixture(t, { rejectReplies = 0, fixtureEntry, poll = async () => {} } =
     assert.ok(opened[index]);
     return { ...opened[index], page: id ? host.pages.get(id) : host.recovery, task };
   }
-  async function request(command) {
-    await drain();
-    const next = requests.shift();
-    assert.equal(next?.command, command);
-    return next;
-  }
   return {
-    start, restored, requests, list: () => request('credentials.list'), fill: () => request('credentials.select'),
-    changeTask() { active = { operationId: 'other' }; },
+    start, restored,
   };
 }
 
-test('a delayed list cannot replace the new offer when a reload reuses the request number', async t => {
+test('initial BR login stays usable past the recovery deadline and still closes on demand', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
   const f = fixture(t), view = await f.start('initial');
-  view.query(first);
-  const old = await f.list();
-  view.query(reloaded);
-  (await f.list()).resolve(offer('current'));
+  view.emit({ type: 'diagnostic', code: 'form' });
+  t.mock.timers.tick(150);
+  assert.equal(view.page.operation.restoring, true);
+  t.mock.timers.tick(900001);
+  assert.equal(view.page.operation.restoring, false);
   await drain();
-  old.resolve(offer('old'));
-  await drain();
-  view.select(reloaded);
-  const choice = await f.fill();
-  assert.equal(choice.payload.offerId, 'current');
-  choice.resolve(selected);
-  await drain();
-  assert.equal(view.replies.length, 2);
-  assert.deepEqual(view.replies[0], { ...reloaded, type: 'list', query: 'Syn', accounts: [account] });
-  const { password, ...fields } = view.replies[1];
-  assert.ok(password === selected.password);
-  assert.deepEqual(fields, { ...reloaded, type: 'fill', username: account.username });
+  assert.equal(view.config.waitForUser, true);
+  await view.page.cancel();
+  await view.task;
+  const recovery = await f.start();
+  assert.equal(recovery.config.waitForUser, false);
+  await recovery.page.cancel();
+  await recovery.task;
 });
 
-test('cancelling recovery and reopening the default route discards a pending fill', async t => {
-  const f = fixture(t), old = await f.start();
-  old.query(first);
-  (await f.list()).resolve(offer('old'));
-  await drain();
-  old.select(first);
-  const pending = await f.fill();
-  await old.page.cancel();
-  await old.task;
-  assert.deepEqual(f.restored, ['original']);
-  const current = await f.start();
-  current.query(first);
-  (await f.list()).resolve(offer('current'));
-  await drain();
-  pending.resolve(selected);
-  await drain();
-  assert.equal(current.replies.length, 1);
-  current.select(first);
-  const choice = await f.fill();
-  assert.equal(choice.payload.offerId, 'current');
-  choice.resolve(selected);
-  await drain();
-  assert.ok(current.replies[1]?.password === selected.password);
-});
-
-test('concurrent initial login views retain independent offers and task ownership', async t => {
+test('concurrent initial login views retain independent lifetimes without password callbacks', async t => {
   const f = fixture(t), a = await f.start('A'), b = await f.start('B');
-  a.query(first);
-  b.query(first);
-  const older = await f.list(), newer = await f.list();
-  newer.resolve(offer('offer-B'));
-  older.resolve(offer('offer-A'));
-  await drain();
-  for (const [view, owner] of [[a, 'A'], [b, 'B']]) {
-    view.select(first);
-    const { payload, resolve } = await f.fill();
-    assert.equal(payload.operationId, owner);
-    assert.equal(payload.offerId, 'offer-' + owner);
-    resolve({ ...selected, username: 'Synthetic ' + owner });
-    await drain();
-    assert.equal(view.replies.length, 2);
-    assert.equal(view.replies[1].username, 'Synthetic ' + owner);
-  }
+  assert.equal('strings' in a.config, false);
+  a.emit({ type: 'credential-query' });
+  await a.page.cancel();
+  await a.task;
+  assert.equal(b.page.operation.tabId, 'B');
+  await b.page.cancel();
+  await b.task;
 });
 
-test('only current query and selection failures reach the picker, without internal error details', async t => {
-  const f = fixture(t), view = await f.start('initial');
-  view.query(first);
-  const old = await f.list();
-  const next = { ...first, page: 2, requestId: 'p2' };
-  view.query(next);
-  (await f.list()).reject(Error('private failure'));
-  old.reject(Error('obsolete failure'));
-  await drain();
-  assert.deepEqual(view.replies, [{ ...next, type: 'list', errorKey: 'error.passwordRead' }]);
-  view.query(reloaded);
-  (await f.list()).resolve(offer('retry'));
-  await drain();
-  view.select(reloaded);
-  (await f.fill()).reject(Error('private failure'));
-  await drain();
-  assert.deepEqual(view.replies[2], { ...reloaded, type: 'fill', errorKey: 'error.passwordSelection' });
+test('only fixed login signals reach Host and cancelled routes stay silent', async t => {
+  const seen = [];
+  const f = fixture(t, { diagnostic: code => seen.push(code) });
+  const a = await f.start('a');
+  assert.equal(a.page.operation.restoring, true);
+  for (const code of ['home-200', 'form', 'session-403', 'server-403']) a.emit({ type: 'diagnostic', code });
+  assert.equal(a.page.operation.restoring, false);
+  for (const code of ['handoff', 'game-403', 'auth-403-SECRET', ['form']]) a.emit({ type: 'diagnostic', code });
+  a.emit({ type: 'diagnostic', code: 'auth-403', url: 'SECRET' });
+  const closing = a.page.cancel();
+  a.emit({ type: 'diagnostic', code: 'auth-403' });
+  await closing;
+  await a.task;
+  const b = await f.start('b');
+  a.emit({ type: 'diagnostic', code: 'servers-403' });
+  b.emit({ type: 'diagnostic', code: 'home-403' });
+  assert.deepEqual(seen,
+    ['br-home-200', 'br-form', 'br-session-403', 'br-server-403', 'br-home-403']);
+  await b.page.cancel();
+  await b.task;
 });
 
-test('malformed messages, old selections and repeated clicks cannot consume a current choice', async t => {
-  const f = fixture(t), view = await f.start('initial');
-  view.query(reloaded);
-  (await f.list()).resolve(offer('current'));
-  await drain();
-  for (const change of [{ page: undefined }, { page: true }, { page: 0 }, { page: 2 ** 53 },
-    { documentId: undefined }, { documentId: 'invalid' }, { requestId: '' },
-    { origin: 'https://example.invalid' }, { query: 'a'.repeat(321) }]) {
-    view.query({ ...reloaded, page: 4, ...change });
-  }
-  view.select(first);
-  view.select({ ...reloaded, origin: 'https://example.invalid' });
-  view.select({ ...reloaded, documentId: first.documentId });
-  view.query(first);
-  view.query(reloaded);
-  await drain();
-  assert.equal(f.requests.length, 0);
-  view.select(reloaded);
-  view.select(reloaded);
-  (await f.fill()).resolve(selected);
-  await drain();
-  assert.equal(view.replies.length, 2);
-  assert.ok(view.replies[1]?.password === selected.password);
-});
-
-test('hiding and refreshing invalidate outstanding work even before the next query', async t => {
-  const f = fixture(t), view = await f.start('initial');
-  view.query(first);
-  const old = await f.list();
-  view.page.hide(true);
-  view.query({ ...first, page: 2, requestId: 'p2' });
-  await drain();
-  assert.equal(f.requests.length, 0);
-  view.page.hide(false);
-  old.resolve(offer('hidden'));
-  await drain();
-  view.query(reloaded);
-  (await f.list()).resolve(offer('shown'));
-  await drain();
-  view.select(reloaded);
-  const pending = await f.fill();
-  view.page.refresh();
-  pending.reject(Error('obsolete'));
-  await drain();
-  assert.equal(view.replies.length, 1);
-  assert.equal(view.replies[0].documentId, reloaded.documentId);
-});
-
-test('the picker receives only display fields and can choose an offered Core UUID alongside imported IDs', async t => {
-  const f = fixture(t), view = await f.start('initial');
-  const uuid = { id: '89174B1C-81D8-4654-AC62-2E77FA49542A', username: 'Synthetic UUID' };
-  const legacy = { id: 'legacy-id', username: 'Synthetic legacy' };
-  view.query(first);
-  (await f.list()).resolve({
-    offerId: 'private', records: [uuid, legacy].map(item => ({ ...item, origin, version: 'v1', updatedAt: 'fixture' })),
+test('diagnostic handoff requires validated target and complete snapshot', async t => {
+  const seen = [];
+  const f = fixture(t, {
+    diagnostic: code => seen.push(code), report: () => seen.push('failed'),
+    create: saved => { seen.push('created'); return saved; },
   });
-  await drain();
-  assert.deepEqual(view.replies[0].accounts, [uuid, legacy]);
-  view.select(first); // Valid 32-hex shape, absent from this offer.
-  await drain();
-  assert.equal(f.requests.length, 0);
-  view.select({ ...first, id: uuid.id });
-  const choice = await f.fill();
-  assert.equal(choice.payload.id, uuid.id);
-  choice.resolve({ ...selected, username: uuid.username });
-  await drain();
-  assert.equal(view.replies[1].username, uuid.username);
+  const event = { type: 'handoff', cookies: [], url: 'https://s1-narutobr.oasgames.com/?token=SECRET' };
+  const a = await f.start('missing');
+  a.emit(event);
+  await a.task;
+  const b = await f.start('valid');
+  b.emit({ type: 'diagnostic', code: 'resume-open' });
+  b.emit({ type: 'diagnostic', code: 'resume-secret' });
+  b.emit({ type: 'diagnostic', code: 'page-hint-auth-403' });
+  b.emit({ ...event, sessionCookies: [] });
+  await b.task;
+  assert.deepEqual(seen, ['failed', 'br-resume-open', 'br-page-hint-auth-403', 'br-handoff', 'created']);
 });
 
-test('a recovery task change while selecting cannot disclose the selected credential', async t => {
-  const f = fixture(t), view = await f.start();
-  view.query(first);
-  (await f.list()).resolve(offer('old'));
-  await drain();
-  view.select(first);
-  const choice = await f.fill();
-  f.changeTask();
-  choice.resolve(selected);
-  await drain();
-  assert.ok(view.replies.every(reply => !('password' in reply)));
+function scriptFixture(page, href = origin + '/pt/serverlist', nodes = {}) {
+  const source = require('node:fs').readFileSync('native/LoginDiagnostics.swift', 'utf8');
+  const [classifier, hint, isolated] = Array.from(source.matchAll(/#"""([\s\S]*?)"""#/g), m => m[1]);
+  const script = (page ? hint : isolated).replace(/\\#\((?:Self\.)?classifier\)/, classifier).replace('\\#(generation)', 'fixture');
+  const messages = [];
+  let resources, ajax, timer, changed;
+  const channel = { postMessage: message => messages.push(message) };
+  const window = {
+    addEventListener() {}, webkit: { messageHandlers: page ? { narutoPageHint: channel } : { narutoDiagnostics: channel } },
+    jQuery: () => ({ on: (name, cb) => { if (name.startsWith('ajaxError.')) ajax = cb; } }),
+  };
+  window.top = window;
+  require('node:vm').runInNewContext(script, {
+    URL, window, location: new URL(href), crypto: require('node:crypto').webcrypto,
+    document: { addEventListener() {}, removeEventListener() {}, querySelectorAll: key => nodes[key] || [] },
+    innerWidth: 800, innerHeight: 600, getComputedStyle: node => node.style,
+    setTimeout(cb, delay) { assert.equal(delay, 250); assert(!timer); timer = cb; return 1; },
+    MutationObserver: class { constructor(cb) { changed = cb; } observe() {} },
+    PerformanceObserver: class { constructor(cb) { resources = cb; } observe() {} },
+  });
+  return { resources, ajax, nodes, messages, inspect() { changed(); changed(); const run = timer; timer = undefined; run?.(); },
+    codes: () => messages.map(m => m.code).filter(Boolean) };
+}
+
+test('DOM observations require visible elements and same-site server links', () => {
+  const f = scriptFixture(false);
+  const node = (width, href) => ({ href, style: { visibility: 'visible', opacity: 1 },
+    getBoundingClientRect: () => ({ width, height: 10, bottom: 10, top: 0, left: 0, right: width }) });
+  const initial = scriptFixture(false, origin + '/pt/serverlist', {
+    '.login_aft': [node(10)], 'a[href]': [node(10, origin + '/pt/serverlist/s1')],
+  });
+  assert.deepEqual(initial.codes(), ['login-aft', 'server-link']);
+  f.nodes['.login_aft'] = [node(0), { ...node(10), parentElement: { style: { visibility: 'visible', opacity: 0 } } }];
+  f.nodes['a[href]'] = [node(10, 'https://invalid.example/pt/serverlist/s1'), node(10, origin + '/pt/serverlist/s1/other')];
+  f.nodes['input[type=password],input[name=oaspd]'] = [node(10)];
+  f.nodes['.login_btn'] = [node(10)];
+  f.inspect();
+  assert.deepEqual(f.codes(), ['form']);
+  f.nodes['.login_aft'].push(node(10));
+  f.nodes['a[href]'].push(node(10, origin + '/pt/serverlist/s1?token=SECRET'));
+  f.inspect(); f.inspect();
+  assert.deepEqual(f.codes(), ['form', 'login-aft', 'server-link']);
+  assert(!JSON.stringify(f.messages).includes('SECRET'));
+  assert.equal(scriptFixture(false, 'https://invalid.example/pt/serverlist').messages.length, 0);
 });
 
-test('a fixture login accepts only its configured origin and maps it to the approved site', async t => {
-  const local = 'http://127.0.0.1:43210';
-  const f = fixture(t, { fixtureEntry: local + '/pt/serverlist' }), view = await f.start('initial');
-  view.query({ ...first, origin: local });
-  const list = await f.list();
-  assert.equal(list.payload.origin, origin);
-  list.resolve(offer('fixture'));
-  await drain();
-  view.query(reloaded);
-  view.select({ ...first, origin: local });
-  const choice = await f.fill();
-  assert.equal(choice.payload.origin, origin);
-  choice.resolve(selected);
-  await drain();
-  assert.ok(view.replies[1]?.password === selected.password);
+test('page ajaxError hints never read bodies or infer a JSONP 403', () => {
+  const f = scriptFixture(true);
+  const emit = (url, status, dataType) => f.ajax({}, { status }, { url, dataType, get data() { throw Error('body'); } });
+  const passport = 'https://passport.oasgames.com/';
+  emit(passport + '?m=login', 200);
+  emit(passport + '?m=login', 403);
+  emit(passport + '?m=login', 403);
+  emit(passport + '?m=getLoginUser', 0);
+  emit(passport + '?token=SECRET', 403);
+  emit('https://odp3.oasgames.com/api/game/get-user-servers', 404, 'jsonp');
+  emit('https://invalid.example/?m=login', 403);
+  assert.deepEqual(f.codes(), ['auth-403', 'session-unavailable', 'passport-unknown-403', 'servers-unavailable']);
+  assert(f.messages.every(m => Object.keys(m).sort().join() === 'code,generation'));
+  assert.equal(scriptFixture(true, 'https://invalid.example/pt/serverlist').ajax, undefined);
 });
 
-test('synchronous native refusal of a list and its short error still permits retry', async t => {
-  const f = fixture(t, { rejectReplies: 2 }), view = await f.start('initial');
-  view.query(first);
-  (await f.list()).resolve(offer('old'));
-  await drain();
-  view.select(first);
-  await drain();
-  assert.equal(f.requests.length, 0);
-  view.query(reloaded);
-  (await f.list()).resolve(offer('retry'));
-  await drain();
-  assert.deepEqual(view.replies, [{ ...reloaded, type: 'list', query: 'Syn', accounts: [account] }]);
+test('resource timing uses exposed HTTP status and unambiguous endpoint only', () => {
+  const f = scriptFixture(false);
+  const callback = f.resources;
+  const auth = 'https://passport.oasgames.com/index.php?m=login&token=SECRET';
+  const row = (name, responseStatus = 403, initiatorType = 'fetch') => ({ name, responseStatus, initiatorType });
+  callback({ getEntries: () => [
+    row(auth, 200), row(auth, 0), row(auth + '&m=getLoginUser'), row(auth, 403, 'img'),
+    row(auth.replace('.com/', '.com.invalid/')), row('https://passport.oasgames.com/'),
+    row(auth), row('https://passport.oasgames.com/?m=getLoginUser', 403, 'xmlhttprequest'),
+    row('https://odp3.oasgames.com/api/game/get-user-servers', 403, 'script'),
+  ] });
+  assert.deepEqual(f.codes(), ['status-unavailable', 'passport-unknown-403', 'auth-403', 'session-403', 'servers-403']);
 });
 
-test('a query superseded during poll never reaches Core and the current Unicode query completes', async t => {
-  const held = Promise.withResolvers();
-  let polls = 0;
-  const f = fixture(t, { poll: () => ++polls === 1 ? held.promise : Promise.resolve() });
-  const view = await f.start('initial');
-  const query = 'S' + '𠮷'.repeat(319); // 320 Swift characters, more than 320 UTF-16 code units.
-  view.query(first);
-  view.query({ ...reloaded, query });
-  const current = await f.list();
-  held.resolve();
-  await drain();
-  assert.equal(f.requests.length, 0);
-  current.resolve({ offerId: 'unicode', records: [{ ...account, username: query }] });
-  await drain();
-  assert.equal(view.replies.length, 1);
-  assert.equal(view.replies[0].accounts[0].username, query);
+test('game diagnostics distinguish committed Brazil entry from other pages and subresources', () => {
+  const noop = () => {};
+  const session = Object.assign(new EventEmitter(), {
+    setPermissionRequestHandler: noop, setPermissionCheckHandler: noop,
+    webRequest: { onErrorOccurred: noop, onResponseStarted(_, cb) { this.response = cb; } },
+  });
+  const contents = Object.assign(new EventEmitter(), {
+    id: 1, session, isDestroyed: () => false, setAudioMuted: noop, loadURL: async () => {}, getURL: () => '',
+  });
+  class BrowserView {
+    webContents = contents;
+    setBounds() {}
+    setBackgroundColor() {}
+  }
+  const { GameSessions } = loadHostModule('../../main/game', { electron: { BrowserView, nativeTheme: {} } }, { __dirname: 'fixture' });
+  const seen = [];
+  const games = new GameSessions({ addBrowserView: noop }, noop, noop, undefined, false, undefined, code => seen.push(code));
+  const url = 'https://s1-narutobr.oasgames.com/?token=SECRET';
+  const tab = games.create({ id: 'synthetic', region: 'br' }, url);
+  contents.emit('did-navigate', {}, url, 200);
+  session.webRequest.response({ webContentsId: 1, resourceType: 'image', url, statusCode: 403 });
+  contents.emit('did-navigate', {}, url + '&other', 403);
+  contents.emit('did-navigate', {}, url, 403);
+  contents.emit('dom-ready');
+  assert.equal(tab.state, 'failed');
+  assert.deepEqual(seen.filter(code => code.startsWith('br-')), ['br-game-200', 'br-game-403']);
+});
+
+test('synchronous BR slot refusal leaves no login page or lifecycle listener', async () => {
+  const { HostLogin } = loadHostModule('host-login', { 'fixture.node': {} });
+  const lifecycle = new EventEmitter();
+  const host = new HostLogin({
+    games: { lifecycle }, window: { isDestroyed: () => false }, navigation: { selectLogin() {} },
+    sessions: { acquireSlot() { throw Error('slot unavailable'); } },
+  });
+  const listeners = lifecycle.listenerCount('changed');
+  await assert.rejects(host.open({ profile: { slot: 1 } }, { id: 'a', region: 'br' }, assert.fail), /slot unavailable/);
+  assert.equal(host.pages.size, 0);
+  assert.equal(lifecycle.listenerCount('changed'), listeners);
+  await host.close();
+});
+
+test('late BR handoff after cancellation cannot create a page for the next login', async t => {
+  const created = [];
+  const f = fixture(t, { create(saved) { created.push(saved.id); return saved; } });
+  const a = await f.start('old');
+  await a.page.cancel();
+  await a.task;
+  const b = await f.start('new');
+  const event = { type: 'handoff', cookies: [], sessionCookies: [], url: 'https://s1-narutobr.oasgames.com/?token=SECRET' };
+  a.emit(event);
+  b.emit(event);
+  b.emit(event);
+  await b.task;
+  assert.deepEqual(created, ['new']);
 });

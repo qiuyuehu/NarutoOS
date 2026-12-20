@@ -4,6 +4,7 @@ import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {refreshInstalled, unregisterCopy} from './local-app-registration.mjs';
 const project=path.resolve(import.meta.dirname,'..');process.chdir(project);
 const record=JSON.parse(await fs.readFile('release/latest-native-package.json','utf8'));
 const target='/Applications/Naruto OS.app';
@@ -42,14 +43,15 @@ try{
  await fs.rename(stage,target);installed=true;
  await fs.mkdir(path.dirname(pointer),{recursive:true,mode:0o700});
  const temp=pointer+'.'+crypto.randomUUID()+'.tmp';await fs.writeFile(temp,JSON.stringify({root},null,2),{mode:0o600,flag:'wx'});await fs.rename(temp,pointer);pointerChanged=true;
- const lsregister='/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister';
- try{execFileSync(lsregister,['-u',record.app],{stdio:'ignore'})}catch{}
- execFileSync(lsregister,['-f',target]);
+ unregisterCopy(project,record.app);
+ unregisterCopy(project,backup);
+ refreshInstalled(target);
  await fs.writeFile('release/delivery.json',JSON.stringify({version:record.version,installedApp:target,architecture:'native-center-electron-game',previousApp:backup||null,dataMode:'existing-C-location',installedAt:new Date().toISOString()},null,2));
  console.log(JSON.stringify({installedApp:target,version:record.version,previousApp:backup,dataMode:'原地沿用C资料，未移动账号或会话'}));
 }catch(error){
  if(installed)await fs.rename(target,stage);
  if(oldMoved)await fs.rename(backup,target);
  if(pointerChanged){if(previousPointer)await fs.writeFile(pointer,previousPointer,{mode:0o600});else await fs.unlink(pointer)}
+ if(oldMoved)try{refreshInstalled(target)}catch(registrationError){console.warn('旧版已恢复，应用登记失败',registrationError.message)}
  throw error;
 }

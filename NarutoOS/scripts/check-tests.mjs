@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { domains, extras, identitySources, prototypeModes, sharedTargets, specials, unitFixtures, units } from './tests-registry.mjs';
+import { domains, extras, identitySources, launcherChecks, prototypeModes, sharedTargets, specials, unitFixtures, units } from './tests-registry.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const unitEntries = Object.entries(units).map(([name, areas]) => ({
@@ -64,6 +64,7 @@ function checkCommands(scripts, expected, errors) {
         errors.push('无法核对命令 pnpm ' + name + ' → ' + step);
       }
     }
+    if (new Set(actual).size !== actual.length) errors.push('重复调用测试入口 pnpm ' + name);
     for (const file of files) if (!actual.includes(file)) errors.push('命令未调用登记路径 pnpm ' + name + ' → ' + file);
     for (const file of actual) if (!files.includes(file)) errors.push('命令路径或归属失效 pnpm ' + name + ' → ' + file);
   }
@@ -116,11 +117,14 @@ export function auditRegistry(project = root, registry = entries) {
   return errors;
 }
 
-function describeSpecial({ file, via, note }, flag = '') {
-  if (via && !['test:integration', 'test:update', 'test:wk', 'prototype:test'].includes(via)) return 'pnpm ' + via + '  # ' + file;
-  const command = (via === 'prototype:test' ? 'NARUTO_C_SKIP_MEASURE=1 ' : '') + 'node ' + file;
-  const kind = via ? 'pnpm ' + via : '独立专项';
-  return command + (flag ? ' ' + flag : '') + '  # ' + kind + (note ? ' · ' + note : '');
+function specialCommand({ file, via }, flag) {
+  return (via === 'prototype:test' ? 'NARUTO_C_SKIP_MEASURE=1 ' : '') + 'node ' + file + (flag ? ' ' + flag : '');
+}
+
+function describeSpecial({ file, via, note }, flag = '', groups = []) {
+  if (!groups.length && via && !['test:integration', 'test:update', 'test:wk', 'prototype:test'].includes(via)) return 'pnpm ' + via + '  # ' + file;
+  const kind = groups.length ? groups.join(' / ') : via ? 'pnpm ' + via : '独立专项';
+  return specialCommand({ file, via }, flag) + '  # ' + kind + (note ? ' · ' + note : '');
 }
 
 export function plan(key) {
@@ -141,12 +145,26 @@ export function plan(key) {
   const tests = unitEntries.filter(selected).map(entry => entry.file);
   if (tests.length) lines.push('基础检查', 'node --test ' + tests.join(' '));
   lines.push('按改动选取，组合命令和单项无需重复运行');
-  if (key === 'startup') lines.push('pnpm test:integration  # 已含 prototype:build、维护、启动中心和归属');
-  if (['startup', 'cache', 'ui'].includes(key)) lines.push(
-    'pnpm test:wk  # 前台串行运行启动中心、界面语言和游戏缓存，不含矩阵',
-    'pnpm test:quiet  # 无窗口选测，含三语 --data-only。矩阵 --behind --reuse 可见置后复看，完整验收保留前台，失败不自动回退');
-  if (key === 'update') lines.push('pnpm test:update  # 以下四项顺序执行');
+  const { scripts } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const covered = new Map();
+  function group(name, note, steps = scripts[name].split(/\s*&&\s*/)) {
+    lines.push('pnpm ' + name + '  # ' + note);
+    for (const step of steps) covered.set(step, [...(covered.get(step) || []), name]);
+  }
+  if (['startup', 'cache', 'ui'].includes(key)) {
+    group('test:quiet', '无窗口选测，含三语 --data-only，失败不自动回退到前台',
+      launcherChecks.quiet.map(args => 'node ' + args.join(' ')));
+    group('test:wk', '前台串行运行启动中心、界面语言和游戏缓存，不含矩阵');
+  }
+  if (key === 'startup') group('test:integration', '含构建、维护、启动中心和归属，与 test:wk 共用启动中心检查');
+  if (key === 'update') group('test:update', '按顺序执行更新专项');
   if (key === 'resources') lines.push('pnpm test:samples  # 指定真实原件验收，缺件不能通过');
+  const alternatives = [];
+  function addSpecial(entry, flag = '') {
+    const groups = covered.get(specialCommand(entry, flag));
+    if (groups) alternatives.push('# ' + describeSpecial(entry, flag, groups));
+    else lines.push(describeSpecial(entry, flag));
+  }
   for (const entry of extras.filter(selected)) {
     if (entry.file === 'tests/host-identity.swift') {
       lines.push('xcrun swiftc ' + identitySources.join(' ') + ' -o dist/host-identity-check && dist/host-identity-check');
@@ -158,12 +176,13 @@ export function plan(key) {
     if (entry.via === 'test:quiet') continue;
     if (entry.via === 'prototype:test') {
       for (const [flag, areas] of Object.entries(prototypeModes)) {
-        if (includesArea(areas, key)) lines.push(describeSpecial(entry, flag));
+        if (includesArea(areas, key)) addSpecial(entry, flag);
       }
       if (!['startup', 'host', 'login'].includes(key)) continue;
     }
-    lines.push(describeSpecial(entry));
+    addSpecial(entry);
   }
+  if (alternatives.length) lines.push('仅需单跑时，用以下命令代替对应组合', ...alternatives);
   return lines.join('\n');
 }
 

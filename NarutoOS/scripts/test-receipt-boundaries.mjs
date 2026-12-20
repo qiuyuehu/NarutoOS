@@ -10,6 +10,26 @@ const TaskQueue = loadTaskQueue();
 const seed = { version: 1, revision: 1, preferences: { language: 'zh-CN' }, batches: [],
   profiles: [{ id: 'cn-1', slot: 1, generation: 1, region: 'cn', name: '合成' }] };
 
+// An upgraded catalog can contain old counters. Replaying it must never reopen the vault.
+const legacyId = randomUUID();
+const receipt = { command: 'catalog.importLocal', profiles: 1, credentialsChanged: 1, credentialsTotal: 2 };
+await isolated({ ...seed, mutations: { [legacyId]: receipt }, selectedByRegion: { cn: 'cn-1' } }, async ({ request, root }) => {
+  const before = readFileSync(path.join(root, 'management.json'));
+  for (const role of ['center', 'host']) {
+    for (const method of ['metadata', 'reveal', 'addManual', 'edit', 'remove', 'list', 'select', 'needsSave', 'stageSave']) {
+      await assert.rejects(request('credentials.' + method, {}, role), { code: 'ui.command_or_role_is_not_available' });
+    }
+  }
+  assert.deepEqual(await request('catalog.importLocal', { requestId: legacyId }), receipt);
+  const state = await request('snapshot');
+  assert.equal(state.selectedByRegion.cn, 'cn-1');
+  assert.equal(state.profiles.find(p => p.id === 'cn-1').slot, 1);
+  await assert.rejects(request('catalog.importLocal', { revision: state.revision, requestId: randomUUID(),
+    profiles: [], credentials: [{ id: 'synthetic' }] }));
+  assert.deepEqual(readFileSync(path.join(root, 'management.json')), before);
+  console.log('PASS legacy catalog, fixed slot and refused vault commands');
+});
+
 async function replay(length, intermediate, withId, expected) {
   await isolated(seed, async ({ root, request }) => {
     const instance = randomUUID();
@@ -48,6 +68,16 @@ async function replay(length, intermediate, withId, expected) {
     const retry = await poll([...sent, { ...report, operationId: randomUUID() }]);
     assert.deepEqual(retry.tasks, []);
     assert.deepEqual(retry.taskAcks, withId || expected.includes(0) ? first.taskAcks : []);
+    for (const ack of retry.taskAcks) {
+      const mismatches = {
+        instance: randomUUID(), profileId: 'cn-2', operationId: randomUUID(),
+        generation: ack.generation + 1, status: 'cancelled',
+      };
+      for (const [field, value] of Object.entries(mismatches)) {
+        queue.dropAcknowledged(sent, [{ ...ack, [field]: value }], instance);
+        assert.deepEqual(queue.taskReports, [report], `mismatched ${field} must allow retransmission`);
+      }
+    }
     queue.dropAcknowledged(sent, retry.taskAcks, instance);
     assert.deepEqual(queue.taskReports, retry.taskAcks.length ? [] : sent);
     assert.deepEqual((await request('batch.get', { id: batchId })).batch, history[0]);
@@ -112,3 +142,39 @@ async function boundary(target) {
   });
 }
 for (const target of [262121, 262122, 262144, 262145]) await boundary(target);
+
+// An older Host may return a valid cache measurement without signing out.
+await isolated(seed, async ({ request }) => {
+  const instance = randomUUID();
+  const poll = cacheResults => request('host.poll', {
+    pid: process.pid, instance, windowShown: true, tasks: [], cacheResults,
+    runtime: { slotDiscovery: 'ready', slots: [] },
+  }, 'host');
+  await poll([]);
+  const id = 'cn-1';
+  const row = async () => (await request('snapshot')).gameCache.find(entry => entry.profileId === id);
+  await assert.rejects(request('cache.clear', { id, clearLoginSession: 1 }));
+  let previous;
+  for (const [choice, result, expected] of [
+    [undefined, { ok: true, bytes: 0 }, 'ready'],
+    [true, { ok: true, bytes: 0 }, 'clear'],
+    [true, { ok: false, failureStage: 'size' }, 'clear'],
+    [true, { ok: false, failureStage: 'session' }, 'clear'],
+    [true, { ok: false, failureStage: 'size', loginSessionCleared: true }, 'query'],
+    [true, { ok: true, bytes: 0, loginSessionCleared: true }, 'ready'],
+  ]) {
+    await request('cache.clear', { id, clearLoginSession: choice });
+    const [job] = (await poll([])).cacheJobs;
+    assert.equal(job.clearLoginSession, choice ?? false);
+    if (previous) {
+      await poll([{ requestId: previous, ok: true, bytes: 0, loginSessionCleared: true }]);
+      assert.equal((await row()).status, 'clearing');
+    }
+    previous = job.requestId;
+    await poll([{ requestId: job.requestId, ...result }]);
+    const item = await row();
+    assert.equal(item.errorAction ?? item.status, expected);
+    assert.equal(item.loginSessionCleared, result.loginSessionCleared ?? false);
+  }
+  console.log('PASS opt-in, legacy and late cache receipts');
+});

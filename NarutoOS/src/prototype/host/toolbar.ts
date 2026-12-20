@@ -23,7 +23,6 @@ function mark(path: string) {
 installFocusModality();
 const api = window.prototypeHost;
 const $ = (id: string) => document.getElementById(id)!;
-const bar = document.querySelector<HTMLElement>('.chrome')!;
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 let latest: ToolbarState | undefined;
 function appearance() {
@@ -41,7 +40,7 @@ $('speed').onclick = () => api.command('speed');
 $('placeholder-recover').onclick=()=>api.command('refresh');
 api.onFullscreen?.((value: boolean) => {document.documentElement.classList.toggle('fullscreen', value);const exit=document.getElementById('exit-fullscreen') as HTMLButtonElement|null;if(exit)exit.hidden=!value;});
 (document.getElementById('exit-fullscreen') as HTMLButtonElement).onclick=()=>api.command('fullscreen-exit');
-for (const type of ['center','settings','refresh','open-udon-wiki','mute','save','dismiss','retry-exit'] as const) $(type).onclick = () => api.command(type);
+for (const type of ['center','settings','refresh','open-udon-wiki','mute','retry-exit'] as const) $(type).onclick = () => api.command(type);
 for(const type of ['complete','cancel-recovery'] as const) $(type).onclick=()=>{if(latest?.recovery)void api.command(type,latest.recovery.candidateId);};
 const tabs = $('tabs');
 function revealSelection() {
@@ -76,11 +75,6 @@ api.onState(state => {
   setText($('cancel-recovery'), msg('ui.cancel_recovery'));
   $('complete').hidden = !state.recovery;
   $('retry-exit').hidden = state.exitState!=='save-failed';
-  setText($('save'), state.savePrompt?.failed?msg('ui.retry_save'):msg('common.save'));
-  $('save-prompt').hidden = !state.savePrompt;
-  bar.classList.toggle('has-save', !!state.savePrompt);
-  setAttr($('save-text'), 'title', state.savePrompt ? msg(state.savePrompt.update ? 'password.updatePrompt' : 'password.savePrompt', { username: state.savePrompt.username }) : '');
-  setText($('save-text'), state.savePrompt ? msg(state.savePrompt.update ? 'password.updatePrompt' : 'password.savePrompt', { username: state.savePrompt.username }) : '');
   $('mute').innerHTML = glyph(state.muted ? 'muted' : 'volume');
   $('mute').setAttribute('aria-pressed', String(!!state.muted));
   const speed = $('speed') as HTMLButtonElement;
@@ -98,7 +92,7 @@ api.onState(state => {
   const visibleTasks = state.tabs;
   const ids = new Set(visibleTasks.map(task => task.id));
   for (const row of Array.from(tabs.children)) if (!ids.has((row as HTMLElement).dataset.tabId ?? '')) row.remove();
-  const labels: Record<string,string> = {queued:msg('ui.queued'),'login-required':msg('ui.waiting_for_login_server_selection'),loading:msg('ui.loading_131'),ready:msg('ui.in_game'),failed:msg('ui.incomplete')};
+  const labels: Record<string,string> = {queued:msg('ui.queued'),'login-required':msg('ui.waiting_for_login_server_selection'),loading:msg('ui.loading_131'),failed:msg('ui.incomplete')};
   for (const task of visibleTasks) {
     let row = Array.from(tabs.children).find(el => (el as HTMLElement).dataset.tabId === task.id) as HTMLElement | undefined;
     if (!row) {
@@ -114,7 +108,7 @@ api.onState(state => {
     row.querySelector<HTMLButtonElement>('.tab-select')!.onclick = () => api.command('focus', task.id);
     row.querySelector<HTMLButtonElement>('.tab-retry')!.onclick = () => api.command('retry', task.id);
     row.querySelector<HTMLButtonElement>('.tab-close')!.onclick = () => api.command('cancel', task.id);
-    const label = `${task.profile.name} · ${labels[task.status] || task.status}`;
+    const label = task.status === 'ready' ? task.profile.name : `${task.profile.name} · ${labels[task.status] || task.status}`;
     setAttr(row, 'title', label);
     row.setAttribute('aria-selected', String(!!task.active));
     setText(row.querySelector('.tab-name')!, `${task.profile.region === 'cn' ? msg('region.cn') : msg('region.br')} · ${task.profile.name}${task.suffix?' · '+task.suffix:''}`);

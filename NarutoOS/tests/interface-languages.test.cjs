@@ -1,18 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {msg,translate,resolveText,setLanguage,normalizeLanguage,pluralMessage}=require('./helpers/i18n.cjs');
 const fs=require('node:fs'),vm=require('node:vm'),{buildSync}=require('esbuild');
-test('a retained password prompt follows the current language and preserves the account name',()=>{
- const username='<img src=x onerror=alert(1)> 中文';
- const notice=msg('password.savePrompt',{username});
- const chinese='保存 '+username+' 的密码？';
- for(const [language,expected] of [
-  ['zh-CN',chinese],
-  ['en','Save the password for '+username+'?'],
-  ['pt-BR','Salvar a senha de '+username+'?'],
-  ['zh-CN',chinese],
- ]){
+test('sign-out confirmation follows the current language', () => {
+ const label = msg('cache.sessionOption');
+ for(const language of ['zh-CN','en','pt-BR','zh-CN']) {
   setLanguage(language);
-  assert.equal(resolveText(notice),expected);
+  assert.equal(resolveText(label), require('../src/shared/messages.json')['cache.sessionOption'][language]);
  }
 });
 test('legacy and invalid language values normalize to Chinese',()=>{

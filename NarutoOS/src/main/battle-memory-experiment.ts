@@ -5,7 +5,7 @@ import { performance } from 'perf_hooks';
 import type { WeeklyLocalizationResponses } from './weekly-localization-response';
 import { decodeGameSwf } from './game-swf';
 import { prefetchCfgx, registerCfgxWebRequestOverrides, resourceKey, type CfgxResource } from './localization-cfgx-webrequest';
-import { ResourceBridgeDiagnostics, type ResourceBridgeDiagnosticOptions, type ResourceDiagnosticOutcome,
+import { enableNetworkEvents, ResourceBridgeDiagnostics, type ResourceBridgeDiagnosticOptions, type ResourceDiagnosticOutcome,
   type ResourceDiagnosticTarget, type ResourceOverrideSource } from './resource-bridge-diagnostics';
 import { resourceDiagnosticTarget } from './resource-local-diagnostic';
 
@@ -377,11 +377,11 @@ export class BattleMemoryBridge {
       if (tracked) await debug.sendCommand('Page.enable');
       else if (diagnostics) await debug.sendCommand('Page.enable').catch(() => { observationFailure = 'page-enable-failed'; });
       if (tracked || this.options.observeTiming) {
-        await debug.sendCommand('Network.enable');
+        await enableNetworkEvents(debug);
         if (this.options.observeNinjaRequests) await debug.sendCommand('Network.setCacheDisabled', { cacheDisabled: true });
       }
       else if (diagnostics && !observationFailure) {
-        await debug.sendCommand('Network.enable').catch(() => { observationFailure = 'network-enable-failed'; });
+        await enableNetworkEvents(debug).catch(() => { observationFailure = 'network-enable-failed'; });
       }
       if (!this.options.observeOnly) await debug.sendCommand('Fetch.enable', { patterns: [...this.resources.map(resource => ({
         // A recorded original digest means the real server reply must be verified

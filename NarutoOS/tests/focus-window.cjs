@@ -81,7 +81,7 @@ app.whenReady().then(async()=>{
   }
   // Typing and text-edit shortcuts after a mouse click must not turn the
   // focused field into a keyboard-navigation focus frame.
-  for(const id of ['edit-name','edit-password']){
+  for(const id of ['edit-name','edit-server-note']){
    await evaluate(`(()=>{document.getElementById('dialog-backdrop').hidden=false;const input=document.getElementById('${id}');input.hidden=false;input.value='';return true})()`);
    const p=await evaluate(`(()=>{const r=document.getElementById('${id}').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
    await wc.debugger.sendCommand('Input.dispatchMouseEvent',{type:'mouseMoved',...p});
@@ -107,8 +107,8 @@ app.whenReady().then(async()=>{
   };
   await evaluate('document.getElementById("edit-name").focus()');
   let fieldNavigation=await tab();console.log('TAB-FROM-INPUT',JSON.stringify(fieldNavigation));
-  assert(fieldNavigation.id==='edit-password' && fieldNavigation.visible && fieldNavigation.modality==='keyboard' && fieldNavigation.shadow!=='none','Tab from a text field must keep a visible keyboard focus cue');
-  fieldNavigation=await tab(true);console.log('SHIFT-TAB-FROM-PASSWORD',JSON.stringify(fieldNavigation));
+  assert(fieldNavigation.id==='edit-server-note' && fieldNavigation.visible && fieldNavigation.modality==='keyboard' && fieldNavigation.shadow!=='none','Tab from a text field must keep a visible keyboard focus cue');
+  fieldNavigation=await tab(true);console.log('SHIFT-TAB-FROM-NOTE',JSON.stringify(fieldNavigation));
   assert(fieldNavigation.id==='edit-name' && fieldNavigation.visible && fieldNavigation.modality==='keyboard' && fieldNavigation.shadow!=='none','Shift+Tab from a text field must keep a visible keyboard focus cue');
   await evaluate('document.getElementById("dialog-backdrop").hidden=true;document.getElementById("game-tab").focus()');
   const keyboardTargets=['new-tab','refresh','mute','theme-toggle','settings','lobby-region-cn','lobby-region','lobby-current','open-game','settings-page-game','settings-page-appearance','settings-page-accounts','settings-page-cache','settings-page-about','close-settings','settings-mute','settings-localization','settings-assists','settings-game-speed','quality-select','cn-entry-select','flash-select'];

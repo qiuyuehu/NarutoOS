@@ -242,23 +242,6 @@ try{
  check('native catalog rename and default selection persist',(await request('snapshot')).selectedByRegion.br===created.id);
  const denied=await request('preferences.patch',{revision:(await request('snapshot')).revision,key:'muted',value:1},{allowError:true});
  check('native preferences reject numeric pseudo-booleans',denied.ok===false);
- const saved=await request('credentials.addManual',{siteId:'br',username:'synthetic-core-user',password:'synthetic-password-one'});
- check('native core manages isolated keychain',saved.status==='saved');
- const offer=await request('credentials.addManual',{siteId:'br',username:'synthetic-core-user',password:'synthetic-password-two'});
- check('password duplicate update requires explicit confirmation',offer.status==='confirm-update');
- await request('credentials.remove',{id:offer.id});
- const stale=await request('credentials.addManual',{siteId:'br',username:'synthetic-core-user',password:'synthetic-password-two',expected:{id:offer.id,version:offer.version}});
- check('deleted password cannot be resurrected by old confirmation',stale.status==='stale'&&(await request('credentials.metadata')).records.length===0);
- check('editing deleted password is rejected',(await request('credentials.edit',{id:offer.id,origin:'https://naruto.narutowebgame.com',username:'synthetic-core-user',password:'synthetic-password-three'},{allowError:true})).ok===false);
-
- for(const username of ['synthetic-unique-a','synthetic-unique-b'])await request('credentials.addManual',{siteId:'br',username,password:username});
- const uniqueRecords=(await request('credentials.metadata')).records;
- const uniqueB=uniqueRecords.find(r=>r.username==='synthetic-unique-b');
- const duplicate=await request('credentials.edit',{id:uniqueB.id,origin:uniqueB.origin,expectedVersion:uniqueB.version,username:'synthetic-unique-a',password:'synthetic-changed'},{allowError:true});
- check('editing credentials rejects duplicate site and username without changing records',duplicate.ok===false&&(await request('credentials.reveal',{id:uniqueB.id})).password==='synthetic-unique-b'&&(await request('credentials.metadata')).records.length===2);
- await request('credentials.edit',{id:uniqueB.id,origin:uniqueB.origin,expectedVersion:uniqueB.version,username:'synthetic-unique-c',password:'synthetic-edited'});
- check('editing credentials to a unique username still succeeds',(await request('credentials.reveal',{id:uniqueB.id})).password==='synthetic-edited');
- for(const record of uniqueRecords)await request('credentials.remove',{id:record.id});
  const activeDelete=await request('catalog.delete',{requestId:crypto.randomUUID(),revision:(await request('snapshot')).revision,id:'br-1'},{allowError:true});
  check('native deletion blocks running and pending account tasks',activeDelete.ok===false);
  await fresh('catalog.delete',{id:created.id});
@@ -271,13 +254,11 @@ try{
 
 
  const importId=crypto.randomUUID();const importState=await request('snapshot');
- const importPayload={requestId:importId,revision:importState.revision,profiles:[{id:'br-8',region:'br',slot:8,name:'本机合成导入',serverNote:'仅测试'}],selectedByRegion:{br:'br-8'},deletedIds:['br-7'],credentials:[{id:'import-synthetic',origin:'https://passport.narutowebgame.com',username:'synthetic-import-user',password:'synthetic-import-password',updatedAt:'2026-11-06T00:00:00Z'}]};
+ const importPayload={requestId:importId,revision:importState.revision,profiles:[{id:'br-8',region:'br',slot:8,name:'本机合成导入',serverNote:'仅测试'}],selectedByRegion:{br:'br-8'},deletedIds:['br-7']};
  const imported=await request('catalog.importLocal',importPayload);
- check('local import preserves fixed profile slots and imports credentials',imported.profiles===1&&imported.credentialsChanged===1&&(await request('snapshot')).profiles.some(p=>p.id==='br-8'&&p.slot===8));
+ check('local import preserves fixed profile slots without credentials',imported.profiles===1&&imported.credentialsChanged===0&&(await request('snapshot')).profiles.some(p=>p.id==='br-8'&&p.slot===8));
  const importRevision=(await request('snapshot')).revision;await request('catalog.importLocal',importPayload);
  check('local import request replay does not apply twice',(await request('snapshot')).revision===importRevision);
- const newerImport={...importPayload,requestId:crypto.randomUUID(),revision:(await request('snapshot')).revision,credentials:[{...importPayload.credentials[0],password:'synthetic-import-newer',updatedAt:'2026-11-06T00:00:00.900Z'}]};await request('catalog.importLocal',newerImport);
- const credential=(await request('credentials.metadata')).records.find(r=>r.username==='synthetic-import-user');check('local import compares fractional timestamps as dates',(await request('credentials.reveal',{id:credential.id})).password==='synthetic-import-newer');await request('credentials.remove',{id:credential.id});
  await fresh('catalog.delete',{id:'br-8'});await until(async()=>!(await request('snapshot')).profiles.some(p=>p.id==='br-8'));
  const before=await request('snapshot');
  const initialBatch=before.batches.find(b=>b.profileIds.join(',')==='br-1,cn-1'&&b.items.every(i=>i.accepted&&i.status==='ready'));
@@ -295,21 +276,6 @@ try{
  const partialId=crypto.randomUUID();await request('batch.start',{requestId:partialId,profileIds:['cn-1','missing-profile']});await until(async()=>{const b=(await request('snapshot')).batches.find(b=>b.id===partialId);return b.items.some(i=>i.status==='rejected')&&b.items.some(i=>i.accepted)});
  check('partial batch refusal remains explicit while accepted games continue',alive(hostPID));
 
- const credentialOperation=(await request('snapshot')).batches.flatMap(b=>b.items).find(i=>i.profileId==='br-1'&&i.accepted&&i.status==='ready').operationId;
- const {exercisePasswordConflicts}=await import('../tests/fixtures/native-core/password-conflicts.mjs');
- await exercisePasswordConflicts(request,check,credentialOperation,initialBatch.items.find(i=>i.profileId==='cn-1').operationId);
- for(const origin of ['https://passport.narutowebgame.com','https://s776-narutopt.oasgames.com','https://naruto-pt-s776.oasgames.com']){const result=await request('credentials.needsSave',{operationId:credentialOperation,origin,username:'synthetic-policy',password:'synthetic-policy'},{role:'host'});check('core credential policy accepts '+new URL(origin).hostname,result.needed===true);}
-
- for(const origin of ['https://passport.narutowebgame.com','https://s776-narutopt.oasgames.com']){
-  const proposal={operationId:credentialOperation,origin,username:'synthetic-policy-save',password:'synthetic-policy-save'};
-  const {expected}=await request('credentials.needsSave',proposal,{role:'host'});
-  const saved=await request('credentials.stageSave',{...proposal,expected},{role:'host'});
-  const record=(await request('credentials.metadata')).records.find(r=>r.origin===origin&&r.username==='synthetic-policy-save');
-  await request('credentials.edit',{id:record.id,origin,expectedVersion:record.version,username:'synthetic-policy-edit',password:'synthetic-policy-edit'});
-  check('accepted credential origin can be saved and edited end to end: '+new URL(origin).hostname,saved.status==='saved'&&(await request('credentials.reveal',{id:record.id})).password==='synthetic-policy-edit');
-  await request('credentials.remove',{id:record.id});
- }
- check('core credential policy rejects unrelated hosts',(await request('credentials.needsSave',{operationId:credentialOperation,origin:'https://evil.example',username:'synthetic-policy',password:'synthetic-policy'},{role:'host',allowError:true})).ok===false);
  const prefs=await request('snapshot');await request('preferences.patch',{revision:prefs.revision,key:'quality',value:'low'});await until(()=>Object.values(read('fixture-status.json').quality).every(v=>v==='LOW'));
  check('core quality preference reaches actual Flash stages',true);
  const duplicateCenter=start('center');await until(()=>!alive(duplicateCenter.pid));
@@ -356,5 +322,5 @@ try{
 }catch(error){fs.writeFileSync(path.join(root,'results.json'),JSON.stringify({ok:false,results,error:String(error)},null,2));console.error(error);process.exitCode=1;
 }finally{loginServer?.close();if(fs.existsSync(path.join(root,'fixture-fail-session-write')))fs.unlinkSync(path.join(root,'fixture-fail-session-write'));for(const child of children)if(alive(child.pid))child.kill('SIGTERM');if(second&&alive(second))process.kill(second,'SIGTERM');if(hostPID&&alive(hostPID)){fs.writeFileSync(path.join(root,'fixture-stop'),'');}if(corePID&&alive(corePID))process.kill(corePID,'SIGTERM');
 if(hostPID&&alive(hostPID))try{await until(()=>!alive(hostPID),20000)}catch{process.kill(hostPID,'SIGTERM')}
-for(const service of [`cn.youye.naruto-os.test.sessions.native-core.${path.basename(root)}`,`cn.youye.naruto-os.test.native-core.credentials.${path.basename(root)}`]){const cleanup=spawn(path.join(project,'dist/native/keychain'),[],{stdio:['pipe','ignore','ignore']});cleanup.stdin.end(JSON.stringify({action:'delete-test',service}));}
+for(const service of [`cn.youye.naruto-os.test.sessions.native-core.${path.basename(root)}`]){const cleanup=spawn(path.join(project,'dist/native/keychain'),[],{stdio:['pipe','ignore','ignore']});cleanup.stdin.end(JSON.stringify({action:'delete-test',service}));}
 }

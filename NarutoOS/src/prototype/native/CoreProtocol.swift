@@ -11,10 +11,6 @@ enum CoreCommand: String {
     case patch = "preferences.patch", speedRate = "host.speedRate"
     case create = "catalog.create", update = "catalog.update", select = "catalog.select"
     case delete = "catalog.delete", importLocal = "catalog.importLocal"
-    case metadata = "credentials.metadata", reveal = "credentials.reveal"
-    case addManual = "credentials.addManual", edit = "credentials.edit", remove = "credentials.remove"
-    case list = "credentials.list", selectCredential = "credentials.select"
-    case stageSave = "credentials.stageSave", needsSave = "credentials.needsSave"
     case get = "batch.get", start = "batch.start"
     case prepare = "update.prepare", quitHost = "update.quitHost", cancel = "update.cancel"
     case handoff = "host.updateHandoff", poll = "host.poll", closed = "host.closed"
@@ -22,10 +18,10 @@ enum CoreCommand: String {
     func allows(_ role: CoreRole) -> Bool {
         switch self {
         case .snapshot, .centerEnsure: return true
-        case .speedRate, .list, .selectCredential, .stageSave, .needsSave, .handoff, .poll, .closed:
+        case .speedRate, .handoff, .poll, .closed:
             return role == .host
         case .centerOpen, .centerClosed, .cacheQuery, .cacheClear, .patch, .create, .update, .select,
-             .delete, .importLocal, .metadata, .reveal, .addManual, .edit, .remove, .get, .start,
+             .delete, .importLocal, .get, .start,
              .prepare, .quitHost, .cancel:
             return role == .center
         }
@@ -127,14 +123,18 @@ struct DeletionResult {
 }
 
 struct CacheResult {
-    enum Outcome { case success(Int), clearFailed, sizeFailed, legacyFailure }
+    enum Outcome { case success(Int), clearFailed, sessionFailed, sizeFailed, legacyFailure }
     let request: String
     let outcome: Outcome
+    let loginSessionCleared: Bool
 
     init(_ value: CoreRecord) throws {
         guard let request = value["requestId"] as? String, !request.isEmpty,
               let ok = managementBoolean(value["ok"]) else { throw invalidReport() }
         self.request = request
+        guard let cleared = managementBoolean(value["loginSessionCleared"] ?? false),
+              !cleared || ok || value["failureStage"] as? String == "size" else { throw invalidReport() }
+        loginSessionCleared = cleared
         if ok {
             guard let bytes = managementInteger(value["bytes"]), bytes >= 0, value["failureStage"] == nil
             else { throw invalidReport() }
@@ -144,6 +144,7 @@ struct CacheResult {
             switch value["failureStage"] {
             case nil: outcome = .legacyFailure // v1 Host could refuse a busy profile without a stage.
             case "clear" as String: outcome = .clearFailed
+            case "session" as String: outcome = .sessionFailed
             case "size" as String: outcome = .sizeFailed
             default: throw invalidReport()
             }
@@ -178,7 +179,7 @@ struct HostPoll {
         self.pid = pid
         self.instance = instance
         // Preserve opaque diagnostics. Check fields used for slot allocation,
-        // credential authority and the Center view before accepting a heartbeat.
+        // task ownership and the Center view before accepting a heartbeat.
         if let status = runtime["slotDiscovery"] {
             guard let name = status as? String, ["idle", "pending", "ready", "failed"].contains(name),
                   name != "ready" || runtime["slots"] is [String] else { throw invalidReport() }
@@ -191,6 +192,9 @@ struct HostPoll {
         }
         for key in ["localizationActive", "assistsActive", "speedActive"] where runtime[key] != nil {
             guard managementBoolean(runtime[key]) != nil else { throw invalidReport() }
+        }
+        if let rate=runtime["rate"] {
+            guard managementBoolean(rate)==nil,let value=rate as? Int,(1...10).contains(value) else{ throw invalidReport() }
         }
         if let flash = runtime["flash"], !(flash is String) { throw invalidReport() }
         self.windowShown = windowShown

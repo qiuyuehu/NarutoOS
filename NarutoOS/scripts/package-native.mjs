@@ -36,6 +36,7 @@ await copy('../THIRD_PARTY_NOTICES.md',path.join(resources,'THIRD_PARTY_NOTICES.
 for(const file of ['LICENSE','LICENSES.chromium.html'])await copy(path.resolve(electron,'../../../..',file),path.join(resources,'licenses/electron',file));
 await copy('node_modules/lzma/LICENSE',path.join(resources,'licenses/lzma/LICENSE'));
 await copy(path.join(distDir,'prototype/native/center'),path.join(contents,'MacOS/Naruto OS'));await copy('assets/app-icon.icns',path.join(resources,'app-icon.icns'));
+await copy('assets/menu-bar-template.png',path.join(resources,'menu-bar-template.png'));
 for(const file of ['shared/messages.json','prototype/host.js','prototype/weekly-localization-worker.js','prototype/hud-local-adapter-worker.js','prototype/host-preload.js','prototype/toolbar.js','prototype/toolbar.html','prototype/toolbar.css','prototype/host-style.css','prototype/native/core','prototype/native/updater','preload/game.js','native/keychain','native/traffic-lights.node','native/embedded-login.node','native/libnaruto-login.dylib'])await copy(path.join(distDir,file),path.join(application,'dist',file));
 const stagedLauncher = path.join(application, 'dist/prototype/launcher');
 for (const name of launcherFiles) await copy(path.join(launcher, name), path.join(stagedLauncher, name));

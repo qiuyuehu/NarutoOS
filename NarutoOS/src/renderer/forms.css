@@ -1,5 +1,5 @@
-/* Account, credential and cache surfaces share the manga book's ink, paper and rule. */
-#profile-list, #credentials, #game-cache-list { color: var(--book-ink); }
+/* Account and cache surfaces share the manga book's ink, paper and rule. */
+#profile-list, #game-cache-list { color: var(--book-ink); }
 .profile-row {
   position: relative; min-height: 72px; gap: 12px; padding: 10px 8px;
   border-top: 1px solid var(--book-rule); transition: background .16s, transform .16s;
@@ -18,38 +18,17 @@
 .profile-name { color: var(--book-ink); font-size: 15px; font-weight: 750; }
 .profile-detail { max-width: 34em; font-size: 11px; }
 .profile-actions { gap: 3px; }
-.profile-actions button.quiet, .credential-actions button.quiet, .cache-row-actions button.quiet {
+.profile-actions button.quiet, .cache-row-actions button.quiet {
   min-height: 30px; padding: 4px 8px; border: 0; border-radius: 2px;
   background: transparent; color: var(--book-ink); font-size: 11px; transition: background .14s, transform .14s;
 }
-.profile-actions button.quiet:hover, .credential-actions button.quiet:hover, .cache-row-actions button.quiet:hover {
+.profile-actions button.quiet:hover, .cache-row-actions button.quiet:hover {
   background: var(--book-accent); color: #171815; transform: skew(-5deg);
 }
 .profile-row[data-cleanup="pending"] .profile-detail, .profile-row[data-cleanup="deleting"] .profile-detail { color: #a33d37; }
 .profile-row[data-cleanup="deleting"] .profile-detail { color: var(--muted); }
 .profile-help, #profile-error { line-height: 1.55; }
 
-.credential-site-heading {
-  margin: 15px 0 0; padding: 8px 5px 5px; border-bottom: 2px solid var(--book-ink);
-  color: var(--book-ink); font-size: 13px; font-weight: 800; letter-spacing: .025em;
-}
-.credential-site-heading:first-child { margin-top: 0; }
-.credential {
-  min-height: 66px; gap: 11px; padding: 9px 6px; border-top: 0; border-bottom: 1px solid var(--book-rule);
-}
-.credential-avatar {
-  display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center;
-  border: 1px solid var(--book-rule); border-radius: 50%; background: color-mix(in srgb, var(--book-accent) 28%, var(--book-paper));
-  color: var(--book-ink); font-size: 14px; font-weight: 800;
-}
-.credential-lock { display:grid; width:32px; height:32px; flex:0 0 32px; place-items:center; color:var(--book-ink); }
-.credential-lock svg { width:21px; height:21px; stroke:currentColor; stroke-width:1.7; fill:none; }
-.credential-name { color: var(--book-ink); font-size: 14px; font-weight: 700; }
-.credential-origin { color: var(--muted); font-size: 10px; }
-.credential-actions { gap: 0; }
-.credential-password { color: var(--book-ink); font-size: 12px; letter-spacing: .08em; }
-.credential-actions button svg { display:inline-block; width:15px; height:15px; margin-left:4px; vertical-align:-3px; }
-.vault-empty { border-color: var(--book-rule); padding: 14px 6px; color: var(--muted); }
 
 #dialog-error { overflow-wrap: anywhere; }
 @keyframes profile-saved-flash { 0% { background:#ffb52455; } 100% { background:transparent; } }
@@ -58,8 +37,6 @@
   .cache-row-actions button.quiet { padding-inline: 4px; }
 }
 @media (max-width: 560px) {
-  .credential { align-items: flex-start; flex-wrap: wrap; }
-  .credential-actions { flex-basis: 100%; justify-content: flex-end; }
   #profile-list .profile-actions { margin-left: 0; }
 }
 .account-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
@@ -84,9 +61,6 @@
 @container frame (max-width:890px) { .profile-flag {font-size:11px;padding:1px 4px} }
 .profile-name {font-size:17px}
 .profile-detail {font-size:14px}
-.credential-info,.credential-actions {min-width:0}
-.credential-actions {display:flex;flex-wrap:wrap}
-.credential-site-heading {overflow-wrap:anywhere}
 .dialog-backdrop {inset:0;padding:0;background:#12141080;color:var(--ink)}
 .dialog {position:relative;background:var(--paper);width:min(454px,90%);max-height:94%;overflow:auto;padding:27px 33px 31px;border-radius:0;border:3px solid #151614;box-shadow:5px 5px #151614,9px 9px var(--accent);animation:enter .2s ease-out}
 .dialog[aria-busy=true]:focus {outline:2px solid var(--accent);outline-offset:-5px}
@@ -125,14 +99,10 @@
   .dialog label {margin:13px 0 6px}
   .dialog input,.dialog select {font-size:16px;padding:8px}
   .dialog-actions {margin-top:16px}
-  .credential {flex-wrap:wrap}
-  .credential-actions {max-width:100%}
 }
 #profile-list .profile-row:nth-child(2n) .profile-avatar,.cache-row:nth-child(2n) .profile-avatar {background:#f4d9c8}
 #profile-list .profile-row:nth-child(3n) .profile-avatar,.cache-row:nth-child(3n) .profile-avatar {background:#cbded6}
 [data-theme=dark] .profile-avatar {outline:1px solid #f0c68588}
-.credential:not(:has(.credential-password)) .credential-actions::before {content:"••••••••";font-size:18px;letter-spacing:1px;align-self:center}
-.credential-actions .credential-password-toggle svg {width:20px;height:20px;margin:0}
 .profile-picker-backdrop {inset:0;background:#12141080}
 .profile-picker {padding:24px 28px;background:var(--paper);color:var(--ink);border-radius:0;border:3px solid #151614;box-shadow:5px 5px #151614,9px 9px var(--accent);animation:enter .2s ease-out}
 .profile-picker h2 {font-size:22px;font-weight:850;transform:skew(-10deg) rotate(-2deg)}
@@ -143,4 +113,5 @@
 #dialog-cancel:hover {opacity:1}
 .dialog input:focus {border-color:var(--ink)}
 .dialog label {padding-right:58px}
-.dialog label[for=edit-password],.dialog label[for=credential-site] {padding-right:0}
+#clear-login-label:not([hidden]) {display:flex;align-items:center;gap:8px;padding:0;font-size:14px}
+#clear-login-session {appearance:auto;width:16px;height:16px;flex:none;padding:0}

@@ -14,10 +14,12 @@ final class CenterWebView: WKWebView {
 }
 
 final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationDelegate,WKUIDelegate,WKScriptMessageHandler {
+ lazy var diagnostics=Diagnostics(root)
  let root=ProcessInfo.processInfo.environment["NARUTO_C_ROOT"]!
  let token=ProcessInfo.processInfo.environment["NARUTO_C_TOKEN"]!
  let project=ProcessInfo.processInfo.environment["NARUTO_C_PROJECT"]!
  let recordsFixtureView = ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"] == "1"
+ var statusItem:NSStatusItem?
  var matrixMode: String?
  var matrixFixture:Bool {matrixMode != nil}
  var behind:Bool {matrixMode?.hasPrefix("behind") == true}
@@ -55,6 +57,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   hidden=false;hiddenIdle=0;userRevealed=true;fading=false
   if let activity=activity {ProcessInfo.processInfo.endActivity(activity);self.activity=nil}
   NSApp.unhide(nil)
+  if window.isMiniaturized {window.deminiaturize(nil)}
   window.alphaValue=1
   logCenter("show","\(cause) hostPid=\(hostPid)")
   window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
@@ -75,6 +78,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  var source:DispatchSourceSignal?;var lock:Int32 = -1
  let work=DispatchQueue(label:"Naruto.Center.Business")
  func logCenter(_ kind:String,_ detail:String="") {
+  if kind=="show" || kind=="hide" {diagnostics.queue.async{[diagnostics] in diagnostics.append(kind=="show" ? .show:.hide)}}
   let file=root+"/center-events.log"
   let line=ISO8601DateFormatter().string(from:Date())+" "+kind+(detail.isEmpty ? "" : " "+detail)+"\n"
   guard let data=line.data(using:.utf8) else { return }
@@ -85,6 +89,7 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   do{lock=try roleLock(root,"center")}catch{if matrixFixture {exit(1)};logCenter("terminate","role-lock-failed");_ = try? rpc(root,"center",token,"center.ensure");NSApp.terminate(nil);return}
   let initialState=try? rpc(root,"center",token,"center.open",["pid":getpid()])
   if matrixFixture && initialState == nil {exit(1)}
+  diagnostics.begin()
   if let preferences=initialState?["preferences"] as? [String:Any] {interfaceLanguage=normalizedLanguage(preferences["language"])} else {interfaceLanguage=startupLanguage()}
   signal(SIGUSR1,SIG_IGN);source=DispatchSource.makeSignalSource(signal:SIGUSR1,queue:.main);source?.setEventHandler{[weak self] in self?.pendingReveal=true;self?.revealRequestedAt=Date();self?.refresh()};source?.resume()
   window=NSWindow(contentRect:CenterWindowLayout.initialContentRect(),styleMask:[.titled,.closable,.miniaturizable,.fullSizeContentView],backing:.buffered,defer:false)
@@ -117,20 +122,8 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   NotificationCenter.default.addObserver(self,selector:#selector(fitWindow),name:NSApplication.didChangeScreenParametersNotification,object:nil)
   alignTrafficLights();
   refresh();timer=Timer.scheduledTimer(withTimeInterval:0.6,repeats:true){[weak self] _ in self?.refresh(periodic: true)}
+  installStatusItem()
   if !matrixFixture {updates.bootstrap(self)}
- }
- func updateMenu(){
-  if Bundle.main.bundleIdentifier=="cn.youye.naruto-os" || (ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"]=="1" && ProcessInfo.processInfo.environment["NARUTO_C_UI_CHECKS"]=="i18n") {
-   let menu=NSMenu(),item=NSMenuItem(),submenu=NSMenu(title:"Naruto OS");menu.addItem(item);item.submenu=submenu
-   let about=NSMenuItem(title:localized(msg("ui.about_naruto_os")),action:#selector(showAboutPanel),keyEquivalent:"");about.target=self;submenu.addItem(about)
-   let settings=NSMenuItem(title:localized(msg("ui.settings")),action:#selector(openSettings),keyEquivalent:",");settings.target=self;submenu.addItem(settings)
-   let checkUpdate=NSMenuItem(title:localized(msg("update.menu_check")),action:#selector(checkForUpdates),keyEquivalent:"");checkUpdate.target=self;submenu.addItem(checkUpdate)
-   let close=NSMenuItem(title:localized(msg("ui.close_launch_center")),action:#selector(NSWindow.performClose(_:)),keyEquivalent:"w");close.target=window;submenu.addItem(close)
-   submenu.addItem(.separator());let quit=NSMenuItem(title:localized(msg("ui.quit_launch_center")),action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q");quit.target=NSApp;submenu.addItem(quit)
-   let edit=NSMenu(title:localized(msg("ui.edit")))
-   for (title,action,key) in [(localized(msg("ui.cut")),"cut:","x"),(localized(msg("ui.copy")),"copy:","c"),(localized(msg("ui.paste")),"paste:","v"),(localized(msg("ui.select_all")),"selectAll:","a")] { edit.addItem(NSMenuItem(title:title,action:Selector(action),keyEquivalent:key)) }
-   let editItem=NSMenuItem();editItem.submenu=edit;menu.addItem(editItem);NSApp.mainMenu=menu
-  }
  }
  @objc func fitWindow(){
   if let window=window{CenterWindowLayout.fitWindow(window,fixtureSize:matrixSize)}
@@ -149,11 +142,17 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   guard message.frameInfo.isMainFrame,message.frameInfo.request.url?.standardizedFileURL==page,let body=message.body as? [String:Any],let command=body["command"] as? String else{return}
   let payload=body["payload"] as? [String:Any] ?? [:]
   if command=="ui.state"{dirty=payload["dirty"] as? Bool ?? false;managementOpen=payload["settingsOpen"] as? Bool ?? false;return}
-  if matrixFixture && (["about.open","update.check","batch.start"].contains(command) || (command.hasPrefix("credentials.") && command != "credentials.metadata")) {exit(1)}
+  if matrixFixture && ["about.open","update.check","batch.start"].contains(command) {exit(1)}
+  if command=="diagnostics.open" && !matrixFixture {openDiagnostics();return}
   if command=="about.open"{guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return};NSWorkspace.shared.open(URL(string:"https://github.com/qiuyuehu/NarutoOS")!);reply(id,["ok":true,"value":[:]]);return}
   if command=="update.check"{guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return};reply(id,["ok":true,"value":[:]]);DispatchQueue.main.async{self.updates.manualCheck()};return}
-  let allowed=["snapshot","preferences.patch","catalog.create","catalog.update","catalog.select","catalog.delete","batch.start","batch.get","cache.query","cache.clear","credentials.metadata","credentials.reveal","credentials.addManual","credentials.edit","credentials.remove"]
-  guard allowed.contains(command),let id=body["id"] as? String,UUID(uuidString:id) != nil else{return}
+  let allowed=["snapshot","preferences.patch","catalog.create","catalog.update","catalog.select","catalog.delete","batch.start","batch.get","cache.query","cache.clear"]
+  guard let id=body["id"] as? String,UUID(uuidString:id) != nil else{return}
+  guard allowed.contains(command) else {
+   let reason=msg("ui.command_or_role_is_not_available")
+   reply(id,["ok":false,"message":localized(reason),"messageRef":reason,"code":messageCode(reason)])
+   return
+  }
   if command=="batch.start" {
    // A previous launch may still be fading out. A new refusal must stay visible.
    if fading && !hidden {hideGeneration+=1;fading=false;window.alphaValue=1}
@@ -230,6 +229,14 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
  func paint(_ state:[String:Any], frame: Data, periodic: Bool){
   revision=state["revision"] as? Int ?? 0
   hostPid=(state["runtime"] as? [String:Any])?["cacheOnly"] as? Bool == true ? 0 : (state["hostPID"] as? Int ?? 0)
+  let core=state["corePID"] as? Int32 ?? 0,host=Int32(clamping:hostPid)
+  let runtime=(state["runtime"] as? [String:Any] ?? [:]).filter{
+   ["rate","flash","speedActive","localizationActive","assistsActive"].contains($0.key)
+  }
+  diagnostics.queue.async{[diagnostics] in
+   if diagnostics.host>0 && diagnostics.host != host {diagnostics.append(.hostExit)}
+   diagnostics.update(core,host,runtime)
+  }
   // Keep the centre alive after the game window closes. It used to terminate itself
   // after a few idle seconds, which looked like a crash when the user had not brought
   // it back yet. Quitting stays an explicit action.
@@ -307,11 +314,16 @@ final class Center:NSObject,NSApplicationDelegate,NSWindowDelegate,WKNavigationD
   // The update handoff already asked the host to save and exit; the centre must
   // terminate instead of being converted into a hide.
   if updateTerminating { logCenter("terminate","update-handoff"); return .terminateNow }
-  if !hidden && hostPid != 0 && ProcessInfo.processInfo.environment["NARUTO_C_FIXTURE"] != "1" { logCenter("hide","app-terminate hostPid=\(hostPid)"); fadeAndHide(); return .terminateCancel }
+  if hostPid != 0 && !recordsFixtureView {
+   if !hidden { logCenter("hide","app-terminate hostPid=\(hostPid)"); fadeAndHide() }
+   return .terminateCancel
+  }
   if hidden && hasUnfinishedEditsOrSaves { showWindow() }
   return confirmClose() ? .terminateNow:.terminateCancel
  }
- func applicationWillTerminate(_ n:Notification){logCenter("will-terminate","hidden=\(hidden) hostPid=\(hostPid)");timer?.invalidate();web?.configuration.userContentController.removeScriptMessageHandler(forName:"narutoCore");if lock>=0{_ = try? rpc(root,"center",token,"center.closed",["pid":getpid()]);close(lock)}}
+ func applicationWillTerminate(_ n:Notification){
+  if let statusItem { NSStatusBar.system.removeStatusItem(statusItem);self.statusItem=nil }
+  logCenter("will-terminate","hidden=\(hidden) hostPid=\(hostPid)");timer?.invalidate();web?.configuration.userContentController.removeScriptMessageHandler(forName:"narutoCore");if lock>=0{_ = try? rpc(root,"center",token,"center.closed",["pid":getpid()]);close(lock)}}
 }
 @main struct LauncherMain{static func main(){let mode=Center.validateMatrixFixture()
  let app=NSApplication.shared

@@ -20,8 +20,6 @@ import Darwin
     guard URL(fileURLWithPath:root).resolvingSymlinksInPath().standardizedFileURL.path == root else {throw ProtoError.failure(msg("ui.the_isolated_path_must_not_contain_links"))}
     let lock = try roleLock(root,"core"); defer { close(lock) }
     let core = try CoreState(root: root, project: project, env: env)
-    let vault = core.vault
-    var offers = [String: CoreRecord]()
     var centerPID: Int32 = 0, centerRegistered = false, centerIntent = CoreRecord()
     var lastActivity = Date()
     func logEvent(_ kind:String,_ detail:String="") {
@@ -76,6 +74,7 @@ import Darwin
         if role == .host {
             // Keep the game host's stderr so renderer/plugin crashes are diagnosable.
             try? FileManager.default.createDirectory(atPath:root+"/host",withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+            preserveCrash(root)
             for name in ["stdout.log","stderr.log"] { try? Data().write(to:URL(fileURLWithPath:root+"/host/"+name)) }
             if let handle=FileHandle(forWritingAtPath:root+"/host/stderr.log") { process.standardError=handle }
             if let handle=FileHandle(forWritingAtPath:root+"/host/stdout.log") { process.standardOutput=handle }
@@ -141,8 +140,6 @@ import Darwin
             return try core.preference(request, host: host.reservation, snapshot: view)
         case .importLocal, .create, .update, .select, .delete:
             return try core.catalog(request, host: host, snapshot: view)
-        case .metadata, .reveal, .addManual, .edit, .remove:
-            return try vault.manage(request.command.rawValue, payload)
         case .get:
             guard let id = payload["id"] as? String else { throw ProtoError.failure(msg("ui.missing_batch_id")) }
             guard let batch = try core.current.batches.find(id) else { return ["found": false] }
@@ -167,32 +164,6 @@ import Darwin
         case .closed:
             try host.closed(payload)
             return [:]
-        case .list, .selectCredential:
-            let current = (host.runtime["loginOperation"] as? CoreRecord)?["profileId"] as? String
-            guard let operation = payload["operationId"] as? String, let origin = payload["origin"] as? String,
-                  trustedCredentialOrigin(origin), core.current.batches.canLogin(operation, current: current)
-            else { throw ProtoError.failure(msg("ui.no_valid_login_task")) }
-            let records = try vault.read().filter { $0["origin"] as? String == origin }
-            let now = Date().timeIntervalSince1970
-            if request.command == .list {
-                offers = offers.filter { ($0.value["expires"] as? Double ?? 0) > now }
-                let id = UUID().uuidString
-                offers[id] = ["operation": operation, "origin": origin,
-                              "ids": records.compactMap { $0["id"] as? String }, "expires": now + 30]
-                return ["records": records.map(vault.metadata), "offerId": id]
-            }
-            guard let id = payload["offerId"] as? String, let offer = offers.removeValue(forKey: id),
-                  offer["operation"] as? String == operation, offer["origin"] as? String == origin,
-                  (offer["expires"] as? Double ?? 0) > now,
-                  (offer["ids"] as? [String] ?? []).contains(payload["id"] as? String ?? ""),
-                  let record = records.first(where: { $0["id"] as? String == payload["id"] as? String })
-            else { throw ProtoError.failure(msg("ui.selection_expired")) }
-            return ["username": record["username"]!, "password": record["password"]!]
-        case .stageSave, .needsSave:
-            guard let operation = payload["operationId"] as? String, let origin = payload["origin"] as? String,
-                  trustedCredentialOrigin(origin), core.current.batches.canSave(operation)
-            else { throw ProtoError.failure(msg("ui.invalid_save_task")) }
-            return try vault.manage(request.command.rawValue, payload)
         }
         return view(core.current)
     }

@@ -1,12 +1,15 @@
-import { CredentialOffers } from './game-credentials';
 import type { SavedTab } from '../../shared/model';
 import type { GameSessions } from '../../main/game';
 import type { LoginSessions } from '../../main/login-sessions';
 import type { Navigation } from '../../main/navigation';
-import { credentialOrigin } from '../../main/policy';
+import { loginSignals } from '../../main/embedded-login';
 import { WebLogin } from '../../main/web-login';
-import type { core } from './client';
 import type { Task } from './task-queue';
+
+export function loginDiagnostic(emit: (kind: string) => void) {
+  const allowed = new Set(['br-handoff', 'br-game-200', 'br-game-403', ...Array.from(loginSignals, code => 'br-' + code)]);
+  return (code: string) => { if (allowed.has(code)) emit(code); };
+}
 
 type Dependencies = {
   window: Electron.BrowserWindow;
@@ -16,10 +19,8 @@ type Dependencies = {
   binary: string;
   fixtureEntry?: string;
   changed: () => void;
+  diagnostic?: (code: string) => void;
   report: (message: string) => void;
-  activeTask: () => Task | undefined;
-  poll: () => Promise<void>;
-  core: typeof core;
 };
 
 // Independent initial logins can coexist. A recovery keeps its original tab
@@ -38,15 +39,15 @@ export class HostLogin {
     this.deps.navigation.selectLogin(saved.id);
     const page = this.createPage(task);
     this.initialPages.set(saved.id, page);
-    const opened = page.open(saved, task.profile.slot);
-    // The login page now owns this attempt. The queue can start another account
-    // while this document is still waiting for the user or WebKit handoff.
-    onWaitingForLogin();
     try {
+      const opened = page.open(saved, task.profile.slot);
+      // The login page now owns this attempt. The queue can start another account
+      // while this document is still waiting for the user or WebKit handoff.
+      onWaitingForLogin();
       await opened;
     } finally {
-      await page.close();
-      this.initialPages.delete(saved.id);
+      try { await page.close(); }
+      finally { if (this.initialPages.get(saved.id) === page) this.initialPages.delete(saved.id); }
     }
   }
 
@@ -55,26 +56,8 @@ export class HostLogin {
   }
 
   private createPage(owner?: Task) {
-    const { window, games, sessions, navigation, binary, report, fixtureEntry, changed, activeTask, poll, core } = this.deps;
+    const { window, games, sessions, navigation, binary, report, fixtureEntry, changed } = this.deps;
     const fixture = fixtureEntry ? { fixture: fixtureEntry + (owner?.profileId ?? '') } : undefined;
-    // One offer per WebLogin. Request numbers restart on navigation, and recovery reuses this page.
-    const offers = new CredentialOffers(core);
-    const taskForPage = () => owner ?? activeTask();
-    return new WebLogin(window, games, sessions, navigation, binary, report, fixture, changed, () => {}, () => window.focus(), {
-      list: async (page, origin, query, current) => {
-        const task = taskForPage();
-        if (!task || credentialOrigin(origin) !== origin) return [];
-        const valid = () => current() && taskForPage() === task;
-        await poll();
-        if (!valid()) return [];
-        return offers.list('login', task.operationId, origin, query, valid, page);
-      },
-      select: async (page, origin, recordId) => {
-        const task = taskForPage();
-        const selected = await offers.select('login', task?.operationId, origin, recordId, page);
-        if (taskForPage() !== task) throw new Error('login-task-changed');
-        return selected;
-      },
-    }, !!owner);
+    return new WebLogin(window, games, sessions, navigation, binary, report, fixture, changed, this.deps.diagnostic, () => window.focus(), !!owner);
   }
 }

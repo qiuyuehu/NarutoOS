@@ -125,45 +125,6 @@ test('normalizeLayout removes duplicate tab ids while keeping the first label', 
   ]);
 });
 
-test('credential origins accept only HTTPS origins on the exact allowlisted sites', () => {
-  assert.equal(policy.credentialOrigin('https://naruto.narutowebgame.com/pt/login'), 'https://naruto.narutowebgame.com');
-  assert.equal(policy.credentialOrigin('https://s12-naruto.oasgames.com/login'), 'https://s12-naruto.oasgames.com');
-  for (const value of [
-    'http://naruto.narutowebgame.com/login',
-    'https://naruto.narutowebgame.com.evil.test/login',
-    'https://naruto.evil.oasgames.com/login',
-    'https://evil-naruto-pt.oasgames.com/login',
-    'https://naruto-pt.evil.oasgames.com/login',
-    'https://s1-naruto.evil.oasgames.com/login',
-    'https://user:pass@naruto.narutowebgame.com/login',
-  ]) {
-    assert.equal(policy.credentialOrigin(value), null, value);
-  }
-});
-
-test('save prompts can follow Brazil server navigation without broadening autofill origins', () => {
-  const source = 'https://naruto.narutowebgame.com';
-  assert(policy.savePromptDestination(source, source + '/pt/serverlist'));
-  for (const url of ['https://s776-naruto.oasgames.com/game', 'https://naruto-pt-s1.oasgames.com/game']) {
-    assert(policy.savePromptDestination(source, url));
-    assert.notEqual(policy.credentialOrigin(url), source);
-  }
-  for (const url of ['https://huoying.qq.com/server/website/', 'https://passport.oasgames.com/', 'https://evil.test/', 'http://s776-naruto.oasgames.com/', 'https://s776-naruto.oasgames.com:444/', 'https://s776-naruto.oasgames.com.evil.test/']) assert.equal(policy.savePromptDestination(source, url), false, url);
-  assert.equal(policy.savePromptDestination('https://s1-naruto.oasgames.com', 'https://s2-naruto.oasgames.com'), false);
-});
-
-test('manual password sites are the two configured game origins without widening autofill policy', () => {
-  assert.deepEqual(policy.manualCredentialSiteOptions().map(site=>({...site,label:resolveText(site.label,'zh-CN')})), [
-    { id: 'br', label: '巴西服' },
-    { id: 'cn', label: '国服' },
-  ]);
-  assert.equal(policy.manualCredentialSite('br').origin, 'https://naruto.narutowebgame.com');
-  assert.equal(policy.manualCredentialSite('cn').origin, 'https://huoying.qq.com');
-  assert.equal(policy.credentialOrigin('https://huoying.qq.com/server/website/'), null);
-  assert.equal(policy.credentialStorageOrigin('https://huoying.qq.com'), true);
-  assert.equal(policy.credentialStorageOrigin('https://unrelated.example'), false);
-});
-
 test('window restoration retains fullscreen and rounds native window coordinates', () => {
   const layout = config.normalizeLayout({ version: 1, tabs: [], bounds: { x: 12.7, y: 20.2, width: 1000.8, height: 700.1 }, maximized: true, fullscreen: true });
   assert.deepEqual(layout.bounds, { x: 13, y: 20, width: 1001, height: 700 });

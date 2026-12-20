@@ -45,7 +45,7 @@ function fixture(batches = [], initial = {}) {
   listeners.DOMContentLoaded();
   const api = window.naruto;
   return {
-    calls, command: api.command, edit: api.edit, create: (name='合成档案') => api.command({type:"profile-create",name,serverNote:""}), select: id => api.command({type:'profile-select',id}), start: () => api.command({ type: 'profile-start' }), open: id => api.command({ type: 'profile-open', id }),
+    calls, command: api.command, api, create: (name='合成档案') => api.command({type:"profile-create",name,serverNote:""}), select: id => api.command({type:'profile-select',id}), start: () => api.command({ type: 'profile-start' }), open: id => api.command({ type: 'profile-open', id }),
     app: api.state, autoClose: () => autoClose.onclick(),
     state: async () => (await api.state()).launch,
     timer(ms) {
@@ -603,16 +603,14 @@ test('unknown and contradictory receipt states cannot unblock or confirm a launc
   }
 });
 
-test('an edit requires an explicit write receipt, even when a manual add could ask for confirmation', async () => {
-  for (const result of [{ status: 'stale' }, { status: 'confirm-update', id: 'r', version: 'v2' }, {}]) {
-    const f = fixture();
-    const edit = f.edit('r', 'synthetic', 'fixture', 'v1');
-    f.reply(0, { records: [{ id: 'r', username: 'synthetic', origin: 'https://example.invalid', updatedAt: '2026', version: 'v1' }] });
-    await tick();
-    assert.equal(f.calls[1].command, 'credentials.edit');
-    f.reply(1, result);
-    await assert.rejects(edit, /operation_incomplete/);
+
+test('retired password methods and commands cannot reach Core', async () => {
+  const f = fixture();
+  for (const method of ['credentials', 'credentialSites', 'addCredential', 'reveal', 'edit', 'remove']) {
+    assert.equal(f.api[method], undefined);
   }
+  for (const type of ['save-password', 'dismiss-prompt']) await assert.rejects(f.command({ type }));
+  assert.equal(f.calls.length, 0);
 });
 
 test('legacy title color is readable but the retired control cannot write it', async () => {
@@ -818,4 +816,19 @@ test('settings errors stay out of launch feedback and clear on successful recove
   assert.equal(await f.notice(), msg('ui.operation_incomplete'));
   f.publish([]);
   assert.equal(await f.notice(), '');
+});
+
+test('session clear needs explicit acceptance from Core and defaults to cache alone', async () => {
+  for (const choice of [undefined, true]) for (const supported of [false, true]) {
+    const f = fixture();
+    const command = f.command({ type: 'cache-clear', id: 'br-1', clearLoginSession: choice });
+    await tick();
+    assert.equal(f.calls[0].payload.clearLoginSession, choice ?? false);
+    const row = { profileId: 'br-1', status: 'clearing', ...(supported && { clearLoginSession: choice ?? false }) };
+    f.reply(0, f.snapshot({ gameCache: [row] }));
+    await tick();
+    f.reply(1, f.snapshot({ gameCache: [row] }));
+    if (choice && !supported) await assert.rejects(command);
+    else await command;
+  }
 });

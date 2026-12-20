@@ -38,7 +38,6 @@ type Dependencies = {
   core: typeof core;
   isShuttingDown: () => boolean;
   focusExisting: (tabId: string) => void;
-  clearPendingSave: (task: Task) => void;
   hostEvent: (kind: string, detail: Record<string, unknown>) => void;
   report: (message: string, kind?: 'info' | 'error', scope?: string) => void;
   clearNotice: (scope?: string) => void;
@@ -112,7 +111,9 @@ export class TaskQueue {
       // Leave this operation pending in Core until the previous page has either
       // closed or recovered. The next poll will deliver it again.
       if (peers.some(task => this.closing.has(task))) continue;
-      const existing = peers.find(task => !isTerminal(task.status) && task.status !== 'failed');
+      const existing = peers.find(task => !isTerminal(task.status) && task.status !== 'failed') ??
+        peers.find(task => task.status === 'failed' && this.deps.games.tabs.some(tab =>
+          tab.id === task.tabId && !['failed', 'crashed'].includes(tab.state)));
       const { profileId, generation, operationId, profile, batchId } = incoming;
       const task: Task = {
         profileId, generation, operationId, profile, batchId,
@@ -169,9 +170,14 @@ export class TaskQueue {
     for (const task of this.tasks.values()) {
       if (isTerminal(task.status)) continue;
       this.restoreRecoveryPage(task);
-      if (operation && this.executing && sameAttempt(task, this.executing)) {
+      const initial = task.tabId && this.deps.loginPages.get(task.tabId)?.operation;
+      if (initial && !games.tabs.some(tab => tab.id === task.tabId)) {
+        task.status = initial.restoring ? 'loading' : 'login-required';
+        continue;
+      }
+      if (operation && operation.profileId === task.profileId && this.executing && sameAttempt(task, this.executing)) {
         task.tabId = operation.tabId;
-        task.status = operation.stage === 'login' ? 'login-required' : operation.stage === 'loading' ? 'loading' : 'ready';
+        task.status = operation.stage === 'login' ? (operation.restoring ? 'loading' : 'login-required') : operation.stage === 'loading' ? 'loading' : 'ready';
         continue;
       }
       const tab = games.tabs.find(t => t.id === task.tabId);
@@ -241,7 +247,19 @@ export class TaskQueue {
     this.executing = task;
     this.executingRecovery = false;
     hostEvent('task-run', { operationId: task.operationId, profileId: task.profileId });
-    const isCancelled = () => task.status === 'cancelled';
+    const isCancelled = () => isTerminal(task.status);
+    const dispatched = () => {
+      if (this.executing !== task || this.executingRecovery || isCancelled()) return;
+      for (const alias of this.tasks.values()) {
+        if (sameAttempt(alias, task) && !isTerminal(alias.status)) {
+          alias.tabId = task.tabId;
+          alias.status = task.status;
+        }
+      }
+      this.executing = undefined;
+      void this.executeNext();
+    };
+    let lease: ReturnType<LoginSessions['acquireSlot']> | undefined;
     try {
       // Revalidate against the core immediately before acquiring the slot.
       const snapshot = await core('snapshot');
@@ -262,38 +280,32 @@ export class TaskQueue {
       }
       const saved = { ...newTab(task.profile.region), profileId: task.profileId, name: task.profile.name };
       task.tabId = saved.id;
-      if (fixture && !(fixtureEntry && task.profile.region === "br")) {
-        const lease = sessions.acquireSlot(task.profile.region, task.profile.slot);
-        await lease.ready;
-        await lease.session.cookies.set({ url: 'https://fixture.invalid', name: 'proto-synthetic', value: task.profile.region, httpOnly: true });
-        if (isCancelled()) { lease.release(); return; }
-        await lease.session.protocol.interceptBufferProtocol('https', (request, callback) => {
-          // Fixture mode is strictly offline, including every cross-origin asset.
-          if (request.url.endsWith('/fixture.swf')) {
-            const bytes = fs.readFileSync(path.join(project, packaged ? 'assets/checks/quality.swf' : 'tests/fixtures/native-core/quality.swf'));
-            callback({ mimeType: 'application/x-shockwave-flash', data: bytes });
-          } else callback({ mimeType: 'text/html', data: Buffer.from('<!doctype html><title>隔离账号游戏</title><style>body{background:#26382f;color:white;font:22px system-ui}object{display:block}</style><p>原生核心原型 · 合成游戏持续运行</p><output id="ticks">0</output><script>setInterval(()=>document.getElementById("ticks").textContent=String(Number(document.getElementById("ticks").textContent)+1),250)</script><object id="flash" type="application/x-shockwave-flash" data="https://fixture.invalid/fixture.swf" width="400" height="250"><param name="allowscriptaccess" value="always"></object>') });
-        });
-        if (isCancelled()) { lease.release(); return; }
-        const tab = games.create(saved, 'https://fixture.invalid/game', lease);
-        task.tabId = tab.id;
-        navigation.selectGame(tab.id);
-        await games.waitForReady(tab.id, 20000);
-        if (!isTerminal(task.status)) task.status = 'ready';
-      } else if (task.profile.region === 'br') {
-        task.status = 'login-required';
-        await openInitialLogin(task, saved, () => {
-          this.executing = undefined;
-          void this.executeNext();
-        });
+      task.status = 'loading';
+      if (task.profile.region === 'br' && (!fixture || fixtureEntry)) {
+        await openInitialLogin(task, saved, dispatched);
         const tab = games.tabs.find(t => t.id === task.tabId);
-        if (!isTerminal(task.status)) task.status = tab ? 'loading' : 'failed';
+        if (!isTerminal(task.status)) task.status = tab?.state === 'ready' ? 'ready' : tab ? 'loading' : 'failed';
       } else {
-        const tab = games.create(saved, undefined, undefined, task.profile.slot);
+        lease = sessions.acquireSlot(task.profile.region, task.profile.slot);
+        if (fixture) {
+          await lease.ready;
+          await lease.session.cookies.set({ url: 'https://fixture.invalid', name: 'proto-synthetic', value: task.profile.region, httpOnly: true });
+          if (isCancelled()) return;
+          await lease.session.protocol.interceptBufferProtocol('https', (request, callback) => {
+            // Fixture mode is strictly offline, including every cross-origin asset.
+            if (request.url.endsWith('/fixture.swf')) {
+              const bytes = fs.readFileSync(path.join(project, packaged ? 'assets/checks/quality.swf' : 'tests/fixtures/native-core/quality.swf'));
+              callback({ mimeType: 'application/x-shockwave-flash', data: bytes });
+            } else callback({ mimeType: 'text/html', data: Buffer.from('<!doctype html><title>隔离账号游戏</title><style>body{background:#26382f;color:white;font:22px system-ui}object{display:block}</style><p>原生核心原型 · 合成游戏持续运行</p><output id="ticks">0</output><script>setInterval(()=>document.getElementById("ticks").textContent=String(Number(document.getElementById("ticks").textContent)+1),250)</script><object id="flash" type="application/x-shockwave-flash" data="https://fixture.invalid/fixture.swf" width="400" height="250"><param name="allowscriptaccess" value="always"></object>') });
+          });
+          if (isCancelled()) return;
+        }
+        const tab = games.create(saved, fixture ? 'https://fixture.invalid/game' : undefined, lease);
+        lease = undefined; // GameSessions now owns release on destruction.
         task.tabId = tab.id;
         navigation.selectGame(tab.id);
-        // CN login stays independently owned by the tab. The next task starts only once the top-level page is ready.
-        await games.waitForReady(tab.id, 30000);
+        dispatched();
+        await games.waitForReady(tab.id, fixture ? 20000 : 30000);
         if (!isTerminal(task.status)) task.status = 'ready';
       }
     } catch (error) {
@@ -305,13 +317,14 @@ export class TaskQueue {
         report(message, 'error', JSON.stringify(['startup', task.profileId, task.generation, task.ownerOperationId ?? task.operationId, task.tabId]));
       }
     } finally {
+      lease?.release();
       for (const alias of this.tasks.values()) {
         if (sameAttempt(alias, task) && !isTerminal(alias.status)) {
           alias.status = task.status;
           alias.tabId = task.tabId;
         }
       }
-      if (this.executing === task) this.executing = undefined;
+      if (this.executing === task && !this.executingRecovery) this.executing = undefined;
       paint();
       persist();
       void this.executeNext();
@@ -340,10 +353,9 @@ export class TaskQueue {
       t.status = 'cancelled';
     }
     try {
-      this.deps.clearPendingSave(task);
       const page = pageId && loginPages.get(pageId);
       if (page) await page.cancel();
-      if (owner && sameAttempt(owner, task) && login.busy) {
+      if (owner && this.executing === owner && this.executingRecovery && sameAttempt(owner, task) && login.busy) {
         await login.cancel();
         this.resumeAfterRecovery(owner);
       }

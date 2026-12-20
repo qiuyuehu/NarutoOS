@@ -1,3 +1,4 @@
+import type { LoginSessions } from '../../main/login-sessions';
 import { session } from 'electron';
 import fs from 'fs';
 import path from 'path';
@@ -8,24 +9,33 @@ import { isGameCacheJob, isCacheRequestId, type GameCacheJob, type GameCacheResu
 export { isGameCacheJob };
 export type { GameCacheJob, GameCacheResult };
 
-export async function runGameCacheJob(job: GameCacheJob): Promise<GameCacheResult> {
-  let failureStage: 'clear' | 'size' = job.action === 'clear' ? 'clear' : 'size';
+export async function runGameCacheJob(job: GameCacheJob, sessions?: LoginSessions): Promise<GameCacheResult> {
+  let receipt: { loginSessionCleared?: true } = {};
+  let failureStage: 'clear' | 'session' | 'size' = job.action === 'clear' ? 'clear' : 'size';
   try {
     const partition = `persist:naruto-${job.region}-${job.slot}`;
     const gameSession = session.fromPartition(partition);
     if (job.action === 'clear') {
-      await gameSession.clearCache();
+      if (job.clearLoginSession) {
+        if (!sessions) return { requestId: job.requestId, ok: false, failureStage };
+        await sessions.clearLoginSession(job.region, job.slot, async () => {
+          await gameSession.clearCache();
+          failureStage = 'session';
+        });
+        receipt = { loginSessionCleared: true };
+      } else await gameSession.clearCache();
     }
     failureStage = 'size';
     const bytes = await gameSession.getCacheSize();
-    if (!Number.isSafeInteger(bytes) || bytes < 0) return { requestId: job.requestId, ok: false, failureStage };
-    return { requestId: job.requestId, ok: true, bytes };
+    if (!Number.isSafeInteger(bytes) || bytes < 0) return { ...receipt, requestId: job.requestId, ok: false, failureStage };
+    return { ...receipt, requestId: job.requestId, ok: true, bytes };
   } catch {
-    return { requestId: job.requestId, ok: false, failureStage };
+    return { ...receipt, requestId: job.requestId, ok: false, failureStage };
   }
 }
 
 type DispatcherOptions = {
+  sessions?: LoginSessions;
   root: string;
   fixture: boolean;
   isProfileBusy?: (profileId: string) => boolean;
@@ -34,6 +44,8 @@ type DispatcherOptions = {
 
 export class GameCacheJobDispatcher {
   private readonly results = new Map<string, GameCacheResult>();
+  private readonly active = new Set<Promise<void>>();
+  get idle() { return Promise.all(this.active); }
   private readonly running = new Map<string, GameCacheJob>();
 
   constructor(private readonly options: DispatcherOptions) {}
@@ -59,9 +71,10 @@ export class GameCacheJobDispatcher {
         continue;
       }
       this.running.set(input.requestId, input);
-      void this.execute(input).then(result => { this.results.set(input.requestId, result); })
+      const task = this.execute(input).then(result => { this.results.set(input.requestId, result); })
         .catch(() => { this.results.set(input.requestId, { requestId: input.requestId, ok: false, failureStage: input.action === 'clear' ? 'clear' : 'size' }); })
-        .finally(() => { this.running.delete(input.requestId); });
+        .finally(() => { this.running.delete(input.requestId); this.active.delete(task); });
+      this.active.add(task);
     }
   }
 
@@ -85,7 +98,7 @@ export class GameCacheJobDispatcher {
           return { requestId: job.requestId, ok: false, failureStage: job.action === 'clear' ? 'clear' : 'size' };
         }
       }
-      return await runGameCacheJob(job);
+      return await runGameCacheJob(job, this.options.sessions);
     } catch {
       return { requestId: job.requestId, ok: false, failureStage: job.action === 'clear' ? 'clear' : 'size' };
     }

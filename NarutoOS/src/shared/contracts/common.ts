@@ -1,17 +1,11 @@
 import { validLanguage } from '../i18n';
-import { validCnEntry, validRegion, type CredentialInfo, type Preferences } from '../model';
+import { validCnEntry, validRegion, type Preferences } from '../model';
 
 const hostStatuses = ['queued', 'login-required', 'loading', 'ready', 'failed', 'cancelled', 'closed'] as const;
 export type HostStatus = typeof hostStatuses[number];
 export const isHostStatus = (value: unknown): value is HostStatus => hostStatuses.some(status => status === value);
 export const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
-
-export function isCredentialInfo(value: unknown): value is CredentialInfo {
-  return isObject(value) && typeof value.id === 'string' && typeof value.origin === 'string' &&
-    typeof value.username === 'string' && typeof value.updatedAt === 'string' && !('password' in value) &&
-    (value.version === undefined || typeof value.version === 'string');
-}
 
 const color = (value: unknown) => value === null || (typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value));
 export function isPreferences(value: unknown): value is Preferences & { autoClose?: boolean } {

@@ -13,7 +13,6 @@ export type LoadState = 'idle' | 'loading' | 'ready' | 'failed' | 'crashed';
 export type RecoveryStage = 'login' | 'loading' | 'confirming';
 export interface SavedTab { id: string; name: string; region?: Region; profileId?: string }
 export const CHROME_HEIGHT = 42;
-export const SAVE_PROMPT_HEIGHT = 44;
 export const RECOVERY_PROMPT_HEIGHT = 44;
 export type Theme = 'system' | 'light' | 'dark';
 export type FlashQuality = 'low' | 'medium' | 'high';
@@ -27,14 +26,6 @@ export interface Layout {
   bounds: { x?: number; y?: number; width: number; height: number }; maximized: boolean; fullscreen: boolean;
 }
 export interface TabInfo extends SavedTab { state: LoadState; title: string; profileName?: string; recoveryStage?: RecoveryStage; closeDisabled?: boolean }
-export interface Credential { id: string; origin: string; username: string; password: string; updatedAt: string }
-export type CredentialInfo = Omit<Credential, 'password'> & { version?: string };
-export interface CredentialSiteOption { id: string; label: string }
-export type CredentialAddResult =
-  | { status: 'saved' | 'unchanged' }
-  | { status: 'confirm-update'; id: string; version: string }
-  | { status: 'stale' };
-export interface SavePrompt { tabId: string; username: string; origin: string; update: boolean }
 export type BriefPhase = 'visible' | 'fading';
 export type RestartSetting = 'localization' | 'assistsEnabled' | 'gameSpeed' | 'flash';
 export interface LaunchState {
@@ -49,7 +40,7 @@ export interface LaunchState {
 export interface AppState {
   launch: LaunchState;
   tabs: TabInfo[]; activeId: string | null; preferences: Preferences; settingsOpen: boolean;
-  prompt: SavePrompt | null; recovery: { originalId: string; candidateId: string } | null;
+  recovery: { originalId: string; candidateId: string } | null;
   refresh: { enabled: boolean; label: string };
   gameFeedback?: { restart: RestartSetting[]; unavailable: string };
   entryNotice?: BriefPhase;
@@ -57,12 +48,12 @@ export interface AppState {
   flash: { version: string; available: boolean }; localizationActive: boolean; assistsActive: boolean; speedActive: boolean; notice: string;
   profiles: Array<{ id: string; region: Region; name: string; serverNote: string; identityNeedsConfirmation: boolean;
     cleanupStatus: 'deleting' | 'pending' | null; cleanupStage: string; deleteBlockedReason: string; cacheBusy?: boolean }>;
-  gameCache?: Array<{ profileId: string; bytes?: number; status: 'loading' | 'ready' | 'error' | 'clearing'; error?: string; errorAction?: 'query' | 'clear' }>;
+  gameCache?: Array<{ profileId: string; clearLoginSession?: boolean; loginSessionCleared?: boolean; bytes?: number; status: 'loading' | 'ready' | 'error' | 'clearing'; error?: string; errorAction?: 'query' | 'clear' }>;
   selectedProfileId: string | null; profileDiscovery: 'idle' | 'loading' | 'ready' | 'failed';
   profileError: string; canCreateProfile: boolean; profilePickerOpen: boolean; profilePickerIntent: 'select' | 'open';
 }
 export type TabCommand =
-  | { type: 'refresh' | 'dismiss-prompt' | 'save-password' }
+  | { type: 'refresh' }
   | { type: 'select' | 'close' | 'complete-recovery' | 'cancel-recovery'; id: string }
   | { type: 'rename'; id: string; name: string };
 export type CenterCommand =
@@ -74,7 +65,7 @@ export type CenterCommand =
   | { type: 'profile-open'; id: string }
   | { type: 'profile-delete'; id: string }
   | { type: 'cache-query' }
-  | { type: 'cache-clear'; id: string }
+  | { type: 'cache-clear'; id: string; clearLoginSession?: boolean }
   | { type: 'profile-create'; name: string; serverNote: string }
   | { type: 'profile-update'; id: string; name: string; serverNote: string }
   | { type: 'flash'; version: '34' | '31' }
@@ -91,11 +82,5 @@ export interface ShellAPI {
   state(): Promise<AppState>;
   command(command: Command): Promise<void | boolean>;
   onState(callback: (state: AppState) => void): () => void;
-  credentials(): Promise<CredentialInfo[]>;
-  credentialSites(): Promise<CredentialSiteOption[]>;
-  addCredential(siteId: string, username: string, password: string, expected?: { id: string; version: string }): Promise<CredentialAddResult>;
-  reveal(id: string): Promise<string>;
-  edit(id: string, username: string, password: string, expectedVersion?: string): Promise<void>;
-  remove(id: string): Promise<void>;
 }
 declare global { interface Window { naruto: ShellAPI } }

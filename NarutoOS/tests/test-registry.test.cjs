@@ -24,6 +24,22 @@ test('启动和缓存可独立选测，计划仅列入口，不执行任何专�
   assert.throws(() => plan('toString'), /未知测试领域/);
 });
 
+test('组合已包含的单项保留为替代入口，独立专项仍可直接选跑', async () => {
+  const { plan } = await import('../scripts/check-tests.mjs');
+  const update = plan('update').split('\n');
+  assert.deepEqual(update.filter(line => /^(pnpm|node) /.test(line)).map(line => line.split('  #')[0]), ['pnpm test:update']);
+  for (const name of ['logic', 'network', 'helper', 'handoff']) {
+    assert.ok(update.some(line => line.startsWith('# ') && line.includes('node scripts/test-update-' + name + '.mjs')));
+  }
+  assert.match(plan('host'), /^node scripts\/test-update-handoff\.mjs/m);
+  assert.match(plan('startup'), /^# .*--maintenance-only/m);
+  assert.match(plan('startup'), /^NARUTO_C_SKIP_MEASURE=1 .*--ui-only/m);
+  assert.match(plan('ui'), /^# node scripts\/test-interface-languages\.mjs .*test:wk/m);
+  assert.match(plan('ui'), /^# node scripts\/test-launcher-html\.mjs .*test:quiet/m);
+  assert.match(plan('cache'), /^# .*test-launcher-center\.mjs/m);
+  assert.match(plan('cache'), /^node scripts\/test-attempt-ownership\.mjs/m);
+});
+
 test('按领域保留故障、恢复、真实样本和平台前提', async () => {
   const { plan } = await import('../scripts/check-tests.mjs');
   assert.match(plan('host'), /host-shutdown-handoff/);
@@ -83,6 +99,7 @@ test('从真实文件清单构造隔离反例，区分未登记、失效路径�
     ['test:samples', scripts['test:samples'].replace('NARUTO_REQUIRE_SAMPLES=1 ', ''), /NARUTO_REQUIRE_SAMPLES=1/],
     ['test:samples', scripts['test:samples'].replace('^sample:', '^typo:'), /--test-name-pattern/],
     ['test:wk', scripts['test:wk'].replace(' && ', ' & '), /串行/],
+    ['test:update', scripts['test:update'] + ' && node scripts/test-update-helper.mjs', /重复调用/],
     ['test:wk', scripts['test:wk'].split(' && ').reverse().join(' && '), /串行/],
     ['prototype:build', 'node scripts/build-native-prototype.mjs', /缺少前置 pnpm build/],
     ['test:integration', scripts['test:integration'].replace('pnpm prototype:build && ', ''), /缺少前置 pnpm prototype:build/],

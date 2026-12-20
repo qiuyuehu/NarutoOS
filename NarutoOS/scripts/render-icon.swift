@@ -9,6 +9,28 @@ guard CommandLine.arguments.count == 3,
       let context = NSGraphicsContext(bitmapImageRep: bitmap) else {
   fatalError("Expected readable source and output PNG paths")
 }
+// A finished 1024px master already includes the macOS inset and its own corners.
+func isPreparedMaster(_ image: NSImage) -> Bool {
+  guard let rep = image.representations.first as? NSBitmapImageRep,
+        rep.pixelsWide == 1024, rep.pixelsHigh == 1024, rep.hasAlpha else { return false }
+  for offset in [0, 99, 924, 1023] {
+    for i in 0..<1024 {
+      if rep.colorAt(x: i, y: offset)?.alphaComponent != 0 ||
+         rep.colorAt(x: offset, y: i)?.alphaComponent != 0 { return false }
+    }
+  }
+  return [100, 923].allSatisfy {
+    rep.colorAt(x: 512, y: $0)?.alphaComponent ?? 0 > 0 &&
+    rep.colorAt(x: $0, y: 512)?.alphaComponent ?? 0 > 0
+  }
+}
+
+if isPreparedMaster(image) {
+  let source = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))
+  try source.write(to: URL(fileURLWithPath: CommandLine.arguments[2]), options: .atomic)
+  exit(0)
+}
+
 NSGraphicsContext.saveGraphicsState()
 NSGraphicsContext.current = context
 context.imageInterpolation = .high

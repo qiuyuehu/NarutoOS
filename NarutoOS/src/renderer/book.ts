@@ -25,7 +25,7 @@ export function bindBook() {
     hideTimer = setTimeout(() => delete panel.dataset.reaction, kind === 'beat' ? 1050 : 1250);
   };
   const cue = (control: Element | null) => {
-    if (!dialog.hidden || control?.matches(':disabled,[data-reveal],.credential-password-toggle')) control = null;
+    if (!dialog.hidden || control?.matches(':disabled')) control = null;
     if (control === target) return;
     target = control;
     clearTimeout(dwellTimer);
@@ -46,7 +46,7 @@ export function bindBook() {
   panel.addEventListener('click', event => {
     const target = event.target;
     if (!(target instanceof Element)) return;
-    if (target.closest('.credential-password-toggle,[data-reveal],.profile-body,[data-action=edit],#profile-create')) reset();
+    if (target.closest('.profile-body,[data-action=edit],#profile-create')) reset();
     else if (target.closest('[data-settings-page],button[role=switch]:enabled')) react();
   }, true);
   panel.addEventListener('change', event => {

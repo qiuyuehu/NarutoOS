@@ -213,12 +213,24 @@ try {
   check('cache clear leaves the same slot in another data directory untouched',
     legacyAfterClear.records['br-1'].bytes >= 48 * 1024);
 
+  const optIn = async id => {
+    const accepted = await request('cache.clear', { id, clearLoginSession: true });
+    check(id + ' explicitly accepts sign-out', row(accepted, id)?.clearLoginSession === true);
+    const finished = await queryUntil(id, 'ready');
+    check(id + ' confirms session removal', finished.item.loginSessionCleared === true && finished.item.bytes === 0);
+    assert.deepEqual(finished.snapshot.preferences, initialBr.snapshot.preferences);
+  };
+  await optIn('br-1');
   // Let the cache-only Electron process release the isolated data directory,
   // then seed again so active-login queries can measure a non-empty BR cache.
   if (hostPID && alive(hostPID)) {
     await until(() => !alive(hostPID), 25000);
     hostPID = undefined;
   }
+  const afterSignOut = await runElectron('inspect');
+  check('cache-only sign-out preserves preferences, sibling and other region',
+    !afterSignOut.records['br-1'].cookie && afterSignOut.records['br-1'].localStorage === 'naruto-cache-br-1' &&
+    ['br-2', 'cn-1'].every(id => afterSignOut.records[id].cookie.includes('fixture_login=' + id)));
   const uiRedownload = await runElectron('seed');
   check('test fixture repopulates the UI-cleared HTTP cache', uiRedownload.records['br-1'].bytes >= 48 * 1024);
   const reloadedCache = await request('cache.query', {});
@@ -247,6 +259,8 @@ try {
   const busyClear = await request('cache.clear', { id: 'br-1' }, { allowError: true });
   check('Core refuses to clear a profile with an active login task', busyClear.ok === false);
 
+  check('busy sign-out is rejected', !(await request('cache.clear', { id: 'br-1', clearLoginSession: true }, { allowError: true })).ok);
+  check('non-boolean sign-out is rejected', !(await request('cache.clear', { id: 'cn-1', clearLoginSession: 1 }, { allowError: true })).ok);
   const invalid = await request('cache.clear', { id: 'xx-1' }, { allowError: true });
   check('unknown profile cache clear is rejected without changing registered profiles', invalid.ok === false && (await request('snapshot')).profiles.length === 4);
 
@@ -264,6 +278,7 @@ try {
   check('clearing one slot leaves another slot in the same region untouched', clearedBr2.item.bytes === 0 && retainedBr1.item.bytes >= 48 * 1024);
   assert(sameRegionClear.profiles.some(profile => profile.id === 'br-1') && sameRegionClear.profiles.some(profile => profile.id === 'br-2'));
 
+  await optIn('cn-1');
   // Stop only the test host via its existing fixture control so the Electron
   // helper can reopen the same persistent partitions without a profile lock.
   if (hostPID && alive(hostPID)) {
@@ -272,7 +287,9 @@ try {
     hostPID = undefined;
   }
   const inspected = await runElectron('inspect');
-  for (const id of ['br-1', 'br-2', 'cn-1']) {
+  check('ordinary host signs out only CN and keeps its preferences', !inspected.records['cn-1'].cookie &&
+    inspected.records['cn-1'].localStorage === 'naruto-cache-cn-1');
+  for (const id of ['br-1', 'br-2']) {
     check(`${id} cookie and localStorage survive HTTP cache clearing`, inspected.records[id].cookie.includes(`fixture_login=${id}`) && inspected.records[id].localStorage === `naruto-cache-${id}`);
   }
 

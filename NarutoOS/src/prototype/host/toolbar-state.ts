@@ -56,7 +56,7 @@ export function toolbarTabs({ tasks, tabs, activeId, operationForTab, navigation
       });
     }
     if (operation?.profileId === task.profileId && !pages.some(tab => tab.id === operation.tabId)) {
-      rows.push({ ...task, id: operation.tabId, status: 'login-required',
+      rows.push({ ...task, id: operation.tabId, status: operation.restoring || operation.stage === 'loading' ? 'loading' : 'login-required',
         active: navigation.isLoginForeground(operation.tabId, operation), suffix: operation.recovering ? msg('ui.re_entering_150') : '' });
     } else if (!pages.length) {
       rows.push({ ...task, id: task.operationId, active: false, suffix: '' });
@@ -73,7 +73,6 @@ type ToolbarStateInput = {
   speed: { available: boolean; rate: number; allowRaise: boolean };
   preferences: Pick<Preferences, 'language' | 'theme'>;
   loginActive: boolean;
-  visibleSave: { username: string; update: boolean; saveFailed?: boolean } | undefined;
   tabs: ToolbarRow[];
   active: ToolbarTab | undefined;
   activeId: string | null;
@@ -84,14 +83,13 @@ type ToolbarStateInput = {
 };
 
 export function buildToolbarState({
-  notice, noticeKind, shutdown, muted, speed, preferences, loginActive, visibleSave,
+  notice, noticeKind, shutdown, muted, speed, preferences, loginActive,
   tabs, active, activeId, loginVisible, operation, refresh, tasks,
 }: ToolbarStateInput) {
   return {
     notice, noticeKind, stopping: shutdown.stopping, exitState: shutdown.state, muted, speed,
     preferences: { language: preferences.language, theme: preferences.theme },
     loginActive,
-    savePrompt: visibleSave ? { username: visibleSave.username, update: visibleSave.update, failed: !!visibleSave.saveFailed } : null,
     tabs,
     failedPage: active && ['failed', 'crashed'].includes(active.state) && !loginVisible ? { id: active.id, state: active.state, region: active.region } : null,
     refresh,

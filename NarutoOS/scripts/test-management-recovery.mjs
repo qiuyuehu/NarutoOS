@@ -17,7 +17,7 @@ execFileSync('/usr/bin/xcrun', ['swiftc', '-module-cache-path', path.join(projec
   '-o', helper], { cwd: project, stdio: 'inherit' });
 
 function sandbox(name) {
-  // The session and credential services derive their names from this basename.
+  // The session service derives its name from this basename.
   const parent = path.join(base, name), root = path.join(parent, 'synthetic-' + randomUUID());
   const pointer = path.join(parent, 'data-location.json'), management = path.join(root, 'management.json');
   const env = { ...process.env, NARUTO_C_PROJECT: project, NARUTO_C_ROOT: root, NARUTO_C_ELECTRON: '/usr/bin/true',

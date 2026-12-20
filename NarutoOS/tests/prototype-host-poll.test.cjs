@@ -206,35 +206,19 @@ test('storage serializes cleanup, blocks busy clears and retains a failed result
   assert.deepEqual(storage.deletionResults, []);
 });
 
-test('credential IPC consumes one offer, rejects changed pages and denies other senders', async () => {
-  const { registerGameIPC } = loadHostModule('game-credentials');
-  const handlers = new Map(), calls = [];
-  const origin = 'https://naruto.oasgames.com';
-  const tab = { id: 'page', generation: 1 };
-  const event = { sender: { id: 42, getURL: () => origin, isDestroyed: () => false } };
-  const task = { ...report, status: 'loading', tabId: tab.id };
-  registerGameIPC({
-    ipcMain: { handle: (name, fn) => handlers.set(name, fn) },
-    games: { fromSender: id => id === 42 ? tab : undefined, activeId: tab.id },
-    tasks: new Map([[task.operationId, task]]),
-    core(command) {
-      calls.push(command);
-      if (command === 'credentials.list') return { offerId: 'one', records: [{ id: 'record', username: 'Synthetic' }] };
-      tab.generation++;
-      return { username: 'Synthetic', password: 'synthetic-only' };
-    },
-  });
-  const candidates = handlers.get('game:candidates');
-  const choose = handlers.get('game:choose');
-  assert.equal((await candidates({ sender: { id: 7 } }, { origin, query: '' })).ok, false);
-  assert.equal((await candidates(event, { origin: 'https://invalid.test', query: '' })).ok, false);
-  assert.equal((await candidates(event, { origin, query: 'synth' })).value.length, 1);
-  assert.equal((await choose(event, { origin, id: 'record' })).ok, false);
-  assert.equal((await choose(event, { origin, id: 'record' })).ok, false);
-  assert.equal((await candidates(event, { origin, query: '' })).value.length, 1);
-  tab.generation++;
-  assert.equal((await choose(event, { origin, id: 'record' })).ok, false);
-  assert.deepEqual(calls, ['credentials.list', 'credentials.select', 'credentials.list']);
+test('only language and quality remain available to registered game senders', async () => {
+  const { registerGameIPC } = loadHostModule('host-toolbar');
+  const handlers = new Map();
+  registerGameIPC({ ipcMain: { handle: (k, fn) => handlers.set(k, fn) },
+    games: { fromSender: id => id === 42 }, preferences: () => ({ language: 'en', quality: 'medium' }) });
+  assert.deepEqual([...handlers.keys()].sort(), ['game:language', 'game:quality']);
+  for (const id of [42, 12]) {
+    const event = { sender: { id } };
+    assert.equal(handlers.get('game:language')(event), id === 42 ? 'en' : 'zh-CN');
+    const result = handlers.get('game:quality')(event);
+    assert.equal(result.ok, id === 42);
+    assert.equal(result.value, id === 42 ? 'medium' : undefined);
+  }
 });
 
 test('unsafe cache measurements become size failures without poisoning the next heartbeat', async () => {
@@ -249,4 +233,138 @@ test('unsafe cache measurements become size failures without poisoning the next 
   }
   measured = 0;
   assert.deepEqual(await runGameCacheJob(job), { requestId: job.requestId, ok: true, bytes: 0 });
+});
+
+for (const region of ['br', 'cn']) test(region + ' opt-in cleanup is isolated, serial and survives a fresh session manager', async () => {
+  const key = 'persist:naruto-' + region + '-1';
+  const cookie = { name: 'sid', value: 'synthetic', domain: 'example.invalid', path: '/', session: true };
+  const partitions = Object.fromEntries(['br-1','br-2','cn-1','cn-2'].map(id => ['persist:naruto-' + id, [cookie]]));
+  let data = JSON.stringify({ version: 1, partitions }), fail = true, cache = 42;
+  const transport = async (action, value) => {
+    if (action === 'read') return data;
+    assert.equal(action, 'write');
+    if (fail) throw Error('interrupted');
+    data = value;
+  };
+  let jar = [cookie, { ...cookie, session: false }];
+  const cookies = Object.assign(new EventEmitter(), {
+    get: async () => jar.filter(c => c.session), set: async c => jar.push(c), flushStore: async () => {},
+  });
+  const target = { cookies, flushStorageData() {}, clearCache: async () => { cache = 0; }, getCacheSize: async () => cache,
+    clearStorageData: async options => { assert.deepEqual(options, { storages: ['cookies'] }); jar = []; } };
+  const electron = { session: { fromPartition: id => { assert.equal(id, key); return target; } } };
+  const { LoginSessions } = loadHostModule('../../main/login-sessions', { electron });
+  const { runGameCacheJob, isGameCacheJob } = loadHostModule('cache-manager', { electron });
+  const plain = { ...job, region, profileId: region + '-1' };
+  const opted = { ...plain, clearLoginSession: true };
+  const manager = new LoginSessions(transport, () => {});
+  assert.equal(isGameCacheJob({ ...plain, clearLoginSession: 1 }), false);
+  assert.equal(isGameCacheJob({ ...opted, action: 'query' }), false);
+  assert.equal((await runGameCacheJob(plain, manager)).bytes, 0);
+  assert.equal(jar.length, 2);
+  const old = manager.acquireSlot(region, 1);
+  cache = 42;
+  assert.equal((await runGameCacheJob(opted, manager)).ok, false);
+  assert.equal(cache, 42);
+  old.release();
+  assert.equal((await runGameCacheJob(opted, manager)).failureStage, 'session');
+  fail = false;
+  const result = await runGameCacheJob(opted, manager);
+  assert.equal(result.loginSessionCleared, true);
+  await assert.rejects(old.updateCookies(async () => { jar.push(cookie); }));
+  await manager.flush();
+  delete partitions[key];
+  assert.deepEqual(JSON.parse(data).partitions, partitions);
+  const restarted = new LoginSessions(transport, () => {}).acquireSlot(region, 1);
+  await restarted.ready;
+  assert.deepEqual(jar, []);
+  restarted.release();
+});
+
+test('clear waits for a pending read, holds the partition and drains before shutdown', async () => {
+  const read = Promise.withResolvers(), writing = Promise.withResolvers(), done = Promise.withResolvers();
+  const cookies = Object.assign(new EventEmitter(), { flushStore: async () => {}, set: assert.fail });
+  const target = { cookies, clearStorageData: async () => {}, flushStorageData() {} };
+  const electron = { session: { fromPartition: () => target } };
+  const { LoginSessions } = loadHostModule('../../main/login-sessions', { electron });
+  const sessions = new LoginSessions(async (action, value) => {
+    if (action === 'read') return read.promise;
+    assert.deepEqual(JSON.parse(value).partitions, {});
+    writing.resolve();
+    return done.promise;
+  }, assert.fail);
+  const lease = sessions.acquireSlot('cn', 1);
+  await new Promise(resolve => setImmediate(resolve));
+  lease.release();
+  const clear = sessions.clearLoginSession('cn', 1);
+  assert.throws(() => sessions.acquireSlot('cn', 1));
+  read.resolve(JSON.stringify({ version: 1, partitions: { 'persist:naruto-cn-1': [
+    { session: true, name: 'sid', domain: 'example.invalid', path: '/', value: 'synthetic' },
+  ] } }));
+  await writing.promise;
+  let flushed = false;
+  const exit = sessions.flush().then(() => { flushed = true; });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(flushed, false);
+  done.resolve();
+  await Promise.all([clear, exit]);
+});
+
+test('both Host modes return the session receipt even if measuring the cache fails', async () => {
+  const app = new EventEmitter();
+  const electron = { app, BrowserWindow: { getAllWindows: () => [] }, session: {
+    fromPartition: () => ({ clearCache: async () => {}, getCacheSize: async () => { throw Error('size'); } }),
+  } };
+  const sessions = { async clearLoginSession(region, slot, clear) {
+    assert.deepEqual([region, slot], ['br', 1]);
+    await clear();
+  } };
+  const work = { ...job, clearLoginSession: true };
+  const expected = [{ requestId: job.requestId, ok: false, failureStage: 'size', loginSessionCleared: true }];
+  const { createHostStorage } = loadHostModule('host-storage', { electron });
+  const regular = createHostStorage({ sessions, games: { tabs: [] }, taskQueue: { tasks: new Map() } });
+  regular.dispatch({ cacheJobs: [work] });
+  await regular.idle;
+  assert.deepEqual(regular.cacheJobs.cacheResults, expected);
+  let next;
+  const { startCacheOnly } = loadHostModule('host-poll', { electron }, { setTimeout: fn => { next = fn; } });
+  const sent = [];
+  startCacheOnly({ sessions, hostEvent() {}, core: async (_, payload) => {
+    sent.push(payload.cacheResults);
+    return { cacheJobs: sent.length === 1 ? [work] : [] };
+  } });
+  await new Promise(resolve => setImmediate(resolve));
+  await next();
+  assert.deepEqual(sent, [[], expected]);
+});
+
+test('Host session cleanup addresses only the session service and leaves the legacy vault untouched', async () => {
+  const sessionsKey = 'cn.youye.naruto-os.test.sessions.native-core.synthetic';
+  const passwordKey = 'cn.youye.naruto-os.test.native-core.credentials.synthetic';
+  const vault = new Map([
+    [sessionsKey, JSON.stringify({ version: 1, partitions: { 'persist:naruto-cn-1': [], 'persist:naruto-br-1': [] } })],
+    [passwordKey, 'synthetic-original'],
+  ]);
+  const calls = [];
+  function spawn() {
+    const child = new EventEmitter();
+    child.stdout = new EventEmitter();
+    child.stdin = new EventEmitter();
+    child.stdin.end = input => {
+      const { service, action, value } = JSON.parse(input);
+      calls.push([service, action]);
+      if (action === 'write') vault.set(service, value);
+      child.stdout.emit('data', Buffer.from(JSON.stringify({ ok: true, value: vault.get(service) })));
+      child.emit('close', 0);
+    };
+    return child;
+  }
+  const electron = { session: { fromPartition: () => ({
+    clearStorageData: async () => {}, cookies: { flushStore: async () => {} }, flushStorageData() {},
+  }) } };
+  const { createHostSessions } = loadHostModule('host-storage', { electron, child_process: { spawn } });
+  await createHostSessions('/synthetic', '/fixture', assert.fail).clearLoginSession('cn', 1);
+  assert.deepEqual(calls, [[sessionsKey, 'read'], [sessionsKey, 'write']]);
+  assert.deepEqual(JSON.parse(vault.get(sessionsKey)).partitions, { 'persist:naruto-br-1': [] });
+  assert.equal(vault.get(passwordKey), 'synthetic-original');
 });

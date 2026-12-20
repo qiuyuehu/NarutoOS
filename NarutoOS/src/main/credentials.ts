@@ -3,7 +3,7 @@ import { spawn } from 'child_process';
 import { TextDecoder } from 'util';
 
 export type VaultTransport = (action: 'read' | 'write' | 'list-partitions', value?: string) => Promise<string>;
-export function keychainTransport(binary: string, service = 'cn.youye.naruto-os.credentials'): VaultTransport {
+export function keychainTransport(binary: string, service: string): VaultTransport {
   return (action, value) => new Promise((resolve, reject) => {
     const child = spawn(binary, [], { stdio: ['pipe', 'pipe', 'ignore'] });
     const parts: Buffer[] = [];

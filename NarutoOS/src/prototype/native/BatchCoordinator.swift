@@ -58,20 +58,6 @@ struct BatchCoordinator {
         contains { $0["profileId"] as? String == id && BatchStatus($0["status"])?.occupiesProfile == true }
     }
 
-    func canLogin(_ operation: String, current: String?) -> Bool {
-        contains {
-            $0["operationId"] as? String == operation &&
-                (["login-required", "loading"].contains($0["status"] as? String ?? "") || current == $0["profileId"] as? String)
-        }
-    }
-
-    func canSave(_ operation: String) -> Bool {
-        contains {
-            $0["operationId"] as? String == operation && $0["accepted"] as? Bool == true &&
-                ["login-required", "loading", "ready"].contains($0["status"] as? String ?? "")
-        }
-    }
-
     struct Activity {
         var latest = [String: String]()
         var occupied = Set<String>()

@@ -124,7 +124,7 @@ function state():AppState {
   const notice = refreshPending ? msg('ui.saved_refresh_pending') :
     snapshotInvalid ? msg('ui.operation_incomplete') :
     settingsOpen ? autoCloseError : selectionLimit ? msg('ui.launch_selection_limit_reached') : '';
-  return {preferences,launch,refreshPending,entryNotice:entryNotice.phase,gameFeedback:gameFeedback(),tabs:[],activeId:null,settingsOpen,prompt:null,recovery:null,refresh:{enabled:false,label:msg('ui.refresh')},flash:{version:snapshot?.hostPID?(runtime.flash||preferences.flash):preferences.flash,available:true},localizationActive:!!runtime.localizationActive,assistsActive:!!runtime.assistsActive,speedActive:!!runtime.speedActive,notice,
+  return {preferences,launch,refreshPending,entryNotice:entryNotice.phase,gameFeedback:gameFeedback(),tabs:[],activeId:null,settingsOpen,recovery:null,refresh:{enabled:false,label:msg('ui.refresh')},flash:{version:snapshot?.hostPID?(runtime.flash||preferences.flash):preferences.flash,available:true},localizationActive:!!runtime.localizationActive,assistsActive:!!runtime.assistsActive,speedActive:!!runtime.speedActive,notice,
     profiles,gameCache:snapshot.gameCache,selectedProfileId:launch.selectedIds[0]||snapshot.selectedByRegion[selectedRegion]||null,profileDiscovery:snapshot?'ready':'loading',profileError:'',canCreateProfile:snapshot.canCreateProfile,profilePickerOpen,profilePickerIntent:pickerIntent};
 }
 function emit() {
@@ -239,7 +239,13 @@ async function command(input:unknown):Promise<void|boolean>{
     case 'profile-update':await mutate('catalog.update',input);return;
     case 'profile-delete':await mutate('catalog.delete',{id:input.id});return;
     case 'cache-query':snapshot=await request('cache.query');emit();return;
-    case 'cache-clear':await mutate('cache.clear',{id:input.id});return;
+    case 'cache-clear': {
+      const result = await mutate('cache.clear', { id: input.id, clearLoginSession: input.clearLoginSession ?? false });
+      const row = result.gameCache?.find(item => item.profileId === input.id);
+      if (input.clearLoginSession && !(row?.status === 'clearing' && row.clearLoginSession === true) &&
+          row?.loginSessionCleared !== true) throw new Error(msg('cache.sessionIncomplete'));
+      return;
+    }
     case 'profiles-picker':case 'new':pickerIntent=input.type==='new'?'open':'select';profilePickerOpen=true;emit();return;
     case 'profiles-close-picker':profilePickerOpen=false;emit();return;
     case 'profiles-retry':await sync();return;
@@ -272,13 +278,7 @@ async function command(input:unknown):Promise<void|boolean>{
   }
 }
 // Existing renderer app.ts consumes the same small UI interface used by Electron.
-browser.naruto={state:async()=>snapshot?state():sync(),command,onState:fn=>{listeners.add(fn);return()=>listeners.delete(fn)},
-  credentials:async()=>(await request('credentials.metadata')).records,
-  credentialSites:async()=>[{id:'br',label:msg('region.br')},{id:'cn',label:msg('region.cn')}],
-  addCredential:(siteId,username,password,expected)=>request('credentials.addManual',{siteId,username,password,expected}),
-  reveal:async(id:string)=>(await request('credentials.reveal',{id})).password,
-  edit:async(id:string,username:string,password:string,expectedVersion?:string)=>{const r=(await request('credentials.metadata')).records.find(r=>r.id===id);if(!r)throw new Error(msg('ui.record_no_longer_exists'));await request('credentials.edit',{id,origin:r.origin,username,password,expectedVersion});},
-  remove:async id=>{await request('credentials.remove',{id})}};
+browser.naruto={state:async()=>snapshot?state():sync(),command,onState:fn=>{listeners.add(fn);return()=>listeners.delete(fn)}};
 function updateAutoCloseControl(){
   const auto=document.getElementById('center-auto-close');if(auto)auto.setAttribute('aria-checked',String(snapshot?.preferences.autoClose!==false));
 }

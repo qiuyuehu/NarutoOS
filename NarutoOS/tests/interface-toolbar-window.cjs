@@ -11,7 +11,7 @@ app.whenReady().then(async()=>{
   await win.loadFile(path.resolve('dist/prototype/toolbar.html'));
   const ui=code=>win.webContents.executeJavaScript(code),username='<img src=x> Very long synthetic account';
   for(const language of ['en','pt-BR','zh-CN','en']){
-   const state={preferences:{language,theme:'light',titleBarColor:null},refresh:{enabled:true,label:msg('ui.re_enter_game')},muted:false,notice:msg('ui.password_not_saved_retry_or_skip_for'),noticeKind:'error',stopping:false,exitState:'running',savePrompt:{username,update:true,failed:true},recovery:{candidateId:'new'},failedPage:{state:'failed',region:'br'},tabs:[{id:'A',profileId:'br-1',profile:{region:'br',name:username},status:'ready',active:true,suffix:msg('ui.original_game')},{id:'B',profileId:'cn-1',profile:{region:'cn',name:'Synthetic CN'},status:'login-required'}]};
+   const state={preferences:{language,theme:'light',titleBarColor:null},refresh:{enabled:true,label:msg('ui.re_enter_game')},muted:false,notice:msg('ui.session_save_failed_keep_the_window_open'),noticeKind:'error',stopping:false,exitState:'running',recovery:{candidateId:'new'},failedPage:{state:'failed',region:'br'},tabs:[{id:'A',profileId:'br-1',profile:{region:'br',name:username},status:'ready',active:true,suffix:msg('ui.original_game')},{id:'B',profileId:'cn-1',profile:{region:'cn',name:'Synthetic CN'},status:'login-required'}]};
    const dark=language==='pt-BR';
    state.preferences.theme=dark?'dark':'light';
    state.muted=true;
@@ -19,7 +19,7 @@ app.whenReady().then(async()=>{
    state.preferences.titleBarColor=language==='en'?null:'#234567';
    win.webContents.send('prototype:state',state);
    await until(()=>ui(`document.documentElement.lang===${JSON.stringify(language)}`));
-   const visible=await ui(`({ready:!document.documentElement.classList.contains('interface-pending'),settings:document.getElementById('settings').getAttribute('aria-label'),save:document.getElementById('save-text').textContent,title:document.getElementById('save-text').title,notice:document.getElementById('notice').textContent,noticeTitle:document.getElementById('notice').title,noticeLabel:document.getElementById('notice').getAttribute('aria-label'),complete:document.getElementById('complete').textContent,noImage:!document.querySelector('#tabs img'),fits:document.querySelector('.tabline').scrollWidth<=document.querySelector('.tabline').clientWidth+1})`);
+   const visible=await ui(`({ready:!document.documentElement.classList.contains('interface-pending'),settings:document.getElementById('settings').getAttribute('aria-label'),notice:document.getElementById('notice').textContent,noticeTitle:document.getElementById('notice').title,noticeLabel:document.getElementById('notice').getAttribute('aria-label'),complete:document.getElementById('complete').textContent,noImage:!document.querySelector('#tabs img'),fits:document.querySelector('.tabline').scrollWidth<=document.querySelector('.tabline').clientWidth+1})`);
    const paint=await ui(`(()=>{
     const style=(selector,pseudo)=>getComputedStyle(document.querySelector(selector),pseudo);
     return {
@@ -28,8 +28,8 @@ app.whenReady().then(async()=>{
      tab:style('.tab','::after').backgroundColor,shadow:style('.tab','::before').backgroundColor,
      speed:style('#speed').backgroundColor,mute:style('#mute').backgroundColor,
      drag:document.querySelector('.drag-space').offsetWidth,tabWidth:document.querySelector('.tab').offsetWidth,
-     top:document.querySelector('#save-prompt').getBoundingClientRect().bottom,
-     hits:['#save','#dismiss','#complete','#cancel-recovery','#speed','#mute','.tab-close'].every(selector=>{
+     top:document.querySelector('.chrome').getBoundingClientRect().bottom,
+     hits:['#complete','#cancel-recovery','#speed','#mute','.tab-close'].every(selector=>{
       const button=document.querySelector(selector),rect=button.getBoundingClientRect();
       return button.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
      })
@@ -43,9 +43,9 @@ app.whenReady().then(async()=>{
    assert.equal(paint.shadow,'rgb(255, 188, 54)');
    assert.equal(paint.speed,dark?'rgb(35, 27, 27)':'rgb(32, 29, 27)');
    assert.equal(paint.mute,paint.speed);
-   assert(paint.drag>=10&&paint.hits&&paint.tabWidth===130&&paint.top===86,JSON.stringify(paint));
-   assert(visible.ready);assert.equal(visible.settings,({'zh-CN':'设置',en:'Settings','pt-BR':'Ajustes'})[language]);assert(visible.save.includes(username));assert.equal(visible.save,visible.title);assert(visible.noImage);assert.equal(visible.notice,visible.noticeTitle);assert.equal(visible.notice,visible.noticeLabel);assert(visible.fits,'toolbar controls overflow in '+language);assert(!/[\uE000\uE001]/.test(JSON.stringify(visible)));
-   results.push(language+': retained notices, password, recovery, tabs, safe text, 800px layout');
+   assert(paint.drag>=10&&paint.hits&&paint.tabWidth===130&&paint.top===42,JSON.stringify(paint));
+   assert(visible.ready);assert.equal(visible.settings,({'zh-CN':'设置',en:'Settings','pt-BR':'Ajustes'})[language]);assert(visible.noImage);assert.equal(visible.notice,visible.noticeTitle);assert.equal(visible.notice,visible.noticeLabel);assert(visible.fits,'toolbar controls overflow in '+language);assert(!/[\uE000\uE001]/.test(JSON.stringify(visible)));
+   results.push(language+': retained notices, recovery, tabs, safe text, 800px layout');
    await pause(150);
    const image=await win.webContents.capturePage({x:0,y:0,width:800,height:160});fs.writeFileSync(path.join(root,`toolbar-${language}.png`),image.toPNG());
   }
@@ -60,7 +60,7 @@ app.whenReady().then(async()=>{
    const row=document.querySelector('.tab[aria-selected=true]'),strip=document.querySelector('#tabs');
    const box=row.getBoundingClientRect(),port=strip.getBoundingClientRect();
    return box.left>=port.left&&box.right<=port.right&&!row.querySelector('.tab-retry').hidden&&
-    document.querySelector('.tools').offsetWidth===132&&document.querySelector('#save-prompt').hidden;
+    document.querySelector('.tools').offsetWidth===132&&!document.querySelector('#save-prompt');
   })()`));
   results.push('801px: selected failed tab visible, speed removed without gap');
   fs.writeFileSync(path.join(root,'toolbar-results.json'),JSON.stringify({ok:true,results},null,2));app.exit(0);

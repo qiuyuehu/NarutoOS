@@ -73,16 +73,22 @@ async function main() {
     const send = wc.send.bind(wc);
     wc.send = (channel, ...args) => { if (channel === 'game:login-network-error') networkFeedback.push(args[0]); return send(channel, ...args); };
     wc.on('preload-error', (_e, _file, err) => { throw err; });
-    for (const channel of ['game:candidates', 'game:form-state', 'game:submit']) ipcMain.handle(channel, () => {
-      if (channel === 'game:submit') submissions++;
+    for (const channel of ['game:candidates', 'game:choose', 'game:form-state', 'game:submit']) ipcMain.handle(channel, () => {
+      submissions++;
       return { ok: true, value: channel === 'game:candidates' ? [] : null };
     });
     ipcMain.handle('game:language',()=> 'zh-CN');
+    ipcMain.handle('game:quality',()=> ({ ok: true, value: 'high' }));
     const intercept = (request, callback) => {
       const url = new URL(request.url);
       const current = plan;
       const respond = (data, mimeType = 'text/html', statusCode = 200, headers = {}) => callback({ data: Buffer.from(data), mimeType, statusCode, headers });
-      if (url.origin === new URL(ENTRY).origin || url.origin === 'https://huoying.qq.com') {
+      if (url.origin === 'https://huoying.qq.com') {
+        respond('<form><input name="account"><input type="password" name="secret"><button>Login</button></form>' +
+          '<script>document.forms[0].onsubmit=e=>{e.preventDefault();window.accepted=e.target.account.value==="fixture"&&e.target.secret.value==="synthetic"}</script>');
+        return;
+      }
+      if (url.origin === new URL(ENTRY).origin) {
         if (scripts[url.pathname]) { respond(scripts[url.pathname], 'text/javascript'); return; }
         if (url.pathname === '/setup.js') {
           // Accelerate only the 15-second timeout in this synthetic fixture.
@@ -137,7 +143,19 @@ async function main() {
     await new Promise(resolve => proxy.listen(0, '127.0.0.1', resolve));
     wc.session.setCertificateVerifyProc((request, callback) => callback(hosts.includes(request.hostname) && request.certificate.data.replace(/\s/g, '') === cert.replace(/\s/g, '') ? 0 : -2));
     await wc.session.setProxy({ mode: 'fixed_servers', proxyRules: `127.0.0.1:${proxy.address().port}` });
-    win.showInactive();
+    const hidden = process.env.NARUTO_LOGIN_HIDDEN === '1';
+    if (!hidden) win.showInactive();
+    else await wc.debugger.sendCommand('Emulation.setFocusEmulationEnabled', { enabled: true });
+    async function input(type, point = {}) {
+      if (!hidden) return wc.sendInputEvent({ type, ...point });
+      if (type.startsWith('mouse')) return wc.debugger.sendCommand('Input.dispatchMouseEvent', {
+        ...point, type: type === 'mouseDown' ? 'mousePressed' : 'mouseReleased',
+      });
+      if (point.keyCode === 'x') return wc.debugger.sendCommand('Input.insertText', { text: 'x' });
+      return wc.debugger.sendCommand('Input.dispatchKeyEvent', {
+        type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: type === 'char' ? '\r' : '',
+      });
+    }
     await open({ success: true, recover: true, initialCookie: true, userinfoStatus: 403 });
     await waitFor('document.documentElement.dataset.narutoLogin==="server-error"', 650);
     check('early cookie restoration reports its HTTP 403 stage before timeout', networkFeedback.some(r => r.stage === 'userinfo' && r.status === 403) && await evaluate('document.querySelector("[data-naruto-login-message]").textContent.includes("登录状态读取失败（403）")'));
@@ -149,12 +167,12 @@ async function main() {
     await waitFor('!!document.querySelector("[data-naruto-login-message]") && document.querySelector("[data-naruto-login-message]").textContent.includes("登录状态读取失败")', 650);
     wc.focus();
     await evaluate('var field=document.querySelector("input[name=oaspd]");field.value="";field.focus()');
-    wc.sendInputEvent({ type: 'char', keyCode: 'x' });
+    await input('char', { keyCode: 'x' });
     check('manual refresh leaves password field editable after cookie lookup failure', await evaluate('document.querySelector("input[name=oaspd]").value==="x"'));
     const authBefore = counts.auth;
     const retryPoint = await evaluate('(()=>{const r=document.querySelector(".login_btn a").getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()');
-    wc.sendInputEvent({ type: 'mouseDown', button: 'left', clickCount: 1, ...retryPoint });
-    wc.sendInputEvent({ type: 'mouseUp', button: 'left', clickCount: 1, ...retryPoint });
+    await input('mouseDown', { button: 'left', clickCount: 1, ...retryPoint });
+    await input('mouseUp', { button: 'left', clickCount: 1, ...retryPoint });
     await pause(150);
     check('manual password login can submit after refresh and cookie lookup failure', counts.auth === authBefore + 1);
     await waitFor('!!document.querySelector(".login_aft")');
@@ -190,16 +208,16 @@ async function main() {
     wc.focus();
     const beforeEnter = submissions;
     await evaluate('document.querySelector("input[name=oaspd]").focus()');
-    wc.sendInputEvent({ type: 'keyDown', keyCode: 'Return' }); wc.sendInputEvent({ type: 'char', keyCode: 'Return' }); wc.sendInputEvent({ type: 'keyUp', keyCode: 'Return' });
+    await input('keyDown', { keyCode: 'Return' }); await input('char', { keyCode: 'Return' }); await input('keyUp', { keyCode: 'Return' });
     await pause(150);
-    check('trusted Enter submits once and still captures save candidate', counts.auth === 1 && submissions === beforeEnter + 1);
+    check('trusted Enter submits once and never sends a save candidate', counts.auth === 1 && submissions === beforeEnter);
     await open();
     const point = await evaluate('(()=>{const r=document.querySelector(".login_btn a").getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()');
     const beforeClick = submissions;
-    wc.sendInputEvent({ type: 'mouseDown', button: 'left', clickCount: 1, ...point });
-    wc.sendInputEvent({ type: 'mouseUp', button: 'left', clickCount: 1, ...point });
+    await input('mouseDown', { button: 'left', clickCount: 1, ...point });
+    await input('mouseUp', { button: 'left', clickCount: 1, ...point });
     await pause(150);
-    check('trusted mouse click submits once and preserves save detection', counts.auth === 1 && submissions === beforeClick + 1);
+    check('trusted mouse click submits once and does not send a save candidate', counts.auth === 1 && submissions === beforeClick);
 
     await failedAttempt({ authStatus: 403 });
     check('real HTTP status reaches compatibility through scoped IPC', networkFeedback.length === 1 && networkFeedback[0].status === 403);
@@ -240,6 +258,14 @@ async function main() {
     await wc.loadURL('https://huoying.qq.com/server/website/'); await pause(1550);
     check('leaving the failed Brazil page does not trigger automatic refresh', wc.getURL() === 'https://huoying.qq.com/server/website/' && counts.pages === 1 && counts.auth === 1);
 
+    for (const [field, text] of [['account', 'fixture'], ['secret', 'synthetic']]) {
+      await evaluate('document.forms[0].elements.' + field + '.focus()');
+      await wc.debugger.sendCommand('Input.insertText', { text });
+      assert(await evaluate('document.forms[0].elements.' + field + '.value.length === ' + text.length));
+    }
+    await evaluate('document.forms[0].querySelector("button").click()');
+    await waitFor('window.accepted');
+    check('CN and Brazil manual forms never call password IPC', submissions === 0);
     await open({ csp: true });
     check('compatibility installs under strict script CSP', await evaluate('document.documentElement.dataset.narutoLogin==="ready"'));
     // Inline handlers are forbidden here; the compatibility handler owns submit.

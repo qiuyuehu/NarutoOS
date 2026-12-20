@@ -2,10 +2,23 @@ import { app, session } from 'electron';
 import fs from 'fs';
 import path from 'path';
 import type { GameSessions } from '../../main/game';
-import type { LoginSessions } from '../../main/login-sessions';
+import { msg } from '../../shared/i18n';
+import { keychainTransport } from '../../main/credentials';
+import { LoginSessions } from '../../main/login-sessions';
 import type { Deletion, DeletionResult, GameReply } from '../../shared/contracts/host';
 import { GameCacheJobDispatcher } from './cache-manager';
 import type { TaskQueue } from './task-queue';
+
+export function createHostSessions(root: string, project: string, onFailure: () => void) {
+  const service = `cn.youye.naruto-os.test.sessions.native-core.${path.basename(root)}`;
+  const transport = keychainTransport(path.join(project, 'dist/native/keychain'), service);
+  return new LoginSessions((action, value) => {
+    if (process.env.NARUTO_C_FIXTURE === '1' && action === 'write' && fs.existsSync(path.join(root, 'fixture-fail-session-write'))) {
+      return Promise.reject(new Error(msg('ui.synthetic_save_failure')));
+    }
+    return transport(action, value);
+  }, onFailure);
+}
 
 type Services = {
   root: string; fixture: boolean; games: GameSessions; taskQueue: TaskQueue; sessions: LoginSessions;
@@ -17,7 +30,7 @@ export function createHostStorage({ root, fixture, games, taskQueue, sessions, i
   let deletion: Promise<void> | undefined;
   let cacheDeletions: Deletion[] = [];
   const cacheJobs = new GameCacheJobDispatcher({
-    root, fixture, isClosing,
+    root, fixture, isClosing, sessions,
     isProfileBusy: id => cacheDeletions.some(item => item.id === id) || profileBusy(id),
   });
   function profileBusy(profileId: string) {
@@ -62,7 +75,7 @@ export function createHostStorage({ root, fixture, games, taskQueue, sessions, i
   return {
     cacheJobs, applyDeletions,
     get deletionResults() { return deletionResults.slice(); },
-    get idle() { return deletion; },
+    get idle() { return Promise.all([deletion, cacheJobs.idle]); },
     dispatch(response: GameReply) {
       cacheDeletions = response.deletions ?? [];
       cacheJobs.dispatch(response.cacheJobs ?? []);

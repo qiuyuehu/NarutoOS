@@ -182,3 +182,13 @@ test('命令仅统计脚本所在仓库，不接受其他路径或操作参数',
   assert.ok(!rejected.stderr.includes(parent));
   assert.deepEqual(snapshot(parent), before);
 });
+
+test('工作记录与独立工作区分别计量，报告不列出资料名', async t => {
+  const { inspectStorage, formatStorage } = await inspector;
+  const root = fixture(t);
+  const names = ['工作记录', '工作区'];
+  const files = names.map(name => write(root, name + '/private-note.md'));
+  const report = inspectStorage(root);
+  names.forEach((name, i) => assert.deepEqual(report.areas.get(name), usage(path.join(root, name), files[i])));
+  assert.doesNotMatch(formatStorage(report), /private-note/);
+});

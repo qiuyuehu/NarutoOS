@@ -1,14 +1,13 @@
 import { msg, resolveText, setLanguage } from '../../shared/i18n';
-import { app, BrowserWindow, ipcMain, Menu, dialog, screen, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, dialog, nativeImage, screen, shell } from 'electron';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { execFileSync } from 'child_process';
 import { GameSessions } from '../../main/game';
-import { LoginSessions, LoginSlotDiscovery } from '../../main/login-sessions';
-import { keychainTransport } from '../../main/credentials';
+import { LoginSlotDiscovery } from '../../main/login-sessions';
 import { Navigation } from '../../main/navigation';
-import { HostLogin } from './host-login';
+import { HostLogin, loginDiagnostic } from './host-login';
 import { findFlash } from '../../main/flash';
 import { loadGameResources } from './game-resources';
 import { writeHostEvent } from './host-events';
@@ -16,20 +15,18 @@ import { createResourceDiagnostics } from './resource-diagnostics';
 import { ResourceProbe } from '../../main/resource-probe';
 import { speedSignal } from '../../main/game-speed';
 import { validCnEntry } from '../../shared/model';
-import { savePromptDestination } from '../../main/policy';
 import { isObject } from '../../shared/contracts/common';
+import { observeDiagnostics } from './host-events';
 import { core, root, project } from './client';
-import { createShutdown } from './shutdown';
-import { PasswordSave } from './password-save';
+import { confirmGameExit, createShutdown } from './shutdown';
 import { createSpeedCoordinator, SPEED_RETRY_MS } from './speed-coordinator';
-import { TaskQueue, sameAttempt } from './task-queue';
-import { createHostToolbar } from './host-toolbar';
-import { registerGameIPC } from './game-credentials';
+import { TaskQueue } from './task-queue';
+import { createHostToolbar, registerGameIPC } from './host-toolbar';
 import { redactURL } from './safe-url';
 import { attachTrafficLights } from '../../main/traffic-lights';
 import { startHostFixture } from './host-fixture';
 import { createHostPolling, startCacheOnly } from './host-poll';
-import { clearLocalizationCacheOnce, createHostStorage } from './host-storage';
+import { clearLocalizationCacheOnce, createHostStorage, createHostSessions } from './host-storage';
 const hostEvent = (kind: string, detail: Record<string, unknown> = {}) => writeHostEvent(root, kind, detail);
 const cacheOnlyProcess = process.env.NARUTO_C_CACHE_ONLY === '1';
 app.on('child-process-gone', (_event, details) => hostEvent('child-process-gone', { type: details.type, reason: details.reason, exitCode: details.exitCode, name: details.name, serviceName: 'serviceName' in details ? details.serviceName : undefined }));
@@ -55,7 +52,7 @@ app.setName(resolveText(msg('ui.naruto_os_game')));
 app.setPath('userData', path.join(root, 'host'));
 if(app.isPackaged)app.dock?.setIcon(path.join(project,'assets/game-icon.png'));
 if (!app.requestSingleInstanceLock()) { app.quit(); } else if (cacheOnlyProcess) {
-  void app.whenReady().then(() => startCacheOnly({ root, core, hostEvent })).catch(() => app.exit(1));
+  void app.whenReady().then(() => startCacheOnly({ root, core, hostEvent, sessions: createHostSessions(root, project, () => {}) })).catch(() => app.exit(1));
 } else {
   const flash = findFlash(project, process.env.NARUTO_C_FLASH === '31' ? '31' : '34');
   if (!flash.available) throw new Error(msg('ui.flash_component_not_ready'));
@@ -117,23 +114,12 @@ async function start() {
     get loginPages() { return loginPages; },
     get taskQueue() { return taskQueue; },
     get hostShutdown() { return hostShutdown; },
-    get passwordSave() { return passwordSave; },
     get speed() { return speed; },
   });
-  const { report, clearNotice, paint, foregroundLogin, visibleTabs, runtimeChanged } = toolbar;
-  const passwordSave = new PasswordSave({
-    core, report, paint,
-    isCurrent({ tabId, origin }) {
-      const tab = games.active;
-      return !!tab && tab.id === tabId && foregroundLogin()?.operation?.stage !== 'login' && !tab.view.webContents.isDestroyed() &&
-        savePromptDestination(origin, tab.view.webContents.getURL());
-    }
-  });
+  const { report, clearNotice, paint, visibleTabs, runtimeChanged } = toolbar;
   function poll(): Promise<void> { return polling.poll(); }
   let games: GameSessions; let navigation: Navigation;
-  const service = `cn.youye.naruto-os.test.sessions.native-core.${path.basename(root)}`;
-  const sessionTransport=keychainTransport(path.join(project, 'dist/native/keychain'), service);
-  const sessions = new LoginSessions((action,value) => fixture && action==='write' && fs.existsSync(path.join(root,'fixture-fail-session-write')) ? Promise.reject(new Error(msg('ui.synthetic_save_failure'))) : sessionTransport(action,value), () => report(msg('ui.session_save_failed_keep_the_window_open')));
+  const sessions = createHostSessions(root, project, () => report(msg('ui.session_save_failed_keep_the_window_open')));
   const slotDiscovery = new LoginSlotDiscovery(sessions, app.getPath('userData'));
   void slotDiscovery.refresh();
   const assistsEnabled = startupPrefs.assistsEnabled === true;
@@ -201,7 +187,9 @@ async function start() {
   const resourceProbe = process.env.NARUTO_RESOURCE_PROBE === '1' ? new ResourceProbe(path.join(root, 'host', 'resource-probe')) : undefined;
   const gameBridge = resourceProbe ? undefined : resources.bridge;
   const prepareGame = createResourceDiagnostics(instance, requestedResources, resources, resourceProbe, hostEvent);
-  games = new GameSessions(win, runtimeChanged, report, undefined, directGameSession, sessions, () => {}, prepareGame);
+  const diagnostic = loginDiagnostic(hostEvent);
+  games = new GameSessions(win, runtimeChanged, report, undefined, directGameSession, sessions, diagnostic, prepareGame);
+  observeDiagnostics(win,root,games);
   if (speedEnabled) {
     games.lifecycle.on('opened', speed.applySpeed);
     setInterval(speed.applySpeed, SPEED_RETRY_MS).unref();
@@ -213,7 +201,7 @@ async function start() {
   const hostLogin: HostLogin = new HostLogin({
     window: win, games, sessions, navigation,
     binary: path.join(project, 'dist/native/embedded-login.node'),
-    fixtureEntry, changed: runtimeChanged, report, activeTask: () => taskQueue.active, poll, core,
+    fixtureEntry, diagnostic, changed: runtimeChanged, report,
   });
   const { pages: loginPages, recovery: login } = hostLogin;
   const taskQueue: TaskQueue = new TaskQueue({
@@ -227,11 +215,6 @@ async function start() {
       win.show();
       win.focus();
     },
-    clearPendingSave(task) {
-      if (passwordSave.operationId && Array.from(tasks.values()).some(t => sameAttempt(t, task) && t.operationId === passwordSave.operationId)) {
-        passwordSave.dismiss();
-      }
-    },
     hostEvent, report, clearNotice, paint, persist, poll,
     shutdown: () => hostShutdown.shutdown(),
   });
@@ -239,15 +222,13 @@ async function start() {
   const hostShutdown = createShutdown({
     confirmExit() {
       if (fixture || !games.tabs.length) return;
-      return dialog.showMessageBox({message:resolveText(msg('ui.quit_all_games_173')),buttons:[resolveText(msg('common.cancel')),resolveText(msg('ui.quit'))],cancelId:0})
-        .then(answer => answer.response === 1);
+      return confirmGameExit(project, nativeImage, dialog);
     },
     poll,
     stopPolling: () => polling.stop(),
     async prepareExit() {
       persist();
       taskQueue.cancelAll();
-      passwordSave.dismiss();
       await hostLogin.close();
       games.destroy();
       await taskQueue.idle;
@@ -279,7 +260,7 @@ async function start() {
     hostEvent, report, runtimeChanged, persist, clearNotice, paint,
     runtime: () => ({
       preferences: startupPrefs, localizationActive: resources.localizationActive,
-      assistsEnabled, assistsActive: assistsEnabled, speedActive: speedEnabled,
+      assistsEnabled, assistsActive: assistsEnabled, speedActive: speedEnabled, rate: speed.menuState().rate,
       assists: resources.status, flash: process.env.NARUTO_C_FLASH === '31' ? '31' : '34',
       loginOperation: login.operation ?? null, ...slotDiscovery.runtime,
     }),
@@ -305,10 +286,7 @@ async function start() {
       }
     },
   });
-  registerGameIPC({
-    ipcMain, core, games, tasks, passwordSave,
-    get prefs() { return prefs; }, get stopping() { return hostShutdown.stopping; },
-  });
+  registerGameIPC({ ipcMain, games, preferences: () => prefs });
   ipcMain.handle('prototype:command', toolbar.handler);
   win.on('resize', () => { games.layout(); });
   win.webContents.on('did-finish-load', toolbar.reload);

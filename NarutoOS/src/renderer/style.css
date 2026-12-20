@@ -93,7 +93,6 @@
     .switch[aria-checked="true"] { background: var(--switch-on); }
     .switch[aria-checked="true"] span { transform: translateX(13px); }
     :root[data-dark="true"] .switch[aria-checked="true"] span { background: #343434; }
-    .vault-empty { border-top: 1px solid var(--line); padding: 17px 0 0; color: var(--muted); font-size: 12px; }
 
 html, body { height: 100%; overflow: hidden; }
 .chrome { position: absolute; inset: 0 0 auto; z-index: 2; }
@@ -125,16 +124,6 @@ button.primary { background: var(--text); color: var(--surface); border-color: v
 button.primary:hover { opacity: .85; }
 button.small { padding: 3px 10px; }
 .flash-options { display: flex; align-items: flex-end; flex-direction: column; gap: 4px; padding: 8px 0; }
-#credentials { font-size: 12px; color: var(--muted); }
-.credential { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
-.credential-avatar { width: 29px; height: 29px; flex-shrink: 0; border-radius: 6px; display: grid; place-items: center; background: var(--selected); color: var(--text); }
-.credential-info { flex: 1; min-width: 0; }
-.credential-name { white-space: nowrap; font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
-.credential-origin { font-size: 11px; margin-top: 3px; overflow-wrap: anywhere; }
-.credential-actions { display: flex; gap: 4px; flex-shrink: 0; }
-.credential-actions button.quiet { border: 0; background: transparent; padding: 4px 7px; }
-.credential-actions button.quiet:hover { background: var(--hover); }
-.credential-password { display: block; user-select: text; overflow-wrap: anywhere; margin-top: 6px; color: var(--text); }
 .profile-help { margin: 0 0 10px; color: var(--muted); font-size: 11px; line-height: 1.5; }
 #profile-error { margin-bottom: 10px; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 #profile-list { font-size: 12px; color: var(--muted); }
@@ -159,8 +148,6 @@ button.small { padding: 3px 10px; }
 .profile-picker-actions span { flex: 1; }
 .error { color: #a33d37; }
 :root[data-dark="true"] .error { color: #e99a94; }
-.save-prompt { position: absolute; inset: var(--bar-height) 0 auto; z-index: 2; height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 12px; }
-#save-text { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .recovery-prompt { position: absolute; left: 0; right: 0; z-index: 2; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 12px; }
 #recovery-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dialog-backdrop { position: absolute; inset: var(--bar-height) 0 0; z-index: 3; display: grid; place-items: center; background: #00000030; }

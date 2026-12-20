@@ -5,8 +5,9 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
 const profile = process.env.NARUTO_LOGIN_TEST_PROFILE;
 assert(profile && profile.startsWith(path.resolve('.test-artifacts') + path.sep));
 app.setPath('userData', profile);
-for (const channel of ['game:candidates','game:form-state','game:submit']) ipcMain.handle(channel, () => ({ ok: true, value: channel === 'game:candidates' ? [] : null }));
 app.whenReady().then(async () => {
+  ipcMain.handle('game:language', () => 'zh-CN');
+  ipcMain.handle('game:quality', () => ({ ok: true, value: 'high' }));
   const win = new BrowserWindow({ show: false, width: 900, webPreferences: { contextIsolation: true } });
   const games = new GameSessions(win, () => {}, () => {}, 'about:blank');
   const tab = games.create({ id: 'message-layout-' + Date.now(), name: '' }), wc = tab.view.webContents;

@@ -10,7 +10,7 @@ function fixture(operation, tabs = [], options = {}) {
   const wc = { send: (_channel, value) => { ctx.state = value; } };
   const ctx = {
     loginPages: new Map(), hostShutdown: { stopping: false, state: 'running' },
-    win: { webContents: wc, isDestroyed: () => false }, prefs: {}, passwordSave: {},
+    win: { webContents: wc, isDestroyed: () => false }, prefs: {},
     tasks: new Map([['op', task]]), recoveryQueue: [], fixture: false,
     speed: { applySpeed() {}, toolbarState: () => ({ available: false, rate: 1, allowRaise: false }) },
     games: { tabs, layout() {}, refresh: id => calls.push('reload:' + id) },

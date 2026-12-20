@@ -3,7 +3,7 @@ import { app, BrowserView, BrowserWindow, nativeTheme } from 'electron';
 import fs from 'fs';
 import path from 'path';
 import { LoadState, SavedTab, TabInfo, CHROME_HEIGHT, REGIONS, validRegion, cnEntryURL, CnEntry } from '../shared/model';
-import { ENTRY_URL, webURL } from './policy';
+import { brazilGameEntry, ENTRY_URL, webURL } from './policy';
 import { GameLifecycle } from './extensions';
 import { isBrazilLoginPage, loginRequestKey, retryAfterSeconds } from '../shared/brazil-login';
 import { LoginSessions, LoginProfile } from './login-sessions';
@@ -131,6 +131,10 @@ export class GameSessions {
     // A and B navigate to the same URL, the committed page owns its status.
     view.webContents.on('did-navigate', (_event, _url, httpResponseCode) => {
       clearRefresh();
+      if (region === 'br' && _url === initialURL && brazilGameEntry(_url) &&
+          (httpResponseCode === 200 || httpResponseCode === 403)) {
+        this.diagnostic('br-game-' + httpResponseCode);
+      }
       if (httpResponseCode >= 400) update('failed');
     });
     let pendingNavigation = '';

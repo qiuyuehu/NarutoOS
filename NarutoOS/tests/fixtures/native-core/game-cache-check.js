@@ -22,13 +22,15 @@
     clear().click();
     await until(() => !$('dialog-backdrop').hidden, 'Cache confirmation did not open');
     if (!$('dialog-description').textContent.includes('重新下载部分资源')) throw new Error('Missing redownload notice');
+    $('clear-login-session').click();
     $('dialog-cancel').click();
     await until(() => $('dialog-backdrop').hidden, 'Cache confirmation did not close after cancellation');
     if (size() !== measured) throw new Error('Cancellation changed the cache size');
     clear().click();
     await until(() => !$('dialog-backdrop').hidden, 'Cache confirmation did not reopen');
+    if ($('clear-login-session').checked) throw new Error('Sign-out must reset');
     $('dialog-save').click();
-    await until(() => size() === '无缓存' && clear()?.disabled && $('dialog-backdrop').hidden, 'Cache row did not refresh after clear');
+    await until(() => size() === '无缓存' && clear() && !clear().disabled && $('dialog-backdrop').hidden, 'Cache row did not refresh after clear');
     window.__uiTestOutcome = {ok: true, nativeSettingsCacheClick: true, before: measured, after: size()};
   } catch (error) {
     window.__uiTestOutcome = {ok: false, error: String(error)};

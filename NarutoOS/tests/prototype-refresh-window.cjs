@@ -7,8 +7,7 @@ const {Navigation}=require('../dist/web-login-test/main/navigation.js');
 const {LoginSessions}=require('../dist/web-login-test/main/login-sessions.js');
 const {attachTaskQueue}=require('./helpers/host-task-queue.cjs');
 const {TaskQueue}=require('../dist/web-login-test/prototype/host/task-queue.js');
-const {createHostToolbar}=require('../dist/web-login-test/prototype/host/host-toolbar.js');
-const {registerGameIPC}=require('../dist/web-login-test/prototype/host/game-credentials.js');
+const {createHostToolbar,registerGameIPC}=require('../dist/web-login-test/prototype/host/host-toolbar.js');
 const {createSpeedCoordinator,SPEED_RETRY_MS}=require('../dist/web-login-test/prototype/host/speed-coordinator.js');
 app.setPath('userData',process.env.NARUTO_REFRESH_CHECK_ROOT);
 app.on('window-all-closed',()=>{});
@@ -23,7 +22,7 @@ app.whenReady().then(async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));const fixture=`http://127.0.0.1:${server.address().port}/`;
   win=new BrowserWindow({show:false,width:1100,height:760,webPreferences:{preload:path.resolve('dist/prototype/host-preload.js'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
   const ctx={loginPages:new Map(),win,hostShutdown:{stopping:false,state:'running'},fixture:false,prefs:{},tasks:new Map(),
-    recoveryQueue:[],passwordSave:{get prompt(){return ctx.pendingSave}}};
+    recoveryQueue:[]};
   attachTaskQueue(ctx,TaskQueue);
   const {runtimeChanged,handler,paint,report}=createHostToolbar(ctx);
   Object.assign(ctx,{runtimeChanged,handler,paint,report});
@@ -42,8 +41,7 @@ app.whenReady().then(async()=>{
   ctx.Menu={buildFromTemplate(items){menu=items;return {popup(){}}}};
   login=new WebLogin(win,games,sessions,navigation,path.resolve('dist/native/embedded-login.node'),ctx.report,{fixture,visible:false},()=>ctx.runtimeChanged());ctx.login=login;
   ipcMain.handle('prototype:command',ctx.handler);
-  registerGameIPC({ipcMain,games,tasks:ctx.tasks,passwordSave:ctx.passwordSave,stopping:false,
-    prefs:{quality:'high',language:'zh-CN'},core:async()=>{throw Error('Unexpected credential request')}});
+  registerGameIPC({ipcMain,games,preferences:()=>({quality:'high',language:'zh-CN'})});
   await win.loadFile(path.resolve('dist/prototype/toolbar.html'));
   const profile=sessions.acquireSlot('br',1);await profile.ready;
   const original=games.create({id:'original',region:'br',name:'synthetic',profileId:'br-1'},fixture+'game',profile);
@@ -51,30 +49,12 @@ app.whenReady().then(async()=>{
   navigation.selectGame(original.id);await games.waitForReady(original.id);ctx.runtimeChanged();
   const ui=code=>win.webContents.executeJavaScript(code);
   await until(async()=>await ui('document.querySelectorAll(".tab").length===1'));
-  // Drive the real toolbar handler with a synthetic save failure. The BrowserView must
-  // still receive its first content row at the bottom of the expanded chrome.
   const checkTop=async(top,label)=>{
-    await until(()=>ui(`document.getElementById('save-prompt').hidden===${top===42}`));
     const bounds=original.view.getBounds();
     check(label,bounds.x===0&&bounds.y===top&&bounds.height+top===win.getContentSize()[1]&&
-      await ui(`document.querySelector('${top===42?'.chrome':'#save-prompt'}').getBoundingClientRect().bottom===${top}`));
+      await ui(`document.querySelector('.chrome').getBoundingClientRect().bottom===${top}`));
   };
   await checkTop(42,'game starts at the title bar edge');
-  ctx.pendingSave={username:'synthetic',tabId:original.id};
-  let attempts=0;
-  ctx.passwordSave.save=async()=>{
-    if(++attempts===1)ctx.pendingSave.saveFailed=true;
-    else ctx.pendingSave=undefined;
-    ctx.paint();
-  };
-  ctx.paint();
-  await checkTop(86,'save prompt moves the visible game down by 44px');
-  await ui("document.getElementById('save').click()");
-  await until(()=>ui("document.getElementById('save').textContent.includes('重试')"));
-  await checkTop(86,'failed save preserves the game edge');
-  await ui("document.getElementById('save').click()");
-  await checkTop(42,'successful retry restores the visible game without a gap');
-  check('both save clicks reach the host',attempts===2);
   const speedLabel=()=>ui('document.getElementById("speed").textContent');
   const openSpeedMenu=async()=>{
     menu=undefined;
@@ -159,13 +139,9 @@ app.whenReady().then(async()=>{
   check('candidate failure restores original and presents usable recovery again',games.activeId===surviving.id);
   await until(async()=>await ui('!document.getElementById("placeholder").hidden&&!document.getElementById("placeholder-recover").disabled'));
 
-  ctx.pendingSave={username:'synthetic',expires:Date.now()+60000,tabId:games.activeId};ctx.runtimeChanged();
-  await until(async()=>await ui('!document.getElementById("save-prompt").hidden'));
-  check('password prompt keeps account tabs visible and reserves its own row',await ui('getComputedStyle(document.getElementById("tabs")).display!=="none"')&&games.top===86);
   win.setContentSize(800,600);ctx.report('合成错误：可以重试','error');
   await until(async()=>await ui('document.getElementById("notice").textContent.includes("合成错误")'));
   check('narrow game window retains actionable error notice',await ui('getComputedStyle(document.getElementById("notice")).display!=="none"&&!document.getElementById("notice").disabled'));
-  ctx.pendingSave=undefined;ctx.runtimeChanged();check('dismissing password prompt restores game height',games.top===42);
   await login.close();
   await surviving.view.webContents.loadURL(fixture+'game');
   await games.waitForReady(surviving.id);
