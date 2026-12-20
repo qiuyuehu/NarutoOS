@@ -8,13 +8,9 @@
 
 <p align="center"><a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>Baixar para macOS</strong></a>　·　<a href="#download-e-instalação">Como instalar</a>　·　<a href="https://github.com/qiuyuehu/NarutoOS/releases">Histórico de versões</a></p>
 
-![Servidor do Brasil no modo claro](NarutoOS/docs/images/launcher.pt-BR.jpg)
-
 ## Abra várias contas de uma vez
 
 Selecione três perfis e o botão muda para **Jogar × 3**. Com um clique, cada conta abre em uma aba da mesma janela.
-
-![Três perfis do Brasil selecionados no modo escuro](NarutoOS/docs/images/accounts.pt-BR.jpg)
 
 Use `⌃Tab` para alternar entre contas. As outras abas continuam rodando, mas só a aba ativa reproduz áudio. Cada perfil mantém o login até você sair ou a sessão expirar.
 
@@ -24,8 +20,6 @@ Pressione `⌘,` para abrir os ajustes. O launcher lembra a qualidade gráfica e
 
 <details>
 <summary>Ver ajustes e assistentes de eventos</summary>
-
-![Qualidade gráfica, acesso ao servidor chinês e versão do Flash](NarutoOS/docs/images/settings.pt-BR.jpg)
 
 - **Versões do Flash**: escolha o Flash 31 ou 34. Reinicie o jogo para aplicar a alteração.
 - **Assistente do Damo**: disponível quando o Damo aparece na rotação de fim de semana do servidor chinês ou no evento de Ano-Novo do servidor brasileiro. Inicie a rodada e clique em **完成本轮** (Concluir rodada) para terminar os golpes restantes. A próxima rodada começa só quando você quiser.
