@@ -1,6 +1,6 @@
 # Naruto OS 开发说明
 
-状态归属见[状态与恢复](docs/架构设计/状态与恢复.md)，职责边界见[进程与模块](docs/架构设计/进程与模块.md)。本页介绍当前源码的开发环境、运行方式、目录与配置、验证及打包流程。产品功能、下载和安装见[仓库首页](../README.md)。
+状态归属见状态与恢复，职责边界见进程与模块。本页介绍当前源码的开发环境、运行方式、目录与配置、验证及打包流程。产品功能、下载和安装见[仓库首页](../README.md)。
 
 ## 项目概览
 
@@ -103,7 +103,7 @@ pnpm start --live
 
 - [LoginSessions](src/main/login-sessions.ts) 用 [parseStoredPartitionNames](src/main/account-profiles.ts) 识别历史分区。账号档案由 Swift Core 管理，旧档案类仍供兼容测试。[newTab](src/main/config.ts) 供 TaskQueue 和网页登录使用，旧布局存储另有契约测试。
 - `prototype/` 含正式入口。[WebLoginPrototype.swift](native/WebLoginPrototype.swift) 也参与嵌入式登录构建。`experiment` 名称涵盖现行资源桥及历史导出，维护前检查构建、动态注册、测试与外部调用。
-- 在工程目录运行 `pnpm inspect:storage` 可只读统计仓库内占用。先读[计量与保护边界](docs/开发指南/测试与数据保护.md#只读盘点)，不要按目录名或文件后缀推断可清理范围。
+- 在工程目录运行 `pnpm inspect:storage` 可只读统计仓库内占用。先读计量与保护边界，不要按目录名或文件后缀推断可清理范围。
 
 ### 四个配置文件
 
@@ -116,7 +116,7 @@ pnpm start --live
 
 ## 验证
 
-先在工程目录运行 `pnpm test:plan` 查看领域。如 `pnpm test:plan startup`、`pnpm test:plan cache` 或 `pnpm test:plan flash`，只列前置环境、样本、副作用和对应命令。按改动选测，参见[测试与数据保护](docs/开发指南/测试与数据保护.md)。
+先在工程目录运行 `pnpm test:plan` 查看领域。如 `pnpm test:plan startup`、`pnpm test:plan cache` 或 `pnpm test:plan flash`，只列前置环境、样本、副作用和对应命令。按改动选测，参见测试与数据保护。
 
 ### 工程检查
 
@@ -130,7 +130,7 @@ pnpm start --live
 | `pnpm check:index` | 核对项目约定、索引、本文和现行指南的相对链接、标题锚点、领域与测试。新增目标需先加入 Git 索引。使用行内链接和井号标题 |
 | `pnpm check:tests` | 按[登记表](scripts/tests-registry.mjs)核对测试归属、夹具与调用命令 |
 
-`pnpm check:assets` 单独校验内置资源并逐目标报告补丁来源。需要对所有补丁提供重建证据时用 `pnpm check:assets --strict`，历史产物缺证时会失败。详见[来源核对](docs/开发指南/资源与补丁维护.md#补丁来源)。
+`pnpm check:assets` 单独校验内置资源并逐目标报告补丁来源。需要对所有补丁提供重建证据时用 `pnpm check:assets --strict`，历史产物缺证时会失败。详见来源核对。
 
 源码按实际字节数比较。新增普通手写源码超过 20,000 字节会失败，存量超限保持或缩小放行，增长提示并在提交或交接记录说明原因。测试、夹具和需保留原类结构的兼容补丁只提示。第三方 fishhook、原始网页样本、构建产物和锁文件排除。移动并改写文件时先暂存，以便 Git 识别改名。
 
@@ -144,9 +144,9 @@ pnpm start --live
 pnpm verify
 ```
 
-它依次执行类型检查、常规构建、模块测试和汉化资源检查，不包含 Native Core 完整构建、专项集成测试或应用包测试。`pnpm test` 可单独运行基础用例。捕获原件正例默认标为跳过，只有显式执行并通过 `pnpm test:samples` 才能证明相应兼容性。样本路径和 Flash 前置见[资源与补丁维护](docs/开发指南/资源与补丁维护.md#分层验收)。
+它依次执行类型检查、常规构建、模块测试和汉化资源检查，不包含 Native Core 完整构建、专项集成测试或应用包测试。`pnpm test` 可单独运行基础用例。捕获原件正例默认标为跳过，只有显式执行并通过 `pnpm test:samples` 才能证明相应兼容性。样本路径和 Flash 前置见资源与补丁维护。
 
-启动中心日常选测先执行 `pnpm prototype:build`，再用 `pnpm test:quiet`。它只运行无窗口部分，输出逐项结果和待前台清单。源码或产物与构建记录不符时会停止。看稿可另选置后复用矩阵，窗口可能露出。重启、键窗和真实焦点仍按原命令验。见[无窗口选测与前台验收](docs/开发指南/测试与数据保护.md#无窗口选测与前台验收)。
+启动中心日常选测先执行 `pnpm prototype:build`，再用 `pnpm test:quiet`。它只运行无窗口部分，输出逐项结果和待前台清单。源码或产物与构建记录不符时会停止。看稿可另选置后复用矩阵，窗口可能露出。重启、键窗和真实焦点仍按原命令验。见无窗口选测与前台验收。
 
 安排前台时段后，用 `pnpm test:wk` 串行运行启动中心、界面语言和游戏缓存。另用 `node scripts/test-launcher-center.mjs --matrix` 做 12 组前台截图。避免同时启动其他窗口测试。启动中心会保存视口、原生尺寸和进度，失败时查看本次隔离目录的 `results.json` 与 `launcher-progress.json`。
 
@@ -233,7 +233,7 @@ node scripts/check-assist-pack.mjs
 | 构建并封装常规本地应用包 | `pnpm package:local` | `release/builds.noindex/` 下的独立构建目录 |
 | 构建面向 macOS 12.0 的 Intel 测试包 | `pnpm package:intel-test` | `release/intel-test/NarutoOS-<版本>-macOS-Intel-Test.zip` |
 
-开发运行和装配按 `dist/prototype/native/game-speed.json` 识别本轮专属目录中的变速库。普通构建允许明确降级为 1 倍，Intel 测试构建必须成功。见[取件与验证](docs/开发指南/测试与数据保护.md#原生构建与运行组件)。
+开发运行和装配按 `dist/prototype/native/game-speed.json` 识别本轮专属目录中的变速库。普通构建允许明确降级为 1 倍，Intel 测试构建必须成功。见取件与验证。
 
 常规包的应用路径记录在 `release/latest-native-package.json`。Intel 测试入口使用独立构建目录，并复核 ZIP 解压后的签名与 Intel 二进制最低系统版本。
 
