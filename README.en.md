@@ -8,13 +8,9 @@
 
 <p align="center"><a href="https://github.com/qiuyuehu/NarutoOS/releases/latest"><strong>Download for macOS</strong></a>　·　<a href="#download-and-installation">Installation</a>　·　<a href="https://github.com/qiuyuehu/NarutoOS/releases">Release notes</a></p>
 
-![China server in light mode](NarutoOS/docs/images/launcher.en.jpg)
-
 ## Launch multiple accounts at once
 
 Select three profiles and the button changes to **Launch × 3**. Click once to open each account in its own tab in the same window.
-
-![Three Brazil profiles selected in dark mode](NarutoOS/docs/images/accounts.en.jpg)
 
 Press `⌃Tab` to switch accounts. Background tabs keep running, but only the active tab plays audio. Each profile stays signed in until you sign out or its session expires.
 
@@ -24,8 +20,6 @@ Press `⌘,` to open Settings. The launcher remembers your graphics quality. On 
 
 <details>
 <summary>View settings and event assists</summary>
-
-![Graphics quality, China server entry and Flash version](NarutoOS/docs/images/settings.en.jpg)
 
 - **Flash versions**: Choose Flash 31 or 34. Restart the game for the change to take effect.
 - **Damo assist**: Available when Damo is in the Chinese weekend rotation or the Brazilian New Year event. Start a round yourself, then click **完成本轮** (Finish round) to finish it from your current progress. The next round stays manual.
